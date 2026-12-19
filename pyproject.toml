@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conversation-memory-benchmark"
+version = "0.1.0"
+description = "Synthetic, paired tests of conversational memory across readers and time"
+requires-python = ">=3.11"
+dependencies = []
+readme = "README.md"
+
+[project.scripts]
+conversation-memory-benchmark = "membench.cli:main"
+
+[tool.setuptools]
+packages = ["membench"]
+
+[tool.setuptools.package-data]
+membench = ["cases/*.json"]

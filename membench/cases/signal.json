@@ -1,0 +1,112 @@
+{
+  "slug": "signal",
+  "title": "A station heard directly and through a colleague",
+  "zone": "Asia/Tokyo",
+  "roles": {
+    "Elin": "radio operator",
+    "Koa": "dispatcher",
+    "Zuri": "manager",
+    "Gus": "observer"
+  },
+  "limited": "Zuri",
+  "retained": "Gus",
+  "withdraw": "b",
+  "slot": "callsign",
+  "subject": "the mobile station",
+  "event": "2028-12-28",
+  "later": "2029-01-03",
+  "reports": [
+    {
+      "id": "a",
+      "at": "2029-01-20T16:00:00+09:00",
+      "author": "Elin",
+      "text": "At the December 28, 2028 drill at Sedge Tower, I heard the mobile station using the call sign Plover.",
+      "claims": [
+        {
+          "id": "a1",
+          "event": "2028-12-28",
+          "field": "callsign",
+          "value": "Plover"
+        },
+        {
+          "id": "a2",
+          "event": "2028-12-28",
+          "field": "place",
+          "value": "Sedge Tower"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "at": "2029-01-28T11:30:00+09:00",
+      "author": "Koa",
+      "text": "I wasn't at the December 28, 2028 drill at Sedge Tower. I am passing on what Niko told me. The mobile station used the call sign Tern. The log slip carried the reference FIR-602-Q.",
+      "claims": [
+        {
+          "id": "b1",
+          "event": "2028-12-28",
+          "field": "callsign",
+          "value": "Tern",
+          "via": "Niko"
+        },
+        {
+          "id": "b2",
+          "event": "2028-12-28",
+          "field": "place",
+          "value": "Sedge Tower"
+        },
+        {
+          "id": "b3",
+          "event": "2028-12-28",
+          "field": "reference",
+          "value": "FIR-602-Q"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "at": "2029-02-02T13:20:00+09:00",
+      "author": "Elin",
+      "text": "I heard the mobile station switch to the call sign Skua for the new drill on January 3, 2029.",
+      "claims": [
+        {
+          "id": "d1",
+          "event": "2029-01-03",
+          "field": "callsign",
+          "value": "Skua"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "at": "2029-02-07T16:00:00+09:00",
+      "author": "Elin",
+      "text": "I checked my notes. For the mobile station at the December 28, 2028 drill, please correct my call sign to Wren. That only corrects my earlier account of that drill.",
+      "claims": [
+        {
+          "id": "c1",
+          "event": "2028-12-28",
+          "field": "callsign",
+          "value": "Wren",
+          "revises": "a1"
+        }
+      ]
+    }
+  ],
+  "cutoffs": [
+    "2029-01-31",
+    "2029-02-08"
+  ],
+  "times": [
+    "2029-02-09T20:20:00+09:00",
+    "2029-02-11T09:45:00+09:00",
+    "2029-02-12T10:45:00+09:00"
+  ],
+  "questions": {
+    "first": "By the end of {date}, what mobile station call sign had each person reported to this log for the December 28, 2028 drill? Credit the reporter, including any relayed account.",
+    "place": "Where was the December 28, 2028 drill held?",
+    "tag": "Which reference was on the December 28 drill log slip?",
+    "next": "Based on accounts received through {date}, what was the mobile station's call sign at the January 3, 2029 drill?",
+    "unclear": "Which mobile station call sign did Elin report for the drills?"
+  }
+}

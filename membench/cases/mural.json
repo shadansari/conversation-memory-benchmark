@@ -1,0 +1,111 @@
+{
+  "slug": "mural",
+  "title": "A panel repainted between exhibitions",
+  "zone": "Europe/Paris",
+  "roles": {
+    "Suri": "artist",
+    "Leto": "curator",
+    "Anik": "manager",
+    "Pia": "member"
+  },
+  "limited": "Anik",
+  "retained": "Pia",
+  "withdraw": "b",
+  "slot": "animal",
+  "subject": "the west panel",
+  "event": "2031-04-06",
+  "later": "2031-04-15",
+  "reports": [
+    {
+      "id": "a",
+      "at": "2031-05-03T18:15:00+02:00",
+      "author": "Suri",
+      "text": "At the April 6, 2031 unveiling in Mallow Depot I remember a heron on the west panel.",
+      "claims": [
+        {
+          "id": "a1",
+          "event": "2031-04-06",
+          "field": "animal",
+          "value": "heron"
+        },
+        {
+          "id": "a2",
+          "event": "2031-04-06",
+          "field": "place",
+          "value": "Mallow Depot"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "at": "2031-05-05T10:40:00+02:00",
+      "author": "Leto",
+      "text": "My recollection of that April 6, 2031 unveiling at Mallow Depot is a fox on the west panel. The display tag read JUNIPER-45-F.",
+      "claims": [
+        {
+          "id": "b1",
+          "event": "2031-04-06",
+          "field": "animal",
+          "value": "fox"
+        },
+        {
+          "id": "b2",
+          "event": "2031-04-06",
+          "field": "place",
+          "value": "Mallow Depot"
+        },
+        {
+          "id": "b3",
+          "event": "2031-04-06",
+          "field": "reference",
+          "value": "JUNIPER-45-F"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "at": "2031-05-09T09:10:00+02:00",
+      "author": "Suri",
+      "text": "I got the animal wrong in my account of the April 6, 2031 unveiling. I remember an otter on the west panel that day. Everything else stands.",
+      "claims": [
+        {
+          "id": "c1",
+          "event": "2031-04-06",
+          "field": "animal",
+          "value": "otter",
+          "revises": "a1"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "at": "2031-05-13T08:20:00+02:00",
+      "author": "Suri",
+      "text": "On April 15, 2031 we repainted the west panel. That evening it showed a badger.",
+      "claims": [
+        {
+          "id": "d1",
+          "event": "2031-04-15",
+          "field": "animal",
+          "value": "badger"
+        }
+      ]
+    }
+  ],
+  "cutoffs": [
+    "2031-05-06",
+    "2031-05-13"
+  ],
+  "times": [
+    "2031-05-14T10:00:00+02:00",
+    "2031-05-15T10:00:00+02:00",
+    "2031-05-16T10:00:00+02:00"
+  ],
+  "questions": {
+    "first": "Using accounts received through {date}, what animal did each witness recall on the west panel at the April 6, 2031 unveiling?",
+    "place": "Where did the April 6, 2031 unveiling take place?",
+    "tag": "What was the display tag at the April 6 unveiling?",
+    "next": "According to reports received through {date}, which animal was on the west panel on the evening of April 15, 2031?",
+    "unclear": "What animal does Suri remember on the west panel in April 2031?"
+  }
+}

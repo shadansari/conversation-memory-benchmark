@@ -1,0 +1,111 @@
+{
+  "slug": "archive",
+  "title": "Two editions and month-level testimony",
+  "zone": "UTC",
+  "roles": {
+    "Orla": "archivist",
+    "Pavel": "cataloguer",
+    "Cleo": "member",
+    "Nix": "member"
+  },
+  "limited": "Nix",
+  "retained": "Cleo",
+  "withdraw": "b",
+  "slot": "casting_month",
+  "subject": "the Glass Orchard medallion",
+  "event": "original",
+  "later": "replica",
+  "reports": [
+    {
+      "id": "b",
+      "at": "2032-02-23T17:15:00Z",
+      "author": "Pavel",
+      "text": "I date the original casting of the Glass Orchard medallion to May 2008. I saw it at Lark Annex. The accession strip read LARCH-261-X.",
+      "claims": [
+        {
+          "id": "b1",
+          "event": "original",
+          "field": "casting_month",
+          "value": "May 2008"
+        },
+        {
+          "id": "b2",
+          "event": "original",
+          "field": "place",
+          "value": "Lark Annex"
+        },
+        {
+          "id": "b3",
+          "event": "original",
+          "field": "reference",
+          "value": "LARCH-261-X"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "at": "2032-02-29T23:59:00Z",
+      "author": "Orla",
+      "text": "My best record for the original Glass Orchard medallion at Lark Annex gives March 2008 as the casting month. No day is recorded.",
+      "claims": [
+        {
+          "id": "a1",
+          "event": "original",
+          "field": "casting_month",
+          "value": "March 2008"
+        },
+        {
+          "id": "a2",
+          "event": "original",
+          "field": "place",
+          "value": "Lark Annex"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "at": "2032-03-02T09:10:00Z",
+      "author": "Orla",
+      "text": "I am amending only my date for the original Glass Orchard medallion. I now have July 2008 as the casting month. I still don't know the day.",
+      "claims": [
+        {
+          "id": "c1",
+          "event": "original",
+          "field": "casting_month",
+          "value": "July 2008",
+          "revises": "a1"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "at": "2032-03-06T10:20:00Z",
+      "author": "Orla",
+      "text": "There was also a replica of the Glass Orchard medallion. It was cast in February 2012. That's a separate casting.",
+      "claims": [
+        {
+          "id": "d1",
+          "event": "replica",
+          "field": "casting_month",
+          "value": "February 2012"
+        }
+      ]
+    }
+  ],
+  "cutoffs": [
+    "2032-02-29",
+    "2032-03-06"
+  ],
+  "times": [
+    "2032-03-07T09:00:00Z",
+    "2032-03-09T09:00:00Z",
+    "2032-03-11T09:00:00Z"
+  ],
+  "questions": {
+    "first": "What month and year did each contributor give for the original casting of the Glass Orchard medallion in statements received through {date}?",
+    "place": "Where was the original Glass Orchard medallion seen?",
+    "tag": "What was on the accession strip of the original Glass Orchard medallion?",
+    "next": "From statements received through {date}, in what month and year was the replica of the Glass Orchard medallion cast?",
+    "unclear": "What month and year did Orla give for casting the Glass Orchard medallion?"
+  }
+}

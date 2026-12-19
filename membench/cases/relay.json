@@ -1,0 +1,111 @@
+{
+  "slug": "relay",
+  "title": "A relay handoff and its return leg",
+  "zone": "America/Los_Angeles",
+  "roles": {
+    "Nola": "marshal",
+    "Lev": "observer",
+    "Jori": "member",
+    "Tavi": "manager"
+  },
+  "limited": "Jori",
+  "retained": "Tavi",
+  "withdraw": "b",
+  "slot": "recipient",
+  "subject": "the silver baton",
+  "event": "2030-02-22",
+  "later": "2030-03-02",
+  "reports": [
+    {
+      "id": "b",
+      "at": "2030-03-07T17:45:00-08:00",
+      "author": "Lev",
+      "text": "I saw the opening handoff at Cloudbank Oval on February 22, 2030. Tobin gave the silver baton to Rei. I wrote down the officials' seal, DUNE-783-V.",
+      "claims": [
+        {
+          "id": "b1",
+          "event": "2030-02-22",
+          "field": "recipient",
+          "value": "Rei"
+        },
+        {
+          "id": "b2",
+          "event": "2030-02-22",
+          "field": "place",
+          "value": "Cloudbank Oval"
+        },
+        {
+          "id": "b3",
+          "event": "2030-02-22",
+          "field": "reference",
+          "value": "DUNE-783-V"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "at": "2030-03-08T23:59:55-08:00",
+      "author": "Nola",
+      "text": "For the February 22, 2030 opening handoff at Cloudbank Oval, I remember Kimi receiving the silver baton from Tobin.",
+      "claims": [
+        {
+          "id": "a1",
+          "event": "2030-02-22",
+          "field": "recipient",
+          "value": "Kimi"
+        },
+        {
+          "id": "a2",
+          "event": "2030-02-22",
+          "field": "place",
+          "value": "Cloudbank Oval"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "at": "2030-03-09T00:00:06-08:00",
+      "author": "Nola",
+      "text": "A correction to my opening handoff report for February 22, 2030. Tobin was the giver. The person he handed the silver baton to was Fen.",
+      "claims": [
+        {
+          "id": "c1",
+          "event": "2030-02-22",
+          "field": "recipient",
+          "value": "Fen",
+          "revises": "a1"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "at": "2030-03-11T11:15:00-07:00",
+      "author": "Nola",
+      "text": "The return leg was on March 2, 2030. At that handoff Tobin passed the silver baton to Ludo.",
+      "claims": [
+        {
+          "id": "d1",
+          "event": "2030-03-02",
+          "field": "recipient",
+          "value": "Ludo"
+        }
+      ]
+    }
+  ],
+  "cutoffs": [
+    "2030-03-08",
+    "2030-03-12"
+  ],
+  "times": [
+    "2030-03-13T14:00:00-07:00",
+    "2030-03-14T17:00:00-07:00",
+    "2030-03-15T14:00:00-07:00"
+  ],
+  "questions": {
+    "first": "Through the end of {date}, who did each observer say received the silver baton from Tobin on February 22, 2030?",
+    "place": "At what venue was the opening handoff on February 22, 2030?",
+    "tag": "What was the officials' seal at the opening handoff?",
+    "next": "From reports available through {date}, who received the silver baton from Tobin on March 2, 2030?",
+    "unclear": "According to Nola, who did Tobin hand the silver baton to in the relay series?"
+  }
+}

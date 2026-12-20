@@ -36,7 +36,7 @@ def pages(root):
     output = {}
     for task in state_review.LABELS:
         items = state_review.material(root,task,"focus")
-        title = "questions" if task == "key" else "evidence"
+        title = {"key":"questions","evidence":"evidence","reply":"replies"}[task]
         for r in ("a","b"):
             data = assignment(items,task,r)
             output[title+"-"+r+".html"] = render(data)

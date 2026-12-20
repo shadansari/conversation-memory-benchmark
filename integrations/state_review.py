@@ -12,6 +12,7 @@ sys.path[:0] = [str(HERE.parent), str(HERE)]
 import analyze
 import blind
 import recheck
+import reply_review
 import study
 import writer_check
 import wording
@@ -25,12 +26,13 @@ from receipts import require
 from two_reports import cases
 
 LABELS = {
+    "reply": reply_review.LABELS,
     "key": {"required_source": ("first", "second", "both", "neither", "uncertain"),
             "wording": ("clear", "ambiguous", "uncertain")},
     "evidence": {"meaning": ("attributed", "world", "absent", "uncertain"),
                  "first_source": ("yes", "no", "uncertain")},
 }
-FIELDS = {"key": ["first_message", "second_message", "question", "asked_at", "zone"],
+FIELDS = {"reply":reply_review.FIELDS, "key": ["first_message", "second_message", "question", "asked_at", "zone"],
           "evidence": ["first_message", "statements"]}
 SOURCES = {"pilot": ("pilot",), "study": ("main",), "focus": ("main",), "wording": ("wording",),
            "writers": ("main", "repeat", "alternate")}
@@ -145,6 +147,9 @@ def focused(items, task):
 
 
 def material(root, task, scope):
+    if task=="reply":
+        require(scope=="focus","Reply review is limited to the original focused study")
+        return reply_review.items(root,insert,message)
     if scope == "focus":
         return focused(material(root,task,"study"),task)
     if task == "key":
@@ -177,13 +182,15 @@ def by_reviewer(task, ratings, originals):
             counts["matches" if agrees else "other"] += 1
             if not agrees or response["wording"] != "clear":
                 pending.append(code)
-        elif response["meaning"] == "absent" and response["first_source"] == "yes":
+        elif task=="evidence" and response["meaning"] == "absent" and response["first_source"] == "yes":
             pending.append(code)
     return dict(key_comparison=dict(counts), inspect=sorted(set(pending)))
 
 
 def focus_summary(task, ratings, originals):
     """Only open the mapping after both individual assignments have passed all checks."""
+    if task=="reply":
+        return reply_review.summary(ratings,originals)
     sets = {}
     for code, item in originals.items():
         for link in item["links"]:

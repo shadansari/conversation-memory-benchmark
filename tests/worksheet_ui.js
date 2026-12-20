@@ -12,7 +12,7 @@ function exerciseWorksheet(page) {
   const document={getElementById(id){return nodes[id]}};
   const state=Function("document","window",code+
     "\nreturn {go,csv,parseCSV,get rows(){return ratings}}")(document,{addEventListener(){}});
-  const labels={key:["required_source","wording"],evidence:["meaning","first_source"]};
+  const labels={key:["required_source","wording"],evidence:["meaning","first_source"],reply:["meaning_grade","source_grade"]};
   const [a,b]=labels[doc.task];
   const delayed=doc.task!=="key";
   const choose=(id,key,n)=>nodes[id].onchange({target:{name:key,value:doc.labels[key][n]}});
@@ -22,6 +22,8 @@ function exerciseWorksheet(page) {
     if(delayed){
       check(!nodes.second.innerHTML&&nodes.reveal.disabled,"Links should be withheld");
       check(!nodes.context.innerHTML.includes('class="link"'),"Premature links");
+      if(doc.task==="reply")check(nodes.context.innerHTML.includes("Response ·")&&
+        !nodes.context.innerHTML.includes("Citations ·"),"Wrong reply presentation");
       nodes.reveal.onclick();
       check(!nodes.second.innerHTML,"Premature second question");
       choose("second",b,0);
@@ -32,6 +34,7 @@ function exerciseWorksheet(page) {
       check(!nodes.reveal.disabled&&!nodes.reveal.hidden,"Reveal disabled");
       nodes.reveal.onclick();
       check(nodes.reveal.hidden&&nodes.first.innerHTML.includes("disabled"),"Unsealed choice");
+      if(doc.task==="reply")check(nodes.context.innerHTML.includes("Citations ·"),"Citations missing");
       choose("first",a,1);
       check(state.rows[i][a]===doc.labels[a][0],"Overwrote choice");
     }
@@ -55,7 +58,7 @@ function exerciseWorksheet(page) {
 if(typeof require==="function"&&typeof module!=="undefined"&&require.main===module){
   const fs=require("node:fs");
   const folder=process.argv[2]||"rating";
-  for(const stem of ["questions","evidence"]) for(const reviewer of ["a","b"]){
+  for(const stem of ["questions","evidence","replies"]) for(const reviewer of ["a","b"]){
     const name=stem+"-"+reviewer+".html";
     console.log(exerciseWorksheet(fs.readFileSync(folder+"/"+name,"utf8")));
   }

@@ -112,3 +112,13 @@ Give reviewers the original reports, receipt times, question and one response at
 Collapse only identical questions, reports and responses including resolved citations. Report agreement once per distinct judgment. Restore the assignment to all original occurrences for each reviewer separately. Use a miss if either component fails. Require two passes for a joint answer. Otherwise leave it ungraded. Apply that same rule across the disagreement and correction in a situation. Report gain and loss by branch, same-situation reversals, joint outcomes, unknowns and disagreements with each machine criterion. Preserve all uncertainties and disagreements for independent adjudication. Keep the automated series unchanged.
 
 Use a separate pair of independent reviewers where feasible. If the same people do all stages, lock both earlier stages before issuing the response task. Record repeated exposure because identical or similar questions can be recognizable. The role of the two answer checks and the possibility of correlated judgments should be clear in a report.
+
+There are **211 distinct judgments per reviewer** for 384 presentations. Regenerate just the machine-readable assignments or check a pair of completed files with the commands below. The organizer mapping associates the blinded codes with stories, branches, policies, readers and original criterion-specific scores. It stays separate from the assignments.
+
+~~~sh
+python3.11 -ISB integrations/state_review.py --scope focus --task reply --out .runs/reply-forms
+python3.11 -ISB integrations/state_review.py --scope focus --task reply \
+  --compare /path/to/replies-a.csv /path/to/replies-b.csv
+~~~
+
+In the result, `agreement` counts the 211 distinct items. For each rater use `paired.readers` to see the 192 original occurrences for each model. In `rated_by_machine` the rows are human ratings of answer and source together and the columns are automatic outcomes. In the branch and pair matrices rows are returned and columns are filtered. A disagreement with a machine score does not settle who is correct. Inspect each conflict before making a judgment about grading validity. The source reports in these forms are the complete fictional log. A rating cannot establish which evidence a model used.

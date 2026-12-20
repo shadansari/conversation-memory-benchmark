@@ -25,7 +25,8 @@ class Worksheets(unittest.TestCase):
             self.assertEqual(p.external,[])
             doc = json.loads(p.data)
             task, r = doc["task"],doc["reviewer"]
-            steps = {"key":["required_source","wording"],"evidence":["meaning","first_source"]}
+            steps = {"key":["required_source","wording"],"evidence":["meaning","first_source"],
+                     "reply":["meaning_grade","source_grade"]}
             self.assertEqual(doc["steps"],steps[task])
             self.assertEqual(doc["fields"][-3:-1],steps[task])
             self.assertIn("const keys=D.steps",html)
@@ -34,12 +35,13 @@ class Worksheets(unittest.TestCase):
             self.assertTrue(filename.endswith("-"+r+".html"))
             codes = orders[task,r] = [row["item"] for row in doc["rows"]]
             self.assertEqual(len(set(codes)),len(codes))
-            self.assertEqual(len(codes),96 if task=="key" else 72)
+            self.assertEqual(len(codes),{"key":96,"evidence":72,"reply":211}[task])
             for row in doc["rows"]:
                 self.assertEqual(set(row),set(sr.FIELDS[task])|{"item"})
-                for private in ("expected","invalid_at","revises","valid_only","disagree","original_literal"):
+                for private in ("expected","invalid_at","revises","valid_only","disagree","original_literal",
+                                    "qwen","ministral","returned","grades"):
                     self.assertNotIn(private,str(row))
-        for task in ("key","evidence"):
+        for task in ("key","evidence","reply"):
             self.assertNotEqual(orders[task,"a"],orders[task,"b"])
             self.assertCountEqual(orders[task,"a"],orders[task,"b"])
 

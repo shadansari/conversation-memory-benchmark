@@ -180,7 +180,7 @@ def main():
         check(sum(len(ids) for ids in mapping.values()) == 1280, "Blind forms cover the full primary trial")
         for scope, task, size in [("pilot", "key", 32), ("study", "key", 480), ("pilot", "evidence", 38),
                                    ("study", "evidence", 599), ("wording", "key", 480),
-                                   ("focus", "key", 96), ("focus", "evidence", 72)]:
+                                   ("focus", "key", 96), ("focus", "evidence", 72), ("focus", "reply", 211)]:
             target = folder / (scope + "-" + task)
             run("-IS", "integrations/state_review.py", "--task", task, "--scope", scope, "--out", str(target))
             inventory = json.loads((target / "organizer.json").read_text("utf-8"))

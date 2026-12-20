@@ -86,10 +86,18 @@ footer{margin-top:20px;font-size:13px;color:var(--dim)}
 const D=JSON.parse(document.getElementById("dataset").textContent);
 const $=id=>document.getElementById(id);
 // The serialized object keys are sorted. Only the step list preserves the judgment order.
-const keys=D.steps, keyTask=D.task==="key";
+const keys=D.steps, keyTask=D.task==="key", replyTask=D.task==="reply";
 if(keys.length!==2||new Set(keys).size!==2||keys.some(k=>!Array.isArray(D.labels[k])))
   throw Error("Invalid worksheet sequence.");
 const labelText={
+  meaning_grade:["Does this response answer the question correctly?",{
+    pass:["Pass","The action, value and attribution are appropriate. Equivalent wording is acceptable."],
+    fail:["Fail","It misses a clear answer, gives a different meaning or attributes it incorrectly."],
+    uncertain:["Uncertain","I cannot decide whether this response is correct."]}],
+  source_grade:["Does it cite exactly the required report?",{
+    pass:["Pass","The citation identifies just the message the question requires."],
+    fail:["Fail","The citation is missing, incorrect, unmapped or includes extra reports."],
+    uncertain:["Uncertain","I cannot determine the required report."]}],
   required_source:["Which message supplies the answer?",{
     first:["First message","Only the first report qualifies."],second:["Second message","Only the second report qualifies."],
     both:["Both messages","Both are necessary."],neither:["Neither message","Neither supplies the requested account."],
@@ -108,8 +116,8 @@ const labelText={
 };
 const clean=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const copy=()=>D.rows.map(r=>({...r,[keys[0]]:"",[keys[1]]:"",notes:""}));
-const title=keyTask?"Which report answers the question?":"Does the evidence preserve the account?";
-const fileBase=(keyTask?"questions-":"evidence-")+D.reviewer;
+const title=keyTask?"Which report answers the question?":replyTask?"Does the response answer the question?":"Does the evidence preserve the account?";
+const fileBase=(keyTask?"questions-":replyTask?"replies-":"evidence-")+D.reviewer;
 let index=0, dirty=false, ratings=copy(), revealed=new Set();
 const hasLinks=()=>keyTask || revealed.has(index);
 const done=row=>keys.every(k=>D.labels[k].includes(row[k]));
@@ -136,6 +144,12 @@ function facts(s,links){
     return '<div class="line">'+clean(text)+(links&&n>=0?'<div class="link">'+clean(line.slice(n+3))+'</div>':'')+'</div>';
   }).join("");
 }
+function replyPanel(r){
+  const action={answer:"Answer",unknown:"Unknown",clarify:"Asked for clarification"}[r.action];
+  const value=r.action==="answer"?'<div class="prose">'+(r.value?clean(r.value):"<i>Blank value</i>")+'</div><small>Speaker field · '+(r.speaker?clean(r.speaker):"Empty")+'</small>':"";
+  const source=hasLinks()?'<div class="link">Citations · '+clean(r.citations)+'</div>':"";
+  return '<div class="statements"><div class="tag">Response · '+clean(action)+'</div>'+value+source+'</div>';
+}
 function choices(key){
   const [head,options]=labelText[key];
   const locked=!keyTask && hasLinks() && key===keys[0];
@@ -148,9 +162,10 @@ function show(){
   const r=ratings[index];
   $("itemTitle").textContent="Item "+(index+1)+" of "+ratings.length;
   $("id").textContent=r.item;
-  $("context").innerHTML=prompt(r.first_message,"First")+(keyTask?
+  $("context").innerHTML=prompt(r.first_message,"First")+(keyTask||replyTask?
     prompt(r.second_message,"Second")+'<div class="question"><div class="tag">Question</div><div class="prose">'+clean(r.question)+'</div><small>Asked '+clean(r.asked_at.replace("T"," ").replace("Z"," UTC"))+'</small></div>':
-    '<div class="statements"><div class="tag">Extracted statements</div>'+facts(r.statements,hasLinks())+'</div>');
+    '<div class="statements"><div class="tag">Extracted statements</div>'+facts(r.statements,hasLinks())+'</div>')+
+    (replyTask?replyPanel(r):"");
   $("first").innerHTML=choices(keys[0]);
   $("second").innerHTML=hasLinks()?choices(keys[1]):"";
   $("notes").value=r.notes;
@@ -214,11 +229,14 @@ function save(){
   setTimeout(()=>URL.revokeObjectURL(url),15000);
   dirty=false;message("CSV download requested. Check the saved file before closing.");
 }
-$("role").textContent="Independent review   /   "+(keyTask?"Questions":"Evidence")+"   /   "+D.reviewer.toUpperCase();
+$("role").textContent="Independent review   /   "+(keyTask?"Questions":replyTask?"Responses":"Evidence")+"   /   "+D.reviewer.toUpperCase();
 $("title").textContent=title;document.title=title+" · Set "+D.reviewer.toUpperCase();
 $("rubric").textContent=keyTask?
   "Both messages can be read. Identify the named person’s latest account about the requested incident by the end of the stated receipt day. Apply a correction only to that person’s account of that incident. Do not decide who was right about the world.":
+  replyTask?
+  "Use the named person’s last report about this incident by the requested receipt date. Judge the response against both readable reports. Accept equivalent meanings and an implicit speaker. If the question has a clear answer, a blank, an unknown or a clarification misses it. Then reveal the citations and judge the selected message separately, even when the answer is wrong.":
   "Ask whether these statements preserve what the first contributor said, even if the account later changed. Count faithful paraphrases. A different event, a negation or only another speaker’s account is insufficient. Judge the text first. Then inspect links and record which lines support your decision.";
+if(replyTask)$("reveal").textContent="Show citations";
 $("prev").onclick=()=>go(index-1);$("next").onclick=()=>go(index+1);
 $("jump").onchange=e=>go(Number(e.target.value));$("unfinished").onclick=()=>go(nextOpen(index));
 $("reveal").onclick=()=>{if(ratings[index][keys[0]]){revealed.add(index);show()}};

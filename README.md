@@ -1,6 +1,6 @@
 # Conversation Memory Benchmark
 
-[Working paper](paper/memory-benchmark.pdf) · [Paper sources and reproduction](paper/README.md) · [Closest prior work](docs/position.md) · [Inspect paired testimony](reports/paired.html)
+[Working paper](paper/memory-benchmark.pdf) · [Paper sources and reproduction](paper/README.md) · [Closest prior work](docs/position.md) · [Inspect paired testimony](reports/paired.html) · [Export analysis tables](docs/analysis-data.md)
 
 **Four invented stories. Two readers. Two report cutoffs. One permission change.**
 

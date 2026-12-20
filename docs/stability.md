@@ -1,0 +1,19 @@
+# Repeat the same evidence comparison
+
+This check was chosen **after** seeing the two-reader primary results, action categories, grading sensitivity, and the unchanged Qwen writer subset. It was prompted by prior work during the alternative-writer run. There is no external preregistration. The primary evidence-loss outcome, the original reader results, and the other collection schedules stay fixed.
+
+[Yan et al.](https://openaccess.thecvf.com/content/CVPR2021/papers/Yan_Positive-Congruent_Training_Towards_Regression-Free_Model_Updates_CVPR_2021_paper.pdf) study losses on formerly correct predictions. [RAGFlip, `3.2](https://arxiv.org/pdf/2610.07266v1#page=3) separates changes in retrieval support on the same queries. [Fang et al., Table 3 and Appendix F](https://arxiv.org/pdf/2611.39847v2#page=8) show why changes after a memory-system edit need a comparison to what changes without the edit. We apply that caution to the observed answers. Our intervention affects the view of a fixed search list. There is no training, memory evolution or retriever replacement in this comparison.
+
+## Predefined scope
+
+Use all 48 late disagreement and correction pairs from the primary run. Repeat each question with returned evidence and validity-filtered evidence. Use both original readers. Do two more invocations per model in separate fresh local server sessions. This produces three evaluations of each question and presentation, counting the first matched run. There are 192 scheduled calls per reader per repeat and 768 new calls total. Replay exactly the original request for each combination of question and presentation, including the same source-label map. Hold runtime, weight digests, templates, temperature zero and seed 42 constant. Verify the actual input digest for each model against the first run.
+
+Within each repeat, give even identical requests their own calls. This deliberately removes within-phase answer reuse for the control. Order the requests by a digest of the repeat label, the original job token and the occurrence identity. Do not select cases or order by the first answer or its grade. No stability token is sent to the model. Leave the two graphs and their searches unchanged. Keep failures and unknown outcomes separately. If execution fails, preserve the incomplete session outside the complete records.
+
+## Checks
+
+1. For each model, compare unchanged presentations across all three runs. Check raw output digests, parsed replies, values, citation grades and the combined decision. Preserve per-item disagreement records. Distinguish a change of serialization or whitespace from a change in grade. Report within-repeat differences when returned and filtered requests are identical.
+2. For each branch and for the pair, measure passing before and after filtering in each run. Count a stable gain only when the unfiltered answer fails in all three evaluations and the filtered answer passes in all three. Reverse those predicates for a stable loss. A pair passes only if both components pass. A scored failure on either component rules out the pair. No unresolved individual score is a scored failure.
+3. Show the original gains and losses that meet these stability conditions, unresolved comparisons and any inconsistent grades. Count situations with a stable loss on disagreement and stable gain on correction. Do not pool repeats into a larger sample of situations.
+
+These are repeatability checks at fixed decoding settings on one computer. They cannot establish sampling stability, the model's causal use of any single fact, the accuracy of the synthetic answer key, or transfer to other systems. A stable grader error will also repeat.

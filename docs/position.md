@@ -31,6 +31,14 @@ Literature checked through 20 December 2026. This comparison covers selected clo
 
 [Shen, §3](https://arxiv.org/pdf/2609.08279v1#page=3) already restores evidence at read time to separate eviction from retrieval failure. Our four-history check substitutes a neutral sentence in a fixed evidence slot, then puts back the retrieved language. The primary experiment instead asks whether source selection hides an accessible account. We do not estimate the irreversible loss caused by eviction.
 
+## Earlier work on gains and regressions
+
+[Yan et al.](https://openaccess.thecvf.com/content/CVPR2021/papers/Yan_Positive-Congruent_Training_Towards_Regression-Free_Model_Updates_CVPR_2021_paper.pdf) track formerly correct examples that fail after a model change. [Irankhah and Arif, RAGFlip §3.2](https://arxiv.org/pdf/2610.07266v1#page=3) tabulate preserved support, losses, fixes and continuing failures at a retrieval depth. Their [reader experiment](https://arxiv.org/pdf/2610.07266v1#page=8) asks whether retrieval losses translate to answer losses. [Fang et al., §5](https://arxiv.org/pdf/2611.39847v2#page=8) measure repairs and regressions in evolving memory systems and evaluate how much changes absent an edit. These papers make clear that neither reporting opposing movements nor comparing downstream answers is itself novel.
+
+In RAGFlip's terminology the main late disagreement screen has 22 retained, 24 lost, zero recovered and two still unsupported. Relative to the 46 initial successes the conditional loss is 24/46. We computed these counts with our local evidence rule. We did not run the RAGFlip judge. The filter cannot create a new supporting hit. Reordering can help or hurt at a shorter depth. Our paired design changes which source is right by changing one sender. It separates an inaccessible citation from a failure with that label still available.
+
+We consulted this line of work after seeing the first reader results. It prompted a [fresh repeat of both presentations](stability.md). Interpret the exact score equality with the [word matching sensitivity check](../reports/matched.md#how-strict-is-the-answer-rule). Changes at a fixed seed and on the same hardware are a limited measure of run variability.
+
 ## Counterevidence matters
 
 * A graph edge may express the world state. The log author can also be an incidental mention. A state flag requires independent interpretation before alleging a bad update.

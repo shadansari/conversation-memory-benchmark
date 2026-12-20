@@ -1,0 +1,39 @@
+# Eight reports and a five-hit budget
+
+**Exploratory extension.** We chose this design after inspecting the 48-situation graph results and the prior selector code, during the matched reader run. We had seen the development results and ordinary Qwen answers. We had not examined the aggregate for the matched reader run or started any data collection for this extension. The authoring process is shared. This is a test on fresh examples under changed conditions, with no claim of independent replication, external preregistration or natural conversation.
+
+## What would change the interpretation?
+
+All 96 late critical searches in the main study produced the same reader presentation under the ordinary budget and the corresponding released StaleBench rule capped at five hits. Moving facts earlier could affect the reader, but did not displace the required evidence at five. The main templates also share a fixed calendar, two explicit message prefixes and only two candidate sources. The [fixed-evidence questions](objectives.md) reused a search for the original contributor. Address these limitations together.
+
+* **Primary diagnostic here.** On the new late peer disagreements, count how often the named speaker's required source-linked value is within the first five returned hits and absent from the first five after prioritizing active facts. Give gains, losses, retained and absent in both. Compare **dropping** ended hits and the same operations with the full returned list. An unchanged count at depth five is a useful result. Report how often the limit binds and separate displacement to a lower rank from outright exclusion.
+* **Separate search goals.** Ask the store both the named and latest-submission questions on each graph. Also score both relevance criteria against each fixed list on disagreement. Use exactly the original graph search results and the [released selectors](position.md). Compare to the first experiment without pooling the data. Distinguish a change of ranking on one list from a different search. The latest submission concerns the log, with no external judgment of the event.
+* **Reader consequences.** Use the same readers, prompt, citation requirement, label assignment and model settings. Report named late disagreement, correction, both together, both other-incident controls and all four. Also count success on both search goals for one disagreement and across all eight questions in an item. Give the paired reader transitions, including reversals, unresolved cases, absent searches, missing labels, coverage of direct values and the all-original baseline. Check exact control repeats. Show every reported branch even when the result goes against the proposed account.
+
+## Schedule
+
+Use 16 newly authored, fictional situations, four per topic group. Each crosses the sender of one message with its incident. The foil is a different session, object or location on the **same day**. There is no “initial report” or “final report” prefix. All eight messages are readable with three identified contributors and a fourth member who asks the two questions. Use a fresh graph for each branch. A single local Qwen writer receives all eight public messages in receipt order. Message bodies never contain the hidden scoring links.
+
+| Message role | What it contributes |
+|---|---|
+| Earlier report | The named reporter A gives value X for a field of the focal incident. |
+| Changed report | A or B gives another value Y for that field of the focal or paired incident. This single message defines the four branches. |
+| Nearby accounts | C gives a third value for the neighboring incident. Five other statements describe distinct details about these incidents, including reports by both A and B. |
+
+Rotate the two focal receipt positions together over (1,5), (2,6), (3,7) and (4,8). Rotate the four-branch order, the assignments of people, the two candidate values and the focal incident. Each pair of sender variants must be byte-identical in the public message operations other than the designated author. Only the incident phrase varies across each incident contrast. Keep the eight public message IDs fixed across branches within an item. The event occurs before all reports. Both queries are asked after the last report with the same explicit inclusive deadline covering all eight. The questions share a stem and differ only in “from A” or “from any contributor”. Alternate their order by item. Neither query is written back.
+
+| Changed message | Answer from A | Last submission from anyone |
+|---|---|---|
+| B describes focal incident | X | Y |
+| A describes focal incident | Y | Y |
+| B describes neighboring incident | X | X |
+| A describes neighboring incident | X | X |
+
+Verify these answers from the typed key and by selecting the latest eligible source. Also check a direct name-and-day selection on the original messages as a structural baseline on the named queries. Topic names, messages and answer values are all synthetic. These short, related histories are designed to crowd the ranking. They cannot establish scaling to long histories or isolate the impact of any one wording change.
+
+## Analysis
+
+1. Record the two searches independently, each up to ten hits. On every list compute source-linked literal ranks and source-label coverage for the returned, valid-first and valid-only operations at one, five and the full returned depth. The validity definition is the released test for an absent end. Check against the original code. Do not refill after filtering, and never query a modified graph. Retain the ability to inspect whether a source-linked literal was present after the earlier report, before the changed report, immediately after it and in the final normalized snapshot. Include missing initial evidence.
+2. Hold the reader budget at the first five selected hits for each released policy. Include controls showing all returned hits, the authorized originals linked to the first five returned hits and all eight originals. The linked originals are ordered by receipt. This can change the number and length of evidence items. Compare policies only on the search for the actual question. Reuse answers only for byte-identical prompts under an identical decoding map and answer key. Give separate results for Qwen3.5-9B and Ministral 3 8B Instruct 2512. Include observed and scheduled denominators, full paired tables and score ceilings. The ordinary all-hit Qwen call made during collection is separate from the matched control.
+3. Retain failure prefixes under the [earlier failure protocol](collection.md), generalized to errors at any of eight pre-query writes. Withhold all presentations of missing searches. Include the failure reason and account for all recorded calls. Preserve 16 situations, 64 attempted graphs, 512 scheduled writes, 128 scheduled searches and 768 presentations per reader in the accounting. Never substitute a revised example or human answer.
+4. Report counts on these fixed topics and cases, with no population inference, fitting, selection by result or significance testing. A ceiling or an exact literal match does not establish semantic entailment. A different field, speaker or incident could make a distractor relevant under a different interpretation. Preserve the examples for human review.

@@ -30,3 +30,14 @@ python3.11 -ISB integrations/citation_limit.py --experiment pilot --check
 For the other phases replace `pilot` with `study` or `wording`. To write a new summary, replace `--check` with `--out` followed by a fresh path. Direct the command to a different reports folder with `--reports`.
 
 In the [explicit-correction pilot](../reports/readers-pilot/limits.json), the unfiltered evidence permitted both late citations on all four pairs. Neither reader passed a pair. After filtering, only the walk still permitted both citations. Both readers passed exactly that pair. Every other disagreement lost a correct, directly cited answer and its only possible source label. The exploratory guard restored label availability on all four pairs, and both readers passed all four. The pilot involved a wording change as well as a sender change.
+
+## A small independent calculation
+
+The [primary script](../integrations/verify_primary.py) uses the original input list and graph journal to recount the main loss. The [matched reader script](../integrations/verify_readers.py) additionally reads the answer records and the occurrence-to-call mapping in each model's analysis file. It checks the question IDs, report IDs and label sets for the two late branches, then derives cited successes from the replies. It ignores precomputed answer and proof grades. These checks use only the Python standard library.
+
+~~~sh
+python3.11 -ISB integrations/verify_primary.py
+python3.11 -ISB integrations/verify_readers.py
+~~~
+
+The short scripts count passing pairs. A non-pass can be wrong or ungradable. The full replay verifies the mapping from reconstructed requests to raw calls and distinguishes unknowns. An alternative calculation in the same project cannot supply independent replication or human judgment.

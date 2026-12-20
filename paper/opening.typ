@@ -1,6 +1,9 @@
 #import "theme.typ": *
 #import "figures.typ": chime
-#let d = json("evidence.json").main
+#let e = json("evidence.json")
+#let d = e.main
+#let m = e.matched.ministral.policies
+#let x = e.exchanges.ministral
 #let change = json("evidence.json").ranking.coverage.valid_first
 #smallcap([Research draft    /    Conversational memory], color: ocean) #h(1fr) #folio([20 DECEMBER 2026])
 #v(3pt)
@@ -16,7 +19,7 @@
 #block(inset: (left: 10pt, right: 7pt, top: 1pt, bottom: 2pt), stroke: (left: ocean + 1.6pt))[
   #set text(size: 10.9pt)
   #set par(leading: 0.52em)
-  *Abstract.* Prior work shows that prioritizing valid graph facts helps recover current values. What happens when the task is to cite a particular person’s account? We use 48 synthetic situations in which changing only the second sender turns disagreement into correction. On the same disagreement lists, StaleBench’s released ordering raises first-place coverage of the latest submission from #change.latest1.before to #change.latest1.after but lowers coverage of the named account from #change.named1.before to #change.named1.after. Removing ended facts eliminates the first speaker’s linked value in #d.lost disagreements. Qwen had already answered #d.lost_ordinary_cited of these correctly with a citation. With ordinary Graphiti search, Qwen answers and cites both branches correctly in #d.ordinary_pairs situations. After filtering, only #d.both_labels_still_available pairs still offer both required citation labels. A reader restricted to those labels cannot recover the original paired score.
+  *Abstract.* Prior work shows that prioritizing valid graph facts can help answer questions about current values. What if the question asks what one person reported? We pair 48 synthetic disagreements with corrections by changing only the sender of the second message. On fixed Graphiti disagreement lists, StaleBench’s released ordering raises first-place coverage of the latest submission from #change.latest1.before to #change.latest1.after while lowering coverage of the named account from #change.named1.before to #change.named1.after. Removing ended facts eliminates the first speaker’s linked value in #d.lost disagreements. Ministral gives #x.before correct, directly cited answers out of 96 both before and after filtering, yet #x.changed questions change pass status. Disagreements fall from #m.returned.peer to #m.valid_only.peer successes and corrections rise from #m.returned.correction to #m.valid_only.correction. Qwen’s successes on both questions in a pair fall from #d.ordinary_pairs to #e.matched.qwen.policies.valid_only.pair. Reporting the two changes separately reveals a cost that aggregate accuracy can hide.
 ]
 #v(4pt)
 #columns(2)[
@@ -27,7 +30,7 @@
 ]
 #v(5pt)
 #chime()
-#caption([Figure 1], [*The two follow-ups use identical words.* Reports and question are shortened. Both graphs ended the bronze relationship at the second receipt. The ordinary reader saw both facts. The last two rows describe the evidence available after filtering. Only one branch still permits a correct citation.])
+#caption([Figure 1], [*One message, two senders.* Shortened text from the first scheduled situation. Both graphs ended the bronze relationship at the second receipt. Both readers first got only the disagreement right. After filtering both got only the correction right. With both originals, each answered and cited both correctly.])
 #columns(2)[
   == Starting point
   StaleBench found that ordinary search retrieved invalidated edges. Moving active edges first improved answers to current-fact questions #refwork("stale"). Table 20 of that study also reports retrieval after dropping ended facts. We apply the same three selection operations to our own searches and ask which testimony survives.

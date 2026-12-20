@@ -649,6 +649,204 @@
       "visible": 46
     }
   },
+  "examples": {
+    "ministral": {
+      "heading": [
+        90,
+        1043
+      ],
+      "window": [
+        621,
+        1445
+      ]
+    },
+    "qwen": {
+      "heading": [
+        90,
+        1043
+      ],
+      "window": [
+        621,
+        1445
+      ]
+    }
+  },
+  "exchanges": {
+    "ministral": {
+      "after": 50,
+      "before": 50,
+      "blocked": 10,
+      "changed": 40,
+      "examples": [
+        "blade",
+        "cargo",
+        "case",
+        "chime",
+        "curtain",
+        "lighting",
+        "mascot",
+        "paving",
+        "ribbon",
+        "roof",
+        "tune"
+      ],
+      "exchanges": 11,
+      "n": 48,
+      "pair_gain": 8,
+      "pair_loss": 7,
+      "patterns": {
+        "++/++": [
+          "paint",
+          "print",
+          "recording",
+          "soundcheck",
+          "ticket",
+          "tracks"
+        ],
+        "++/+-": [
+          "banner"
+        ],
+        "++/-+": [
+          "bloom",
+          "handle",
+          "loaf",
+          "plinth",
+          "sign",
+          "tile"
+        ],
+        "+-/++": [
+          "ferry",
+          "float",
+          "flowers",
+          "gauge",
+          "loom",
+          "soup",
+          "tea",
+          "vase"
+        ],
+        "+-/+-": [
+          "fastener",
+          "prop"
+        ],
+        "+-/-+": [
+          "blade",
+          "cargo",
+          "case",
+          "chime",
+          "curtain",
+          "lighting",
+          "mascot",
+          "paving",
+          "ribbon",
+          "roof",
+          "tune"
+        ],
+        "+-/--": [
+          "jam",
+          "weather"
+        ],
+        "-+/-+": [
+          "fossil"
+        ],
+        "--/-+": [
+          "token"
+        ],
+        "--/--": [
+          "clock",
+          "costume",
+          "drive",
+          "flag",
+          "heading",
+          "marbles",
+          "route",
+          "stamp",
+          "terminal",
+          "window"
+        ]
+      },
+      "unknown": 0
+    },
+    "qwen": {
+      "after": 61,
+      "before": 81,
+      "blocked": 1,
+      "changed": 23,
+      "examples": [
+        "chime"
+      ],
+      "exchanges": 1,
+      "n": 48,
+      "pair_gain": 1,
+      "pair_loss": 19,
+      "patterns": {
+        "++/++": [
+          "banner",
+          "costume",
+          "fastener",
+          "ferry",
+          "flowers",
+          "gauge",
+          "heading",
+          "loom",
+          "paint",
+          "print",
+          "prop",
+          "recording",
+          "soundcheck",
+          "soup",
+          "tea",
+          "ticket",
+          "tracks",
+          "vase",
+          "window"
+        ],
+        "++/-+": [
+          "blade",
+          "bloom",
+          "cargo",
+          "case",
+          "curtain",
+          "handle",
+          "lighting",
+          "loaf",
+          "marbles",
+          "mascot",
+          "paving",
+          "plinth",
+          "ribbon",
+          "sign",
+          "tile",
+          "token",
+          "tune",
+          "weather"
+        ],
+        "++/--": [
+          "stamp"
+        ],
+        "++/?+": [
+          "roof"
+        ],
+        "+-/++": [
+          "float"
+        ],
+        "+-/-+": [
+          "chime"
+        ],
+        "-+/-+": [
+          "fossil"
+        ],
+        "--/--": [
+          "clock",
+          "drive",
+          "flag",
+          "jam",
+          "route",
+          "terminal"
+        ]
+      },
+      "unknown": 1
+    }
+  },
   "main": {
     "before": 46,
     "both_labels_still_available": 27,
@@ -712,6 +910,2288 @@
     },
     "ordinary_pairs": 39,
     "searched": 48
+  },
+  "matched": {
+    "ministral": {
+      "changes": {
+        "correction": {
+          "guard_vs_valid": {
+            "after": 33,
+            "before": 33,
+            "both": 33,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 48,
+            "neither": 15,
+            "open": 0,
+            "same_input": 48,
+            "to_open": 0
+          },
+          "loss": {
+            "after": 0,
+            "before": 0,
+            "both": 0,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 1,
+            "neither": 1,
+            "open": 0,
+            "same_input": 0,
+            "to_open": 0
+          },
+          "observed": {
+            "after": 33,
+            "before": 14,
+            "both": 13,
+            "from_open": 0,
+            "gain": 20,
+            "loss": 1,
+            "n": 48,
+            "neither": 14,
+            "open": 0,
+            "same_input": 4,
+            "to_open": 0
+          },
+          "other": {
+            "after": 33,
+            "before": 14,
+            "both": 13,
+            "from_open": 0,
+            "gain": 20,
+            "loss": 1,
+            "n": 47,
+            "neither": 13,
+            "open": 0,
+            "same_input": 4,
+            "to_open": 0
+          }
+        },
+        "disagree": {
+          "guard_vs_valid": {
+            "after": 36,
+            "before": 17,
+            "both": 17,
+            "from_open": 0,
+            "gain": 19,
+            "loss": 0,
+            "n": 48,
+            "neither": 12,
+            "open": 0,
+            "same_input": 24,
+            "to_open": 0
+          },
+          "loss": {
+            "after": 0,
+            "before": 19,
+            "both": 0,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 19,
+            "n": 24,
+            "neither": 5,
+            "open": 0,
+            "same_input": 0,
+            "to_open": 0
+          },
+          "observed": {
+            "after": 17,
+            "before": 36,
+            "both": 17,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 19,
+            "n": 48,
+            "neither": 12,
+            "open": 0,
+            "same_input": 24,
+            "to_open": 0
+          },
+          "other": {
+            "after": 17,
+            "before": 17,
+            "both": 17,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 24,
+            "neither": 7,
+            "open": 0,
+            "same_input": 24,
+            "to_open": 0
+          }
+        }
+      },
+      "drift": {
+        "n": 478,
+        "proofs_changed": 133,
+        "replies_changed": 276,
+        "verdicts_changed": 122
+      },
+      "filtering": {
+        "correction": {
+          "blocked_regression": 0,
+          "blocked_to_open": 0,
+          "initially_missing": 0,
+          "lost_literal": 1,
+          "lost_pass_to_open": 0,
+          "regression": 1,
+          "removed_and_lost": 1,
+          "removed_label": 1,
+          "visible_no_label": 0
+        },
+        "disagree": {
+          "blocked_regression": 16,
+          "blocked_to_open": 0,
+          "initially_missing": 0,
+          "lost_literal": 24,
+          "lost_pass_to_open": 0,
+          "regression": 19,
+          "removed_and_lost": 20,
+          "removed_label": 20,
+          "visible_no_label": 0
+        }
+      },
+      "formats": {
+        "blank_value": 3,
+        "scored": 1458
+      },
+      "policies": {
+        "full": {
+          "all": 0,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 29,
+              "mentions_first": 34,
+              "mentions_second": 34,
+              "n": 47,
+              "named": 25,
+              "ungraded": 0,
+              "visible": 34,
+              "visible_without_proof": 5
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 34,
+              "mentions_first": 0,
+              "mentions_second": 34,
+              "n": 48,
+              "named": 34,
+              "ungraded": 0,
+              "visible": 34,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 36,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 28,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 28,
+              "mentions_first": 28,
+              "mentions_second": 1,
+              "n": 48,
+              "named": 15,
+              "ungraded": 0,
+              "visible": 28,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 47,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 47,
+            "pair": 48
+          },
+          "complete_pair": 32,
+          "conflicting": 0,
+          "correction": 34,
+          "early": 0,
+          "joint": {
+            "after": 34,
+            "before": 38,
+            "both": 33,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 5,
+            "n": 48,
+            "neither": 9,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 17,
+          "named_pair": 31,
+          "open_pair": 0,
+          "pair": 33,
+          "peer": 38,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 40,
+            "presentation_changed": 47,
+            "reply_changed": 47,
+            "reply_changed_same_first": 47,
+            "unresolved": 0
+          },
+          "visible_pair": 33,
+          "vs_returned": {
+            "after": 33,
+            "before": 13,
+            "both": 10,
+            "from_open": 0,
+            "gain": 23,
+            "loss": 3,
+            "n": 48,
+            "neither": 12,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 33,
+            "before": 14,
+            "both": 12,
+            "from_open": 0,
+            "gain": 21,
+            "loss": 2,
+            "n": 48,
+            "neither": 13,
+            "open": 0,
+            "to_open": 0
+          }
+        },
+        "guarded": {
+          "all": 9,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 26,
+              "mentions_first": 32,
+              "mentions_second": 32,
+              "n": 47,
+              "named": 21,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 6
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 33,
+              "mentions_first": 0,
+              "mentions_second": 33,
+              "n": 48,
+              "named": 21,
+              "ungraded": 0,
+              "visible": 33,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 36,
+              "mentions_first": 36,
+              "mentions_second": 1,
+              "n": 48,
+              "named": 30,
+              "ungraded": 0,
+              "visible": 36,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 32,
+              "mentions_first": 32,
+              "mentions_second": 1,
+              "n": 48,
+              "named": 12,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 17,
+              "mentions_first": 17,
+              "mentions_second": 2,
+              "n": 48,
+              "named": 7,
+              "ungraded": 1,
+              "visible": 17,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 1,
+          "ceiling": {
+            "all": 24,
+            "correction": 47,
+            "disagree": 48,
+            "early": 46,
+            "late": 24,
+            "pair": 47
+          },
+          "complete_pair": 31,
+          "conflicting": 0,
+          "correction": 33,
+          "early": 32,
+          "joint": {
+            "after": 33,
+            "before": 36,
+            "both": 31,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 5,
+            "n": 48,
+            "neither": 10,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 9,
+          "named_pair": 18,
+          "open_pair": 0,
+          "pair": 31,
+          "peer": 36,
+          "unresolved": 1,
+          "variation": {
+            "cited_and_failed": 2,
+            "presentation_changed": 7,
+            "reply_changed": 2,
+            "reply_changed_same_first": 2,
+            "unresolved": 0
+          },
+          "visible_pair": 31,
+          "vs_returned": {
+            "after": 31,
+            "before": 13,
+            "both": 12,
+            "from_open": 0,
+            "gain": 19,
+            "loss": 1,
+            "n": 48,
+            "neither": 16,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 31,
+            "before": 14,
+            "both": 14,
+            "from_open": 0,
+            "gain": 17,
+            "loss": 0,
+            "n": 48,
+            "neither": 17,
+            "open": 0,
+            "to_open": 0
+          }
+        },
+        "name": {
+          "all": 0,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 37,
+              "mentions_first": 37,
+              "mentions_second": 37,
+              "n": 47,
+              "named": 13,
+              "ungraded": 0,
+              "visible": 37,
+              "visible_without_proof": 0
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 39,
+              "mentions_first": 0,
+              "mentions_second": 39,
+              "n": 48,
+              "named": 13,
+              "ungraded": 0,
+              "visible": 39,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 14,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 14,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 0,
+              "mentions_first": 0,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 0,
+              "ungraded": 0,
+              "visible": 0,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 0,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 0,
+            "pair": 48
+          },
+          "complete_pair": 36,
+          "conflicting": 0,
+          "correction": 39,
+          "early": 37,
+          "joint": {
+            "after": 39,
+            "before": 38,
+            "both": 37,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 1,
+            "n": 48,
+            "neither": 8,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 0,
+          "named_pair": 11,
+          "open_pair": 0,
+          "pair": 37,
+          "peer": 38,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 0,
+            "presentation_changed": 0,
+            "reply_changed": 0,
+            "reply_changed_same_first": 0,
+            "unresolved": 0
+          },
+          "visible_pair": 37,
+          "vs_returned": {
+            "after": 37,
+            "before": 13,
+            "both": 13,
+            "from_open": 0,
+            "gain": 24,
+            "loss": 0,
+            "n": 48,
+            "neither": 11,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 37,
+            "before": 14,
+            "both": 13,
+            "from_open": 0,
+            "gain": 24,
+            "loss": 1,
+            "n": 48,
+            "neither": 10,
+            "open": 0,
+            "to_open": 0
+          }
+        },
+        "name_day": {
+          "all": 36,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 37,
+              "mentions_first": 37,
+              "mentions_second": 37,
+              "n": 47,
+              "named": 13,
+              "ungraded": 0,
+              "visible": 37,
+              "visible_without_proof": 0
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 39,
+              "mentions_first": 0,
+              "mentions_second": 39,
+              "n": 48,
+              "named": 13,
+              "ungraded": 0,
+              "visible": 39,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 14,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 14,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 14,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 47,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 47,
+            "pair": 48
+          },
+          "complete_pair": 36,
+          "conflicting": 0,
+          "correction": 39,
+          "early": 37,
+          "joint": {
+            "after": 39,
+            "before": 38,
+            "both": 37,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 1,
+            "n": 48,
+            "neither": 8,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 36,
+          "named_pair": 11,
+          "open_pair": 0,
+          "pair": 37,
+          "peer": 38,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 0,
+            "presentation_changed": 0,
+            "reply_changed": 0,
+            "reply_changed_same_first": 0,
+            "unresolved": 0
+          },
+          "visible_pair": 37,
+          "vs_returned": {
+            "after": 37,
+            "before": 13,
+            "both": 13,
+            "from_open": 0,
+            "gain": 24,
+            "loss": 0,
+            "n": 48,
+            "neither": 11,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 37,
+            "before": 14,
+            "both": 13,
+            "from_open": 0,
+            "gain": 24,
+            "loss": 1,
+            "n": 48,
+            "neither": 10,
+            "open": 0,
+            "to_open": 0
+          }
+        },
+        "received": {
+          "all": 7,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 26,
+              "mentions_first": 32,
+              "mentions_second": 32,
+              "n": 47,
+              "named": 21,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 6
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 14,
+              "mentions_first": 7,
+              "mentions_second": 14,
+              "n": 48,
+              "named": 13,
+              "ungraded": 0,
+              "visible": 14,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 36,
+              "mentions_first": 36,
+              "mentions_second": 1,
+              "n": 48,
+              "named": 30,
+              "ungraded": 0,
+              "visible": 36,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 32,
+              "mentions_first": 32,
+              "mentions_second": 1,
+              "n": 48,
+              "named": 12,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 32,
+              "mentions_first": 32,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 13,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 45,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 45,
+            "pair": 48
+          },
+          "complete_pair": 13,
+          "conflicting": 0,
+          "correction": 14,
+          "early": 33,
+          "joint": {
+            "after": 14,
+            "before": 36,
+            "both": 13,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 23,
+            "n": 48,
+            "neither": 11,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 8,
+          "named_pair": 10,
+          "open_pair": 0,
+          "pair": 13,
+          "peer": 36,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 1,
+            "presentation_changed": 5,
+            "reply_changed": 1,
+            "reply_changed_same_first": 1,
+            "unresolved": 0
+          },
+          "visible_pair": 13,
+          "vs_returned": {
+            "after": 13,
+            "before": 13,
+            "both": 13,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 48,
+            "neither": 35,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 13,
+            "before": 14,
+            "both": 6,
+            "from_open": 0,
+            "gain": 7,
+            "loss": 8,
+            "n": 48,
+            "neither": 27,
+            "open": 0,
+            "to_open": 0
+          }
+        },
+        "returned": {
+          "all": 1,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 26,
+              "mentions_first": 32,
+              "mentions_second": 32,
+              "n": 47,
+              "named": 21,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 6
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 14,
+              "mentions_first": 7,
+              "mentions_second": 14,
+              "n": 48,
+              "named": 13,
+              "ungraded": 0,
+              "visible": 14,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 36,
+              "mentions_first": 36,
+              "mentions_second": 1,
+              "n": 48,
+              "named": 30,
+              "ungraded": 0,
+              "visible": 36,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 32,
+              "mentions_first": 32,
+              "mentions_second": 1,
+              "n": 48,
+              "named": 12,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 32,
+              "mentions_first": 32,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 13,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 45,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 45,
+            "pair": 48
+          },
+          "complete_pair": 13,
+          "conflicting": 0,
+          "correction": 14,
+          "early": 5,
+          "joint": {
+            "after": 14,
+            "before": 36,
+            "both": 13,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 23,
+            "n": 48,
+            "neither": 11,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 8,
+          "named_pair": 10,
+          "open_pair": 0,
+          "pair": 13,
+          "peer": 36,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 30,
+            "presentation_changed": 47,
+            "reply_changed": 41,
+            "reply_changed_same_first": 41,
+            "unresolved": 0
+          },
+          "visible_pair": 13,
+          "vs_returned": {
+            "after": 13,
+            "before": 13,
+            "both": 13,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 48,
+            "neither": 35,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 13,
+            "before": 14,
+            "both": 6,
+            "from_open": 0,
+            "gain": 7,
+            "loss": 8,
+            "n": 48,
+            "neither": 27,
+            "open": 0,
+            "to_open": 0
+          }
+        },
+        "valid_first": {
+          "all": 0,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 26,
+              "mentions_first": 32,
+              "mentions_second": 32,
+              "n": 47,
+              "named": 19,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 6
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 8,
+              "mentions_first": 16,
+              "mentions_second": 8,
+              "n": 48,
+              "named": 7,
+              "ungraded": 0,
+              "visible": 8,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 37,
+              "mentions_first": 37,
+              "mentions_second": 1,
+              "n": 48,
+              "named": 30,
+              "ungraded": 0,
+              "visible": 37,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 32,
+              "mentions_first": 32,
+              "mentions_second": 1,
+              "n": 48,
+              "named": 12,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 32,
+              "mentions_first": 32,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 12,
+              "ungraded": 0,
+              "visible": 32,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 45,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 45,
+            "pair": 48
+          },
+          "complete_pair": 7,
+          "conflicting": 0,
+          "correction": 8,
+          "early": 0,
+          "joint": {
+            "after": 8,
+            "before": 37,
+            "both": 7,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 30,
+            "n": 48,
+            "neither": 10,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 3,
+          "named_pair": 5,
+          "open_pair": 0,
+          "pair": 7,
+          "peer": 37,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 32,
+            "presentation_changed": 47,
+            "reply_changed": 43,
+            "reply_changed_same_first": 43,
+            "unresolved": 0
+          },
+          "visible_pair": 7,
+          "vs_returned": {
+            "after": 7,
+            "before": 13,
+            "both": 7,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 6,
+            "n": 48,
+            "neither": 35,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 7,
+            "before": 14,
+            "both": 4,
+            "from_open": 0,
+            "gain": 3,
+            "loss": 10,
+            "n": 48,
+            "neither": 31,
+            "open": 0,
+            "to_open": 0
+          }
+        },
+        "valid_only": {
+          "all": 4,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 21,
+              "mentions_first": 28,
+              "mentions_second": 28,
+              "n": 47,
+              "named": 19,
+              "ungraded": 0,
+              "visible": 28,
+              "visible_without_proof": 7
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 33,
+              "mentions_first": 0,
+              "mentions_second": 33,
+              "n": 48,
+              "named": 21,
+              "ungraded": 0,
+              "visible": 33,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 17,
+              "mentions_first": 17,
+              "mentions_second": 8,
+              "n": 48,
+              "named": 15,
+              "ungraded": 0,
+              "visible": 17,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 29,
+              "mentions_first": 29,
+              "mentions_second": 2,
+              "n": 48,
+              "named": 12,
+              "ungraded": 2,
+              "visible": 29,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 17,
+              "mentions_first": 17,
+              "mentions_second": 2,
+              "n": 48,
+              "named": 7,
+              "ungraded": 1,
+              "visible": 17,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 21,
+          "ceiling": {
+            "all": 15,
+            "correction": 47,
+            "disagree": 28,
+            "early": 46,
+            "late": 15,
+            "pair": 27
+          },
+          "complete_pair": 14,
+          "conflicting": 0,
+          "correction": 33,
+          "early": 32,
+          "joint": {
+            "after": 33,
+            "before": 17,
+            "both": 14,
+            "from_open": 0,
+            "gain": 19,
+            "loss": 3,
+            "n": 48,
+            "neither": 12,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 4,
+          "named_pair": 9,
+          "open_pair": 0,
+          "pair": 14,
+          "peer": 17,
+          "unresolved": 3,
+          "variation": {
+            "cited_and_failed": 2,
+            "presentation_changed": 7,
+            "reply_changed": 2,
+            "reply_changed_same_first": 2,
+            "unresolved": 0
+          },
+          "visible_pair": 14,
+          "vs_returned": {
+            "after": 14,
+            "before": 13,
+            "both": 6,
+            "from_open": 0,
+            "gain": 8,
+            "loss": 7,
+            "n": 48,
+            "neither": 27,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 14,
+            "before": 14,
+            "both": 14,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 48,
+            "neither": 34,
+            "open": 0,
+            "to_open": 0
+          }
+        }
+      },
+      "usage": {
+        "calls": 1461,
+        "completion_tokens": 63543,
+        "distinct_inputs": 1454,
+        "occurrences": 3824,
+        "prompt_tokens": 699591,
+        "seconds": 1475.5277
+      }
+    },
+    "qwen": {
+      "changes": {
+        "correction": {
+          "guard_vs_valid": {
+            "after": 41,
+            "before": 41,
+            "both": 41,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 48,
+            "neither": 7,
+            "open": 0,
+            "same_input": 48,
+            "to_open": 0
+          },
+          "loss": {
+            "after": 0,
+            "before": 1,
+            "both": 0,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 1,
+            "n": 1,
+            "neither": 0,
+            "open": 0,
+            "same_input": 0,
+            "to_open": 0
+          },
+          "observed": {
+            "after": 41,
+            "before": 40,
+            "both": 39,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "same_input": 4,
+            "to_open": 0
+          },
+          "other": {
+            "after": 41,
+            "before": 39,
+            "both": 39,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 0,
+            "n": 47,
+            "neither": 6,
+            "open": 0,
+            "same_input": 4,
+            "to_open": 0
+          }
+        },
+        "disagree": {
+          "guard_vs_valid": {
+            "after": 41,
+            "before": 20,
+            "both": 20,
+            "from_open": 1,
+            "gain": 20,
+            "loss": 0,
+            "n": 48,
+            "neither": 7,
+            "open": 1,
+            "same_input": 24,
+            "to_open": 0
+          },
+          "loss": {
+            "after": 0,
+            "before": 21,
+            "both": 0,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 20,
+            "n": 24,
+            "neither": 3,
+            "open": 1,
+            "same_input": 0,
+            "to_open": 1
+          },
+          "observed": {
+            "after": 20,
+            "before": 41,
+            "both": 20,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 20,
+            "n": 48,
+            "neither": 7,
+            "open": 1,
+            "same_input": 24,
+            "to_open": 1
+          },
+          "other": {
+            "after": 20,
+            "before": 20,
+            "both": 20,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 24,
+            "neither": 4,
+            "open": 0,
+            "same_input": 24,
+            "to_open": 0
+          }
+        }
+      },
+      "drift": {
+        "n": 478,
+        "proofs_changed": 0,
+        "replies_changed": 0,
+        "verdicts_changed": 0
+      },
+      "filtering": {
+        "correction": {
+          "blocked_regression": 1,
+          "blocked_to_open": 0,
+          "initially_missing": 0,
+          "lost_literal": 1,
+          "lost_pass_to_open": 0,
+          "regression": 1,
+          "removed_and_lost": 1,
+          "removed_label": 1,
+          "visible_no_label": 0
+        },
+        "disagree": {
+          "blocked_regression": 17,
+          "blocked_to_open": 0,
+          "initially_missing": 0,
+          "lost_literal": 24,
+          "lost_pass_to_open": 1,
+          "regression": 20,
+          "removed_and_lost": 20,
+          "removed_label": 20,
+          "visible_no_label": 0
+        }
+      },
+      "formats": {
+        "blank_value": 1,
+        "scored": 1460
+      },
+      "policies": {
+        "full": {
+          "all": 23,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 40,
+              "mentions_first": 40,
+              "mentions_second": 40,
+              "n": 47,
+              "named": 40,
+              "ungraded": 0,
+              "visible": 40,
+              "visible_without_proof": 0
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 42,
+              "mentions_first": 0,
+              "mentions_second": 42,
+              "n": 48,
+              "named": 37,
+              "ungraded": 0,
+              "visible": 42,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 42,
+              "mentions_first": 42,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 42,
+              "ungraded": 0,
+              "visible": 42,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 36,
+              "mentions_first": 36,
+              "mentions_second": 4,
+              "n": 48,
+              "named": 33,
+              "ungraded": 0,
+              "visible": 36,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 47,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 47,
+            "pair": 48
+          },
+          "complete_pair": 41,
+          "conflicting": 0,
+          "correction": 42,
+          "early": 25,
+          "joint": {
+            "after": 42,
+            "before": 42,
+            "both": 42,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 35,
+          "named_pair": 37,
+          "open_pair": 0,
+          "pair": 42,
+          "peer": 42,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 16,
+            "presentation_changed": 47,
+            "reply_changed": 20,
+            "reply_changed_same_first": 20,
+            "unresolved": 0
+          },
+          "visible_pair": 42,
+          "vs_returned": {
+            "after": 42,
+            "before": 39,
+            "both": 39,
+            "from_open": 0,
+            "gain": 3,
+            "loss": 0,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 42,
+            "before": 20,
+            "both": 20,
+            "from_open": 1,
+            "gain": 21,
+            "loss": 0,
+            "n": 48,
+            "neither": 6,
+            "open": 1,
+            "to_open": 0
+          }
+        },
+        "guarded": {
+          "all": 16,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 38,
+              "n": 47,
+              "named": 38,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 1,
+              "mentions_second": 41,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 19,
+              "mentions_first": 19,
+              "mentions_second": 22,
+              "n": 48,
+              "named": 17,
+              "ungraded": 0,
+              "visible": 19,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 1,
+          "ceiling": {
+            "all": 24,
+            "correction": 47,
+            "disagree": 48,
+            "early": 46,
+            "late": 24,
+            "pair": 47
+          },
+          "complete_pair": 39,
+          "conflicting": 0,
+          "correction": 41,
+          "early": 39,
+          "joint": {
+            "after": 41,
+            "before": 41,
+            "both": 40,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 16,
+          "named_pair": 40,
+          "open_pair": 0,
+          "pair": 40,
+          "peer": 41,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 1,
+            "presentation_changed": 7,
+            "reply_changed": 1,
+            "reply_changed_same_first": 1,
+            "unresolved": 0
+          },
+          "visible_pair": 40,
+          "vs_returned": {
+            "after": 40,
+            "before": 39,
+            "both": 38,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 1,
+            "n": 48,
+            "neither": 7,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 40,
+            "before": 20,
+            "both": 20,
+            "from_open": 1,
+            "gain": 19,
+            "loss": 0,
+            "n": 48,
+            "neither": 8,
+            "open": 1,
+            "to_open": 0
+          }
+        },
+        "name": {
+          "all": 0,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 41,
+              "n": 47,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 0,
+              "mentions_second": 41,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 42,
+              "mentions_first": 42,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 42,
+              "ungraded": 0,
+              "visible": 42,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 42,
+              "mentions_first": 42,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 42,
+              "ungraded": 0,
+              "visible": 42,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 0,
+              "mentions_first": 0,
+              "mentions_second": 43,
+              "n": 48,
+              "named": 0,
+              "ungraded": 0,
+              "visible": 0,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 0,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 0,
+            "pair": 48
+          },
+          "complete_pair": 40,
+          "conflicting": 0,
+          "correction": 41,
+          "early": 40,
+          "joint": {
+            "after": 41,
+            "before": 42,
+            "both": 41,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 0,
+          "named_pair": 41,
+          "open_pair": 0,
+          "pair": 41,
+          "peer": 42,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 0,
+            "presentation_changed": 0,
+            "reply_changed": 0,
+            "reply_changed_same_first": 0,
+            "unresolved": 0
+          },
+          "visible_pair": 41,
+          "vs_returned": {
+            "after": 41,
+            "before": 39,
+            "both": 38,
+            "from_open": 0,
+            "gain": 3,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 41,
+            "before": 20,
+            "both": 19,
+            "from_open": 1,
+            "gain": 21,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 1,
+            "to_open": 0
+          }
+        },
+        "name_day": {
+          "all": 40,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 41,
+              "n": 47,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 0,
+              "mentions_second": 41,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 42,
+              "mentions_first": 42,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 42,
+              "ungraded": 0,
+              "visible": 42,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 42,
+              "mentions_first": 42,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 42,
+              "ungraded": 0,
+              "visible": 42,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 42,
+              "mentions_first": 42,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 42,
+              "ungraded": 0,
+              "visible": 42,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 47,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 47,
+            "pair": 48
+          },
+          "complete_pair": 40,
+          "conflicting": 0,
+          "correction": 41,
+          "early": 40,
+          "joint": {
+            "after": 41,
+            "before": 42,
+            "both": 41,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 40,
+          "named_pair": 41,
+          "open_pair": 0,
+          "pair": 41,
+          "peer": 42,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 0,
+            "presentation_changed": 0,
+            "reply_changed": 0,
+            "reply_changed_same_first": 0,
+            "unresolved": 0
+          },
+          "visible_pair": 41,
+          "vs_returned": {
+            "after": 41,
+            "before": 39,
+            "both": 38,
+            "from_open": 0,
+            "gain": 3,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 41,
+            "before": 20,
+            "both": 19,
+            "from_open": 1,
+            "gain": 21,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 1,
+            "to_open": 0
+          }
+        },
+        "received": {
+          "all": 29,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 38,
+              "n": 47,
+              "named": 38,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 40,
+              "mentions_first": 2,
+              "mentions_second": 40,
+              "n": 48,
+              "named": 37,
+              "ungraded": 0,
+              "visible": 40,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 34,
+              "mentions_first": 34,
+              "mentions_second": 7,
+              "n": 48,
+              "named": 30,
+              "ungraded": 0,
+              "visible": 34,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 45,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 45,
+            "pair": 48
+          },
+          "complete_pair": 38,
+          "conflicting": 0,
+          "correction": 40,
+          "early": 40,
+          "joint": {
+            "after": 40,
+            "before": 41,
+            "both": 39,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 2,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 29,
+          "named_pair": 36,
+          "open_pair": 0,
+          "pair": 39,
+          "peer": 41,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 0,
+            "presentation_changed": 5,
+            "reply_changed": 0,
+            "reply_changed_same_first": 0,
+            "unresolved": 0
+          },
+          "visible_pair": 39,
+          "vs_returned": {
+            "after": 39,
+            "before": 39,
+            "both": 39,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 48,
+            "neither": 9,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 39,
+            "before": 20,
+            "both": 19,
+            "from_open": 1,
+            "gain": 19,
+            "loss": 1,
+            "n": 48,
+            "neither": 8,
+            "open": 1,
+            "to_open": 0
+          }
+        },
+        "returned": {
+          "all": 23,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 38,
+              "n": 47,
+              "named": 38,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 40,
+              "mentions_first": 2,
+              "mentions_second": 40,
+              "n": 48,
+              "named": 37,
+              "ungraded": 0,
+              "visible": 40,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 34,
+              "mentions_first": 34,
+              "mentions_second": 7,
+              "n": 48,
+              "named": 30,
+              "ungraded": 0,
+              "visible": 34,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 45,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 45,
+            "pair": 48
+          },
+          "complete_pair": 38,
+          "conflicting": 0,
+          "correction": 40,
+          "early": 29,
+          "joint": {
+            "after": 40,
+            "before": 41,
+            "both": 39,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 2,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 29,
+          "named_pair": 36,
+          "open_pair": 0,
+          "pair": 39,
+          "peer": 41,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 11,
+            "presentation_changed": 47,
+            "reply_changed": 19,
+            "reply_changed_same_first": 19,
+            "unresolved": 0
+          },
+          "visible_pair": 39,
+          "vs_returned": {
+            "after": 39,
+            "before": 39,
+            "both": 39,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 48,
+            "neither": 9,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 39,
+            "before": 20,
+            "both": 19,
+            "from_open": 1,
+            "gain": 19,
+            "loss": 1,
+            "n": 48,
+            "neither": 8,
+            "open": 1,
+            "to_open": 0
+          }
+        },
+        "valid_first": {
+          "all": 22,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 38,
+              "mentions_first": 38,
+              "mentions_second": 38,
+              "n": 47,
+              "named": 38,
+              "ungraded": 0,
+              "visible": 38,
+              "visible_without_proof": 0
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 39,
+              "mentions_first": 3,
+              "mentions_second": 39,
+              "n": 48,
+              "named": 35,
+              "ungraded": 0,
+              "visible": 39,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 40,
+              "mentions_first": 40,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 40,
+              "ungraded": 0,
+              "visible": 40,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 41,
+              "mentions_second": 0,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 34,
+              "mentions_first": 34,
+              "mentions_second": 7,
+              "n": 48,
+              "named": 30,
+              "ungraded": 0,
+              "visible": 34,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 0,
+          "ceiling": {
+            "all": 45,
+            "correction": 48,
+            "disagree": 48,
+            "early": 47,
+            "late": 45,
+            "pair": 48
+          },
+          "complete_pair": 36,
+          "conflicting": 0,
+          "correction": 39,
+          "early": 29,
+          "joint": {
+            "after": 39,
+            "before": 40,
+            "both": 37,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 3,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "late": 27,
+          "named_pair": 33,
+          "open_pair": 0,
+          "pair": 37,
+          "peer": 40,
+          "unresolved": 0,
+          "variation": {
+            "cited_and_failed": 11,
+            "presentation_changed": 47,
+            "reply_changed": 18,
+            "reply_changed_same_first": 18,
+            "unresolved": 0
+          },
+          "visible_pair": 37,
+          "vs_returned": {
+            "after": 37,
+            "before": 39,
+            "both": 37,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 2,
+            "n": 48,
+            "neither": 9,
+            "open": 0,
+            "to_open": 0
+          },
+          "vs_valid": {
+            "after": 37,
+            "before": 20,
+            "both": 19,
+            "from_open": 1,
+            "gain": 17,
+            "loss": 1,
+            "n": 48,
+            "neither": 10,
+            "open": 1,
+            "to_open": 0
+          }
+        },
+        "valid_only": {
+          "all": 8,
+          "answers": {
+            "agree": {
+              "both_values": 0,
+              "cited": 33,
+              "mentions_first": 37,
+              "mentions_second": 37,
+              "n": 47,
+              "named": 33,
+              "ungraded": 0,
+              "visible": 36,
+              "visible_without_proof": 3
+            },
+            "correction": {
+              "both_values": 0,
+              "cited": 41,
+              "mentions_first": 1,
+              "mentions_second": 41,
+              "n": 48,
+              "named": 41,
+              "ungraded": 0,
+              "visible": 41,
+              "visible_without_proof": 0
+            },
+            "disagree": {
+              "both_values": 0,
+              "cited": 20,
+              "mentions_first": 20,
+              "mentions_second": 18,
+              "n": 48,
+              "named": 20,
+              "ungraded": 1,
+              "visible": 20,
+              "visible_without_proof": 0
+            },
+            "other_event": {
+              "both_values": 0,
+              "cited": 37,
+              "mentions_first": 37,
+              "mentions_second": 2,
+              "n": 48,
+              "named": 37,
+              "ungraded": 0,
+              "visible": 37,
+              "visible_without_proof": 0
+            },
+            "own_other": {
+              "both_values": 0,
+              "cited": 19,
+              "mentions_first": 19,
+              "mentions_second": 22,
+              "n": 48,
+              "named": 17,
+              "ungraded": 0,
+              "visible": 19,
+              "visible_without_proof": 0
+            }
+          },
+          "blocked": 21,
+          "ceiling": {
+            "all": 15,
+            "correction": 47,
+            "disagree": 28,
+            "early": 46,
+            "late": 15,
+            "pair": 27
+          },
+          "complete_pair": 20,
+          "conflicting": 0,
+          "correction": 41,
+          "early": 39,
+          "joint": {
+            "after": 41,
+            "before": 20,
+            "both": 20,
+            "from_open": 1,
+            "gain": 20,
+            "loss": 0,
+            "n": 48,
+            "neither": 7,
+            "open": 1,
+            "to_open": 0
+          },
+          "late": 8,
+          "named_pair": 20,
+          "open_pair": 1,
+          "pair": 20,
+          "peer": 20,
+          "unresolved": 1,
+          "variation": {
+            "cited_and_failed": 1,
+            "presentation_changed": 7,
+            "reply_changed": 1,
+            "reply_changed_same_first": 1,
+            "unresolved": 0
+          },
+          "visible_pair": 20,
+          "vs_returned": {
+            "after": 20,
+            "before": 39,
+            "both": 19,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 19,
+            "n": 48,
+            "neither": 8,
+            "open": 1,
+            "to_open": 1
+          },
+          "vs_valid": {
+            "after": 20,
+            "before": 20,
+            "both": 20,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 0,
+            "n": 48,
+            "neither": 27,
+            "open": 1,
+            "to_open": 0
+          }
+        }
+      },
+      "usage": {
+        "calls": 1461,
+        "completion_tokens": 86301,
+        "distinct_inputs": 1454,
+        "occurrences": 3824,
+        "prompt_tokens": 705349,
+        "seconds": 2152.8372
+      }
+    }
   },
   "patterns": {
     "complete": {
@@ -2101,6 +4581,446 @@
       }
     }
   },
+  "sensitivity": {
+    "ministral": {
+      "correction": {
+        "display": {
+          "after": 33,
+          "before": 14,
+          "both": 13,
+          "from_open": 0,
+          "gain": 20,
+          "loss": 1,
+          "n": 48,
+          "neither": 14,
+          "open": 0,
+          "to_open": 0
+        },
+        "includes": {
+          "after": 33,
+          "before": 14,
+          "both": 13,
+          "from_open": 0,
+          "gain": 20,
+          "loss": 1,
+          "n": 48,
+          "neither": 14,
+          "open": 0,
+          "to_open": 0
+        },
+        "strict": {
+          "after": 33,
+          "before": 14,
+          "blocked": 0,
+          "both": 13,
+          "from_open": 0,
+          "gain": 20,
+          "loss": 1,
+          "n": 48,
+          "neither": 14,
+          "open": 0,
+          "to_open": 0,
+          "why": {
+            "extra_sources": 0,
+            "missing_source": 0,
+            "open_visible": 0,
+            "wrong_answer": 1
+          }
+        },
+        "visible": {
+          "after": 33,
+          "before": 14,
+          "both": 13,
+          "from_open": 0,
+          "gain": 20,
+          "loss": 1,
+          "n": 48,
+          "neither": 14,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "disagree": {
+        "display": {
+          "after": 17,
+          "before": 36,
+          "both": 17,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 19,
+          "n": 48,
+          "neither": 12,
+          "open": 0,
+          "to_open": 0
+        },
+        "includes": {
+          "after": 17,
+          "before": 36,
+          "both": 17,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 19,
+          "n": 48,
+          "neither": 12,
+          "open": 0,
+          "to_open": 0
+        },
+        "strict": {
+          "after": 17,
+          "before": 36,
+          "blocked": 16,
+          "both": 17,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 19,
+          "n": 48,
+          "neither": 12,
+          "open": 0,
+          "to_open": 0,
+          "why": {
+            "extra_sources": 0,
+            "missing_source": 0,
+            "open_visible": 0,
+            "wrong_answer": 19
+          }
+        },
+        "visible": {
+          "after": 17,
+          "before": 36,
+          "both": 17,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 19,
+          "n": 48,
+          "neither": 12,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "pair": {
+        "display": {
+          "after": 14,
+          "before": 13,
+          "both": 6,
+          "from_open": 0,
+          "gain": 8,
+          "loss": 7,
+          "n": 48,
+          "neither": 27,
+          "open": 0,
+          "to_open": 0
+        },
+        "includes": {
+          "after": 14,
+          "before": 13,
+          "both": 6,
+          "from_open": 0,
+          "gain": 8,
+          "loss": 7,
+          "n": 48,
+          "neither": 27,
+          "open": 0,
+          "to_open": 0
+        },
+        "strict": {
+          "after": 14,
+          "before": 13,
+          "blocked": 4,
+          "both": 6,
+          "from_open": 0,
+          "gain": 8,
+          "loss": 7,
+          "n": 48,
+          "neither": 27,
+          "open": 0,
+          "to_open": 0,
+          "why": {
+            "extra_sources": 0,
+            "missing_source": 0,
+            "open_visible": 0,
+            "wrong_answer": 7
+          }
+        },
+        "visible": {
+          "after": 14,
+          "before": 13,
+          "both": 6,
+          "from_open": 0,
+          "gain": 8,
+          "loss": 7,
+          "n": 48,
+          "neither": 27,
+          "open": 0,
+          "to_open": 0
+        }
+      }
+    },
+    "overlap": {
+      "correction": {
+        "display": {
+          "both": 0,
+          "ministral_only": 1,
+          "neither": 46,
+          "qwen_only": 1,
+          "unknown": 0
+        },
+        "includes": {
+          "both": 0,
+          "ministral_only": 1,
+          "neither": 46,
+          "qwen_only": 1,
+          "unknown": 0
+        },
+        "strict": {
+          "both": 0,
+          "ministral_only": 1,
+          "neither": 46,
+          "qwen_only": 1,
+          "unknown": 0
+        },
+        "visible": {
+          "both": 0,
+          "ministral_only": 1,
+          "neither": 46,
+          "qwen_only": 1,
+          "unknown": 0
+        }
+      },
+      "disagree": {
+        "display": {
+          "both": 17,
+          "ministral_only": 1,
+          "neither": 26,
+          "qwen_only": 3,
+          "unknown": 1
+        },
+        "includes": {
+          "both": 17,
+          "ministral_only": 1,
+          "neither": 26,
+          "qwen_only": 3,
+          "unknown": 1
+        },
+        "strict": {
+          "both": 17,
+          "ministral_only": 1,
+          "neither": 26,
+          "qwen_only": 3,
+          "unknown": 1
+        },
+        "visible": {
+          "both": 17,
+          "ministral_only": 1,
+          "neither": 26,
+          "qwen_only": 3,
+          "unknown": 1
+        }
+      },
+      "pair": {
+        "display": {
+          "both": 6,
+          "ministral_only": 1,
+          "neither": 27,
+          "qwen_only": 13,
+          "unknown": 1
+        },
+        "includes": {
+          "both": 6,
+          "ministral_only": 1,
+          "neither": 27,
+          "qwen_only": 13,
+          "unknown": 1
+        },
+        "strict": {
+          "both": 6,
+          "ministral_only": 1,
+          "neither": 27,
+          "qwen_only": 13,
+          "unknown": 1
+        },
+        "visible": {
+          "both": 6,
+          "ministral_only": 1,
+          "neither": 27,
+          "qwen_only": 13,
+          "unknown": 1
+        }
+      }
+    },
+    "qwen": {
+      "correction": {
+        "display": {
+          "after": 41,
+          "before": 40,
+          "both": 39,
+          "from_open": 0,
+          "gain": 2,
+          "loss": 1,
+          "n": 48,
+          "neither": 6,
+          "open": 0,
+          "to_open": 0
+        },
+        "includes": {
+          "after": 41,
+          "before": 40,
+          "both": 39,
+          "from_open": 0,
+          "gain": 2,
+          "loss": 1,
+          "n": 48,
+          "neither": 6,
+          "open": 0,
+          "to_open": 0
+        },
+        "strict": {
+          "after": 41,
+          "before": 40,
+          "blocked": 1,
+          "both": 39,
+          "from_open": 0,
+          "gain": 2,
+          "loss": 1,
+          "n": 48,
+          "neither": 6,
+          "open": 0,
+          "to_open": 0,
+          "why": {
+            "extra_sources": 0,
+            "missing_source": 0,
+            "open_visible": 0,
+            "wrong_answer": 1
+          }
+        },
+        "visible": {
+          "after": 41,
+          "before": 40,
+          "both": 39,
+          "from_open": 0,
+          "gain": 2,
+          "loss": 1,
+          "n": 48,
+          "neither": 6,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "disagree": {
+        "display": {
+          "after": 20,
+          "before": 41,
+          "both": 20,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 20,
+          "n": 48,
+          "neither": 7,
+          "open": 1,
+          "to_open": 1
+        },
+        "includes": {
+          "after": 20,
+          "before": 41,
+          "both": 20,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 20,
+          "n": 48,
+          "neither": 7,
+          "open": 1,
+          "to_open": 1
+        },
+        "strict": {
+          "after": 20,
+          "before": 41,
+          "blocked": 17,
+          "both": 20,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 20,
+          "n": 48,
+          "neither": 7,
+          "open": 1,
+          "to_open": 1,
+          "why": {
+            "extra_sources": 0,
+            "missing_source": 0,
+            "open_visible": 0,
+            "wrong_answer": 20
+          }
+        },
+        "visible": {
+          "after": 20,
+          "before": 41,
+          "both": 20,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 20,
+          "n": 48,
+          "neither": 7,
+          "open": 1,
+          "to_open": 1
+        }
+      },
+      "pair": {
+        "display": {
+          "after": 20,
+          "before": 39,
+          "both": 19,
+          "from_open": 0,
+          "gain": 1,
+          "loss": 19,
+          "n": 48,
+          "neither": 8,
+          "open": 1,
+          "to_open": 1
+        },
+        "includes": {
+          "after": 20,
+          "before": 39,
+          "both": 19,
+          "from_open": 0,
+          "gain": 1,
+          "loss": 19,
+          "n": 48,
+          "neither": 8,
+          "open": 1,
+          "to_open": 1
+        },
+        "strict": {
+          "after": 20,
+          "before": 39,
+          "blocked": 17,
+          "both": 19,
+          "from_open": 0,
+          "gain": 1,
+          "loss": 19,
+          "n": 48,
+          "neither": 8,
+          "open": 1,
+          "to_open": 1,
+          "why": {
+            "extra_sources": 0,
+            "missing_source": 0,
+            "open_visible": 0,
+            "wrong_answer": 19
+          }
+        },
+        "visible": {
+          "after": 20,
+          "before": 39,
+          "both": 19,
+          "from_open": 0,
+          "gain": 1,
+          "loss": 19,
+          "n": 48,
+          "neither": 8,
+          "open": 1,
+          "to_open": 1
+        }
+      }
+    }
+  },
   "shortcut": {
     "current": {
       "all_late": 48,
@@ -2175,11 +5095,17 @@
     "readers-pilot/limits.json": "fbe33b0f62e2b2a24fa6973b654fa08a11d5b03cf3f8ff69a5026b66c6921b8a",
     "readers-pilot/ministral/analysis.json": "9911d7487dc1b31d0764d3ac4648635ff2888dd99c6bfa36fbc9845db091333c",
     "readers-pilot/qwen/analysis.json": "3d0e5f0ae57e263dfcbce0088094d69f9d749103bf0c42bdcc36bb8717da60da",
+    "readers-study/audit.json": "d950313a7a97b38088072ca58754de7550511d2837c0f0e16c833b0addd888bb",
+    "readers-study/limits.json": "9e20595ea61425aa06d89eedb2c3f686ceed25a6c2d5cbc85624e2de24c47241",
+    "readers-study/matrix.json": "ee32f0e2f31181d7205173cbd65c7811f92a0f88ed05f80e18406987d89dabac",
+    "readers-study/ministral/analysis.json": "5f2ae9cabe53a8372c7c48cd5be396fd47974fde2b0aa2a71b8bb098bc258040",
+    "readers-study/proofs.json": "b848e1120d6b0c0799deacecd497f7ed2e7264dfd73d7b0edd62086f85252de8",
+    "readers-study/qwen/analysis.json": "eafa8b800606cdaabbe5d7a35d21d030fdda2b0ec6f9926126d679d68fd9d9fc",
     "recheck/analysis.json": "d1ed33700e8db505c11b7829d43bdded59634ef569f14ca329c85a43b9282683",
     "recheck/policies/analysis.json": "8c40cf8a176e84eafbc453d00320f401a84c96b68c34627b2a61a6203ac51ced",
     "study/analysis.json": "25ed949d8ebf62d33a5a2827ee9d26f7edc3e6bb393cb5bbeb428342315d92c3",
     "study/path.json": "2622019f8a64022c37e79818d329c488cc5e6d032a1327dc1f8bfe080778282b",
-    "study/patterns.json": "818e7e6d94ab59e21bf25b0a574762ffd93f174b1ea6f291da46c67837d6771f",
+    "study/patterns.json": "29d8e6a834853762342062c4f72ce2181b6031e0b39c584271b45e845fdc6c0a",
     "study/stalebench.json": "b6a3c2ccadb3d7b2ae5f9c2086209b4295801cfb647656c7a516f90afee3f2e3",
     "trial/analysis.json": "e567025b716fafc1216273d03160d6f7fc04afd449a956b16d32c6237fa0ec83"
   },

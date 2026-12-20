@@ -28,7 +28,7 @@ def correct(reply, value, name, source):
             and claim["speaker"].strip().casefold() in ("",name.casefold()))
 
 
-def recount():
+def design():
     cases = json.loads((ROOT/"integrations/attribution_cases.json").read_bytes())
     key = {}
     for topic, group in enumerate(cases.values()):
@@ -37,6 +37,11 @@ def recount():
             first, second = (a,b) if (topic+i//2) % 2 == 0 else (b,a)
             author = NAMES[(topic+5*i) % 12].split()[i % 2]
             key[story] = author, first, second
+    return key
+
+
+def recount():
+    key = design()
     pair = {}
     lost = []
     total = Counter()

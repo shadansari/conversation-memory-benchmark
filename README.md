@@ -4,12 +4,15 @@
 
 **Can a memory system tell a disagreement from a correction when only the sender changes?**
 
-In a [matched test of 48 fictional situations](reports/matched.md), Qwen correctly answered and cited both branches 39 times on the returned facts. Filtering for graph validity removed the first speaker’s linked value after 24 disagreements. After this filter only 27 pairs still allowed both required citations. The memory remained searchable. The application changed which evidence the reader could use.
+In [48 fictional situations](reports/matched.md), removing ended graph facts left Ministral with exactly **50 correct, cited answers out of 96** both times. Yet 40 questions changed pass status. Disagreement successes fell from 36 to 17 while correction successes rose from 14 to 33. Qwen’s pair score fell from 39 to 20 out of 48. The [two-reader breakdown](reports/matched.md#what-changed-for-two-readers) includes gains, regressions and unresolved replies.
+
+The matched study builds on [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26). Applying its released ordering to our disagreement searches helped rank a later submission first and hurt the original speaker’s account. Removing ended facts altogether eliminated the last returned fact with that speaker’s value and source in 24 cases. The answer depended on what the reader could still see.
 
 Run a quick [recount](integrations/verify_primary.py) from the raw journal and input file with no dependencies.
 
 ```sh
 python3.11 -ISB integrations/verify_primary.py
+python3.11 -ISB integrations/verify_readers.py
 ```
 
 ## What the benchmark tests
@@ -72,6 +75,8 @@ The [paired test for external adapters](docs/paired-adapter.md) uses 48 separate
 python3.11 -ISB integrations/paired_adapter.py run --item chime --control ledger --out .runs/chime
 python3.11 -ISB integrations/paired_adapter.py score .runs/chime/receipt.json
 ```
+
+The [eight-message task](docs/paired-adapter.md#eight-reports-on-the-same-day) changes the incident while holding its date fixed. Three contributors post reports and a fourth member asks about one contributor or the latest submission. Use `--suite crowded` with a text adapter for its 128 questions. Check [recency and BM25](docs/log-search.md) as simple retrieval alternatives. All conversations in both tasks are synthetic.
 
 ## Evaluate another system
 

@@ -30,7 +30,7 @@ The [earlier feasibility check](reader-limits.md) called for testing exact input
 ## Reproduction
 
 ~~~sh
-python3.11 -ISB integrations/branch_patterns.py --experiment study --check
+python3.11 -ISB integrations/branch_patterns.py --experiment study --with-readers --check
 ~~~
 
 To create a new analysis, replace `--check` with `--out` and a fresh local filename. Use `--with-readers` when the paired journals are available. For the alternate writing model substitute `alternate` for `study` and omit `--with-readers`. For the changed wording substitute `wording`. No step calls a model. The optional reader check reconstructs the exact request and scores for each colliding case from the portable journals. A reused request that would require a different scoring key is always run separately.

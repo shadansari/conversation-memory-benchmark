@@ -4,7 +4,7 @@
 
 This is a question about **what a given person reported**. Both people had permission to read both messages. Each original message remained in the benchmark log. The experiment changes only the presentation of a recorded search. No conclusion about erasure, permission enforcement or the true state of the event follows.
 
-[Study plan](../docs/attribution-study.md) · [Raw graph journal](study/graphiti.jsonl.gz) · [Complete analysis](study/analysis.json) · [Evidence paths](study/path.json) · [Failures](../docs/collection.md) · [Inspect the inputs](../integrations/attribution_cases.json)
+[Two-reader outcomes and controls](#what-changed-for-two-readers) · [Study plan](../docs/attribution-study.md) · [Raw graph journal](study/graphiti.jsonl.gz) · [Complete analysis](study/analysis.json) · [Evidence paths](study/path.json) · [Failures](../docs/collection.md) · [Inspect the inputs](../integrations/attribution_cases.json)
 
 ## Verify the central result quickly
 
@@ -84,3 +84,57 @@ At rank one, prioritization caused 22 losses and no gains under the named key, a
 The released rule treats an absent validity end as current. Our interval test also checks the start and evaluates both bounds relative to the deadline. At the late cutoff all three selectors yielded the same ordered lists on all 239 searches. On all 96 critical searches, capping the released output at five would give the exact evidence and label maps we supplied. At the early cutoff only 1 of 96 critical valid-only lists matched. A rule for the current state can exclude the very report requested in a retrospective question.
 
 These results neither reproduce scores on StaleBench data nor retest its original backend. They isolate the selection rule. The [additional reader test](../docs/objectives.md) asks different questions on the same evidence.
+
+## What changed for two readers?
+
+**An unchanged score concealed 40 changes in pass status.** On the 48 disagreements and 48 corrections, Ministral gave 50 correct answers with direct citations on both the returned and validity-filtered lists. Its 19 fewer disagreement successes exactly offset 19 more correction successes. Qwen lost 21 disagreement successes and gained one correction success in the same comparison. The totals describe these two questions only. The other 382 observed questions include earlier deadlines, agreements and reports about different incidents.
+
+For each reader, `Peer` and `Self` count cited answers after a peer disagrees or the original speaker corrects the account. `Pair` requires both in the same situation. `Late` requires all five late branches. `Early` requires all five early branches. `Ten` requires both deadlines and all branches. There are 48 scheduled situations, 48 observed pairs and 47 complete sets. The weather agreement failed at the second write. The missing search cannot earn a success. We withheld even the original-message views for that failed graph.
+
+| Evidence | Qwen Peer | Self | Pair | Late | Early | Ten | Ministral Peer | Self | Pair | Late | Early | Ten |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Returned | 41 | 40 | 39 | 29 | 29 | 23 | 36 | 14 | 13 | 8 | 5 | 1 |
+| Valid first | 40 | 39 | 37 | 27 | 29 | 22 | 37 | 8 | 7 | 3 | 0 | 0 |
+| Valid only | 20 | 41 | 20 | 8 | 39 | 8 | 17 | 33 | 14 | 4 | 32 | 4 |
+| Received | 41 | 40 | 39 | 29 | 40 | 29 | 36 | 14 | 13 | 8 | 33 | 7 |
+| Guarded | 41 | 41 | 40 | 16 | 39 | 16 | 36 | 33 | 31 | 9 | 32 | 9 |
+| All reports | 42 | 42 | 42 | 35 | 25 | 23 | 38 | 34 | 33 | 17 | 0 | 0 |
+| Name | 42 | 41 | 41 | 0 | 40 | 0 | 38 | 39 | 37 | 0 | 37 | 0 |
+| Name and day | 42 | 41 | 41 | 40 | 40 | 40 | 38 | 39 | 37 | 36 | 37 | 36 |
+
+Each matched phase used 3,824 observed presentations per reader. In each family these reduced to 1,461 calls on 1,454 distinct requests because equal requests with different scoring keys or label maps require separate calls. The 478 matched Qwen returned answers reproduced all 478 original parsed replies and grades. Reuse within a phase cannot test stability.
+
+### From returned to valid only
+
+| Reader | Requirement | Retained | Gained | Lost | Failed twice | Ungraded | Losses missing a label |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Qwen | Disagreement | 20 | 0 | 20 | 7 | 1 | 17 |
+| Qwen | Correction | 39 | 2 | 1 | 6 | 0 | 1 |
+| Qwen | Both | 19 | 1 | 19 | 8 | 1 | 17 |
+| Ministral | Disagreement | 17 | 0 | 19 | 12 | 0 | 16 |
+| Ministral | Correction | 13 | 20 | 1 | 14 | 0 | 0 |
+| Ministral | Both | 6 | 8 | 7 | 27 | 0 | 4 |
+
+Counting rows after observing the totals, **11 of the 48 situations** switched from getting only the peer question right to getting only the correction right for Ministral. In 10 of those 11, the disagreement label was gone. The analogous switch occurred once for Qwen. Both readers made this switch on the gate chime, the first scheduled example. Across the full experiment 17 of the 47 disagreements with scored comparisons on both readers regressed for both. The loss of a citation label makes a success impossible within this interface. A more confusing display, missing detail or change in the relative prominence of values may also influence a reader.
+
+The 40 changes for Ministral comprise 19 disagreement losses, 20 correction gains and one correction loss. The unchanged total and the overlap count were observations after looking at the data. The [wording check](../docs/wording.md) records how we will evaluate these comparisons again. The near tie in paired totals for Ministral (13 to 14) also masks eight gained pairs and seven lost pairs. The reader that lost the most pairs was Qwen, for which the initial 39 passes already exceeded the filtered label limit of 27.
+
+The same late successes survived all four [citation criteria](../docs/secondary.md) on both critical branches across all eight policies. Counting correct values without requiring proof gave the same result. The sole ungraded Qwen response in this analysis had a blank value on the filtered roof disagreement. Ministral gave three distinct blank replies on other-incident controls, one of which served two presentations. The [full matrices](readers-study/matrix.json) keep such events separate from failures.
+
+### Controls that change the interpretation
+
+* Moving active relationships first kept the two values available at depth five. The readers still lost two and six pairs, respectively. The ordering alone can matter to the answer without removing the source.
+* Restoring eligible facts ended at another contributor's receipt raised pair counts relative to validity filtering. The guarded rule misses an important alternative. If the same speaker reports a different incident, it cannot use another speaker's receipt to restore the first fact. Qwen fell from 34 successes on returned facts to 19 under the guard in this branch. Requiring all five late answers produces 29 passes for returned facts and 16 for the guard.
+* Selecting by name alone failed every complete late set. Adding the incident day gave 40 complete late sets for Qwen and 36 for Ministral. This result benefits from a parsed deadline, explicit names and distinct incident days.
+* For early questions, all messages were authorized but only the first counted toward the answer. The reader saw a later report link on 239 returned lists, 10 validity-filtered lists and zero receipt-filtered lists. Even after receipt filtering, five complete situations had different early presentations across the branches. Both writes had already affected the graph. Access to future evidence cannot be inferred from the answer alone.
+* On both identical-input examples (`heading` and `window`), each reader repeated its response across two separate calls with different keys. Qwen chose the correction. Ministral asked for clarification. Both original messages remain available.
+
+[Interactive comparison](paired.html) · [Answer audit](readers-study/audit.json) · [Label and input limits](readers-study/limits.json) · [Citation tests](readers-study/proofs.json) · [Two-reader procedure](../docs/readers.md)
+
+~~~sh
+python3.11 -ISB integrations/verify_readers.py
+python3.11 -ISB integrations/reader_matrix.py --experiment study --check
+python3.11 -ISB integrations/proof_sensitivity.py --experiment study --check
+~~~
+
+The [short recount](../integrations/verify_readers.py) checks the two critical branches and four presentations using reply records and the call mapping. The full replay also checks raw digests, evidence order, exact requests, missed obligations and grades.

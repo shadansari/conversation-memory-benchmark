@@ -11,6 +11,8 @@
 #pagebreak()
 #include "ranking.typ"
 #pagebreak()
+#include "readout.typ"
+#pagebreak()
 #include "discussion.typ"
 #pagebreak()
 #include "supplement.typ"
@@ -26,5 +28,7 @@
 #include "histories.typ"
 #pagebreak()
 #include "patterns.typ"
+#pagebreak()
+#include "scoring.typ"
 #pagebreak()
 #include "sources.typ"

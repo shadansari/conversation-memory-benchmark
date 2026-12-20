@@ -28,9 +28,10 @@
     ([Late query], [After Ravi’s disagreement], [After Ilia’s correction]),
     (
       ([Required answer], [Bronze · report 1], [Copper · report 2]),
-      ([Ordinary Qwen answer], [Bronze · report 1 #h(3pt) #text(fill: ocean)[*pass*]], [Bronze · report 1 #h(3pt) #text(fill: rust)[*miss*]]),
+      ([Both readers on returned facts], [Bronze · report 1 #h(3pt) #text(fill: ocean)[*pass*]], [Bronze · report 1 #h(3pt) #text(fill: rust)[*miss*]]),
       ([Only fact kept by filter], [Ravi reported copper], [Ilia reported copper]),
-      ([Can the reader cite the target?], [#text(fill: rust)[*No.*] Report 1 has no label.], [#text(fill: ocean)[*Yes.*] Report 2 still has a label.]),
+      ([Qwen after filtering], [Copper · report 2 #h(3pt) #text(fill: rust)[*miss*]], [Copper · report 2 #h(3pt) #text(fill: ocean)[*pass*]]),
+      ([Ministral after filtering], [Requests clarification #h(3pt) #text(fill: rust)[*miss*]], [Copper · report 2 #h(3pt) #text(fill: ocean)[*pass*]]),
     ),
     (143pt, 1fr, 1fr), alignments: (left, left, left), fillrows: (0,), strong: (0,), size: 9.8pt,
   )
@@ -59,3 +60,21 @@
     [Before pass#h(3pt)], cell(both, [retained], pale), cell(loss, [lost], sand),
     [Before miss#h(3pt)], cell(gain, [gained], mint), cell(neither, [missed], pale))
 }
+
+
+#let turnover(model, before, after) = block(width:100%,breakable:false)[
+  #set par(leading:2pt,justify:false)
+  #set text(size:9.2pt,number-type:"lining",number-width:"tabular")
+  #let linebar(row) = {
+    let band(n,paint) = box(width: n / 96 * 100%, height: 16pt, fill: paint)[
+      #place(center+horizon)[#text(weight:"bold",fill:white,str(n))]
+    ]
+    box(height:16pt, width:100%,fill:pale)[#band(row.peer,ocean)#band(row.correction,dark)]
+  }
+  #smallcap(model,color: dark)
+  #v(3pt)
+  #grid(columns:(42pt,1fr,25pt),gutter:3pt,align:(left+horizon,left+horizon,right+horizon),
+    [Returned],linebar(before),strong(str(before.peer + before.correction)),
+    [Filtered],linebar(after),strong(str(after.peer + after.correction)),
+  )
+]

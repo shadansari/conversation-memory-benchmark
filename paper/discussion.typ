@@ -19,12 +19,12 @@
   == Implications for maintainers
   Start with the question that the application promises to answer. For an account attributed to one person, retain a path back to authorized messages, the sender, time of receipt and incident. Compare a policy change on *both* corrections and independent accounts. Check for an alternate source before concluding that an ended relationship made an answer impossible.
 
-  Where the user requests a single current state, a different contract may be appropriate. A benchmark that reports only a pooled average can hide the difference. Show matched gains, regressions and repeated inputs. Appendix C illustrates how a word comparison passes every critical pair.
+  Where the user requests a single current state, a different contract may be appropriate. Even a joint pass count can conceal the difference. Ministral gained eight pairs and lost seven after filtering. Report the two branches and the joint transitions. Appendix C shows how a word comparison passes every critical pair.
 
   == Limits of the evidence
   These English situations share a template, calendar, source convention and authoring process. They are deliberately small, with explicit report dates and unusually accessible speaker names. The source lookup exploits those features. Neither the item count nor the number of model requests supports extrapolation to production traffic. We report observed counts without population confidence intervals or significance claims.
 
-  A first value in a hit can be quoted, paraphrased, misattributed or tied to an object rather than a person. A surviving node summary or lower-ranked hit can provide context that this edge audit misses. Co-occurrence with an answer cannot establish what the model used. We make no claim that the guard infers causes or that every loss is a deletion.
+  A value in a hit can be quoted, paraphrased, misattributed or tied to an object. A surviving node summary or lower-ranked hit can provide context that this edge audit misses. Co-occurrence with an answer cannot establish what the model used. We make no claim that the guard infers causes or that every loss is a deletion.
 
   Independent writers should next test concealed scenarios with indirect corrections, same-day incidents, ambiguous references and distractors. Two reviewers should separately judge whether the disputed edges actually assert what a person reported.
 ]
@@ -33,5 +33,5 @@
 #note(pad: 10pt)[
   #smallcap([Order of analysis], color: ocean)
   #v(3pt)
-  We designed the matched study after the four histories, the explicit correction pilot and a close reading of StaleBench. We recorded the inputs and primary source-loss endpoint in version control before collection. There was no external preregistration. The collection amendment documents one failed graph. The two-key ranking analysis and case overlap counts followed inspection of the primary result. We keep all development runs separate.
+  We designed the matched study after the four histories, the explicit correction pilot and a close reading of StaleBench. We recorded the inputs and primary source-loss endpoint in version control before collection. There was no external preregistration. The collection amendment documents one failed graph. The two-key ranking and overlap analyses followed inspection of the main result. We keep all development runs separate.
 ]

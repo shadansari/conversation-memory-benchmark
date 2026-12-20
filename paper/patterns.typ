@@ -52,7 +52,7 @@
   == The window
   A second pair required “oval” from R2 or “round” from R1. Here the normalized snapshots and ordered hits already agreed in text, type, validity bounds and source mapping. In both, the old edge ended and the new one began on August 17. Including validity metadata could distinguish the poster cases, but that remedy cannot distinguish the window cases.
 
-  A deterministic reader therefore cannot cover all five late branches in either situation under ordinary search. This is a direct instance of the collision argument #refwork("collision"). It concerns the supplied view. Both originals remain distinct.
+  A deterministic reader therefore cannot cover all five late branches in either situation under ordinary search. This is a direct instance of the collision argument #refwork("collision"). Different scoring keys required separate calls. The model saw neither key. Qwen repeated the corrected value and source. Ministral asked for clarification both times. The original texts distinguish the incidents.
   #colbreak()
   == Two wording errors
   After collection we found article errors in the English templates for the animal tracks and the window. The text reads “a otter” and “a oval window.” We kept those inputs unchanged. The wording within each sender comparison remains matched. The errors may still affect extraction.

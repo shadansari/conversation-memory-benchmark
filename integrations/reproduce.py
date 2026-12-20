@@ -38,6 +38,27 @@ def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_matched(phase):
+    for name in ("reader_audit","reader_matrix","citation_limit","proof_sensitivity"):
+        run("-IS", f"integrations/{name}.py", "--experiment", phase, "--check")
+    run("-IS", "integrations/branch_patterns.py", "--experiment", phase, "--with-readers", "--check")
+    matrix = expected(f"readers-{phase}/matrix.json")
+    path = expected(f"{phase}/path.json")
+    audits = expected(f"readers-{phase}/audit.json")
+    check(matrix["phase"] == phase and set(matrix["readers"]) == set(audits) == {"qwen","ministral"} and
+          all(value["presentations"] == 16*path["observed"] for value in audits.values()) and
+          len(set(value["distinct_calls"] for value in audits.values())) == 1,
+          phase + " · Graph paths, answer receipts, policies, proof criteria and incompatible requests")
+    if phase == "study":
+        counts = json.loads(run("-IS", "integrations/verify_readers.py"))
+        for model,data in counts.items():
+            p = matrix["readers"][model]["policies"]
+            check(all(entry["pairs"] == p[view]["groups"]["pair"]["passed"] and
+                      all(entry[b] == p[view]["branches"][b]["late"]["cited"] for b in ("disagree","correction"))
+                      for view,entry in data.items()) and len(data) == 4,
+                  "Separate count from reply records and call links · " + model)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--gatemem", type=Path, help="also run the optional pinned upstream rule comparison")
@@ -116,9 +137,8 @@ def main():
         run("-IS", "integrations/check_stalebench.py", "--experiment", experiment, "--check", *source)
         check(True, experiment + " · StaleBench list selectors, evidence equality and both relevance keys" +
               (" (released source verified)" if source else " (local implementation)"))
-    run("-IS", "integrations/branch_patterns.py", "--experiment", "study", "--check")
-    check(True, "Matched sender and incident changes and incompatible reader requests")
-    run("-IS", "integrations/pair_review.py", "--studies", "pilot", "--check", "reports/paired.html")
+    verify_matched("study")
+    run("-IS", "integrations/pair_review.py", "--studies", "study", "pilot", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     with tempfile.TemporaryDirectory() as td:
         html = Path(td) / "review.html"

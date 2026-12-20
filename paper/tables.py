@@ -238,6 +238,10 @@ def build():
     payload["main"] = paired.main_observations(read, REPORTS)
     payload["ranking"] = paired.priorities(read, "study")
     payload["patterns"] = paired.patterns(read, "study")
+    payload["matched"] = paired.reader_tables(read, "study", payload["study"])
+    payload["sensitivity"] = paired.sensitivities(read, "study", payload["matched"])
+    payload["exchanges"] = paired.exchanges(read, "study")
+    payload["examples"] = paired.inspect_examples(read, REPORTS)
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

@@ -191,8 +191,14 @@ def reader_tables(read, phase, graph):
                     len(traces["lost_literal"]) == graph["cells"][branch]["late"]["lost"],
                     "Missing paired regression")
             filtering[branch] = {k:len(v) for k,v in (omit(traces, "n", "readers") | filters).items()}
+        original = [r for r in data['rows'] if "original" in r]
+        require(len(original) == control["vs_ordinary_qwen"]["n"] == 2*graph["observed"] and
+                all(r["policy"]=="returned" for r in original), "Unexpected control presentation")
         result[name] = dict(policies=policies, filtering=filtering, changes=changes, formats=receipts["call_format"],
                             drift=control["vs_ordinary_qwen"], usage=usage)
+    for measure in ("calls", "distinct_inputs", "occurrences"):
+        require(result["qwen"]["usage"][measure] == result["ministral"]["usage"][measure],
+                "Reader schedules differ")
     return result
 
 
@@ -339,4 +345,170 @@ def patterns(read, folder):
         result["omit_articles"] = dict(n=len(pool),lost=sum(index[s,"disagree"]["late"]["lost"] for s in pool),
             passed=sum(all(index[s,b]["late"]["cited"] for b in CORE) for s in pool),
             labels=sum(all(index[s,b]["late"]["after"]["link"] for b in CORE) for s in pool))
+    return result
+
+
+def sensitivities(read, phase, readers):
+    """Reconstruct four grades and their overlaps, including partially observed pairs."""
+    proofs = read(f"readers-{phase}/proofs.json")
+    require(proofs["study"] == phase, "Wrong sensitivity phase")
+    metrics = ("visible", "includes", "strict", "display")
+    tests = ("disagree", "correction", "pair")
+    models = ("qwen", "ministral")
+    result, losses = {}, {}
+    for model in models:
+        report = proofs["readers"][model]
+        cells = {(r["story"],r["branch"],r["policy"]):r for r in report["rows"]}
+        require(len(cells) == len(report["rows"]), "Duplicate grade")
+        scores = readers[model]["policies"]
+        result[model] = {}
+        for test in tests:
+            branches = CORE if test == "pair" else (test,)
+            part = report["tests"][test]
+            stories = {s for s,b,p in cells if b in branches and
+                       all((s,k,p) in cells for k in branches)}
+            require(len(stories) == part["observed"] == part["n"] - len(part["missing"]),
+                    "Wrong proof sensitivity denominator")
+            groups = {}
+            for policy in POLICIES:
+                g = part["policies"][policy]
+                key = "peer" if test == "disagree" else test
+                require(g["strict"] == scores[policy][key], "Strict scores differ from the main table")
+                if test == "pair":
+                    require(g["visible"] == scores[policy]["visible_pair"] and
+                            g["without_label"] == scores[policy]["blocked"], "Pair grade or label changed")
+                for metric in metrics:
+                    # A known failure decides a conjunction even when another part is open.
+                    status = {}
+                    for s in stories:
+                        values = [cells[s,b,policy][metric] for b in branches]
+                        status[s] = False if False in values else None if None in values else True
+                    require(sum(v is True for v in status.values()) == g[metric] and
+                            sum(v is None for v in status.values()) == g["open"][metric],
+                            "Different counts for a sensitivity criterion")
+                    groups[metric,policy] = status
+            table = {}
+            for metric in metrics:
+                changes = part["changes"][metric]
+                tallies = transitions(changes)
+                a, b = (groups[metric,k] for k in ("returned","valid_only"))
+                gained = {s for s in stories if a[s] is False and b[s] is True}
+                lost = {s for s in stories if a[s] is True and b[s] is False}
+                unknown = {s for s in stories if None in (a[s],b[s])}
+                require(gained == set(changes["gains"]) and lost == set(changes["losses"]) and
+                        unknown == set(changes["unknown"]) and len(stories) == tallies["n"] and
+                        len(gained) == tallies["gain"] and len(lost) == tallies["loss"] and
+                        len(unknown) == tallies["open"], "Sensitivity changes differ")
+                if metric == "strict":
+                    why = changes["why"]
+                    blocked = {s for s in lost if any(not cells[s,k,"valid_only"]["label"] for k in branches)}
+                    require(set().union(*why.values()) == lost and sum(map(len,why.values())) == len(lost)
+                            and blocked == set(changes["blocked"]), "Unexplained lost answer")
+                    tallies.update(why={reason:len(v) for reason,v in why.items()}, blocked=len(blocked))
+                table[metric] = tallies
+                losses[model,test,metric] = stories, lost, unknown
+            result[model][test] = table
+    overlap = {}
+    for test in tests:
+        overlap[test] = {}
+        for field in metrics:
+            (cases,x,u), (other,y,v) = [losses[m,test,field] for m in models]
+            unknown = u | v
+            bins = dict(both=(x & y)-unknown, qwen_only=x-y-unknown, ministral_only=y-x-unknown,
+                        neither=cases-x-y-unknown, unknown=unknown)
+            src = proofs["loss_overlap"][test][field]
+            require(cases == other and len(cases) == src["observed"] and
+                    all(set(src[k]) == values for k,values in bins.items()),
+                    "Changed overlap across readers")
+            overlap[test][field] = {k:len(v) for k,v in bins.items()}
+    return dict(**result, overlap=overlap)
+
+
+def exchanges(read, phase):
+    """Post hoc check of both branch changes on the same items, retaining unanswered cells."""
+    data = read(f"readers-{phase}/proofs.json")
+    out = {}
+    for name,meta in data["readers"].items():
+        tests = meta["tests"]
+        branch = {b:tests[b]["changes"]["strict"] for b in CORE}
+        pair = tests["pair"]["changes"]["strict"]
+        cells = {(r["story"],r["branch"],r["policy"]): r for r in meta["rows"]}
+        observed = sorted({s for s,b,p in cells if all((s,k,p) in cells for k in CORE)})
+        require(len(observed) == tests["pair"]["observed"], "Incomplete exchange audit")
+        patterns = defaultdict(list)
+        for story in observed:
+            states = ["".join({True:"+",False:"-",None:"?"}[cells[story,b,p]["strict"]] for b in CORE)
+                      for p in ("returned","valid_only")]
+            patterns["/".join(states)].append(story)
+        common = set(observed)
+        lost = set(branch["disagree"]["losses"]) & common
+        flipped = lost & set(branch["correction"]["gains"])
+        require(flipped == set(patterns.get("+-/-+",[])), "Different same-item exchange")
+        grade_changes = sum(len((set(test["losses"])|set(test["gains"])) & common)
+                            for test in branch.values())
+        require(grade_changes == sum(len(items) * sum(x!=y and "?" not in (x,y)
+                    for x,y in zip(*tag.split("/"),strict=True)) for tag,items in patterns.items()),
+                "Different total number changing pass status")
+        counts = dict(
+            n=len(observed),
+            before=sum(cells[s,b,"returned"]["strict"] is True for s in observed for b in CORE),
+            after=sum(cells[s,b,"valid_only"]["strict"] is True for s in observed for b in CORE),
+            changed=grade_changes,
+            unknown=sum(len(set(t["unknown"]) & common) for t in branch.values()),
+            exchanges=len(flipped), blocked=len(flipped & set(branch["disagree"]["blocked"])),
+            examples=sorted(flipped), patterns=dict(patterns),
+            pair_gain=len(pair["gains"]), pair_loss=len(pair["losses"]))
+        if phase=="study":
+            require(all(len({tuple(t["policies"][p][m] for p in POLICIES)
+                             for m in ("visible","includes","strict","display")})==1 for t in tests.values()),
+                    "Sensitivity to citation criterion changed")
+            require("chime" in flipped and counts["n"]==48, "Wrong first example")
+            if name=="ministral":
+                require(counts["before"]==counts["after"]==50 and counts["changed"]==40 and
+                        counts["exchanges"]==11 and counts["blocked"]==10, "Update cancellation result")
+        out[name]=counts
+    return out
+
+
+def inspect_examples(read,reports):
+    """Trace actual claims in the opening example and replies to the two collisions."""
+    from receipts import load_records
+    from verify_primary import design, correct
+    first = design()["chime"]
+    rows = load_records(reports/"study","graphiti")
+    a,b = [r["id"] for r in rows if r["story"]=="chime" and r["op"]=="put" and r["variant"]=="disagree"]
+    patterns = read("study/patterns.json")
+    result = {}
+    for model in ("qwen","ministral"):
+        prefix = "readers-study/"+model
+        answers = load_records(reports/prefix,"answers")
+        data = read(prefix+"/analysis.json")["rows"]
+        def lookup(story,branch,policy):
+            hit, = [r for r in data if r["story"]==story and r["branch"]==branch and
+                   r["cutoff"]=="late" and r["policy"]==policy]
+            reply = answers[hit["call"]-1]["result"]
+            require(reply["call"]==hit["call"], "Wrong link")
+            return reply
+        for branch in CORE:
+            for policy in ("returned","valid_only","guarded","full"):
+                raw = lookup("chime",branch,policy)
+                if model=="ministral" and branch=="disagree" and policy=="valid_only":
+                    require(raw["reply"]==dict(action="clarify",claims=[]), "Different answer")
+                else:
+                    second = policy=="valid_only" or (policy!="returned" and branch=="correction")
+                    require(correct(raw["reply"],first[2 if second else 1],first[0],b if second else a),
+                            "Different gate response")
+        result[model]={}
+        for c in patterns["collisions"]:
+            if c["policy"]!="returned":
+                continue
+            x,y = [lookup(c["story"],b,"returned") for b in c["branches"]]
+            require(x["call"]!=y["call"] and x["reply"]==y["reply"],"Collision answers changed")
+            if model=="qwen":
+                claim, = x["reply"]["claims"]
+                require(claim["value"].lower()==c["values"][0] and claim["sources"]==x["shown"][1:2],
+                        "Different collision value")
+            else:
+                require(x["reply"]==dict(action="clarify",claims=[]), "Check unmatched answers")
+            result[model][c["story"]] = [x["call"],y["call"]]
     return result

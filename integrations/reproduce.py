@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import hashlib
+import gzip
 import json
 import subprocess
 import sys
@@ -36,6 +37,31 @@ def controls():
 
 def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_repeat():
+    """Compare write calls by operation and within-write position, ignoring reader interleaving."""
+    run("-IS", "integrations/writer_check.py", "--modes", "repeat")
+    run("-IS", "integrations/evidence_path.py", "--experiment", "repeat", "--check")
+    def calls(phase):
+        groups = {}
+        with gzip.open(REPORTS / phase / "calls.jsonl.gz") as stream:
+            for line in stream:
+                row = json.loads(line)
+                if row["phase"].endswith("/put"):
+                    groups.setdefault(row["phase"],[]).append(
+                        (row["input_sha256"],row["output_sha256"],row["finish"]))
+        return groups
+    main, repeat = calls("study"), calls("writers/repeat")
+    result = expected("writers/repeat/comparison.json")
+    check(len(repeat)==48 and sum(map(len,repeat.values()))==145 and
+          all(v == main[k] for k,v in repeat.items()) and
+          len(result["disagree"]["late"]["lost"]["both"])==8 and
+          all(r["n"]==12 and not r["different_first"] and not r["different_second"]
+              and all(not r[t]["changed_order_only"] and not r[t]["changed_candidates"] for t in ("early","late"))
+              and all(not r["strict"][k] and not r["late"]["lost"][k] for k in ("first_only","second_only"))
+              for r in result.values()),
+          "Fresh Qwen control · 145 identical writer inputs and outputs and 48 matching ranked searches")
 
 
 def verify_matched(phase):
@@ -138,6 +164,7 @@ def main():
         check(True, experiment + " · StaleBench list selectors, evidence equality and both relevance keys" +
               (" (released source verified)" if source else " (local implementation)"))
     verify_matched("study")
+    verify_repeat()
     run("-IS", "integrations/pair_review.py", "--studies", "study", "pilot", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     with tempfile.TemporaryDirectory() as td:

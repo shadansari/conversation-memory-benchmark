@@ -40,7 +40,7 @@ The most useful path is a focused workshop discussion, a versioned public artifa
 
 ## Local review materials
 
-From a committed Git checkout the following command creates a local source and evidence archive. It does not upload files. It reads the committed tree, skips package and maintainer files, removes two references to local Git revisions from the planning notes, checks for identifying strings and email addresses, and repeats the offline verification inside a fresh extraction. The normal checkout and package retain maintainer credit. The [system-blind rating forms](review.md) have a different purpose and are excluded.
+From a committed Git checkout the following command creates a local source and evidence archive. It does not upload files. It reads the committed tree, skips package and maintainer files, removes references to local Git revisions from the planning notes, checks for unresolved file links, identifying strings and email addresses, and repeats the offline verification inside a fresh extraction. The normal checkout and package retain maintainer credit. The [system-blind rating forms](review.md) have a different purpose and are excluded.
 
 ```sh
 python3.11 -ISB integrations/review_copy.py --out .runs/review-copy.zip

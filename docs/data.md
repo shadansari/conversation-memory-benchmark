@@ -1,6 +1,6 @@
 # Data card · Synthetic development sets 0.1
 
-The benchmark has a permission and chronology suite, a small explicit-correction pilot and a larger set of paired testimony. All were written with AI assistance. They share a scoring contract. Keep each population and its denominators separate.
+The benchmark has a permission and chronology suite, a small explicit-correction pilot and a larger set of paired testimony and a separate eight-message task. All were written with AI assistance. They share a scoring contract. Keep each population and its denominators separate.
 
 ## Histories with an access change
 
@@ -50,6 +50,22 @@ The typed episode digests are available from the plan commands. The [external ad
 python3.11 -ISB integrations/study.py --plan
 python3.11 -ISB integrations/wording.py --plan
 ```
+
+## Two questions on the same disagreement
+
+The [eligibility comparison](objectives.md) uses the same 48 disagreement histories. On each fixed retrieval it asks for the first contributor, the last submission from any contributor and the peer by name. The latter two have the same answer and proof. There are 144 questions in each wording and four evidence presentations per question. This changes the question sent to the reader while preserving the search conducted for the original question.
+
+## Eight messages about two incidents
+
+Sixteen [new situations](../integrations/crowded_cases.json) have three contributors and a fourth member asking questions. Each concerns two incidents on one day. All reports are visible to all four members. In each situation, changing the sender and incident of one report creates four histories. Each of 64 histories receives eight messages and two questions. Among 512 message occurrences there are 144 distinct message bodies. The 128 question occurrences contain 32 distinct question texts. One is asked about a named contributor, the other about the latest applicable submission from anyone.
+
+The [search study](crowded.md) issues these two queries separately. The [original message controls](log-search.md) reuse the very same 64 histories. Neither measures privacy. The [text adapter](paired-adapter.md#eight-reports-on-the-same-day) receives the eight bodies and their public metadata, then both queries. The printed internal schedule and the external packet compilation differ in their query IDs. Only the external interface holds the IDs themselves fixed across all four variants. Neither ID is supplied to a search engine or reader as question text.
+
+~~~sh
+python3.11 -ISB integrations/crowded_cases.py
+python3.11 -ISB integrations/paired_adapter.py plan --suite crowded
+python3.11 -ISB integrations/log_search.py --check
+~~~
 
 ## Intended use and limits
 

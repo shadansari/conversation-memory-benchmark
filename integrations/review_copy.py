@@ -5,6 +5,7 @@ import argparse
 import gzip
 import hashlib
 import io
+import posixpath
 from pathlib import Path
 import re
 import subprocess
@@ -54,12 +55,34 @@ def review_content(name, payload, identifiers):
         text = text.replace("[prior work](roadmap.md), [trial results]", "[prior work](roadmap.md) and [trial results]")
         text = re.sub(r"frozen in \x60(?:270811c6ffeebe77db80202fddaddc5e325a7f5b|64b243a)\x60",
                       "frozen in an earlier local revision", text)
+        text = text.replace("Design revision `e8aca4c`", "The recorded design")
+        text = text.replace("specified in revision `7ee0de0`", "specified in the separate reader plan")
     for marker in identifiers:
         if marker.casefold() in text.casefold() or marker.casefold() in name.casefold():
             raise ValueError("Inspect identifying information in " + name)
     if re.search(r"(?:/Users/|/home/)[\w.-]+/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", text, re.I):
         raise ValueError("Inspect path or address in " + name)
     return payload if name.endswith(".gz") else text.encode("utf-8")
+
+
+def check_documents(files):
+    """Keep links usable and catch local revision identifiers added in new notes."""
+    revisions = set(subprocess.check_output(["git","rev-list","HEAD"],cwd=ROOT,text=True).splitlines())
+    short = {h[:7] for h in revisions}
+    folders = {posixpath.dirname(path) for path in files}
+    for name,body in files.items():
+        if not name.endswith(".md"):
+            continue
+        text = body.decode("utf-8")
+        for token in re.findall(r"(?<![a-f0-9])[0-9a-f]{7,40}(?![a-f0-9])",text):
+            if token[:7] in short and any(r.startswith(token) for r in revisions):
+                raise ValueError("Inspect local revision in " + name)
+        for link in re.findall(r"\]\(([^)]+)\)",text):
+            if link.startswith(("https://","#")):
+                continue
+            dest = posixpath.normpath(posixpath.join(posixpath.dirname(name),link.partition("#")[0]))
+            if dest not in files and dest not in folders:
+                raise ValueError(f"Unresolved review link in {name} to {link}")
 
 
 def archive(out):
@@ -69,6 +92,7 @@ def archive(out):
     files = {name: review_content(name, raw, markers) for name, raw in source_files()}
     if not {"reports/review.html", "integrations/reproduce.py", "reports/trial/analysis.json"} <= files.keys():
         raise ValueError("Commit the verified receipts and report first")
+    check_documents(files)
     files["SHA256SUMS"] = "".join(hashlib.sha256(files[name]).hexdigest() + "  " + name + "\n"
                                   for name in sorted(files)).encode()
     memory = io.BytesIO()

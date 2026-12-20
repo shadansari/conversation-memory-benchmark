@@ -1,0 +1,282 @@
+{
+  "competitions": [
+    {
+      "name": "raceflag",
+      "date": "2032-03-06",
+      "incidents": ["the dawn race at Lark Weir","the dusk race at Lark Weir"],
+      "values": ["orange","purple","white"],
+      "earlier": "I was on the bank for {event} on {day}. The flag that the starter waved was {value}.",
+      "change": "The starter's flag looked {value} to me during {event} on {day}.",
+      "nearby": "I wrote down {value} for the starting flag at {event} on {day}.",
+      "question": "What color was the starter's flag at {event} on {day}?",
+      "details": [
+        ["The starter at {event} on {day} used a whistle as well.","whistle"],
+        ["The finish line for {event} on {day} was just below the footbridge.","footbridge"],
+        ["For {event} on {day}, I counted six boats at the start.","six"],
+        ["There was a delay for fog before {event} on {day}.","fog"],
+        ["The winning boat at {event} on {day} was named Dart.","Dart"]
+      ]
+    },
+    {
+      "name": "lanes",
+      "date": "2032-03-19",
+      "incidents": ["the junior relay at Briar Pool","the senior relay at Briar Pool"],
+      "values": ["two","four","six"],
+      "earlier": "For {event} on {day}, I marked lane {value} as the winner.",
+      "change": "My notebook has the winner of {event} on {day} in lane {value}.",
+      "nearby": "I saw lane {value} touch the wall first in {event} on {day}.",
+      "question": "Which lane won {event} on {day}? Give the lane number in words.",
+      "details": [
+        ["The swimmers started from the deep end for {event} on {day}.","deep"],
+        ["I timed {event} on {day} with a stopwatch.","stopwatch"],
+        ["The referee at {event} on {day} was wearing a cap.","cap"],
+        ["The crowd stood for the finish of {event} on {day}.","stood"],
+        ["The loudspeaker went silent during {event} on {day}.","silent"]
+      ]
+    },
+    {
+      "name": "puzzle",
+      "date": "2032-04-05",
+      "incidents": ["the puzzle match in Elm Hall","the puzzle match in Oak Hall"],
+      "values": ["circle","diamond","star"],
+      "earlier": "During {event} on {day} I saw a {value} on the last piece.",
+      "change": "The last piece in {event} on {day} showed a {value}, according to my sketch.",
+      "nearby": "My drawing of the last piece at {event} on {day} has a {value} on it.",
+      "question": "What symbol was on the last piece in {event} on {day}?",
+      "details": [
+        ["A bell ended {event} on {day}.","bell"],
+        ["I helped set up the long tables for {event} on {day}.","long"],
+        ["The puzzle at {event} on {day} was carved from pine.","pine"],
+        ["At {event} on {day} the spare pieces were in a tin.","tin"],
+        ["The winners of {event} on {day} collected a trophy.","trophy"]
+      ]
+    },
+    {
+      "name": "bib",
+      "date": "2032-04-17",
+      "incidents": ["the short climb up Flint Hill","the long climb up Flint Hill"],
+      "values": ["lime","pink","blue"],
+      "earlier": "The first runner home in {event} on {day} had a {value} bib.",
+      "change": "I remember the winner's bib for {event} on {day} as {value}.",
+      "nearby": "The winning bib looked {value} in my photo of {event} on {day}.",
+      "question": "What color was the winner's bib for {event} on {day}?",
+      "details": [
+        ["I heard a horn at the start of {event} on {day}.","horn"],
+        ["The medals for {event} on {day} came on cords.","cords"],
+        ["The marshal at the top of {event} on {day} carried a clipboard.","clipboard"],
+        ["I counted nine runners in {event} on {day}.","nine"],
+        ["The course for {event} on {day} passed a barn.","barn"]
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "name": "binding",
+      "date": "2032-05-08",
+      "incidents": ["the dawn class at Page Mill","the noon class at Page Mill"],
+      "values": ["silk","linen","hemp"],
+      "earlier": "I stitched a notebook with {value} thread during {event} on {day}.",
+      "change": "The notebook thread for {event} on {day} was made of {value}, as I recall.",
+      "nearby": "I was given {value} thread for the notebook at {event} on {day}.",
+      "question": "What was the notebook thread at {event} on {day} made of?",
+      "details": [
+        ["The notebook cover at {event} on {day} was burgundy.","burgundy"],
+        ["I used a curved needle for {event} on {day}.","curved"],
+        ["The tutor brought a press to {event} on {day}.","press"],
+        ["At {event} on {day} the paper had a watermark.","watermark"],
+        ["My notebook for {event} on {day} had thirty pages.","thirty"]
+      ]
+    },
+    {
+      "name": "inlay",
+      "date": "2032-05-21",
+      "incidents": ["the stool display in Cove Room","the stool display in Bay Room"],
+      "values": ["brass","pewter","copper"],
+      "earlier": "I saw a {value} inlay on the tall stool at {event} on {day}.",
+      "change": "In my notes on {event} on {day}, the metal inlaid in the tall stool is {value}.",
+      "nearby": "I took the inlay on the tall stool to be {value} when I visited {event} on {day}.",
+      "question": "Which metal was inlaid in the tall stool at {event} on {day}?",
+      "details": [
+        ["The tall stool had three legs at {event} on {day}.","three"],
+        ["A cushion sat on the low stool at {event} on {day}.","cushion"],
+        ["I noticed the maker's mark was a bird at {event} on {day}.","bird"],
+        ["Visitors to {event} on {day} stayed behind a rope.","rope"],
+        ["The seat of the tall stool at {event} on {day} was maple.","maple"]
+      ]
+    },
+    {
+      "name": "glaze",
+      "date": "2032-06-07",
+      "incidents": ["the first firing at Juniper Shed","the second firing at Juniper Shed"],
+      "values": ["amber","green","gray"],
+      "earlier": "When we opened the kiln after {event} on {day}, the glaze on the test cup looked {value}.",
+      "change": "I put {value} down for the color of the test cup glaze from {event} on {day}.",
+      "nearby": "I have a photo of a test cup with {value} glaze from {event} on {day}.",
+      "question": "What color was the glaze on the test cup from {event} on {day}?",
+      "details": [
+        ["The test cup sat on the top shelf for {event} on {day}.","top"],
+        ["We used wood as fuel for {event} on {day}.","wood"],
+        ["The test cup for {event} on {day} had no handle.","no handle"],
+        ["I noticed a crack in a plate after {event} on {day}.","crack"],
+        ["A guest potter supervised {event} on {day}.","guest"]
+      ]
+    },
+    {
+      "name": "weave",
+      "date": "2032-06-24",
+      "incidents": ["the rug auction in Lower Barn","the rug auction in Upper Barn"],
+      "values": ["zigzags","waves","dots"],
+      "earlier": "The border of the opening rug at {event} on {day} had {value}.",
+      "change": "I remember {value} along the edge of the first rug sold at {event} on {day}.",
+      "nearby": "In my notes for {event} on {day}, I drew {value} around the border of the first rug.",
+      "question": "Which pattern ran along the border of the first rug sold at {event} on {day}?",
+      "details": [
+        ["The auctioneer rang a gong to open {event} on {day}.","gong"],
+        ["The last rug sold at {event} on {day} was tiny.","tiny"],
+        ["At {event} on {day} the first rug was made of wool.","wool"],
+        ["A collector from Mapleton attended {event} on {day}.","Mapleton"],
+        ["The first rug at {event} on {day} had a red center.","red"]
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "name": "roost",
+      "date": "2032-07-03",
+      "incidents": ["the reed hide at Willow Wash","the stone hide at Willow Wash"],
+      "values": ["heron","kestrel","magpie"],
+      "earlier": "The first bird I saw from {event} on {day} was a {value}.",
+      "change": "My log for {event} on {day} starts with a {value} as the first bird sighted.",
+      "nearby": "I recorded a {value} as the first bird at {event} on {day}.",
+      "question": "What was the first bird seen from {event} on {day}?",
+      "details": [
+        ["I used binoculars from {event} on {day}.","binoculars"],
+        ["A puddle covered the floor of {event} on {day}.","puddle"],
+        ["The logbook at {event} on {day} had a faded cover.","faded"],
+        ["I heard frogs near {event} on {day}.","frogs"],
+        ["The path to {event} on {day} ran past some willows.","willows"]
+      ]
+    },
+    {
+      "name": "beacon",
+      "date": "2032-07-18",
+      "incidents": ["the inlet survey off Tern Point","the reef survey off Tern Point"],
+      "values": ["two","one","three"],
+      "earlier": "The number of beacon flashes per cycle I recorded during {event} on {day} was {value}.",
+      "change": "I counted the flashes from the beacon during {event} on {day}. My tally per cycle was {value}.",
+      "nearby": "I wrote {value} in the box for beacon flashes per cycle during {event} on {day}.",
+      "question": "How many times per cycle did the beacon flash during {event} on {day}? Give the number in words.",
+      "details": [
+        ["Our boat for {event} on {day} had a cabin.","cabin"],
+        ["A light wind picked up halfway through {event} on {day}.","wind"],
+        ["I heard a siren during {event} on {day}.","siren"],
+        ["I took the depth readings for {event} on {day} in meters.","meters"],
+        ["The beacon's lens looked cloudy during {event} on {day}.","cloudy"]
+      ]
+    },
+    {
+      "name": "strata",
+      "date": "2032-08-02",
+      "incidents": ["the sample pit by Fox Ford","the sample pit by Otter Ford"],
+      "values": ["sand","clay","gravel"],
+      "earlier": "I found a layer of {value} at the bottom of {event} on {day}.",
+      "change": "The lowest layer we exposed at {event} on {day} consisted of {value}.",
+      "nearby": "I labeled the bottom layer at {event} on {day} as {value}.",
+      "question": "What material formed the bottom layer of {event} on {day}?",
+      "details": [
+        ["There was a pile of tools on a tarp beside {event} on {day}.","tarp"],
+        ["We measured the depth of {event} on {day} with a pole.","pole"],
+        ["My sketch of {event} on {day} shows a broken fence beside it.","fence"],
+        ["The sign next to {event} on {day} was leaning.","leaning"],
+        ["A pair of gloves lay beside {event} on {day}.","gloves"]
+      ]
+    },
+    {
+      "name": "orchid",
+      "date": "2032-08-16",
+      "incidents": ["the shade plot at Mist Garden","the sun plot at Mist Garden"],
+      "values": ["violet","yellow","cream"],
+      "earlier": "In {event} on {day}, I noted {value} petals on the tagged orchid.",
+      "change": "My photograph of the tagged orchid in {event} on {day} shows petals that look {value}.",
+      "nearby": "I described the tagged orchid's petals as {value} in the survey of {event} on {day}.",
+      "question": "What color were the petals of the tagged orchid in {event} on {day}?",
+      "details": [
+        ["I found moss around the tagged orchid in {event} on {day}.","moss"],
+        ["My team watered {event} on {day} with a hose.","hose"],
+        ["The tagged orchid in {event} on {day} had a bent stem.","bent"],
+        ["A camera was trained on {event} on {day}.","camera"],
+        ["The label on the tagged orchid in {event} on {day} was metal.","metal"]
+      ]
+    }
+  ],
+  "performances": [
+    {
+      "name": "overture",
+      "date": "2032-09-04",
+      "incidents": ["the matinee at Sable Theatre","the evening show at Sable Theatre"],
+      "values": ["violin","trumpet","clarinet"],
+      "earlier": "In the overture to {event} on {day}, the solo was played on a {value}.",
+      "change": "The instrument I heard playing the solo in the overture to {event} on {day} was a {value}.",
+      "nearby": "My listening notes for {event} on {day} mention a {value} solo in the overture.",
+      "question": "Which instrument played the solo in the overture to {event} on {day}?",
+      "details": [
+        ["A visiting conductor led the orchestra at {event} on {day}.","visiting"],
+        ["The program for {event} on {day} was printed on recycled paper.","recycled"],
+        ["The stage was dark during the overture to {event} on {day}.","dark"],
+        ["The curtain stuck during {event} on {day}.","stuck"],
+        ["There was a short intermission at {event} on {day}.","short"]
+      ]
+    },
+    {
+      "name": "projection",
+      "date": "2032-09-16",
+      "incidents": ["the rooftop screening at Kite Works","the courtyard screening at Kite Works"],
+      "values": ["harbor","orchard","canyon"],
+      "earlier": "At {event} on {day}, the opening shot showed a view of the {value}.",
+      "change": "I remember a wide shot of the {value} at the very start of {event} on {day}.",
+      "nearby": "The setting of the first shot in my notes from {event} on {day} is the {value}.",
+      "question": "What setting appeared in the opening shot at {event} on {day}?",
+      "details": [
+        ["The screen for {event} on {day} hung from cables.","cables"],
+        ["Popcorn was available at {event} on {day}.","Popcorn"],
+        ["The director spoke after {event} on {day}.","director"],
+        ["I picked up a flyer at {event} on {day}.","flyer"],
+        ["The opening shot at {event} on {day} was silent.","silent"]
+      ]
+    },
+    {
+      "name": "dancer",
+      "date": "2032-10-08",
+      "incidents": ["the preview at Spruce Plaza","the premiere at Spruce Plaza"],
+      "values": ["fan","ribbon","cane"],
+      "earlier": "The lead dancer came onstage holding a {value} during {event} on {day}.",
+      "change": "I noted a {value} in the lead dancer's hand at the moment of entry during {event} on {day}.",
+      "nearby": "During {event} on {day}, I saw the lead dancer enter with a {value} in hand.",
+      "question": "Which prop did the lead dancer hold on entering at {event} on {day}?",
+      "details": [
+        ["I sat in the front row during {event} on {day}.","front"],
+        ["An announcer welcomed us to {event} on {day}.","announcer"],
+        ["The lead dancer at {event} on {day} wore boots.","boots"],
+        ["For {event} on {day} they brought in benches.","benches"],
+        ["The music stopped for a moment during {event} on {day}.","stopped"]
+      ]
+    },
+    {
+      "name": "mural",
+      "date": "2032-10-21",
+      "incidents": ["the canal mural at Pine Gate","the station mural at Pine Gate"],
+      "values": ["fox","swan","hare"],
+      "earlier": "I made a sketch of the {value} at the center of {event} on {day}.",
+      "change": "The animal in the middle of {event} on {day} was a {value}, judging by my drawing.",
+      "nearby": "I saw a {value} painted in the center of {event} on {day}.",
+      "question": "Which animal was depicted at the center of {event} on {day}?",
+      "details": [
+        ["The frame around {event} on {day} was black.","black"],
+        ["I photographed {event} on {day} from a ladder.","ladder"],
+        ["The signature on {event} on {day} was illegible.","illegible"],
+        ["I noticed a crowd near {event} on {day}.","crowd"],
+        ["One corner of {event} on {day} looked damaged.","damaged"]
+      ]
+    }
+  ]
+}

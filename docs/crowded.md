@@ -37,3 +37,14 @@ Verify these answers from the typed key and by selecting the latest eligible sou
 2. Hold the reader budget at the first five selected hits for each released policy. Include controls showing all returned hits, the authorized originals linked to the first five returned hits and all eight originals. The linked originals are ordered by receipt. This can change the number and length of evidence items. Compare policies only on the search for the actual question. Reuse answers only for byte-identical prompts under an identical decoding map and answer key. Give separate results for Qwen3.5-9B and Ministral 3 8B Instruct 2512. Include observed and scheduled denominators, full paired tables and score ceilings. The ordinary all-hit Qwen call made during collection is separate from the matched control.
 3. Retain failure prefixes under the [earlier failure protocol](collection.md), generalized to errors at any of eight pre-query writes. Withhold all presentations of missing searches. Include the failure reason and account for all recorded calls. Preserve 16 situations, 64 attempted graphs, 512 scheduled writes, 128 scheduled searches and 768 presentations per reader in the accounting. Never substitute a revised example or human answer.
 4. Report counts on these fixed topics and cases, with no population inference, fitting, selection by result or significance testing. A ceiling or an exact literal match does not establish semantic entailment. A different field, speaker or incident could make a distractor relevant under a different interpretation. Preserve the examples for human review.
+
+## Fixed inputs
+
+The [compiler](../integrations/crowded_cases.py) and [sentence templates](../integrations/crowded_cases.json) produce 64 fresh inputs with typed schedule digest `7a5c365c614833e2bd00ede86026f87a799be1fabc163f2b7087c5344521b18e`. The questions are delivered on the tenth day after the incidents. The first message arrives on day one and the last on day eight. The deadline includes day nine. The third value always describes the neighboring incident. Neither answer word occurs in any other report in the same log. No title, hidden target, event key or revision ID is shown to a model.
+
+~~~sh
+python3.11 -ISB integrations/crowded_cases.py
+python3.11 -ISB integrations/crowded_cases.py --show
+~~~
+
+For example, Tavi sees an orange flag at the dawn race. Another message describes purple at the same race or at dusk. The messages around it include a report of white at dusk, the whistle, fog, the number of boats, the finish line and the winner's name. The named query asks about the dawn flag from Tavi's reports. The other query replaces “Tavi” with “any contributor”. Only a later account about the dawn flag from Tavi can change both answers.

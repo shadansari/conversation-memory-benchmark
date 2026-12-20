@@ -25,3 +25,19 @@ Give separate calls to distinct requests within a phase, ordered by the existing
 3. In the two-hit subset count successes, gains and losses from masking the retained text to masking the excluded text. Give the number whose required linked literal survives each view. Keep the counts for disagreement and correction separate.
 
 The placeholder changes token counts, language and the information a reader can infer from missing details. An empty slot can itself provide a cue. Removing a hit changes both the presentation and what it says. We do not identify an isolated causal effect of label renumbering or establish model faithfulness.
+
+## Replay
+
+For the original wording there are 96 questions with three regular presentations and 48 extra masks. After matching exact requests and scoring keys this gives 280 calls from 336 presentations per model. Twenty-eight questions have identical unfiltered and masked requests. The plan digest is `4c868551931a2f53f92067707faad3e8a6ae81c5fc943db7c155d334e633329e`.
+
+~~~sh
+python3.11 -ISB integrations/fixed_positions.py --experiment study --plan
+python3.11 -ISB integrations/crossread.py --experiment positions-study --plan
+~~~
+
+Follow the [same reader setup](readers.md) with `--experiment positions-study`. Keep the original reader journals for the control checks. The comparison verifies the new request bytes and compares both fresh controls to their original counterparts on each model. Use the first command to create a new result and the second one to check a stored result. For the rephrased reports replace `study` with `wording` in the experiment names and paths.
+
+~~~sh
+python3.11 -ISB integrations/fixed_positions.py --experiment study --out reports/readers-positions-study/comparison.json
+python3.11 -ISB integrations/fixed_positions.py --experiment study --check
+~~~

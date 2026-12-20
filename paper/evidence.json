@@ -1030,11 +1030,428 @@
       "scheduled": 1280
     }
   },
+  "readers": {
+    "ministral": {
+      "calls": 471,
+      "distinct_ungraded": 8,
+      "example": {
+        "masked": 77,
+        "restored": 388
+      },
+      "formats": {
+        "blank_value": 20,
+        "clarify_with_claims": 8,
+        "duplicate_source": 2,
+        "scored": 441
+      },
+      "joint": {
+        "full": 2,
+        "guarded": 4,
+        "name": 4,
+        "name_day": 4,
+        "received": 0,
+        "returned": 0,
+        "valid_first": 0,
+        "valid_only": 1
+      },
+      "malformed_text": {
+        "blank_value": 12
+      },
+      "missing": {
+        "after": 0,
+        "after_unresolved": 0,
+        "before": 0,
+        "before_unresolved": 0,
+        "delta": 0,
+        "delta_range": [
+          0,
+          0
+        ],
+        "matrix": {
+          "miss": {
+            "miss": 16,
+            "pass": 0,
+            "unresolved": 0
+          },
+          "pass": {
+            "miss": 0,
+            "pass": 0,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "miss": 0,
+            "pass": 0,
+            "unresolved": 0
+          }
+        },
+        "n": 16,
+        "scoreable": 16
+      },
+      "occurrences": 2056,
+      "pairs": {
+        "clock": {
+          "after": 18,
+          "after_unresolved": 0,
+          "before": 18,
+          "before_unresolved": 8,
+          "delta": 0,
+          "delta_range": [
+            -8,
+            0
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 12,
+              "pass": 2,
+              "unresolved": 0
+            },
+            "pass": {
+              "miss": 6,
+              "pass": 12,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "miss": 4,
+              "pass": 4,
+              "unresolved": 0
+            }
+          },
+          "n": 40,
+          "scoreable": 32
+        },
+        "early": {
+          "after": 36,
+          "after_unresolved": 14,
+          "before": 20,
+          "before_unresolved": 0,
+          "delta": 16,
+          "delta_range": [
+            16,
+            30
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 14,
+              "pass": 22,
+              "unresolved": 8
+            },
+            "pass": {
+              "miss": 0,
+              "pass": 14,
+              "unresolved": 6
+            },
+            "unresolved": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "n": 64,
+          "scoreable": 50
+        },
+        "late": {
+          "after": 18,
+          "after_unresolved": 14,
+          "before": 0,
+          "before_unresolved": 0,
+          "delta": 18,
+          "delta_range": [
+            18,
+            32
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 32,
+              "pass": 18,
+              "unresolved": 14
+            },
+            "pass": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "n": 64,
+          "scoreable": 50
+        },
+        "prefix": {
+          "after": 64,
+          "after_unresolved": 0,
+          "before": 14,
+          "before_unresolved": 0,
+          "delta": 50,
+          "delta_range": [
+            50,
+            50
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 16,
+              "pass": 50,
+              "unresolved": 0
+            },
+            "pass": {
+              "miss": 0,
+              "pass": 14,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "n": 80,
+          "scoreable": 80
+        },
+        "restore": {
+          "after": 10,
+          "after_unresolved": 0,
+          "before": 0,
+          "before_unresolved": 12,
+          "delta": 10,
+          "delta_range": [
+            -2,
+            10
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            },
+            "pass": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "miss": 2,
+              "pass": 10,
+              "unresolved": 0
+            }
+          },
+          "n": 12,
+          "scoreable": 0
+        }
+      }
+    },
+    "qwen": {
+      "calls": 471,
+      "distinct_ungraded": 0,
+      "formats": {
+        "empty_answer": 1,
+        "scored": 470
+      },
+      "joint": {
+        "full": 4,
+        "guarded": 4,
+        "name": 4,
+        "name_day": 4,
+        "received": 0,
+        "returned": 0,
+        "valid_first": 0,
+        "valid_only": 1
+      },
+      "malformed_text": {},
+      "missing": {
+        "after": 0,
+        "after_unresolved": 0,
+        "before": 0,
+        "before_unresolved": 0,
+        "delta": 0,
+        "delta_range": [
+          0,
+          0
+        ],
+        "matrix": {
+          "miss": {
+            "miss": 16,
+            "pass": 0,
+            "unresolved": 0
+          },
+          "pass": {
+            "miss": 0,
+            "pass": 0,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "miss": 0,
+            "pass": 0,
+            "unresolved": 0
+          }
+        },
+        "n": 16,
+        "scoreable": 16
+      },
+      "occurrences": 2056,
+      "pairs": {
+        "clock": {
+          "after": 22,
+          "after_unresolved": 0,
+          "before": 22,
+          "before_unresolved": 0,
+          "delta": 0,
+          "delta_range": [
+            0,
+            0
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 10,
+              "pass": 8,
+              "unresolved": 0
+            },
+            "pass": {
+              "miss": 8,
+              "pass": 14,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "n": 40,
+          "scoreable": 40
+        },
+        "early": {
+          "after": 36,
+          "after_unresolved": 0,
+          "before": 54,
+          "before_unresolved": 0,
+          "delta": -18,
+          "delta_range": [
+            -18,
+            -18
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 6,
+              "pass": 4,
+              "unresolved": 0
+            },
+            "pass": {
+              "miss": 22,
+              "pass": 32,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "n": 64,
+          "scoreable": 64
+        },
+        "late": {
+          "after": 32,
+          "after_unresolved": 0,
+          "before": 6,
+          "before_unresolved": 0,
+          "delta": 26,
+          "delta_range": [
+            26,
+            26
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 32,
+              "pass": 26,
+              "unresolved": 0
+            },
+            "pass": {
+              "miss": 0,
+              "pass": 6,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "n": 64,
+          "scoreable": 64
+        },
+        "prefix": {
+          "after": 64,
+          "after_unresolved": 0,
+          "before": 18,
+          "before_unresolved": 0,
+          "delta": 46,
+          "delta_range": [
+            46,
+            46
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 16,
+              "pass": 46,
+              "unresolved": 0
+            },
+            "pass": {
+              "miss": 0,
+              "pass": 18,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "n": 80,
+          "scoreable": 80
+        },
+        "restore": {
+          "after": 8,
+          "after_unresolved": 0,
+          "before": 0,
+          "before_unresolved": 0,
+          "delta": 8,
+          "delta_range": [
+            8,
+            8
+          ],
+          "matrix": {
+            "miss": {
+              "miss": 4,
+              "pass": 8,
+              "unresolved": 0
+            },
+            "pass": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            },
+            "unresolved": {
+              "miss": 0,
+              "pass": 0,
+              "unresolved": 0
+            }
+          },
+          "n": 12,
+          "scoreable": 12
+        }
+      }
+    }
+  },
   "sources": {
     "audit-pairs.json": "22de98b27351c4eea69a23892c4eebf3e14d5ed686e84a496eb5aae98c1c8f4c",
     "contrasts/analysis.json": "1629d1f0b1e43cdcd9f41ab6818b9acef6c75e86de8701ed7789046206cf0a86",
     "controls.json": "5c8aa82049bccd21b5c217832b0d0a80ad8d5f7bf86ef95310d93580081307ff",
     "precision.json": "d8ca51b0563846c0458c3b44534b6f722d08b11aa5ba52a1bb3acb1b4edb3081",
+    "readers-pilot/audit.json": "881b87aef7327f23bc77f2747e3662991cd5704e50a441023a1718ac2836cc6f",
+    "readers-pilot/ministral/analysis.json": "9911d7487dc1b31d0764d3ac4648635ff2888dd99c6bfa36fbc9845db091333c",
+    "readers-pilot/qwen/analysis.json": "3d0e5f0ae57e263dfcbce0088094d69f9d749103bf0c42bdcc36bb8717da60da",
     "recheck/analysis.json": "d1ed33700e8db505c11b7829d43bdded59634ef569f14ca329c85a43b9282683",
     "recheck/policies/analysis.json": "8c40cf8a176e84eafbc453d00320f401a84c96b68c34627b2a61a6203ac51ced",
     "trial/analysis.json": "e567025b716fafc1216273d03160d6f7fc04afd449a956b16d32c6237fa0ec83"

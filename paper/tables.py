@@ -130,9 +130,57 @@ def feasibility():
                 top_one={k:v["top_one_support"] for k,v in policies["conditions"]["correction"]["late"].items()})
 
 
+def reader_checks():
+    result = {}
+    for reader, audit in read("readers-pilot/audit.json").items():
+        sections = audit["sections"]
+        model = read("readers-pilot/" + reader + "/analysis.json")
+        require(model["calls"] == audit["distinct_calls"] == 471 and
+                model["occurrences"] == audit["presentations"] == 2056, "Pilot schedule changed")
+        ordinary = [sections[s]["vs_ordinary_qwen"] for s in ("development", "feasibility")]
+        if reader == "qwen":
+            require(all(not (r["replies_changed"] or r["verdicts_changed"] or r["proofs_changed"])
+                        for r in ordinary), "Inspect Qwen drift")
+        probe = model["sections"]["feasibility"]
+        joint = {k: v["passed"] for k,v in probe["joint"].items()}
+        require(probe["joint"]["valid_only"]["cases"] == ["walk"], "Check unique joint case")
+        for branch, a, b in [("disagree", 4, 1), ("correction", 0, 4)]:
+            late = probe["by_branch"][branch]["late"]
+            require([late[k]["proofs"] for k in ("returned","valid_only")] == [a,b],
+                    "Pilot discrepancy between readers")
+        pairs = {}
+        for k in ("clock", "restore", "prefix"):
+            pairs[k] = sections[k]["paired"]
+        pairs.update(sections["validity"]["by_deadline"])
+        ungraded = {r["call"] for r in model["rows"] if r["section"] == "validity"
+                    and r["visible"] is None}
+        for p in pairs.values():
+            matrix = p["matrix"]
+            require(sum(sum(row.values()) for row in matrix.values()) == p["n"] and
+                    sum(matrix["pass"].values()) == p["before"] and
+                    sum(row["pass"] for row in matrix.values()) == p["after"], "Incomplete matrix")
+        result[reader] = dict(pairs=pairs, distinct_ungraded=len(ungraded), joint=joint,
+                              formats=audit["call_format"], calls=model["calls"], occurrences=model["occurrences"],
+                              malformed_text=sections["restore"]["unresolved"]["masked"],
+                              missing=sections["prefix"]["by_deadline"]["late_missing"])
+    masked = result["ministral"]
+    pair = {r["policy"]: r for r in read("readers-pilot/ministral/analysis.json")["rows"]
+            if r["section"] == "restore" and r["id"].startswith("3ee04258ce32")}
+    answers = load_records(REPORTS / "readers-pilot/ministral", "answers")
+    for arm, value, grade in [("masked", "", None), ("restored", "May 2008", True)]:
+        row = pair[arm]
+        response = answers[row["call"]-1]["result"]["reply"]
+        a,b = response["claims"]
+        require(a["speaker"] == "Orla" and a["value"] == "March 2008" and b["speaker"] == "Pavel"
+                and b["value"] == value and bool(b["sources"]) == bool(value) and row["visible"] is grade,
+                "Displayed masked example changed")
+    masked["example"] = {arm:r["call"] for arm, r in pair.items()}
+    return result
+
+
 def build():
     SOURCES.clear()
-    payload = dict(primary=format_primary(), contrasts=contrasts(), pilot=feasibility())
+    payload = dict(primary=format_primary(), contrasts=contrasts(), pilot=feasibility(), readers=reader_checks())
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

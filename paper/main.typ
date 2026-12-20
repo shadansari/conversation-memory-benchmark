@@ -15,4 +15,6 @@
 #pagebreak()
 #include "supplement.typ"
 #pagebreak()
+#include "repeat.typ"
+#pagebreak()
 #include "sources.typ"

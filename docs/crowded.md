@@ -73,3 +73,5 @@ python3.11 -ISB integrations/crowded_compare.py --check
 ~~~
 
 The three five-hit selections use the names `returned`, `valid_first` and `valid_only`. The controls are `ten` for the entire returned list, `linked` for original messages from the first five returned hits and `full` for all eight originals. Only `ten` repeats the ordinary derived call exactly. The ordinary second reader path uses originals linked from *all* returned hits. These differ whenever a source first appears below fifth place.
+
+The [log search comparison](log-search.md) ranks original reports by recency or BM25 with and without an explicit author restriction. Its question and ranking rules were recorded separately before any eight-message graphs ran. It provides a retrieval baseline on all 128 questions.

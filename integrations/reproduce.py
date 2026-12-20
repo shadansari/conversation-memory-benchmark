@@ -88,6 +88,8 @@ def main():
         run("-IS", f"integrations/{module}.py", "--experiment", "pilot", "--check")
     check(expected("recheck/path.json")["branches"]["disagree"]["late"]["strict_path"] == 3,
           "Pilot evidence transitions, citation limits and complete reader comparisons")
+    run("-IS", "integrations/log_search.py", "--check")
+    check(True, "Eight-message original log search by time, name and BM25")
     run("-IS", "integrations/study.py")
     run("-IS", "integrations/evidence_path.py", "--experiment", "study", "--check")
     study = expected("study/analysis.json")

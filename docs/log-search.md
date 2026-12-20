@@ -27,3 +27,30 @@ Use [BM25](https://doi.org/10.1561/1500000019) with the positive inverse documen
 Count how often the source itself occurs at ranks one and five or earlier. Give results for the named and any-contributor questions by branch, across both questions in the disagreement branch and across all eight questions per situation. Keep the names of situations that pass. Show the distribution of eligible list lengths so a result forced by a short list is obvious. Retain every case even if a separately collected graph fails. The graph comparison must use the intersection when any graphs are missing.
 
 This check can weaken the practical case for a specialized memory system on short histories. It can also reveal that an author match alone is insufficient when the same person describes several events on a single day. Neither observation would identify the best approach to long or private histories. All cases are exclusively synthetic.
+
+## Observations
+
+Design revision `e8aca4c` preceded the rankings. The [record](../reports/log-search.json) contains ordered source IDs and ranks on every question. The full schedule has 64 logs and 128 questions. Each cell below counts successes at one and at five, in that order, out of the same 16 situations. “Author” restricts the ranking when the query names a contributor.
+
+| Required source | Recent | Recent + author | BM25 | BM25 + author |
+|---|---:|---:|---:|---:|
+| Disagreement, named | 0 / 4 | 0 / 16 | 6 / 16 | 13 / 16 |
+| Disagreement, any | 4 / 16 | 4 / 16 | 8 / 16 | 8 / 16 |
+| Correction, named | 4 / 16 | 8 / 16 | 8 / 16 | 8 / 16 |
+| Correction, any | 4 / 16 | 4 / 16 | 8 / 16 | 8 / 16 |
+| Peer, other incident, named | 0 / 4 | 0 / 16 | 8 / 16 | 13 / 16 |
+| Peer, other incident, any | 0 / 4 | 0 / 4 | 5 / 16 | 5 / 16 |
+| Own, other incident, named | 0 / 4 | 0 / 16 | 6 / 16 | 7 / 16 |
+| Own, other incident, any | 0 / 4 | 0 / 4 | 5 / 16 | 5 / 16 |
+| Both disagreement questions | 0 / 4 | 0 / 16 | 0 / 16 | 6 / 16 |
+| All eight questions | 0 / 4 | 0 / 4 | 0 / 16 | 0 / 16 |
+
+BM25 over all eight reports puts the required submission within the first five on every question. Restricting the named questions to one author's reports guarantees coverage at five for *any* ordering in this design. Of 64 such lists, 32 have three eligible reports and 32 have four. Any-contributor questions always have eight eligible messages.
+
+The two disagreement queries require different sources. Inspecting the first choices afterward, unconditional BM25 picked the same source for both questions 15 times. Its six successes for the named query and eight successes for the latest submission were disjoint. Author restriction left the same first choice in five cases and put both required sources first in six. The paper should give this simple comparator alongside the graph results. Exhaustive access to eight short reports is cheap.
+
+~~~sh
+python3.11 -ISB integrations/log_search.py --check
+~~~
+
+Use `--out` with a fresh filename to regenerate. The [implementation](../integrations/log_search.py) validates the public-input boundary. [Tests](../tests/test_log_search.py) include a hand-computed score, recency ties, name disambiguation and a complete recount.

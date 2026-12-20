@@ -20,6 +20,8 @@ Give each reader's paired successes on the late contrast, the five late branches
 
 When comparing wording or writing model, intersect the observed counterparts before reporting paired effects. Separately list missing cases and show all scheduled denominators. Compare changed first snapshots with the unmodified repeat as context. Do not assign the same weight to 48 authored situations as to independently sampled participants, or infer population uncertainty from the number of model calls.
 
+See [when any reader could pass](reader-limits.md) for an additional check on the availability of the required citation label. This distinguishes lacking a source label from lacking a literal match.
+
 ## Replay and interpretation
 
 ```sh

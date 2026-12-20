@@ -83,10 +83,10 @@ def main():
     check(set(readers) == {"qwen", "ministral"} and
           all(r["presentations"] == 2056 and r["distinct_calls"] == 471 for r in readers.values()),
           "Identical pilot evidence, reader receipts and paired unresolved outcomes")
-    for module in ("evidence_path", "reader_matrix"):
+    for module in ("evidence_path", "reader_matrix", "citation_limit"):
         run("-IS", f"integrations/{module}.py", "--experiment", "pilot", "--check")
     check(expected("recheck/path.json")["branches"]["disagree"]["late"]["strict_path"] == 3,
-          "Pilot evidence transitions, receipt boundaries and complete reader comparisons")
+          "Pilot evidence transitions, citation limits and complete reader comparisons")
     run("-IS", "integrations/pair_review.py", "--studies", "pilot", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     with tempfile.TemporaryDirectory() as td:

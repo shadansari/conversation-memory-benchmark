@@ -18,3 +18,13 @@ This is an upper bound on the specified task for a reader restricted to the supp
 For each policy, retain the missing searches, observed cases with an absent label, remaining cases with incompatible output requirements and the resulting ceiling. Show how many observed paired passes each model obtained. For the late disagreement, compare the unfiltered and validity-filtered inputs. Among lost direct literals, count how often the original report becomes unaddressable. Separate measured regressions with and without that structural obstacle. A blocked citation can rule out a pass but cannot explain why a model chose particular words.
 
 Apply the checks separately to the four-situation pilot, the 48 new situations and the second wording. Report them alongside the [evidence path and deadline diagnostics](secondary.md). These calculations use no new model calls.
+
+## Replay
+
+~~~sh
+python3.11 -ISB integrations/citation_limit.py --experiment pilot --check
+~~~
+
+For the other phases replace `pilot` with `study` or `wording`. To write a new summary, replace `--check` with `--out` followed by a fresh path. Direct the command to a different reports folder with `--reports`.
+
+In the [explicit-correction pilot](../reports/readers-pilot/limits.json), the unfiltered evidence permitted both late citations on all four pairs. Neither reader passed a pair. After filtering, only the walk still permitted both citations. Both readers passed exactly that pair. Every other disagreement lost a correct, directly cited answer and its only possible source label. The exploratory guard restored label availability on all four pairs, and both readers passed all four. The pilot involved a wording change as well as a sender change.

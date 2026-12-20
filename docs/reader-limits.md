@@ -1,0 +1,20 @@
+# When could any reader pass?
+
+This is an exploratory check motivated by the pilots and inspection of the reader interface. It was specified during collection, after the failed agreement write and before summarizing the larger study. It leaves the [primary endpoint](attribution-study.md), all evidence and all grades unchanged.
+
+The ordinary literal screen can miss a synonym. A different diagnostic needs no judgment about the words. In the [reader interface](../integrations/reader.py), the only legal way to name a source in an answer is to give its local report label. A label is assigned only to a displayed source. A guessed raw ID or any other unknown label becomes an unmapped citation. Each question in the two-message experiment has one correct source and requires it without extras.
+
+## Two constraints
+
+* **Missing label.** If the correct report has no label in the presentation, no answer can receive full citation credit. This holds regardless of the reader, even with the answer value supplied. The question might still be answered correctly without proof.
+* **Incompatible requests.** A deterministic reader without persistent state returns one reply for a given input. For each policy, group the questions within a situation by the exact request body available to the reader. Use the serialized request alone, omitting the evaluator's hidden source map and key. If two equal inputs require different normalized answer values, no such reader can get both visible answers right. If both sources are available but the required local label differs, no such reader can get both proofs right.
+
+For these single-value questions the converse holds for the formal score. If every required source has a label and every set of identical requests agrees on the normalized value and local label, a lookup of one response per distinct input can score perfectly. Use an empty speaker, that value and that one label. Validate this witness by scoring it for every occurrence. Check that no identical input crosses situation boundaries within a policy before summing these maxima. Compute each maximum separately for the late pair, all late branches, all early branches and all questions. The same construction applies to the visible score with the label requirement removed.
+
+This is an upper bound on the specified task for a reader restricted to the supplied interface. The construction uses the scoring key and measures the possibility of passing, never reader quality or whether the evidence entails an answer. It does not apply to an agent allowed to retrieve new sources. Two independent, stochastic attempts can give different answers to identical requests. Report any observed violations of the deterministic bound separately. Stochastic guessing cannot produce an absent citation label.
+
+## Breakdown
+
+For each policy, retain the missing searches, observed cases with an absent label, remaining cases with incompatible output requirements and the resulting ceiling. Show how many observed paired passes each model obtained. For the late disagreement, compare the unfiltered and validity-filtered inputs. Among lost direct literals, count how often the original report becomes unaddressable. Separate measured regressions with and without that structural obstacle. A blocked citation can rule out a pass but cannot explain why a model chose particular words.
+
+Apply the checks separately to the four-situation pilot, the 48 new situations and the second wording. Report them alongside the [evidence path and deadline diagnostics](secondary.md). These calculations use no new model calls.

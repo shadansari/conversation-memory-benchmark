@@ -41,3 +41,13 @@ python3.11 -ISB integrations/verify_readers.py
 ~~~
 
 The short scripts count passing pairs. A non-pass can be wrong or ungradable. The full replay verifies the mapping from reconstructed requests to raw calls and distinguishes unknowns. An alternative calculation in the same project cannot supply independent replication or human judgment.
+
+## Which report did the filter remove?
+
+We added this diagnostic after seeing the original two-reader results, the overlap of answer changes and the value checks. The decision precedes collection of the rephrased statements. It is a descriptive follow-up on the same 48 situations. The primary outcome still tracks the required answer. Here we follow **the same first source even after a correction**. That source is required after disagreement and superseded after correction.
+
+For each branch split the observed late comparisons by what happened to the first source. Separate (1) loss of both its linked literal and its label, (2) loss of its linked literal with the label still present, (3) retention of a linked literal and (4) lack of such evidence at the start. Include all gains, losses, repeated passes, repeated misses and ungraded outcomes within those groups. Preserve each reader’s original rules. Check required source availability independently. In particular, a lost first label in the correction branch need not block a pass.
+
+To compare like changes, find the subset with a matching first graph snapshot across both branches, both values linked to their own sources before filtering in both searches, and only the second label and its linked literal surviving in each branch. Report the two questions separately on that subset, with any cases losing the disagreement and gaining the correction. Keep the remaining cases visible. Report missing searches and avoid combining the two wordings.
+
+This comparison describes what else changed when a label disappeared. It cannot isolate the effect of hiding a label from the effect of hiding a sentence, shortening a list or remapping the surviving label. Subsets selected by a graph outcome are unsuitable for estimating a treatment effect.

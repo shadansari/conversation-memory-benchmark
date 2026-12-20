@@ -86,3 +86,11 @@ python3.11 -ISB integrations/reproduce.py --gatemem /path/to/GateMem
 ```
 
 The base verifier skips these upstream calls. No automatic download occurs.
+
+## Execution record for this snapshot
+
+One local connectivity call and 47 generation calls across three attempts on the separate kite fixture were used while setting up the integrations. The first kite attempt stopped in the graph adapter. The launcher could not use a loopback socket under the initial sandbox policy. These setup calls and dry runs with a test transport contribute no scored rows.
+
+The primary comparison spans four local inference sessions. Session one completed five graph episodes before an operator-requested pause. Its interrupted prefix reached two report writes in the next episode and no questions. That prefix accounts for 23 separately preserved, unscored calls including 11 transport failures around shutdown. The next two sessions completed three and eight graph episodes from fresh stores. The fourth covers Hindsight and the full-context control. See the sessions and interruptions in the [portable run record](../reports/trial/run.json). The scored call sequence contains no duplicate completed episode. Across the first two graph sessions the adapter logged five messages about creating missing edge endpoints. No scored episode was discarded for those messages. Their effect is undetermined.
+
+The machine compared the reader requests against the inputs in the stored call journal. Before the full-context leg began, an offline dry run exposed an error in the verifier. The full-context control operates directly on reports without consulting a storage worker. Its reset record has no worker readiness flag. The verifier now enforces this distinction, including the absence of engine calls for that control. The five trial execution files, the original answer key and the primary grading rules retained their frozen versions.

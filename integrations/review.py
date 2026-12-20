@@ -37,7 +37,11 @@ def model_data(report, engines, scores):
                     high=linked and rid in layer["visible_with_independent_expiry"]))
     for name in paths:
         stats = report["paths"][name]["overall"]
+        def by_time(when):
+            groups = [v for k, v in stats["by_group"].items() if k.startswith("core/") and k.endswith(when)]
+            return {k: sum(g[k] for g in groups) for k in ("passed", "total", "unknown")}
         tables.append(dict(label=LABELS[name], key=name, visible=stats["visible"], joint=stats["joint"],
+                           early=by_time("early"), late=by_time("late"), both=stats["cutoff_pairs"],
                            proof=stats["citations"], gap=stats["correct_answer_bad_citation"]))
     by_path = {name: {r["id"]: r for e in results for r in e["rows"]} for name, results in scores.items()}
     raw = {engine: {r["id"]: r for _, rows in packets for r in rows if r["op"] == "query"}

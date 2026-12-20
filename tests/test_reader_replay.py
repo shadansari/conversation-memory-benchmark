@@ -15,6 +15,9 @@ import contrasts
 import clock_pairs
 from precision import proof_detail, repeated, time_errors
 from host import Qwen
+from harness import walk
+from argparse import Namespace
+from receipts import load_records, replay_engine
 from membench.fixtures import public, suite
 from membench.oracle import keys
 from natural import verify
@@ -61,6 +64,23 @@ def fake_primary():
 
 
 class JournalTests(unittest.TestCase):
+    def test_workerless_full_control_roundtrip(self):
+        case = suite(["archive"], ["narrow-ab"])[0]
+        with TemporaryDirectory() as td, redirect_stdout(StringIO()):
+            folder = Path(td)
+            model = Stub(folder)
+            walk(Namespace(out=folder, smoke=False), "full", case, model, None)
+            rows = load_records(folder, "full")
+            self.assertNotIn("ready", rows[0])
+            packets, used = replay_engine("full", rows, [case], model.calls)
+            self.assertEqual(used, list(range(1, 17)))
+            self.assertEqual(len(packets[0][1]), 22)
+            with self.assertRaisesRegex(ValueError, "Worker not ready"):
+                replay_engine("graphiti", rows[:1], [case], model.calls, partial=True)
+            rows[0]["ready"] = True
+            with self.assertRaisesRegex(ValueError, "worker activity"):
+                replay_engine("full", rows, [case], model.calls)
+
     def test_ambiguous_journal_refused(self):
         with TemporaryDirectory() as td:
             folder = Path(td)

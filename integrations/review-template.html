@@ -29,6 +29,7 @@ nav{display:grid;grid-template-columns:1.45fr 1.15fr 1.5fr auto;align-items:end;
 #matrix td,#matrix th{padding:6px;font-size:12px;text-align:center;border-left:1px solid #e5edea}#matrix th:first-child,#matrix td:first-child{text-align:left;padding-left:14px}#matrix th{font-weight:600}#matrix button{display:block;width:100%;font-size:13px;min-width:54px;font-weight:600;line-height:1.2;padding:8px 5px;border:1px solid transparent}#matrix button[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--deep)}.matrix-note{padding:12px 16px;font-size:13px;color:var(--muted)}
 .pivots{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.pivots button{font-size:13px;padding:5px 8px;color:var(--deep);background:#f7faf9;border:1px solid #c8ddda}.pivots button:hover{background:#dfefeb}
 .no-results{color:var(--dim);padding:18px}footer{margin:22px auto 45px;border-top:1px solid #cdd7d4;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}.pill{border:1px solid #809e97;padding:3px 8px;border-radius:4px;font-size:12px}
+.tabs{display:flex;gap:3px;padding:3px;background:#e4e9e5;width:fit-content;max-width:100%;margin:11px 0 13px;border-radius:7px}.tabs button{border:0;padding:6px 11px;background:transparent;font-size:13px;font-weight:600;line-height:1.2}.tabs button[aria-pressed=true]{background:var(--paper);color:var(--deep);box-shadow:0 1px 3px #193a371a}.tabs button:hover{background:#edf9f4}
 #jump{color:#004e49;font-size:13px;font-weight:650;padding:6px 10px;border:1px solid #adcac2;background:#e3f1eb}a{color:var(--deep)}
 @media(max-width:930px){.summary{grid-template-columns:1fr;gap:13px}.summary article{padding-top:0}.summary p{margin:7px 0 9px}nav{grid-template-columns:1fr 1fr}.workspace{grid-template-columns:1fr}.summary .track{width:40px}}
 @media(max-width:570px){.compare{grid-template-columns:1fr}.pair{padding:12px 16px}nav{grid-template-columns:1fr;padding:13px}header .frame{padding-block:18px 22px}.topline{margin-bottom:14px}.topline .flag{font-size:10px}.qtext{font-size:21px}.question,.pad{padding:16px}.switch button{flex:1}td,th{padding:9px 11px}.summary .track{display:none}.summary td:first-child{white-space:normal;min-width:101px}.summary td,.summary th{font-size:12px;padding:7px}.summary th{white-space:normal}.answers thead{display:none}.answers tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:12px 16px;gap:6px}.answers td{display:block;border:0;padding:0;max-width:none!important}.answers td:nth-child(2){grid-row:2;grid-column:1/-1}.answers td:last-child{text-align:right}.answers .state{margin-left:4px!important}}
@@ -44,8 +45,9 @@ nav{display:grid;grid-template-columns:1.45fr 1.15fr 1.5fr auto;align-items:end;
 <main class="frame">
 <section class="summary" aria-labelledby="overview">
   <article><span class="lbl">Recorded local trial</span><h2 id="overview">One model, five evidence paths</h2>
+  <div class="tabs" role="group" aria-label="Trial summary"><button type="button" id="scores" aria-pressed="true">All scores</button><button type="button" id="times" aria-pressed="false">Compare cutoffs</button></div>
   <p id="description"></p><button type="button" id="jump">Inspect a correct answer with an ended relationship ↓</button></article>
-  <div class="card tablewrap"><table aria-label="Comparison across all questions"><thead><tr><th>Evidence path</th><th>Visible</th><th>All eight</th><th>Direct proof</th><th>Proof gaps</th></tr></thead><tbody id="overviewRows"></tbody></table></div>
+  <div class="card tablewrap"><table aria-label="Comparison across all questions"><thead id="summaryHead"></thead><tbody id="overviewRows"></tbody></table></div>
 </section>
 <nav class="card" aria-label="Select a question">
   <label><span class="lbl">Story</span><select id="story"></select></label>
@@ -190,10 +192,22 @@ function travel(offset){
   const i=all.findIndex(x=>x.q.id===el("probe").value);
   setView(all[(i+offset+all.length)%all.length].q.id);
 }
-el("overviewRows").innerHTML=data.paths.map(p=>'<tr><td>'+esc(p.label)+'</td><td>'+fraction(p.visible)+
-  '<span class="track"><span class="bar" style="width:'+(100*p.visible.passed/p.visible.total)+'%"></span></span></td><td>'+
-  fraction(p.joint)+'</td><td>'+fraction(p.proof)+'</td><td>'+p.gap+'</td></tr>').join("");
-el("description").textContent=new Set(data.episodes.map(x=>x.story)).size+" fictional stories, "+all.length+" questions per path and "+data.n.toLocaleString("en-US")+" reader calls. Proof gaps count correct answers with flawed citations. A question mark indicates an unresolved verdict.";
+function overview(timing){
+  el("scores").ariaPressed=String(!timing);el("times").ariaPressed=String(timing);
+  const header=timing?["Evidence path","Earlier","Later","Both","All eight"]:["Evidence path","Visible","All eight","Direct proof","Proof gaps"];
+  el("summaryHead").innerHTML="<tr>"+header.map(h=>"<th>"+h+"</th>").join("")+"</tr>";
+  el("overviewRows").innerHTML=data.paths.map(p=>{
+    const bar='<span class="track"><span class="bar" style="width:'+(100*p.visible.passed/p.visible.total)+'%"></span></span>';
+    const values=timing?[fraction(p.early),fraction(p.late),fraction(p.both),fraction(p.joint)]:
+      [fraction(p.visible)+bar,fraction(p.joint),fraction(p.proof),p.gap];
+    return "<tr><td>"+esc(p.label)+"</td>"+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+  }).join("");
+  el("description").textContent=timing?
+    "Only the report deadline changes. Both counts pairs where the same reader gets a correct answer at each cutoff. All eight requires both readers and both policy phases.":
+    new Set(data.episodes.map(x=>x.story)).size+" fictional stories, "+all.length+" questions per path and "+data.n.toLocaleString("en-US")+" reader calls. Proof gaps count correct answers with flawed citations. A question mark indicates an unresolved verdict.";
+}
+el("scores").onclick=()=>overview(false);el("times").onclick=()=>overview(true);
+overview(false);
 el("digest").textContent="Fixture "+data.digest;
 el("jump").hidden=!flagged;
 el("jump").onclick=()=>{if(flagged){setView(flagged.q.id);el("question").scrollIntoView({block:"center"});}};

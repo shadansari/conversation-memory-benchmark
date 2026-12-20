@@ -103,8 +103,13 @@ def replay_engine(engine, responses, cases, calls, partial=False):
             for index in range(start, end):
                 require(calls[index]["phase"] == prefix + kind, "Store call misaligned")
                 used.append(index + 1)
+            if engine == "full":
+                # The full-context control has no store worker or readiness handshake.
+                require(start == end and not ({"ready", "snapshot", "rebuilds", "error"} & row.keys()),
+                        "Unexpected worker activity on full-context control")
             if kind == "reset":
-                require(row.get("ready") is True, "Worker not ready")
+                if engine != "full":
+                    require(row.get("ready") is True, "Worker not ready")
             elif kind == "put":
                 docs[rid] = op
                 if engine != "full":

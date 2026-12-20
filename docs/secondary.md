@@ -53,3 +53,16 @@ python3.11 -ISB integrations/proof_sensitivity.py --experiment study --check
 ~~~
 
 Substitute `wording` for the second schedule. Use `--out` with a new filename to generate the comparison. The [audit](../integrations/proof_sensitivity.py) treats an answer as visible only under the original accepted action, complete set of values and attribution. Its relaxed measure changes only whether surplus claims of support disqualify an otherwise correct reply. The overlap table distinguishes a scored regression from an ungraded outcome in either reader.
+
+## Which visible actions changed?
+
+**Supplement after the first matched results.** We had already seen the branch transitions, four proof criteria and both responses on the gate chime. On that first item, after filtering the disagreement, Qwen supplied the peer's value and Ministral requested clarification. These scored outcomes have different implications. We had not grouped actions across all losses or started the changed-wording collection when we added the check below. Apply it to both schedules.
+
+Compare the returned and valid-only presentations on the observed critical questions. Use the existing success rule. Within scored losses, classify the newly failing reply. Within scored gains, classify the previously failing reply. Track both directions and both branches separately. Keep changes involving an ungraded response distinct from scored changes.
+
+* Record abstentions (`unknown`) and requests for clarification separately from answers.
+* For a single claimed answer, compare the normalized value to the reported alternatives. Distinguish the required value with some other error, the competing value, and a different string. A multi-claim answer has its own category. Always keep the speaker slot as explicit target author, explicit peer, empty or another string, and the source set as target only, competing only, neither, both or another combination.
+* In particular, count how often an answer lost after a disagreement contains just the peer's value and cites only the peer's message. Describe when the requested name is explicitly attached. An empty speaker under the single-person format does not constitute an explicit statement of identity. A citation to the peer's claim may support the words while failing to answer the question.
+* Give the same classification for the original misses repaired by filtering on corrections. Here both reports have the same speaker. The alternative is the first version, which the scoring contract treats as superseded for that question.
+
+These are deterministic descriptions of structured actions and exact values. No inference about intention, truth, causal use of a specific fact, inferred beliefs, safe behavior or rates in deployment follows.

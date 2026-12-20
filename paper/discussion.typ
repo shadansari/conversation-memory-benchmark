@@ -11,10 +11,13 @@
 
   Deng and Sinchaisri show how incorrect revision keys can lose current values before generation #refwork("state"). Rahbar inspects stores and answers under matched changes in speaker-relative references #refwork("rahbar"). Here the speakers refer to the same object. Merging object identities can be appropriate while merging their testimony loses a necessary distinction.
 
-  == Existing benchmarks
-  LongMemEval and LoCoMo probe long histories, updates or temporal reasoning #refwork("long","locomo"). GroupMemBench studies speaker-grounded beliefs, while TrackMem accounts for per-speaker histories #refwork("group","track"). MemConflict and TANGLE examine contextual conflicts and cases lacking a single resolution #refwork("conflict","tangle"). Our named-reporter query has one answer under a stated log contract even when the underlying event is unresolved.
+  == Group knowledge and testimony
+  GroupMemBench and TrackMem examine speaker beliefs and revisions #refwork("group","track"). SocialMemBench tests attribution and dissent using human-verified synthetic groups #refwork("social"). GroupAssistBench requires evidence of resolution for a dispute between members to enter its M3 category (Appendix A.4) #refwork("groupassist"). MemConflict and TANGLE address contextual and unresolved claims #refwork("conflict","tangle"). Attribution itself is well studied. Our two branches ask when the second message can replace the first as a source.
   #colbreak()
-  MemOps evaluates memory operations, MemShift distinguishes detection from repair, and MemTrace follows related questions about the same knowledge #refwork("ops","shift","trace"). Our unit joins a graph transition, a fixed retrieved list and contrasting answers under a one-sender change. RECON studies cascading invalidations in longer cases #refwork("recon"). DISCERN preserves competing versions for later resolution #refwork("discern"). SpeakerMem-R1 and evidence-grounded multi-actor memory track multiple speakers #refwork("speaker","eg"). PERSIST studies voice identity #refwork("persist"). Here the sender is given.
+  == What a source audit adds
+  A-TMA separates storage, retrieval and response failures #refwork("atma"). MemoryLACE distinguishes supersession from unresolved contradiction #refwork("lace"). We check the last citable source on each side of a sender change. This test can also apply when an engine has no explicit contradiction relation.
+
+  LongMemEval and LoCoMo emphasize longer histories #refwork("long","locomo"). Operation traces, repair and grouped questions appear in MemOps, MemShift and MemTrace #refwork("ops","shift","trace"). RECON and DISCERN examine invalidations and alternative versions #refwork("recon","discern"). SpeakerMem-R1, multi-actor memory and PERSIST address speaker tracking #refwork("speaker","eg","persist"). Here identity is supplied.
 
   == Implications for maintainers
   Start with the question that the application promises to answer. For an account attributed to one person, retain a path back to authorized messages, the sender, time of receipt and incident. Compare a policy change on *both* corrections and independent accounts. Check for an alternate source before concluding that an ended relationship made an answer impossible.

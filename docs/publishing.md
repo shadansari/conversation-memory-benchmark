@@ -6,6 +6,8 @@ Venue calls checked 19 December 2026, US Pacific time. Research positioning upda
 
 **Whose account survives a temporal filter?** Begin with [StaleBench, Table 20](https://arxiv.org/pdf/2611.19752v1#page=26) on current-value retrieval. Its author [reports acceptance to Findings of EACL 2027](https://arxiv.org/abs/2611.19752v1). The [matched follow-up](../reports/matched.md) changes which source is required by changing only a sender. Show a case in which a correct, cited answer becomes impossible with the supplied labels. Give the joint scores on disagreement and correction, include the failures of the proposed guard, and explain why a direct source lookup can solve the simple examples.
 
+Another useful precedent is [SocialMemBench](https://arxiv.org/abs/2605.17789v2), whose author reports acceptance to the EACL 2027 main conference. Its [review procedure](https://arxiv.org/pdf/2605.17789v2#page=5) combines synthetic data with a human check on every question. [GroupAssistBench, Appendix A.4](https://arxiv.org/pdf/2611.04867v2#page=16) helps define the gap. Its M3 examples admit a dispute between members once the group resolves it. A question about one member’s testimony can be answered while that dispute is still open. These precedents do not predict acceptance.
+
 A concise paper should lead with the 48-situation study. Keep the four-story development run and its planted cache violations separate. A claim about deployment prevalence needs independently authored scenarios, a separately adjudicated key and external replication. The [trial](design.md) implements access enforcement outside the stores. The [evidence register](paper.md) and [prior work](position.md) set out the claim boundaries.
 
 ## A practical first target

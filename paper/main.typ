@@ -35,4 +35,6 @@
 #pagebreak()
 #include "first.typ"
 #pagebreak()
+#include "record.typ"
+#pagebreak()
 #include "sources.typ"

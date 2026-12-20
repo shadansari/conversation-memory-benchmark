@@ -36,7 +36,7 @@
   == Starting point
   StaleBench found that ordinary search retrieved invalidated edges. Moving active edges first improved answers to current-fact questions #refwork("stale"). Table 20 of that study also reports retrieval after dropping ended facts. We apply the same three selection operations to our own searches and ask which testimony survives.
 
-  A system that updates the wrong record can hide a current value #refwork("state"). For testimony, a value might remain the right answer even if the system reasonably ends a relationship about the world.
+  GroupAssistBench includes disagreements in its M3 conflict category when the group later settles them #refwork("groupassist"). Our question remains answerable while the dispute is still open.
   #colbreak()
   == A joint test
   We follow one source from the first write through the next graph snapshot, search and evidence selection to the reader’s reply. A test must reward keeping the first value when a peer disagrees *and* replacing it after a correction. We also change the incident day. A speaker can report something new about a different event without revising the first account.

@@ -1,0 +1,29 @@
+# Searching original messages
+
+This is a supplementary check on the [eight-report design](crowded.md). We chose it after inspecting all its templates and the two-message study's graph results, while the original two-reader comparison was still running. No graph in the eight-report design had run. This document records the choice before computing rankings. The extension changes no collection plans or focal outcomes.
+
+## Question and scope
+
+When all eight submitted messages are accessible, how often would a simple log search supply the required original report? This is an alternative to searching extracted facts. Every message has one author and one report ID. The relevant ID appears on an original message that contains its required value verbatim. For graph results, a hit can link to multiple messages, or restate their content differently. Five messages and five facts can differ in length and information. Compare retrieval opportunities only. There is no claim about a reader's ability to answer from these lists.
+
+Use public text, authors, receipt times and the question. Every query is issued after the last message and all reports are authorized, so neither dates nor access need to be inferred. For each question compute all four lists.
+
+1. Order all reports by decreasing receipt time.
+2. Use the same order, retaining only reports by an author explicitly named in the question, or all reports when no author is named.
+3. Rank the eight reports by BM25.
+4. Keep only eligible authors in that BM25 ranking, under the rule in step 2.
+
+Recognize an author by an exact token match ignoring case. Every contributor name is one token. A question names at most one contributor. This advantage would be harder to achieve with pronouns, aliases or overlapping names. Use no parsed target, revision ID, answer word list, incident name list, branch indicator or position rule. The ranker never sees the key.
+
+## Fixed lexical score
+
+Use [BM25](https://doi.org/10.1561/1500000019) with the positive inverse document frequency and constants in the [Lucene 10.3.1 documentation](https://lucene.apache.org/core/10_3_1/core/org/apache/lucene/search/similarities/BM25Similarity.html). This is a direct Python calculation. It does not use Lucene's analyzer or length encoding.
+
+* Tokenize the case-folded strings into runs of ASCII letters and digits. Include the complete question once per distinct term, including function words. Each document consists of one author token followed by its message text. Never include the receipt timestamp or ID as a token.
+* Estimate frequencies in that episode's eight reports. For each query term with count `f` in a message of length `L`, let `d` count documents containing the term, `N = 8` and `A` be mean document length. Sum `log(1 + (N - d + 0.5)/(d + 0.5)) × 2.2 f / (f + 1.2 (0.25 + 0.75 L/A))`. Round final scores to 12 decimal places and favor the more recent receipt on ties. Keep all eligible reports including zero-score ones. Apply author restriction after scoring on the same collection.
+
+## Reporting
+
+Count how often the source itself occurs at ranks one and five or earlier. Give results for the named and any-contributor questions by branch, across both questions in the disagreement branch and across all eight questions per situation. Keep the names of situations that pass. Show the distribution of eligible list lengths so a result forced by a short list is obvious. Retain every case even if a separately collected graph fails. The graph comparison must use the intersection when any graphs are missing.
+
+This check can weaken the practical case for a specialized memory system on short histories. It can also reveal that an author match alone is insufficient when the same person describes several events on a single day. Neither observation would identify the best approach to long or private histories. All cases are exclusively synthetic.

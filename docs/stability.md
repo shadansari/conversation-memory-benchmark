@@ -36,3 +36,20 @@ python3.11 -ISB integrations/stability.py --check
 ~~~
 
 The comparison treats the server choice object, decoded reply, ordered raw value strings, visible correctness, citation correctness and cited pass as distinct. A change in model text can leave all grades unchanged. A stable blank or otherwise ungraded field is reported as open.
+
+## Outcomes
+
+The [comparison](../reports/readers-study/stability.json) verifies 768 new calls. All requests matched the earlier bytes and source maps. All 768 returned the same model choice digest as the corresponding original. The parsed responses, values, visible scores, direct proof scores and combined grades were unchanged too. Both repeat sessions made separate calls for the 28 comparisons whose two presentations were identical within each model. Neither model changed any of those outputs.
+
+| Reader | Late comparison | Pass both ways | Gained | Lost | Miss both ways | Ungraded | Inconsistent |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Qwen | Disagreement | 20 | 0 | 20 | 7 | 1 | 0 |
+| Qwen | Correction | 39 | 2 | 1 | 6 | 0 | 0 |
+| Qwen | Both questions | 19 | 1 | 19 | 8 | 1 | 0 |
+| Ministral | Disagreement | 17 | 0 | 19 | 12 | 0 | 0 |
+| Ministral | Correction | 13 | 20 | 1 | 14 | 0 | 0 |
+| Ministral | Both questions | 6 | 8 | 7 | 27 | 0 | 0 |
+
+Rows use all 48 observed pairs. A gain or loss here requires a scored change from returned evidence to filtered evidence in **all three** evaluations. The same disagreement loss and correction gain coincided in one situation with Qwen and eleven with Ministral. On the roof disagreement Qwen again produced a blank value after filtering. That comparison stays ungraded.
+
+The control establishes repeatability on this hardware for these prompts and decoding settings, with cache reuse across presentations disabled at the comparison layer in the repeat runs. It leaves uncertainty about model sampling, other hardware and the grading rule. In particular it cannot rule out an error repeated consistently. The [presentation control](fixed-positions.md) asks a different question about keeping citation options fixed.

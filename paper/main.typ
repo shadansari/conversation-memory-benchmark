@@ -41,6 +41,8 @@
 #pagebreak()
 #include "intervals.typ"
 #pagebreak()
+#include "stability.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

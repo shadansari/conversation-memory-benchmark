@@ -248,6 +248,7 @@ def build():
     payload["populations"] = paired.populations(read, "study", payload["study"], payload["matched"])
     payload["writers"] = {phase: followup.writer(read, phase) for phase in paired.WRITERS}
     payload["writer_dates"] = followup.timeline(read, "writers/alternate")
+    payload["stability"] = followup.stability(read)
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

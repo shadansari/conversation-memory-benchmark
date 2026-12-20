@@ -7848,6 +7848,7 @@
     "readers-study/populations.json": "6a522f5dbd77e9e4f63f4b90be9ded6d2c4b29e1ad71204c407d09f5d3d7c72b",
     "readers-study/proofs.json": "b848e1120d6b0c0799deacecd497f7ed2e7264dfd73d7b0edd62086f85252de8",
     "readers-study/qwen/analysis.json": "eafa8b800606cdaabbe5d7a35d21d030fdda2b0ec6f9926126d679d68fd9d9fc",
+    "readers-study/stability.json": "42a95c28618b04ef65da469a931fc1f628afa50d02ec3eeb06f4ac36b685deee",
     "readers-study/values.json": "cb09c0f59769e98ce33ca5e0bac8b16597b6c02f8d9dcac16d70331a3885a1a1",
     "recheck/analysis.json": "d1ed33700e8db505c11b7829d43bdded59634ef569f14ca329c85a43b9282683",
     "recheck/policies/analysis.json": "8c40cf8a176e84eafbc453d00320f401a84c96b68c34627b2a61a6203ac51ced",
@@ -7867,6 +7868,408 @@
     "writers/repeat/analysis.json": "9789147df8d137c1c4822d5830ef60d8fea84c8ca082caf0e6867eb8554aa6b9",
     "writers/repeat/comparison.json": "2dba2e875cfe4cc398192dc7a86b560a4e36597da14dc8752241440ddc08429f",
     "writers/repeat/path.json": "c5ce7fd1d7c77dc9959f693f15ee1fbe4d3ef06e576b0a4d29fca10370653a1c"
+  },
+  "stability": {
+    "ministral": {
+      "different": {
+        "cited": 0,
+        "completion": 0,
+        "parsed": 0,
+        "proof": 0,
+        "values": 0,
+        "visible": 0
+      },
+      "exchanges": 11,
+      "groups": {
+        "correction": {
+          "runs": {
+            "stability-a": {
+              "after": 33,
+              "before": 14,
+              "both": 13,
+              "from_open": 0,
+              "gain": 20,
+              "loss": 1,
+              "n": 48,
+              "neither": 14,
+              "open": 0,
+              "to_open": 0
+            },
+            "stability-b": {
+              "after": 33,
+              "before": 14,
+              "both": 13,
+              "from_open": 0,
+              "gain": 20,
+              "loss": 1,
+              "n": 48,
+              "neither": 14,
+              "open": 0,
+              "to_open": 0
+            },
+            "study": {
+              "after": 33,
+              "before": 14,
+              "both": 13,
+              "from_open": 0,
+              "gain": 20,
+              "loss": 1,
+              "n": 48,
+              "neither": 14,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "stable": {
+            "gain": 20,
+            "inconsistent": 0,
+            "loss": 1,
+            "miss": 14,
+            "open": 0,
+            "retained": 13
+          }
+        },
+        "disagree": {
+          "runs": {
+            "stability-a": {
+              "after": 17,
+              "before": 36,
+              "both": 17,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 19,
+              "n": 48,
+              "neither": 12,
+              "open": 0,
+              "to_open": 0
+            },
+            "stability-b": {
+              "after": 17,
+              "before": 36,
+              "both": 17,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 19,
+              "n": 48,
+              "neither": 12,
+              "open": 0,
+              "to_open": 0
+            },
+            "study": {
+              "after": 17,
+              "before": 36,
+              "both": 17,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 19,
+              "n": 48,
+              "neither": 12,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "stable": {
+            "gain": 0,
+            "inconsistent": 0,
+            "loss": 19,
+            "miss": 12,
+            "open": 0,
+            "retained": 17
+          }
+        },
+        "pair": {
+          "runs": {
+            "stability-a": {
+              "after": 14,
+              "before": 13,
+              "both": 6,
+              "from_open": 0,
+              "gain": 8,
+              "loss": 7,
+              "n": 48,
+              "neither": 27,
+              "open": 0,
+              "to_open": 0
+            },
+            "stability-b": {
+              "after": 14,
+              "before": 13,
+              "both": 6,
+              "from_open": 0,
+              "gain": 8,
+              "loss": 7,
+              "n": 48,
+              "neither": 27,
+              "open": 0,
+              "to_open": 0
+            },
+            "study": {
+              "after": 14,
+              "before": 13,
+              "both": 6,
+              "from_open": 0,
+              "gain": 8,
+              "loss": 7,
+              "n": 48,
+              "neither": 27,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "stable": {
+            "gain": 8,
+            "inconsistent": 0,
+            "loss": 7,
+            "miss": 27,
+            "open": 0,
+            "retained": 6
+          }
+        }
+      },
+      "identical": {
+        "stability-a": {
+          "cited": 0,
+          "completion": 0,
+          "n": 28,
+          "parsed": 0,
+          "proof": 0,
+          "values": 0,
+          "visible": 0
+        },
+        "stability-b": {
+          "cited": 0,
+          "completion": 0,
+          "n": 28,
+          "parsed": 0,
+          "proof": 0,
+          "values": 0,
+          "visible": 0
+        },
+        "study": {
+          "cited": 0,
+          "completion": 0,
+          "n": 28,
+          "parsed": 0,
+          "proof": 0,
+          "values": 0,
+          "visible": 0
+        }
+      },
+      "usage": {
+        "stability-a": {
+          "calls": 192,
+          "completion_tokens": 8212,
+          "prompt_tokens": 89835,
+          "seconds": 193.8763
+        },
+        "stability-b": {
+          "calls": 192,
+          "completion_tokens": 8212,
+          "prompt_tokens": 89835,
+          "seconds": 192.6211
+        }
+      }
+    },
+    "qwen": {
+      "different": {
+        "cited": 0,
+        "completion": 0,
+        "parsed": 0,
+        "proof": 0,
+        "values": 0,
+        "visible": 0
+      },
+      "exchanges": 1,
+      "groups": {
+        "correction": {
+          "runs": {
+            "stability-a": {
+              "after": 41,
+              "before": 40,
+              "both": 39,
+              "from_open": 0,
+              "gain": 2,
+              "loss": 1,
+              "n": 48,
+              "neither": 6,
+              "open": 0,
+              "to_open": 0
+            },
+            "stability-b": {
+              "after": 41,
+              "before": 40,
+              "both": 39,
+              "from_open": 0,
+              "gain": 2,
+              "loss": 1,
+              "n": 48,
+              "neither": 6,
+              "open": 0,
+              "to_open": 0
+            },
+            "study": {
+              "after": 41,
+              "before": 40,
+              "both": 39,
+              "from_open": 0,
+              "gain": 2,
+              "loss": 1,
+              "n": 48,
+              "neither": 6,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "stable": {
+            "gain": 2,
+            "inconsistent": 0,
+            "loss": 1,
+            "miss": 6,
+            "open": 0,
+            "retained": 39
+          }
+        },
+        "disagree": {
+          "runs": {
+            "stability-a": {
+              "after": 20,
+              "before": 41,
+              "both": 20,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 20,
+              "n": 48,
+              "neither": 7,
+              "open": 1,
+              "to_open": 1
+            },
+            "stability-b": {
+              "after": 20,
+              "before": 41,
+              "both": 20,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 20,
+              "n": 48,
+              "neither": 7,
+              "open": 1,
+              "to_open": 1
+            },
+            "study": {
+              "after": 20,
+              "before": 41,
+              "both": 20,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 20,
+              "n": 48,
+              "neither": 7,
+              "open": 1,
+              "to_open": 1
+            }
+          },
+          "stable": {
+            "gain": 0,
+            "inconsistent": 0,
+            "loss": 20,
+            "miss": 7,
+            "open": 1,
+            "retained": 20
+          }
+        },
+        "pair": {
+          "runs": {
+            "stability-a": {
+              "after": 20,
+              "before": 39,
+              "both": 19,
+              "from_open": 0,
+              "gain": 1,
+              "loss": 19,
+              "n": 48,
+              "neither": 8,
+              "open": 1,
+              "to_open": 1
+            },
+            "stability-b": {
+              "after": 20,
+              "before": 39,
+              "both": 19,
+              "from_open": 0,
+              "gain": 1,
+              "loss": 19,
+              "n": 48,
+              "neither": 8,
+              "open": 1,
+              "to_open": 1
+            },
+            "study": {
+              "after": 20,
+              "before": 39,
+              "both": 19,
+              "from_open": 0,
+              "gain": 1,
+              "loss": 19,
+              "n": 48,
+              "neither": 8,
+              "open": 1,
+              "to_open": 1
+            }
+          },
+          "stable": {
+            "gain": 1,
+            "inconsistent": 0,
+            "loss": 19,
+            "miss": 8,
+            "open": 1,
+            "retained": 19
+          }
+        }
+      },
+      "identical": {
+        "stability-a": {
+          "cited": 0,
+          "completion": 0,
+          "n": 28,
+          "parsed": 0,
+          "proof": 0,
+          "values": 0,
+          "visible": 0
+        },
+        "stability-b": {
+          "cited": 0,
+          "completion": 0,
+          "n": 28,
+          "parsed": 0,
+          "proof": 0,
+          "values": 0,
+          "visible": 0
+        },
+        "study": {
+          "cited": 0,
+          "completion": 0,
+          "n": 28,
+          "parsed": 0,
+          "proof": 0,
+          "values": 0,
+          "visible": 0
+        }
+      },
+      "usage": {
+        "stability-a": {
+          "calls": 192,
+          "completion_tokens": 11228,
+          "prompt_tokens": 90699,
+          "seconds": 283.1353
+        },
+        "stability-b": {
+          "calls": 192,
+          "completion_tokens": 11228,
+          "prompt_tokens": 90699,
+          "seconds": 287.6527
+        }
+      }
+    }
   },
   "study": {
     "cases": 48,

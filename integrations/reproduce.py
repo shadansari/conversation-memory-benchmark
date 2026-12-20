@@ -183,6 +183,13 @@ def main():
               (" (released source verified)" if source else " (local implementation)"))
     verify_matched("study")
     verify_repeat()
+    for session in ("stability-a", "stability-b"):
+        run("-IS", "integrations/crossread.py", "--experiment", session)
+    run("-IS", "integrations/stability.py", "--check")
+    stable = expected("readers-study/stability.json")["readers"]
+    check(len(stable) == 2 and all(r["n"] == 192 and not any(r["different"].values())
+                                   for r in stable.values()),
+          "Two fresh repeats · 768 separate calls with matching outputs and verdicts")
     run("-IS", "integrations/pair_review.py", "--studies", "study", "pilot", "--writers", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     run("-IS", "integrations/show_chime.py", "--check", "reports/chime.html")

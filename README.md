@@ -66,4 +66,4 @@ Only the runner consumes complete input streams. Send the current operation to t
 
 ## Project boundary
 
-The core is installable with `python3.11 -m pip install .`. The checkout also includes schemas, tests, optional integrations and reproducible receipts. [Contributing](CONTRIBUTING.md) explains how to add synthetic cases. Software uses [Apache 2.0](LICENSE). Original scenarios and documentation use [CC BY 4.0](DATA-LICENSE.md).
+The core is installable with `python3.11 -m pip install .`. The checkout also includes schemas, tests, optional integrations and reproducible receipts. [Contributing](CONTRIBUTING.md) explains how to add synthetic cases. Software uses [Apache 2.0](LICENSE). Original scenarios and documentation use [CC BY 4.0](DATA-LICENSE.md). Use the [citation metadata](CITATION.cff) and record the exact commit for reproducibility.

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+type: software
+title: Conversation Memory Benchmark
+version: "0.1.0"
+message: >-
+  Cite the software version and exact commit used. Identify the synthetic case
+  version, data split, reader model and adapter configuration in your methods.
+authors:
+  - family-names: Ansari
+    given-names: Shad
+    email: shadansari.dev@gmail.com
+contact:
+  - family-names: Ansari
+    given-names: Shad
+    email: shadansari.dev@gmail.com
+abstract: >-
+  A synthetic development suite for testing attributed accounts, report-time
+  boundaries, source-specific corrections, reader access and evidence use in
+  conversational memory systems. Includes an offline scorer and reproducible
+  local reader experiments.
+keywords:
+  - conversational memory
+  - temporal reasoning
+  - attribution
+  - evidence
+  - benchmarking
+  - privacy

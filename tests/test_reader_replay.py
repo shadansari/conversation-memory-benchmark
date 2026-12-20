@@ -12,6 +12,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integrations"))
 import contrasts
+import clock_pairs
+from precision import proof_detail, repeated
 from host import Qwen
 from membench.fixtures import public, suite
 from membench.oracle import keys
@@ -86,6 +88,45 @@ class JournalTests(unittest.TestCase):
             jobs[0]["original_input"] = "changed"
             with self.assertRaisesRegex(ValueError, "input drift"):
                 contrasts.evaluate(run, jobs, packed)
+
+    def test_strict_citation_vs_sufficient_support(self):
+        docs = {"c": {"author": "Sky"}, "d": {"author": "Rio"}, "z": {"author": "Sky"}}
+        key = dict(claims=[dict(value="trail", speaker="", proofs=[["c"], ["d"]])],
+                   late=["z"], blocked=["x"])
+        def check(ids, speaker=""):
+            return proof_detail(dict(claims=[dict(speaker=speaker, value="trail", sources=ids)]), key, docs)
+        self.assertEqual(check(["c", "d"])["extra_reports"], [])
+        self.assertEqual(check(["c", "z", "x"])["missing_claim_positions"], [])
+        self.assertEqual(check(["c", "z", "x"])["extra_late"], ["z"])
+        self.assertEqual(check(["c", "z", "x"])["extra_forbidden"], ["x"])
+        self.assertEqual(check(["d"], "Sky")["missing_claim_positions"], [0])
+        self.assertEqual(check(["d"], "Sky")["extra_reports"], ["d"])
+        self.assertEqual(check(["c", "d"], "Sky")["extra_reports"], ["d"])
+
+    def test_prompt_repetition_reports_both_inputs_and_calls(self):
+        r = dict(input="a", reply="a", gold="a", visible=True, citation=False)
+        counts = repeated([r, r, dict(r, reply="b", citation=True), dict(r, input="c")])
+        self.assertEqual(counts, dict(scheduled=4, distinct=2, repeated_inputs=1, repeated_calls=3,
+                                      changed_reply=1, changed_verdict=0, changed_citation_verdict=1,
+                                      inconsistent_keys=0))
+
+    def test_different_clocks_and_masked_text(self):
+        boundary = clock_pairs.iso("2030-02-01T00:00:00Z")
+        docs = {"a": {"at": "2030-01-10T10:00:00Z"}, "b": {"at": "2030-02-01T00:00:00Z"}}
+        ended = dict(unit="e", text="Ria reported Copper", sources=["a"], unmapped=0,
+                     invalid_at="2030-01-15T10:00:00Z")
+        other = dict(ended, unit="f", text="Ria supplied a receipt", invalid_at=None)
+        late = dict(other, unit="g", sources=["a", "b"])
+        hits = [ended, other, late, dict(other, unit="h", unmapped=1), dict(other, unit="i", sources=[])]
+        self.assertEqual(clock_pairs.by_report(hits, docs, boundary), [ended, other])
+        claim = dict(speaker="Ria", value="Copper", proofs=[["a"]])
+        alert = dict(unit="e", speaker="Ria", value="Copper", affected="a", invalid_at=ended["invalid_at"])
+        a, b, changed = clock_pairs.restore(hits, [other], [alert], {"claims": [claim]}, boundary)
+        self.assertEqual(changed, ["e"])
+        self.assertEqual(b, [ended, other])
+        self.assertEqual(a, [dict(ended, text=clock_pairs.PLACEHOLDER), other])
+        self.assertEqual(clock_pairs.restore(hits, [other], [alert], {"claims": []}, boundary),
+                         ([other], [other], []))
 
     def test_filter_removes_only_out_of_range_hits(self):
         op = dict(target=dict(before="2030-02-01T00:00:00Z"))

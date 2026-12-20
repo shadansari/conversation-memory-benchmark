@@ -15,6 +15,7 @@ sys.path[:0] = [str(HERE.parent), str(HERE)]
 
 from analyze import safe_payload
 import natural
+import clock_pairs
 from host import Qwen, check_assets, digest, loopback_only
 from reader import answer, context
 from receipts import audit, Captured, Request, load_records, require
@@ -85,7 +86,7 @@ def request_hash(job, arm):
     raise AssertionError("No payload captured")
 
 
-def run_local(jobs, primary, runtime, out):
+def run_local(jobs, primary, runtime, out, clock_jobs):
     check_assets(runtime)
     require(digest(runtime / "assets/llama-b13360/llama-server") == primary["runtime_sha256"],
             "Different server build")
@@ -97,6 +98,7 @@ def run_local(jobs, primary, runtime, out):
         model = Qwen(runtime, Path(td), out, primary["layers"])
         with model.running():
             play(model, jobs, out)
+            clock_pairs.generate(model, clock_jobs, out / "clocks")
     print("Model stopped", flush=True)
 
 
@@ -193,6 +195,8 @@ def evaluate(primary, jobs, folder):
 def portable(folder, target, analysis):
     target.mkdir(parents=True, exist_ok=False)
     natural.portable(folder / "language", target / "language")
+    if "clocks" in analysis:
+        clock_pairs.portable(folder / "clocks", target / "clocks")
     hashes = {}
     for name in ["calls.jsonl", "paired.jsonl", "finished", "analysis.json"]:
         text = canonical(analysis) + "\n" if name == "analysis.json" else (folder / name).read_text("utf-8")
@@ -214,21 +218,26 @@ def main():
     parser.add_argument("--plan", action="store_true", help="check the control hashes only")
     args = parser.parse_args()
     primary, jobs = plan(args.primary)
+    _, _, engines = audit(args.primary, HERE)
+    clock_jobs = clock_pairs.plan(jobs, engines["graphiti"])
     if args.plan:
         for job in jobs:
             require(job["original_input"] == request_hash(job, "control"), "Changed control")
         print(Counter(j["kind"] for j in jobs))
+        print("Distinct diagnostics", Counter(j["kind"] for j in clock_jobs))
         return
     if args.runtime and not args.out:
         parser.error("--runtime requires --out")
     out = (args.out or HERE.parent / "reports/contrasts").resolve()
     if args.runtime:
-        run_local(jobs, primary, args.runtime.resolve(strict=True), out)
+        run_local(jobs, primary, args.runtime.resolve(strict=True), out, clock_jobs)
     analysis = evaluate(primary, jobs, out)
+    analysis["clocks"] = clock_pairs.evaluate(clock_jobs, out / "clocks")
     if args.bundle:
         portable(out, args.bundle, analysis)
     if (out / "checksums.json").exists():
         natural.verify(out / "language")
+        clock_pairs.verify(out / "clocks")
         checks = json.loads((out / "checksums.json").read_text())
         require(set(checks) == {"analysis.json", "calls.jsonl.gz", "paired.jsonl.gz", "finished"},
                 "Unexpected contrast checksums")
@@ -238,6 +247,8 @@ def main():
     print(json.dumps({k: v["overall"] for k, v in analysis["groups"].items()}, indent=2))
     print("Question-only recognition", analysis["language"]["stages"]["overall"])
     print("Early question readout", analysis["language"]["early"])
+    for kind, group in analysis["clocks"]["groups"].items():
+        print(kind, group["overall"])
 
 
 if __name__ == "__main__":

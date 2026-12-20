@@ -1,4 +1,4 @@
-include LICENSE DATA-LICENSE.md
+include LICENSE DATA-LICENSE.md CITATION.cff CONTRIBUTING.md
 recursive-include schema *.json
 recursive-include tests *.py
 recursive-include adapters *.py

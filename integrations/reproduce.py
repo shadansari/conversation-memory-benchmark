@@ -65,7 +65,8 @@ def verify_repeat():
 
 
 def verify_matched(phase):
-    for name in ("reader_audit","reader_matrix","citation_limit","proof_sensitivity"):
+    for name in ("reader_audit","reader_matrix","citation_limit","proof_sensitivity",
+                 "action_changes","value_sensitivity"):
         run("-IS", f"integrations/{name}.py", "--experiment", phase, "--check")
     run("-IS", "integrations/branch_patterns.py", "--experiment", phase, "--with-readers", "--check")
     matrix = expected(f"readers-{phase}/matrix.json")

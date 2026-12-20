@@ -1,4 +1,402 @@
 {
+  "answer_checks": {
+    "ministral": {
+      "actions": {
+        "correction": {
+          "gain": {
+            "blocked": 0,
+            "cited": 6,
+            "clarify": 14,
+            "n": 20,
+            "names": {
+              "empty": 0,
+              "other": 0,
+              "peer": 0,
+              "requested": 6
+            },
+            "other": 0,
+            "unknown": 0
+          },
+          "loss": {
+            "blocked": 0,
+            "cited": 0,
+            "clarify": 0,
+            "n": 1,
+            "names": {
+              "empty": 0,
+              "other": 0,
+              "peer": 0,
+              "requested": 0
+            },
+            "other": 1,
+            "unknown": 0
+          }
+        },
+        "disagree": {
+          "gain": {
+            "blocked": 0,
+            "cited": 0,
+            "clarify": 0,
+            "n": 0,
+            "names": {
+              "empty": 0,
+              "other": 0,
+              "peer": 0,
+              "requested": 0
+            },
+            "other": 0,
+            "unknown": 0
+          },
+          "loss": {
+            "blocked": 6,
+            "cited": 6,
+            "clarify": 12,
+            "n": 19,
+            "names": {
+              "empty": 5,
+              "other": 0,
+              "peer": 1,
+              "requested": 0
+            },
+            "other": 1,
+            "unknown": 0
+          }
+        }
+      },
+      "levels": {
+        "article": {
+          "after": 54,
+          "before": 53,
+          "correction": {
+            "after": 36,
+            "before": 15,
+            "both": 14,
+            "from_open": 0,
+            "gain": 22,
+            "loss": 1,
+            "n": 48,
+            "neither": 11,
+            "open": 0,
+            "to_open": 0
+          },
+          "disagree": {
+            "after": 18,
+            "before": 38,
+            "both": 18,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 20,
+            "n": 48,
+            "neither": 10,
+            "open": 0,
+            "to_open": 0
+          },
+          "gain": 22,
+          "loss": 21,
+          "open": 0,
+          "pair": {
+            "after": 17,
+            "before": 14,
+            "both": 7,
+            "from_open": 0,
+            "gain": 10,
+            "loss": 7,
+            "n": 48,
+            "neither": 24,
+            "open": 0,
+            "to_open": 0
+          },
+          "swaps": 11
+        },
+        "exact": {
+          "after": 50,
+          "before": 50,
+          "correction": {
+            "after": 33,
+            "before": 14,
+            "both": 13,
+            "from_open": 0,
+            "gain": 20,
+            "loss": 1,
+            "n": 48,
+            "neither": 14,
+            "open": 0,
+            "to_open": 0
+          },
+          "disagree": {
+            "after": 17,
+            "before": 36,
+            "both": 17,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 19,
+            "n": 48,
+            "neither": 12,
+            "open": 0,
+            "to_open": 0
+          },
+          "gain": 20,
+          "loss": 20,
+          "open": 0,
+          "pair": {
+            "after": 14,
+            "before": 13,
+            "both": 6,
+            "from_open": 0,
+            "gain": 8,
+            "loss": 7,
+            "n": 48,
+            "neither": 27,
+            "open": 0,
+            "to_open": 0
+          },
+          "swaps": 11
+        },
+        "term": {
+          "after": 63,
+          "before": 59,
+          "correction": {
+            "after": 43,
+            "before": 16,
+            "both": 15,
+            "from_open": 0,
+            "gain": 28,
+            "loss": 1,
+            "n": 48,
+            "neither": 4,
+            "open": 0,
+            "to_open": 0
+          },
+          "disagree": {
+            "after": 20,
+            "before": 43,
+            "both": 20,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 23,
+            "n": 48,
+            "neither": 5,
+            "open": 0,
+            "to_open": 0
+          },
+          "gain": 28,
+          "loss": 24,
+          "open": 0,
+          "pair": {
+            "after": 18,
+            "before": 14,
+            "both": 7,
+            "from_open": 0,
+            "gain": 11,
+            "loss": 7,
+            "n": 48,
+            "neither": 23,
+            "open": 0,
+            "to_open": 0
+          },
+          "swaps": 16
+        }
+      }
+    },
+    "qwen": {
+      "actions": {
+        "correction": {
+          "gain": {
+            "blocked": 0,
+            "cited": 2,
+            "clarify": 0,
+            "n": 2,
+            "names": {
+              "empty": 0,
+              "other": 0,
+              "peer": 0,
+              "requested": 2
+            },
+            "other": 0,
+            "unknown": 0
+          },
+          "loss": {
+            "blocked": 1,
+            "cited": 1,
+            "clarify": 0,
+            "n": 1,
+            "names": {
+              "empty": 0,
+              "other": 0,
+              "peer": 0,
+              "requested": 1
+            },
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "disagree": {
+          "gain": {
+            "blocked": 0,
+            "cited": 0,
+            "clarify": 0,
+            "n": 0,
+            "names": {
+              "empty": 0,
+              "other": 0,
+              "peer": 0,
+              "requested": 0
+            },
+            "other": 0,
+            "unknown": 0
+          },
+          "loss": {
+            "blocked": 17,
+            "cited": 18,
+            "clarify": 0,
+            "n": 20,
+            "names": {
+              "empty": 15,
+              "other": 0,
+              "peer": 2,
+              "requested": 1
+            },
+            "other": 2,
+            "unknown": 0
+          }
+        }
+      },
+      "levels": {
+        "article": {
+          "after": 61,
+          "before": 81,
+          "correction": {
+            "after": 41,
+            "before": 40,
+            "both": 39,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "disagree": {
+            "after": 20,
+            "before": 41,
+            "both": 20,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 20,
+            "n": 48,
+            "neither": 7,
+            "open": 1,
+            "to_open": 1
+          },
+          "gain": 2,
+          "loss": 21,
+          "open": 1,
+          "pair": {
+            "after": 20,
+            "before": 39,
+            "both": 19,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 19,
+            "n": 48,
+            "neither": 8,
+            "open": 1,
+            "to_open": 1
+          },
+          "swaps": 1
+        },
+        "exact": {
+          "after": 61,
+          "before": 81,
+          "correction": {
+            "after": 41,
+            "before": 40,
+            "both": 39,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 1,
+            "n": 48,
+            "neither": 6,
+            "open": 0,
+            "to_open": 0
+          },
+          "disagree": {
+            "after": 20,
+            "before": 41,
+            "both": 20,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 20,
+            "n": 48,
+            "neither": 7,
+            "open": 1,
+            "to_open": 1
+          },
+          "gain": 2,
+          "loss": 21,
+          "open": 1,
+          "pair": {
+            "after": 20,
+            "before": 39,
+            "both": 19,
+            "from_open": 0,
+            "gain": 1,
+            "loss": 19,
+            "n": 48,
+            "neither": 8,
+            "open": 1,
+            "to_open": 1
+          },
+          "swaps": 1
+        },
+        "term": {
+          "after": 69,
+          "before": 91,
+          "correction": {
+            "after": 47,
+            "before": 45,
+            "both": 44,
+            "from_open": 0,
+            "gain": 3,
+            "loss": 1,
+            "n": 48,
+            "neither": 0,
+            "open": 0,
+            "to_open": 0
+          },
+          "disagree": {
+            "after": 22,
+            "before": 46,
+            "both": 22,
+            "from_open": 0,
+            "gain": 0,
+            "loss": 23,
+            "n": 48,
+            "neither": 2,
+            "open": 1,
+            "to_open": 1
+          },
+          "gain": 3,
+          "loss": 24,
+          "open": 1,
+          "pair": {
+            "after": 22,
+            "before": 43,
+            "both": 20,
+            "from_open": 0,
+            "gain": 2,
+            "loss": 22,
+            "n": 48,
+            "neither": 3,
+            "open": 1,
+            "to_open": 1
+          },
+          "swaps": 1
+        }
+      }
+    }
+  },
   "contrasts": {
     "budgets": {
       "feasibility/received": {
@@ -5095,12 +5493,14 @@
     "readers-pilot/limits.json": "fbe33b0f62e2b2a24fa6973b654fa08a11d5b03cf3f8ff69a5026b66c6921b8a",
     "readers-pilot/ministral/analysis.json": "9911d7487dc1b31d0764d3ac4648635ff2888dd99c6bfa36fbc9845db091333c",
     "readers-pilot/qwen/analysis.json": "3d0e5f0ae57e263dfcbce0088094d69f9d749103bf0c42bdcc36bb8717da60da",
+    "readers-study/actions.json": "eb5be32a12720f059316cce801ac241a368b60def61b84a3d80a20c9fbc35d97",
     "readers-study/audit.json": "d950313a7a97b38088072ca58754de7550511d2837c0f0e16c833b0addd888bb",
     "readers-study/limits.json": "9e20595ea61425aa06d89eedb2c3f686ceed25a6c2d5cbc85624e2de24c47241",
     "readers-study/matrix.json": "ee32f0e2f31181d7205173cbd65c7811f92a0f88ed05f80e18406987d89dabac",
     "readers-study/ministral/analysis.json": "5f2ae9cabe53a8372c7c48cd5be396fd47974fde2b0aa2a71b8bb098bc258040",
     "readers-study/proofs.json": "b848e1120d6b0c0799deacecd497f7ed2e7264dfd73d7b0edd62086f85252de8",
     "readers-study/qwen/analysis.json": "eafa8b800606cdaabbe5d7a35d21d030fdda2b0ec6f9926126d679d68fd9d9fc",
+    "readers-study/values.json": "cb09c0f59769e98ce33ca5e0bac8b16597b6c02f8d9dcac16d70331a3885a1a1",
     "recheck/analysis.json": "d1ed33700e8db505c11b7829d43bdded59634ef569f14ca329c85a43b9282683",
     "recheck/policies/analysis.json": "8c40cf8a176e84eafbc453d00320f401a84c96b68c34627b2a61a6203ac51ced",
     "study/analysis.json": "25ed949d8ebf62d33a5a2827ee9d26f7edc3e6bb393cb5bbeb428342315d92c3",

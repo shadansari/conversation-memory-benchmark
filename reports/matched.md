@@ -87,7 +87,7 @@ These results neither reproduce scores on StaleBench data nor retest its origina
 
 ## What changed for two readers?
 
-**An unchanged score concealed 40 changes in pass status.** On the 48 disagreements and 48 corrections, Ministral gave 50 correct answers with direct citations on both the returned and validity-filtered lists. Its 19 fewer disagreement successes exactly offset 19 more correction successes. Qwen lost 21 disagreement successes and gained one correction success in the same comparison. The totals describe these two questions only. The other 382 observed questions include earlier deadlines, agreements and reports about different incidents.
+**An unchanged exact score concealed 40 changes in pass status.** The [alternative value checks](#how-strict-is-the-answer-rule) preserve the opposing directions while changing the totals. On the 48 disagreements and 48 corrections, Ministral gave 50 correct answers with direct citations on both the returned and validity-filtered lists. Its 19 fewer disagreement successes exactly offset 19 more correction successes. Qwen lost 21 disagreement successes and gained one correction success in the same comparison. The totals describe these two questions only. The other 382 observed questions include earlier deadlines, agreements and reports about different incidents.
 
 For each reader, `Peer` and `Self` count cited answers after a peer disagrees or the original speaker corrects the account. `Pair` requires both in the same situation. `Late` requires all five late branches. `Early` requires all five early branches. `Ten` requires both deadlines and all branches. There are 48 scheduled situations, 48 observed pairs and 47 complete sets. The weather agreement failed at the second write. The missing search cannot earn a success. We withheld even the original-message views for that failed graph.
 
@@ -138,3 +138,31 @@ python3.11 -ISB integrations/proof_sensitivity.py --experiment study --check
 ~~~
 
 The [short recount](../integrations/verify_readers.py) checks the two critical branches and four presentations using reply records and the call mapping. The full replay also checks raw digests, evidence order, exact requests, missed obligations and grades.
+
+## How strict is the answer rule?
+
+**The equality depends on how answers are graded.** In the banner correction, Ministral answered “a sun” with the correct speaker and the correct source. The key says “sun”. The exact scoring rule rejected the article. We saw this example, [recorded two alternative checks](../docs/secondary.md) and applied both to all eight policies on the same late questions. Neither check changes the original grades. Here each arrow compares returned facts with filtering, on 48 situations and 96 questions.
+
+| Reader | Value criterion | Peer | Self | Both | Individual passes | Scored changes | Lost peer, gained correction |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Qwen | Exact | 41 → 20 | 40 → 41 | 39 → 20 | 81 → 61 | 23 | 1 |
+| Qwen | Allow an article | 41 → 20 | 40 → 41 | 39 → 20 | 81 → 61 | 23 | 1 |
+| Qwen | Required word only | 46 → 22 | 45 → 47 | 43 → 22 | 91 → 69 | 27 | 1 |
+| Ministral | Exact | 36 → 17 | 14 → 33 | 13 → 14 | 50 → 50 | 40 | 11 |
+| Ministral | Allow an article | 38 → 18 | 15 → 36 | 14 → 17 | 53 → 54 | 43 | 11 |
+| Ministral | Required word only | 43 → 20 | 16 → 43 | 14 → 18 | 59 → 63 | 52 | 16 |
+
+The second rule permits dropping one initial English article. The third requires the target as a word without its competing value. It accepts “chain drive” for “chain” and could also accept a negation. These are supplementary value screens requiring the original speaker and citation checks. One comparison remains open for Qwen. The [full record](readers-study/values.json) includes each additional accepted string, question and call. Both readers still lose disagreement successes and gain correction successes under each rule. More permissive matching changes the size of the tradeoff.
+
+## Different ways to fail
+
+Looking only at scored **losses** under the original rule, Qwen gave the peer's exact value and cited just the peer in 18 of 20 disagreement regressions. It left the speaker slot empty 15 times, named the peer twice and explicitly named the requested reporter once. The latter case was the flower report. Davi reported poppies. Qwen returned daisies, named Davi and cited the other contributor. On the other two items Qwen gave the place name “Letter Nook” or used “unknown” as the answer string.
+
+Of 19 scored disagreement losses with Ministral, 12 requested clarification, six gave the peer's exact value and source, and one gave the extended string “fig jam” when the correct answer was “plum”. Of the six, five omitted the speaker and one named the peer. On **corrections gained** by filtering, 14 of Ministral's 20 previous misses were clarification requests. The other six gave and cited the earlier version. For both of Qwen’s correction gains, its original answer had also given and cited the earlier version. These categories describe outputs. A refusal to guess has different consequences from supplying another person's account.
+
+[All changed actions and claim fields](readers-study/actions.json) · [Rules and limitations](../docs/secondary.md)
+
+~~~sh
+python3.11 -ISB integrations/action_changes.py --experiment study --check
+python3.11 -ISB integrations/value_sensitivity.py --experiment study --check
+~~~

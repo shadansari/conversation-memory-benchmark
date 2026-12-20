@@ -31,4 +31,6 @@
 #pagebreak()
 #include "scoring.typ"
 #pagebreak()
+#include "values.typ"
+#pagebreak()
 #include "sources.typ"

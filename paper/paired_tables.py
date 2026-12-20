@@ -512,3 +512,64 @@ def inspect_examples(read,reports):
                 require(x["reply"]==dict(action="clarify",claims=[]), "Check unmatched answers")
             result[model][c["story"]] = [x["call"],y["call"]]
     return result
+
+
+def answer_checks(read,phase,sensitivity,exchanges):
+    """Recount alternative classifications, value screens and relabelled cases."""
+    root = f"readers-{phase}/"
+    actions = read(root+"actions.json")
+    values = read(root+"values.json")
+    require(actions["study"]==phase==values["study"], "Wrong answer check")
+    result = {}
+    for name in ("qwen","ministral"):
+        summary = {}
+        for branch,block in actions["readers"][name].items():
+            strict = sensitivity[name][branch]["strict"]
+            require(len(block["rows"])==strict["n"] and len(block["open"])==strict["open"],
+                    "Different questions in change audit")
+            summary[branch]={}
+            for change,which,side in (("losses","loss","valid_only"),("gains","gain","returned")):
+                z = block[change]
+                rows = [r[side] for r in block["rows"] if r["change"]==change]
+                require(len(rows)==strict[which]==z["n"] and Counter(r["kind"] for r in rows)==z["actions"],
+                        "Changed action counts")
+                copied = [v for v in rows if v["kind"]=="alternative" and
+                          v["claims"][0]["references"]=="alternative_only"]
+                require(len(copied)==len(z["alternative_only"]) and
+                        Counter(r["claims"][0]["author"] for r in copied)==z["cited_alternative_author"],
+                        "Unexpected speaker field in alternative answer")
+                summary[branch][which] = dict(n=z["n"],cited=len(copied),blocked=z["alternative_no_target"],
+                    clarify=z["actions"].get("clarify",0),unknown=z["actions"].get("unknown",0),
+                    other=z["n"]-len(copied)-z["actions"].get("clarify",0)-z["actions"].get("unknown",0),
+                    names={k:z["cited_alternative_author"].get(k,0) for k in ("requested","peer","empty","other")})
+        source = values["readers"][name]
+        levels = {}
+        for level,data in source["criteria"].items():
+            row = data["both_branches"]
+            numbers = {}
+            for group in (*CORE,"pair"):
+                unit = data[group]
+                x = transitions(unit["comparison"])
+                for side,key in (("before","returned"),("after","valid_only")):
+                    baseline = set(source["criteria"]["exact"][group]["passed"][key])
+                    observed = set(unit["passed"][key])
+                    require(len(observed)==x[side] and baseline<=observed, "Non-monotone criteria")
+                    if group in CORE:
+                        added = {z["story"] for z in source["added"]
+                                 if z["policy"]==key and z["branch"]==group and level in z["added"]}
+                        require(observed-baseline==added,"Unexplained gain from changing value rule")
+                numbers[group] = x
+            require(row["n"]==numbers["pair"]["n"],"Different critical pair count")
+            if level=="exact":
+                ref=exchanges[name]
+                require(row["returned"]==ref["before"] and row["valid_only"]==ref["after"] and
+                        row["gain"]+row["loss"]==ref["changed"] and row["exchanges"]==ref["examples"],
+                        "Actions and reply grades disagree")
+            levels[level]=dict(**numbers,before=row["returned"],after=row["valid_only"],gain=row["gain"],
+                               loss=row["loss"],open=row["unknown"],swaps=len(row["exchanges"]))
+        if phase=="study" and name=="ministral":
+            require(any(z["story"]=="banner" and z["value"]=="a sun" and z["expected"]=="sun"
+                    and z["policy"]=="valid_only" and z["branch"]=="correction" and "article" in z["added"]
+                    for z in source["added"]),"Changed banner example")
+        result[name]=dict(levels=levels,actions=summary)
+    return result

@@ -4,7 +4,7 @@
 
 **Can a memory system tell a disagreement from a correction when only the sender changes?**
 
-In [48 fictional situations](reports/matched.md), removing ended graph facts left Ministral with exactly **50 correct, cited answers out of 96** both times. Yet 40 questions changed pass status. Disagreement successes fell from 36 to 17 while correction successes rose from 14 to 33. Qwen’s pair score fell from 39 to 20 out of 48. The [two-reader breakdown](reports/matched.md#what-changed-for-two-readers) includes gains, regressions and unresolved replies.
+In [48 fictional situations](reports/matched.md), removing ended graph facts **hurt answers about disagreements and helped answers about corrections**. For Ministral, correct cited answers fell from 36 to 17 on the first question and rose from 14 to 33 on the second. The exact score stayed at 50 out of 96 even as 40 questions changed pass status. Allowing a leading article changed the totals to 53 and 54. Qwen’s exact pair score fell from 39 to 20 out of 48. See the [two-reader breakdown](reports/matched.md#what-changed-for-two-readers) and [wording sensitivity of the grader](reports/matched.md#how-strict-is-the-answer-rule).
 
 The matched study builds on [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26). Applying its released ordering to our disagreement searches helped rank a later submission first and hurt the original speaker’s account. Removing ended facts altogether eliminated the last returned fact with that speaker’s value and source in 24 cases. The answer depended on what the reader could still see.
 

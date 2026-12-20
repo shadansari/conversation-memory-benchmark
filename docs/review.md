@@ -74,3 +74,22 @@ For a smaller calibration exercise use `--scope pilot` with either task. The pil
 The evidence form includes the first and second snapshots, their respective active subsets at the instant of the second receipt, the late returned hits, the subset valid immediately before the late cutoff and individual edges from both snapshots. The questionnaire conceals writer, system, selection policy, order by rank, edge IDs, validity fields, grades and experimental labels. People may recognize the wording. Statements that have the same text and links in the same first-message context collapse to one item across views. The organizer key maps each item to all occurrences and lists the edge identifiers in the displayed order. Never count duplicate occurrences as separate judgments.
 
 The comparison validates **both** assignments against the source records, including all prompts and the complete ID set. It returns unweighted agreement and Cohen’s kappa on each label with uncertain answers counted as a category. It also lists any reviewer uncertainty, disagreements with the scripted reference source, wording concerns and logically inconsistent evidence labels. The command cannot establish independent participation. Keep these labels separate from a later consensus. Compare pre- and post-filter evidence only after locking ratings. Disclose any exclusions, disagreements and alternative readings alongside the automated results.
+
+## Focused audit for the paper
+
+The focused assignment covers **all 48 situations**, regardless of whether the automated result favored the proposed explanation. Use it when the main question is the late comparison of conflicting testimony and correction. This is a smaller independent review of the named-account result. It does not adjudicate the other branches, reader answers, validity intervals or the supplemental studies.
+
+1. Issue the two question worksheets separately to independent reviewers. Each contains 96 items, one for each late disagreement and correction. Lock the question forms before distributing the evidence task. Preserve the completed files before any discussion.
+2. The second stage contains 72 distinct evidence sets per reviewer. These cover all 96 before and after views of the late disagreement searches. In 24 situations the two sets are identical. The system counts them once for agreement and maps that one judgment back to both views for case-level accounting. Source links stay hidden until the reviewer has judged the text. Keep these stages separate from the unrestricted evidence viewer.
+3. Do not give reviewers the repository or the paper before they finish. The organizer should inspect incidental clues and disclose any prior exposure. Familiarity with the public cases limits blinding. Store completed CSV files outside the public checkout. A downloadable HTML file contains only one assignment's stimuli and blank choices. The organizer retains the verified checkout to recover the links.
+4. Compare both completed forms per task using the commands below. Inspect the number of pairs where both key judgments match and the wording is clear. The evidence analysis reports every before and after transition for each rater, accompanied by the overlap between that person's source losses and the automated literal losses. Review ambiguous wording, uncertain evidence, internally inconsistent ratings and disagreements individually. Report both raters, unresolved cases and a separate adjudication record. These ratings may change the interpretation, never the recorded system outputs.
+
+The ordinary checkout includes blank files under `rating/`. A fresh local copy, including one from the anonymous code archive, can regenerate them with the first command below. The 96 and 72 items are also available as CSV assignments from `state_review.py` with `--scope focus`. Replace the paths in the comparison commands with the actual completed CSV files. A blank or edited assignment fails validation.
+
+~~~sh
+python3.11 -ISB integrations/form_pages.py --out .runs/blank
+python3.11 -ISB integrations/state_review.py --scope focus --task key \
+  --compare /path/to/questions-a.csv /path/to/questions-b.csv
+python3.11 -ISB integrations/state_review.py --scope focus --task evidence \
+  --compare /path/to/evidence-a.csv /path/to/evidence-b.csv
+~~~

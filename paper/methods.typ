@@ -45,5 +45,5 @@
   Graphiti 1.0.1 runs in memory with Relate 1.0.1 and a multilingual E5 small encoder. We use its edge search with reciprocal rank fusion. Qwen3.5-9B writes the main graphs. It also reads them, as does Ministral 3 8B Instruct 2512 in the matched comparison. Each runs locally at Q4_K_M, temperature zero and seed 42, with its own chat template.
   #colbreak()
   == Repeated inputs
-  Within a comparison phase each model runs once per distinct serialized request, source mapping and scoring key. Occurrence links restore every planned condition. Tied inputs therefore yield identical replies by construction. We also compare the new Qwen controls with the fresh ordinary calls to measure stability across phases.
+  Each model runs once per distinct request, source mapping and scoring key in a phase. We restore the links to every occurrence. Equal inputs with different keys get separate calls. Reused calls match by construction. We compare the Qwen controls with the fresh ordinary calls to measure stability across phases.
 ]

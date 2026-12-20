@@ -10,6 +10,7 @@ The [four-history trial](../reports/README.md) and the separate [pilot with expl
 * [Paired runs](../docs/contrasts.md) and [local replication](../docs/runtime.md)
 * [Text-only shortcut and typed controls](../docs/paired-adapter.md), [reviewer forms](../docs/review.md) and [two readers](../docs/readers.md)
 * [When a direct citation is possible](../docs/reader-limits.md) and the [evidence path](../docs/secondary.md)
+* [Blank independent reviewer worksheets](../rating/README.md) and [organizer instructions](../docs/review.md#focused-audit-for-the-paper)
 * [Sources cited](references.json), [BibTeX](references.bib), [figures](figures.typ) and [local typesetting](render.py)
 
 This is an internal research draft. An AI assistant helped design the experiments, generate synthetic examples, write code, analyze results, select literature and prepare the text and diagrams. Human review and authorship are pending. No venue has been contacted. Follow the [publication notes](../docs/publishing.md) before using any of these materials for submission.

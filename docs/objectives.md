@@ -1,0 +1,32 @@
+# Changing the question on the same evidence
+
+This is an exploratory follow-up. It was specified **after** the original 24 losses, the 39 ordinary cited pairs, the 27-pair label ceiling and the [two relevance keys applied to the StaleBench selectors](position.md). The matched reader run was in progress. It precedes inference for these additional questions and collection of the alternate writing model and revised wording. It cannot provide independent replication of the original finding.
+
+## Why ask again?
+
+In a recorded peer disagreement both witnesses discuss the same incident. The latest submission and the original speaker's account are different. Changing the relevance key while holding a ranking fixed can identify a trade-off. It cannot tell us how a reader would answer an actual request for the latest submission. Test that question directly. The target “latest submission” describes the log. It makes no claim about which witness is right or whether the newer claim is a current world fact.
+
+## Design
+
+Use all observed late disagreements from all 48 situations. Keep the existing search results from the original named-person query. Hold the evidence, query time, label assignment, participants and event fixed *within a presentation*. Vary one eligibility phrase in the question. Use the same question stem and instructions for all three choices. Insert the first author, the peer, or “any contributor” into the same slot.
+
+* **First author.** The first report supplies both the value and citation.
+* **Any contributor.** Take the most recently received applicable report from anyone. The second report supplies both.
+* **Peer.** Request that specific contributor by name. The answer and proof are identical to the any-contributor condition. This control checks sensitivity to specifying the name instead of relying on recency.
+
+Use the original templates with “the selected contributor” in place of the name in the final sentence. No target IDs, values or private revision links are exposed. Show a local reader each of the following in a fresh, separate request.
+
+1. The top five returned facts in their recorded order.
+2. The first five after the released StaleBench valid-first ordering.
+3. Up to five surviving facts after the released valid-only filter, without refill from outside the recorded list.
+4. All authorized original reports in receipt order.
+
+The [source comparison](position.md) checks the released rule directly. Keep its latest-state definition for these three derived presentations. The named and any-contributor question use the same ordered evidence in each view. Use Qwen and Ministral under the existing prompt, response schema, normalization and citation checks. Reuse exactly matching requests with the same key only within each reader and phase. Verify the new requests against the original operations and check the answer key independently by selecting eligible authors, then taking the later receipt.
+
+## Report
+
+* The focal contrast is the change in directly cited answers after **removing** ended facts versus the returned presentation for each question. Give gains, losses, ties, unknowns and paired denominators for both readers. Count the same situations in which the original-author answer regresses and the any-contributor answer improves. Separate an impossible citation from a missed answer where the label remained available. Compare to **reordering** without removal.
+* Give all four views and all three question types. Show how often one presentation supports correct answers and direct citations for both the first author and the latest submission, plus all three questions. Include all 48 scheduled cases, absent searches, response format errors and the original-only control. Check the two questions with the same target for disagreement. Do not silently exclude malformed outputs.
+* Use a separate run on the reworded second messages to assess wording sensitivity. The primary ranking diagnostic also covers the second writing model. Do not pool the repetitions with the main cases or fit a new policy. The extra prompts vary from the original reader experiment and are graded separately.
+
+This evaluates the reader's goal conditional on exactly the retrieved evidence the original search happened to return. It cannot establish what a new query would retrieve, measure the StaleBench task score, isolate all possible effects of wording or substitute for testing different users on unseen logs.

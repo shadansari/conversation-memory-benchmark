@@ -146,6 +146,10 @@ def plan(root, experiment):
         trial.verify(root / experiment, report)
         graph_bank(bank, packets, calls, "matched")
         executable = report["inputs"]["runtime_sha256"]
+    elif experiment in ("stability-a","stability-b"):
+        import stability
+        source, executable = plan(root,"study")
+        return stability.expand(source,experiment),executable
     elif experiment == "log":
         import log_read
         executable = log_read.populate(bank, root)
@@ -197,7 +201,7 @@ def generate(reader, jobs, folder):
             reply = answer(reader, *item["args"])
             print(canonical(dict(token=item["token"], result=reply)), file=f, flush=True)
             if i == 1 or not i % 32 or i == len(jobs):
-                print(i, "of", len(jobs), "distinct reader requests", flush=True)
+                print(i, "of", len(jobs), "reader calls", flush=True)
     (folder / "finished").write_text(str(len(reader.calls)) + "\n", encoding="utf-8")
 
 
@@ -313,7 +317,8 @@ def main():
     parser.add_argument("--runtime", type=Path)
     parser.add_argument("--alt-dir", type=Path, help="folder containing the verified Ministral GGUF")
     parser.add_argument("--reports", type=Path, default=HERE.parent / "reports")
-    parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot", "transfer", "goal-study", "goal-wording", "crowded", "log"))
+    parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot", "transfer", "goal-study", "goal-wording", "crowded", "log",
+                        "stability-a", "stability-b"))
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--bundle", type=Path)
@@ -326,7 +331,7 @@ def main():
         study.stop_at(args.stop_at)
         sys.addaudithook(host.loopback_only)
     jobs, executable = plan(args.reports, args.experiment)
-    print(len(jobs), "distinct requests with matched keys,", sum(len(j["occurrences"]) for j in jobs),
+    print(len(jobs), "reader calls with matched keys,", sum(len(j["occurrences"]) for j in jobs),
           "occurrences", flush=True)
     if args.plan:
         return

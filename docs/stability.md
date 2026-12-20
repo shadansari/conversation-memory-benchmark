@@ -17,3 +17,22 @@ Within each repeat, give even identical requests their own calls. This deliberat
 3. Show the original gains and losses that meet these stability conditions, unresolved comparisons and any inconsistent grades. Count situations with a stable loss on disagreement and stable gain on correction. Do not pool repeats into a larger sample of situations.
 
 These are repeatability checks at fixed decoding settings on one computer. They cannot establish sampling stability, the model's causal use of any single fact, the accuracy of the synthetic answer key, or transfer to other systems. A stable grader error will also repeat.
+
+## Run and inspect
+
+The 192 presentations in each repeat cover 164 distinct original requests per model. In 28 of 96 comparisons the two policies had identical reader inputs. In the initial run those two views shared an answer. Both extra sessions make separate calls on all of them, including those 28. Each repeat's order and job tokens have their own hash. The [script](../integrations/stability.py) derives them from inputs alone.
+
+~~~sh
+python3.11 -ISB integrations/stability.py --plan
+python3.11 -ISB integrations/crossread.py --experiment stability-a --plan
+python3.11 -ISB integrations/crossread.py --experiment stability-b --plan
+~~~
+
+For local inference, follow the [reader procedure](readers.md) with `--experiment stability-a` and then `--experiment stability-b` in different new destinations. Keep the original study reader results. Use the default reports tree with the two new portable directories `readers-stability-a` and `readers-stability-b`. The comparison requires all four new sets of calls. Use a new output path if a comparison already exists.
+
+~~~sh
+python3.11 -ISB integrations/stability.py --out reports/readers-study/stability.json
+python3.11 -ISB integrations/stability.py --check
+~~~
+
+The comparison treats the server choice object, decoded reply, ordered raw value strings, visible correctness, citation correctness and cited pass as distinct. A change in model text can leave all grades unchanged. A stable blank or otherwise ungraded field is reported as open.

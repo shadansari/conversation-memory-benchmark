@@ -103,3 +103,23 @@ Entries are visibly correct with direct proof. The linked originals column uses 
 **A useful counterexample.** Nela recalls a cello. Imre recalls a harp. The graph returns Nela’s ended relationship first. Qwen answers cello with the correct direct source. Restricting facts to those valid on August 18 leaves only Imre’s harp. The answer now says harp. When Nela explicitly corrects her own statement to harp, excluding the earlier fact prevents a two-instrument answer. A walk with two different stops produced no analogous loss of the first speaker’s report. Both the exception and the three positive examples are part of the evidence.
 
 The explicit correction changes wording and author at once. The [larger design](../docs/attribution-study.md) changes the second sender alone in its key contrast and adds a second incident reported by the same speaker. Keep these four feasibility examples separate from that study.
+
+## Sensitivity to repeats and search budget
+
+These [post hoc checks](audit-pairs.json) use the stored presentations and outcomes. Collapse pairs with the same two serialized requests, the same two label mappings and the same complete answer key. Each repeated group had consistent visible verdicts. Dropping duplicates leaves 20 distinct answerable pairs per cutoff across four stories. The ordinary graph reader passes 16 early and 2 late. Validity filtering changes those numbers to 12 and 10. Leaving out each of the stories in turn leaves a deficit of 1–5 early correct answers and a gain of 4–8 late correct answers among the remaining distinct pairs. These ranges are sensitivity checks. They are not confidence intervals.
+
+The next table asks whether each required claim has at least one hit with both the right literal and a sufficient source link. Count the first *k* entries after applying a presentation rule to the recorded search. The denominator is always 64 core questions per cutoff. The search never refills removed hits. This changes only an offline measurement. The reader did not answer the truncated lists.
+
+| Presentation | Early at 1 / 2 / 3 / 5 / 10 | Late at 1 / 2 / 3 / 5 / 10 |
+|---|---|---|
+| Graph, returned | 4 / 6 / 22 / 64 / 64 | 6 / 20 / 22 / 64 / 64 |
+| Graph, valid first | 8 / 22 / 36 / 50 / 64 | 4 / 18 / 22 / 36 / 64 |
+| Graph, valid only | 8 / 22 / 36 / 36 / 36 | 4 / 18 / 18 / 32 / 32 |
+| Graph, received | 8 / 36 / 64 / 64 / 64 | 6 / 20 / 22 / 64 / 64 |
+| Hindsight, returned | 0 / 4 / 34 / 64 / 64 | 8 / 22 / 36 / 62 / 64 |
+
+The top-five graph lists retain every direct core literal in the original order. Moving currently valid hits first puts some still-required evidence below that cutoff. At ten the two orders tie by construction. The graph top-one metric is especially unforgiving when two speakers each need a different supporting hit.
+
+### Can a rule solve the new examples?
+
+On the separate 48-situation inputs, using the first timely report always yields 192 of 240 correct late source selections but never solves both disagreement and correction in a pair. Taking the last timely report yields the right literal on 96 and the direct source on just 48. Choosing the last report by the named person gets 192 sources and both critical branches on every item. It fails every different incident by that person. Matching the visible month and day too selects all 240 required sources. These are deterministic selection tests without model inference. See the [new study protocol](../docs/attribution-study.md) for the matched design and supplied cutoff.

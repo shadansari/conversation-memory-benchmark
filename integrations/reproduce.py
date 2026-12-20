@@ -67,6 +67,8 @@ def main():
     extra = expected("recheck/analysis.json")
     check(extra["reader_calls"] == 64 and extra["inputs"]["runtime_sha256"] == trial["inputs"]["runtime_sha256"]
           and expected("recheck/policies/analysis.json")["calls"] == 128, "New stories and four read policies")
+    run("-IS", "integrations/audit_pairs.py", "--check", "reports/audit-pairs.json")
+    check(True, "Distinct prompts, source rules and evidence by rank")
     with tempfile.TemporaryDirectory() as td:
         html = Path(td) / "review.html"
         run("-IS", "integrations/review.py", "--contrasts", "reports/contrasts", "--out", str(html))

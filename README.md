@@ -1,6 +1,6 @@
 # Conversation Memory Benchmark
 
-[Working paper](paper/memory-benchmark.pdf) · [Paper sources and reproduction](paper/README.md) · [Closest prior work](docs/position.md)
+[Working paper](paper/memory-benchmark.pdf) · [Paper sources and reproduction](paper/README.md) · [Closest prior work](docs/position.md) · [Inspect paired testimony](reports/paired.html)
 
 **Four invented stories. Two readers. Two report cutoffs. One permission change.**
 
@@ -53,6 +53,8 @@ python3.11 -B -m membench score .runs/demo/stale.receipt.json --json
 Output directories must be new. A receipt records replies and operation timings. Scores can be recomputed without invoking the adapter. A wrong benchmark answer is a measured outcome. A nonzero runner exit indicates a setup or protocol problem.
 
 ## Test paired testimony
+
+The [side-by-side viewer](reports/paired.html) shows actual evidence and responses. Compare what the two speakers said, select a report deadline, toggle the reader and inspect the fact list before and after an evidence policy. It works offline.
 
 The [paired test for external adapters](docs/paired-adapter.md) uses 48 separate synthetic situations, with five branches and two deadlines each. Its critical pair changes only the second sender in the public text stream. The complete test also catches a system that ignores earlier deadlines. The [deliberate word-comparison shortcut](adapters/template_difference.py) shows why even a perfect paired score can be misleading.
 

@@ -87,6 +87,8 @@ def main():
         run("-IS", f"integrations/{module}.py", "--experiment", "pilot", "--check")
     check(expected("recheck/path.json")["branches"]["disagree"]["late"]["strict_path"] == 3,
           "Pilot evidence transitions, receipt boundaries and complete reader comparisons")
+    run("-IS", "integrations/pair_review.py", "--studies", "pilot", "--check", "reports/paired.html")
+    check(True, "Paired testimony explorer matches reader and graph journals")
     with tempfile.TemporaryDirectory() as td:
         html = Path(td) / "review.html"
         run("-IS", "integrations/review.py", "--contrasts", "reports/contrasts", "--out", str(html))

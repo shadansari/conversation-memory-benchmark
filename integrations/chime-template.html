@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What did Ilia say? · A two-message memory test</title>
+<style>
+:root{--ink:#162e3c;--teal:#006861;--dust:#475f68;--line:#ccdcd9;--pale:#e4f4ee;--rust:#8c3b20;--warm:#fceee4}
+*{box-sizing:border-box}body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);margin:0;background:#f7f8f4}
+main{max-width:1000px;margin:0 auto;padding:clamp(18px,4vw,48px) 24px}header{max-width:770px}
+h1,h2,p,ol,fieldset,legend,figure{padding:0;margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(33px,5vw,57px);margin:8px 0 12px}h2{font-size:clamp(25px,3vw,31px);margin-bottom:8px}
+.sub{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.095em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:clamp(16px,2vw,19px);max-width:64ch}.grid,.answers,.log{display:grid;gap:16px}.grid{grid-template-columns:1fr 1.1fr;margin:24px 0 16px}
+section{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(15px,2.4vw,26px);min-width:0}
+fieldset{border:0;min-width:0;margin:0 0 12px}legend{font-weight:650;font-size:.93rem;margin-bottom:7px}
+.options{display:flex;gap:6px;flex-wrap:wrap}label{cursor:pointer;position:relative}input{position:absolute;width:1px;height:1px;opacity:0}
+label span{display:flex;align-items:center;min-height:42px;padding:8px 13px;font-size:.92rem;font-weight:600;border:1px solid #abbfbc;border-radius:24px}
+input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}label:hover span{border-color:var(--teal)}
+input:focus-visible+span,summary:focus-visible,a:focus-visible{outline:3px solid #b05621;outline-offset:3px}
+.log{gap:9px;list-style:none}.log li{border-left:3px solid var(--line);background:#f3f6f5;padding:9px 14px}
+.log li:last-child{border-color:#9a5533;background:#fcf4eb}.log b{display:block;font-size:.9rem}
+.log p{font:20px/1.42 Georgia,serif}.hint,.source,details,footer{font-size:.87rem;color:var(--dust)}.hint{margin:7px 0 13px}
+.explain{background:var(--pale);padding:14px;border-radius:8px}.explain strong{color:var(--teal)}
+.desc{min-height:3em;margin:0 0 8px}#notes{margin-left:20px}.answers{grid-template-columns:1fr 1fr;margin:12px 0 0;gap:8px}
+article{padding:12px;border-radius:8px;min-width:0}.yes{background:var(--pale);color:var(--teal)}.no{background:var(--warm);color:var(--rust)}
+article h3{font-size:.93rem;margin:0 0 2px}article strong{font:600 20px/1.24 Georgia,serif;display:block}article .source{margin:5px 0;font-size:.84rem}
+.grade{font-size:.85rem;font-weight:bold}.source{color:var(--ink)}.reveal{font-weight:600;margin-top:14px}
+details{margin:12px 0 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}details p,details li{margin:6px 0}details ol{padding-left:20px}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.96rem;margin:14px 0 6px;text-align:center}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line)}thead th{vertical-align:bottom;color:var(--dust);font-size:.88rem}
+tr>*:first-child{text-align:left}tr.current{background:#f2f6f6}td.yes,td.no{background:none;font-weight:600}td.selected{box-shadow:inset 0 0 0 2px;border-radius:6px}
+footer{margin-top:19px}a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+@media(max-width:815px){.grid{grid-template-columns:1fr}.desc{min-height:auto}.options{gap:5px}}
+@media(max-width:520px){main{padding:20px 12px}.grid{margin-top:16px}label span{padding:7px 10px;font-size:.85rem}table,thead th{font-size:.77rem}th,td{padding:8px 3px}.answers article{padding:9px}article strong{font-size:1.1rem}.hint{font-size:.83rem}.source{overflow-wrap:anywhere}}
+@media(max-width:349px){.answers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="sub">A two-message memory test</div>
+<h1>What did Ilia say?</h1>
+<p class="lead">Two messages describe the same chime at a fair. We want to know what <b>Ilia</b> last said it was made of. Nobody needs to decide what the chime was really made of.</p>
+</header>
+<noscript><p>Enable JavaScript for the recorded answers. When Ravi says copper, Ilia’s last report is bronze. When Ilia says copper, Ilia’s last report is copper.</p></noscript>
+<div class="grid">
+<section>
+<h2>1. Change the sender</h2>
+<fieldset>
+<legend>Who sent the second message?</legend>
+<div class="options">
+<label><input type="radio" name="who" value="disagree" checked><span>Ravi</span></label>
+<label><input type="radio" name="who" value="correction"><span>Ilia</span></label>
+</div>
+</fieldset>
+<ol class="log">
+<li><b>August 15 · Ilia</b><p>The chime was bronze.</p></li>
+<li><b id="sender">August 17 · Ravi</b><p>The chime was copper.</p></li>
+</ol>
+<p class="hint">Messages shortened here. Only the second sender changes.</p>
+<div class="explain" aria-live="polite"><strong id="expected"></strong> <span id="why"></span></div>
+<details><summary>Read the exact messages and question</summary>
+<p><b>Ilia</b> · <span id="first"></span></p>
+<p><b id="next"></b> · <span id="second"></span></p>
+<p><b>Question</b> · <span id="question"></span></p>
+</details>
+</section>
+<section>
+<h2>2. Change what the AI sees</h2>
+<fieldset>
+<legend>Which evidence should it read?</legend>
+<div class="options">
+<label><input type="radio" name="view" value="returned" checked><span>Both notes</span></label>
+<label><input type="radio" name="view" value="valid_only"><span>Hide older note</span></label>
+<label><input type="radio" name="view" value="full"><span>Original messages</span></label>
+</div>
+</fieldset>
+<div aria-live="polite">
+<p id="description" class="desc"></p>
+<div class="answers">
+<article id="qwen"><h3>Qwen</h3><strong id="qwen-value"></strong><p class="source" id="qwen-source"></p><div class="grade" id="qwen-grade"></div></article>
+<article id="ministral"><h3>Ministral</h3><strong id="ministral-value"></strong><p class="source" id="ministral-source"></p><div class="grade" id="ministral-grade"></div></article>
+</div>
+<p id="lesson" class="reveal"></p>
+</div>
+<details><summary>See the exact evidence in reading order</summary>
+<ol id="notes"></ol><p id="record"></p>
+<p>We show each answer’s value and the message it cites. Asking for clarification earns no point because the conversation gives a definite answer.</p></details>
+</section>
+</div>
+<section>
+<h2>Same score, different mistake</h2>
+<p>Hiding the older note helps when Ilia corrects the first report. It hurts when Ravi disagrees. Looking only at the total misses the switch.</p>
+<div class="wrap">
+<table>
+<thead><tr><th scope="col">Evidence shown</th><th scope="col">Ravi disagrees</th><th scope="col">Ilia corrects</th><th scope="col">Score</th></tr></thead>
+<tbody id="scores"></tbody>
+</table>
+</div>
+<p class="hint">Both models had these scores on this example. A point requires the right answer and a citation to the right message. The outline marks your selection.</p>
+</section>
+<footer>
+<p>This page replays one fictional example from a local experiment. Each choice loads recorded replies. No new model runs or network requests take place.</p>
+<p><a href="transitions.html">Explore all 48 situations</a> &nbsp; · &nbsp; <a href="paired.html">Inspect the memory records</a></p>
+</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("data").textContent);
+const views = {returned:"Both notes",valid_only:"Hide older note",full:"Original messages"};
+const explain = {
+ returned:"The memory system wrote a note about each message. Its search found both notes, so we show both.",
+ valid_only:"The system marked the bronze note as out of date. We hide it. Only the note about copper reaches the AI.",
+ full:"We give the AI both original messages in the order they arrived. It can read the exact words and who sent them."
+};
+const guide = {
+ disagree:{
+  returned:"Both models find Ilia’s own report.",
+  valid_only:"Ilia’s report is still on file, but the AI can no longer see or cite it.",
+  full:"Both models distinguish Ilia’s report from Ravi’s."
+ },
+ correction:{
+  returned:"Both models choose Ilia’s older report even though the newer one is visible.",
+  valid_only:"Only Ilia’s newer report is visible. Both models use it.",
+  full:"Both models recognize Ilia’s update when they read the original messages."
+ }
+};
+function textElement(tag, text) {
+ const el = document.createElement(tag);
+ el.textContent = text;
+ return el;
+}
+function show(who,view) {
+ const story=data.histories[who], result=story.views[view];
+ byId("sender").textContent="August 17 · "+story.sender;
+ byId("next").textContent=story.sender;
+ byId("expected").textContent="Correct answer — "+story.answer+".";
+ byId("why").textContent=who==="disagree" ? "Ravi disagrees with Ilia. Ilia still says bronze." : "Ilia sent both messages. Copper is Ilia’s latest answer.";
+ byId("description").textContent=explain[view];
+ byId("lesson").textContent=guide[who][view];
+ const source=n => (n===1?"Ilia · August 15":story.sender+" · August 17");
+ for (const [model,r] of Object.entries(result.replies)) {
+   byId(model).className=r.correct?"yes":"no";
+   byId(model+"-value").textContent=r.value ? r.value[0].toUpperCase()+r.value.slice(1) : "Asks for clarification";
+   byId(model+"-source").textContent=r.source ? "Cites "+source(r.source) : "No citation";
+   byId(model+"-grade").textContent=r.correct?"Correct":"No point";
+ }
+ byId("notes").replaceChildren(...result.notes.map(n=>textElement("li",source(n.message)+" — "+n.text)));
+ byId("record").textContent="Study question "+story.query+" · Reader call "+result.call+" for each model.";
+ const rows=[];
+ for (const [key,title] of Object.entries(views)) {
+   const tr=document.createElement("tr"), heading=textElement("th",title);
+   heading.scope="row";
+   tr.append(heading);
+   if(view===key) tr.className="current";
+   let points=0;
+   for(const branch of ["disagree","correction"]) {
+     const pass=data.histories[branch].views[key].replies.qwen.correct;
+     const cell=textElement("td",pass?"Correct":"Miss");
+     cell.className=(pass?"yes":"no")+(view===key && who===branch?" selected":"");
+     tr.append(cell);
+     points+=Number(pass);
+   }
+   tr.append(textElement("td",points+" / 2"));
+   rows.push(tr);
+ }
+ byId("scores").replaceChildren(...rows);
+}
+for(const key of ["first","second","question"]) byId(key).textContent=data[key];
+function update(){
+ show(document.querySelector('input[name="who"]:checked').value,document.querySelector('input[name="view"]:checked').value);
+}
+document.addEventListener("change",update);
+window.addEventListener("pageshow",update);
+update();
+</script>
+</body>
+</html>

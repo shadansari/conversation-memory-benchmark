@@ -177,6 +177,8 @@ def main():
     verify_repeat()
     run("-IS", "integrations/pair_review.py", "--studies", "study", "pilot", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
+    run("-IS", "integrations/show_chime.py", "--check", "reports/chime.html")
+    check(True, "The two-message demonstration matches the six pairs of replies")
     run("-IS", "integrations/transition_figure.py", "--check", "reports/transitions.html")
     check(True, "Interactive Figure 3, answer criteria and individual grades")
     with tempfile.TemporaryDirectory() as td:

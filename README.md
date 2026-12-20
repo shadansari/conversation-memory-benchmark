@@ -4,6 +4,8 @@
 
 **Can a memory system tell a disagreement from a correction when only the sender changes?**
 
+[Try the two-message example](reports/chime.html). Ilia says the chime was bronze. The next message says copper. Choose who sent it, then hide or show the older note to see what each AI answered.
+
 Removing ended graph facts **hurt answers about disagreements and helped answers about corrections**. We scheduled [48 fictional situations](reports/matched.md). On the 47 with all five histories complete, Ministral’s correct, cited answers fell from 35 to 17 on disagreements and rose from 14 to 33 on corrections. The total moved from 49 to 50 out of 94, with 39 changes in pass status. Qwen’s successes on both questions in a pair fell from 38 to 20 out of 47.
 
 One agreement failed. Counting its two observed companion questions gives [all 48 pairs](reports/matched.md#what-changed-for-two-readers). On that set Ministral stays at 50 out of 96, with 40 questions changing pass status. The tie depends on the [grading rule](reports/matched.md#how-strict-is-the-answer-rule) and the inclusion rule. [Switch between both sets in Figure 3](reports/transitions.html).

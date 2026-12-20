@@ -1,0 +1,157 @@
+"""Build the manuscript's compact numerical tables from verified synthetic journals."""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from hashlib import sha256
+from pathlib import Path
+import argparse
+import json
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+REPORTS = ROOT / "reports"
+sys.path[:0] = [str(ROOT), str(ROOT / "integrations")]
+from receipts import require, load_records
+from membench.runner import strict_json
+
+SOURCES = {}
+
+
+def read(name):
+    raw = (REPORTS / name).read_bytes()
+    SOURCES[name] = sha256(raw).hexdigest()
+    return strict_json(raw.decode("utf-8"))
+
+
+def format_primary():
+    trial = read("trial/analysis.json")
+    precision = read("precision.json")
+    controls = read("controls.json")
+    proof = precision["pooled_prompts"]
+    require(trial["reader_calls"] == proof["scheduled"] and not trial["partial"], "Incomplete trial")
+    auth = {k: {f: row[f]["passed"] for f in ("visible","citations")} |
+            {"violations": row["exposure"]["violations"]} for k,row in controls.items()}
+    table = {}
+    for k, view in trial["paths"].items():
+        summary = view["overall"]
+        extra = precision["systems"][k]
+        timing = extra["core_errors"]
+        table[k] = dict(visible=summary["visible"], proof=summary["citations"], core=summary["core"],
+                        early=timing["early"]["visible"], late=timing["late"]["visible"],
+                        both=summary["cutoff_pairs"]["passed"], joint=summary["joint"]["passed"],
+                        literal=summary["prompt_literal"]["passed"], old=timing["late"]["superseded"],
+                        both_values=timing["late"]["old_and_new"],
+                        proof_extra=extra["sufficient_with_extras"], proof_late=extra["with_extra_late"])
+        require(summary["core"]["passed"] == timing["early"]["visible"] + timing["late"]["visible"],
+                "Inconsistent primary time breakdown")
+    return dict(paths=table, calls=trial["calls"], raw=proof, controls=auth,
+                equal_originals=precision["shared_with_all_reports"])
+
+
+def contrasts():
+    analysis = read("contrasts/analysis.json")
+    audit = read("audit-pairs.json")
+    totals = {}
+    for name, cells in audit["pairs"].items():
+        tables = {k: cells[k] for k in ("scheduled","distinct")}
+        sensitivity = [v["filtered"]-v["passed"] for v in cells["excluding_story"].values()]
+        tables["sensitivity"] = [min(sensitivity), max(sensitivity)]
+        for group in ("scheduled","distinct"):
+            a = cells[group]
+            require(a["passed"] == a["both_pass"] + a["loss"] and
+                    a["filtered"] == a["both_pass"] + a["gain"] and
+                    a["n"] == a["both_pass"] + a["both_fail"] + a["gain"] + a["loss"],
+                    "Pair totals need explicit handling for unresolved cases")
+        totals[name] = tables
+    depth = {}
+    for k,v in audit["rank"].items():
+        for name,row in v["by_arm"].items():
+            depth[k + "/" + name] = {cut: [row[cut]["coverage"][str(n)] for n in (1,2,3,5,10)]
+                                     for cut in ("early","late")}
+    return dict(pairs=totals, budgets=depth, rules=audit["rules"], by_story=analysis["groups"]["validity"]["story"],
+                clocks={k:v["overall"] for k,v in analysis["clocks"]["groups"].items()},
+                language=analysis["language"]["stages"], selected=analysis["language"]["early"])
+
+
+def feasibility():
+    answers = read("recheck/analysis.json")
+    policies = read("recheck/policies/analysis.json")
+    audit = read("audit-pairs.json")["feasibility"]
+    first = answers["first_snapshots"]
+    rows = [r for r in policies["rows"] if r["cutoff"] == "late"]
+    require(len(rows) == 16 and all(v == 1 for v in first.values()), "Check initial equivalence")
+    recap = {}
+    for condition, stats in answers["conditions"].items():
+        late = stats["late"]
+        table = dict(strict=stats["strict"], before=late["before_filter"], after=late["after_filter"],
+                     originals=late["original_citations"])
+        cols = policies["conditions"][condition]["late"]
+        for key, row in cols.items():
+            table[key] = row["proofs"]
+            require(row["proofs"] == row["passes"] and row["unknown_pairs"] == 0,
+                    "Separate visible answers and citations")
+        recap[condition] = table
+    case = {}
+    for row in rows:
+        if row["story"] == "recital" and row["condition"] in ("disagree", "correction"):
+            case[row["condition"]] = dict(id=row["id"], required=row["reference"],
+                answers={k: dict(text=v["text"], passed=v["visible"], proof=v["citations"])
+                         for k,v in row["scores"].items()})
+    for branch, expected in {"disagree": ("cello",True,False), "correction": ("harp",False,True)}.items():
+        v = case[branch]
+        require((v["required"], v["answers"]["returned"]["passed"], v["answers"]["valid_only"]["passed"])
+                == expected, "Recital example changed")
+    require(case["disagree"]["answers"]["returned"]["text"] == "Nela reported cello." and
+            case["disagree"]["answers"]["valid_only"]["text"] == "harp." and
+            case["correction"]["answers"]["returned"]["text"] == "Nela reported cello. Nela reported harp." and
+            case["correction"]["answers"]["valid_only"]["text"] == "Nela reported harp.",
+            "Recital answers need a new figure")
+    late = [v for v in audit["late"] if v["branch"] == "correction"]
+    original_ok = {branch: {row["name"] for row in answers["rows"] if row["condition"] == branch
+                              and row["questions"]["late"]["original_visible"] is True
+                              and row["questions"]["late"]["original_citations"] is True}
+                   for branch in ("disagree","correction")}
+    original_both = sorted(original_ok["disagree"] & original_ok["correction"])
+    journal = [r for r in load_records(REPORTS / "recheck", "graphiti")
+               if r["story"] == "recital" and r["variant"] == "disagree"]
+    edge, = journal[1]["snapshot"]
+    later, = [r for r in journal[2]["snapshot"] if r["unit"] == edge["unit"]]
+    require(edge["invalid_at"] is None and later["text"] == edge["text"]
+            and later["sources"] == edge["sources"] and journal[-1]["hits"][0] == later,
+            "Displayed relationship did not persist as recorded")
+    return dict(calls=answers["calls"], policy_calls=policies["calls"], first=first, totals=recap,
+                joint={k:len(v["both"]) for k,v in audit["joint"].items()} | {"originals":len(original_both)},
+                example=dict(text=edge["text"], source=edge["sources"][0], start=edge["valid_at"], end=later["invalid_at"]),
+                counterexamples={k:v["both"] for k,v in audit["joint"].items()},
+                recital=case, all_receipts=answers["overall"],
+                both_values=sum(r["old_and_new"] for r in late),
+                exact_phrase_in_hits=sum(r["correction_phrase_in_hits"] for r in late),
+                top_one={k:v["top_one_support"] for k,v in policies["conditions"]["correction"]["late"].items()})
+
+
+def build():
+    SOURCES.clear()
+    payload = dict(primary=format_primary(), contrasts=contrasts(), pilot=feasibility())
+    payload["sources"] = dict(sorted(SOURCES.items()))
+    return payload
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--out", type=Path)
+    action.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    data = build()
+    raw = (json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+    if args.check:
+        require((HERE / "evidence.json").read_bytes() == raw, "Manuscript tables differ from receipts")
+    else:
+        with args.out.open("xb") as f:
+            f.write(raw)
+    print(len(data["sources"]), "sources, numerical table SHA-256", sha256(raw).hexdigest())
+
+
+if __name__ == "__main__":
+    main()

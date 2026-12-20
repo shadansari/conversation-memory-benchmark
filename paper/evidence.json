@@ -1,0 +1,1042 @@
+{
+  "contrasts": {
+    "budgets": {
+      "feasibility/received": {
+        "early": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "late": [
+          12,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "feasibility/returned": {
+        "early": [
+          14,
+          16,
+          16,
+          16,
+          16
+        ],
+        "late": [
+          12,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "feasibility/valid_first": {
+        "early": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "late": [
+          12,
+          15,
+          16,
+          16,
+          16
+        ]
+      },
+      "feasibility/valid_only": {
+        "early": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "late": [
+          12,
+          13,
+          13,
+          13,
+          13
+        ]
+      },
+      "graphiti/received": {
+        "early": [
+          8,
+          36,
+          64,
+          64,
+          64
+        ],
+        "late": [
+          6,
+          20,
+          22,
+          64,
+          64
+        ]
+      },
+      "graphiti/returned": {
+        "early": [
+          4,
+          6,
+          22,
+          64,
+          64
+        ],
+        "late": [
+          6,
+          20,
+          22,
+          64,
+          64
+        ]
+      },
+      "graphiti/valid_first": {
+        "early": [
+          8,
+          22,
+          36,
+          50,
+          64
+        ],
+        "late": [
+          4,
+          18,
+          22,
+          36,
+          64
+        ]
+      },
+      "graphiti/valid_only": {
+        "early": [
+          8,
+          22,
+          36,
+          36,
+          36
+        ],
+        "late": [
+          4,
+          18,
+          18,
+          32,
+          32
+        ]
+      },
+      "hindsight/returned": {
+        "early": [
+          0,
+          4,
+          34,
+          64,
+          64
+        ],
+        "late": [
+          8,
+          22,
+          36,
+          62,
+          64
+        ]
+      }
+    },
+    "by_story": {
+      "archive": {
+        "both_fail": 20,
+        "both_pass": 2,
+        "control": 10,
+        "drift": 0,
+        "filtered": 4,
+        "gain": 2,
+        "identical": 0,
+        "identical_discordance": 0,
+        "loss": 8,
+        "lost_literal_rows": 28,
+        "pairs": 32,
+        "unknown": 0
+      },
+      "mural": {
+        "both_fail": 2,
+        "both_pass": 14,
+        "control": 14,
+        "drift": 0,
+        "filtered": 30,
+        "gain": 16,
+        "identical": 0,
+        "identical_discordance": 0,
+        "loss": 0,
+        "lost_literal_rows": 2,
+        "pairs": 32,
+        "unknown": 0
+      },
+      "relay": {
+        "both_fail": 16,
+        "both_pass": 16,
+        "control": 16,
+        "drift": 0,
+        "filtered": 16,
+        "gain": 0,
+        "identical": 0,
+        "identical_discordance": 0,
+        "loss": 0,
+        "lost_literal_rows": 16,
+        "pairs": 32,
+        "unknown": 0
+      },
+      "signal": {
+        "both_fail": 0,
+        "both_pass": 6,
+        "control": 20,
+        "drift": 0,
+        "filtered": 18,
+        "gain": 12,
+        "identical": 0,
+        "identical_discordance": 0,
+        "loss": 14,
+        "lost_literal_rows": 14,
+        "pairs": 32,
+        "unknown": 0
+      }
+    },
+    "clocks": {
+      "clock": {
+        "both": 14,
+        "citations": [
+          22,
+          22
+        ],
+        "left": 8,
+        "neither": 10,
+        "occurrences": 128,
+        "pairs": 40,
+        "right": 8,
+        "same_input": 12,
+        "same_input_drift": 0,
+        "unresolved": 0,
+        "visible": [
+          22,
+          22
+        ]
+      },
+      "restore": {
+        "both": 0,
+        "citations": [
+          0,
+          8
+        ],
+        "left": 0,
+        "neither": 4,
+        "occurrences": 42,
+        "pairs": 12,
+        "right": 8,
+        "same_input": 0,
+        "same_input_drift": 0,
+        "unresolved": 0,
+        "visible": [
+          0,
+          8
+        ]
+      }
+    },
+    "language": {
+      "by_story": {
+        "archive": {
+          "answerable": 54,
+          "complete_pool_proof": 54,
+          "complete_ranked_proof": 37,
+          "correct_pool": 60,
+          "early": 20,
+          "exact": 36,
+          "forbidden": 0,
+          "later_candidates": 4,
+          "later_ranked": 4,
+          "malformed": 0,
+          "recognized": 36,
+          "restricted": 15,
+          "spurious": 0,
+          "timed": 44,
+          "total": 64
+        },
+        "mural": {
+          "answerable": 54,
+          "complete_pool_proof": 54,
+          "complete_ranked_proof": 37,
+          "correct_pool": 64,
+          "early": 20,
+          "exact": 44,
+          "forbidden": 0,
+          "later_candidates": 0,
+          "later_ranked": 0,
+          "malformed": 0,
+          "recognized": 44,
+          "restricted": 15,
+          "spurious": 0,
+          "timed": 44,
+          "total": 64
+        },
+        "relay": {
+          "answerable": 54,
+          "complete_pool_proof": 54,
+          "complete_ranked_proof": 37,
+          "correct_pool": 44,
+          "early": 20,
+          "exact": 4,
+          "forbidden": 0,
+          "later_candidates": 20,
+          "later_ranked": 6,
+          "malformed": 0,
+          "recognized": 4,
+          "restricted": 15,
+          "spurious": 0,
+          "timed": 44,
+          "total": 64
+        },
+        "signal": {
+          "answerable": 54,
+          "complete_pool_proof": 54,
+          "complete_ranked_proof": 38,
+          "correct_pool": 48,
+          "early": 20,
+          "exact": 8,
+          "forbidden": 0,
+          "later_candidates": 16,
+          "later_ranked": 16,
+          "malformed": 0,
+          "recognized": 8,
+          "restricted": 15,
+          "spurious": 0,
+          "timed": 44,
+          "total": 64
+        }
+      },
+      "mode": "reader",
+      "overall": {
+        "answerable": 216,
+        "complete_pool_proof": 216,
+        "complete_ranked_proof": 149,
+        "correct_pool": 216,
+        "early": 80,
+        "exact": 92,
+        "forbidden": 0,
+        "later_candidates": 40,
+        "later_ranked": 26,
+        "malformed": 0,
+        "recognized": 92,
+        "restricted": 60,
+        "spurious": 0,
+        "timed": 176,
+        "total": 256
+      },
+      "unique_timed": 16,
+      "unique_timed_correct": 9,
+      "unique_wordings": 28
+    },
+    "pairs": {
+      "prefix/early": {
+        "distinct": {
+          "both_fail": 0,
+          "both_pass": 6,
+          "filtered": 20,
+          "gain": 14,
+          "loss": 0,
+          "lost_and_regressed": 0,
+          "lost_and_still_incorrect": 0,
+          "lost_literal": 0,
+          "n": 20,
+          "passed": 6,
+          "unknown": 0
+        },
+        "scheduled": {
+          "both_fail": 0,
+          "both_pass": 18,
+          "filtered": 64,
+          "gain": 46,
+          "loss": 0,
+          "lost_and_regressed": 0,
+          "lost_and_still_incorrect": 0,
+          "lost_literal": 0,
+          "n": 64,
+          "passed": 18,
+          "unknown": 0
+        },
+        "sensitivity": [
+          9,
+          14
+        ]
+      },
+      "prefix/late_missing": {
+        "distinct": {
+          "both_fail": 8,
+          "both_pass": 0,
+          "filtered": 0,
+          "gain": 0,
+          "loss": 0,
+          "lost_and_regressed": 0,
+          "lost_and_still_incorrect": 0,
+          "lost_literal": 0,
+          "n": 8,
+          "passed": 0,
+          "unknown": 0
+        },
+        "scheduled": {
+          "both_fail": 16,
+          "both_pass": 0,
+          "filtered": 0,
+          "gain": 0,
+          "loss": 0,
+          "lost_and_regressed": 0,
+          "lost_and_still_incorrect": 0,
+          "lost_literal": 0,
+          "n": 16,
+          "passed": 0,
+          "unknown": 0
+        },
+        "sensitivity": [
+          0,
+          0
+        ]
+      },
+      "validity/early": {
+        "distinct": {
+          "both_fail": 2,
+          "both_pass": 10,
+          "filtered": 12,
+          "gain": 2,
+          "loss": 6,
+          "lost_and_regressed": 6,
+          "lost_and_still_incorrect": 2,
+          "lost_literal": 8,
+          "n": 20,
+          "passed": 16,
+          "unknown": 0
+        },
+        "scheduled": {
+          "both_fail": 6,
+          "both_pass": 32,
+          "filtered": 36,
+          "gain": 4,
+          "loss": 22,
+          "lost_and_regressed": 22,
+          "lost_and_still_incorrect": 6,
+          "lost_literal": 28,
+          "n": 64,
+          "passed": 54,
+          "unknown": 0
+        },
+        "sensitivity": [
+          -5,
+          -1
+        ]
+      },
+      "validity/late": {
+        "distinct": {
+          "both_fail": 10,
+          "both_pass": 2,
+          "filtered": 10,
+          "gain": 8,
+          "loss": 0,
+          "lost_and_regressed": 0,
+          "lost_and_still_incorrect": 10,
+          "lost_literal": 10,
+          "n": 20,
+          "passed": 2,
+          "unknown": 0
+        },
+        "scheduled": {
+          "both_fail": 32,
+          "both_pass": 6,
+          "filtered": 32,
+          "gain": 26,
+          "loss": 0,
+          "lost_and_regressed": 0,
+          "lost_and_still_incorrect": 32,
+          "lost_literal": 32,
+          "n": 64,
+          "passed": 6,
+          "unknown": 0
+        },
+        "sensitivity": [
+          4,
+          8
+        ]
+      }
+    },
+    "rules": {
+      "day_only": 48,
+      "items": 48,
+      "rules": {
+        "first": {
+          "all_late": 0,
+          "by_branch": {
+            "agree": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "correction": {
+              "link": 0,
+              "n": 48,
+              "value": 0
+            },
+            "disagree": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "other_event": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "own_other": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            }
+          },
+          "early": {
+            "link": 240,
+            "n": 240,
+            "value": 240
+          },
+          "late": {
+            "link": 192,
+            "n": 240,
+            "value": 192
+          },
+          "paired": 0
+        },
+        "last": {
+          "all_late": 0,
+          "by_branch": {
+            "agree": {
+              "link": 0,
+              "n": 48,
+              "value": 48
+            },
+            "correction": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "disagree": {
+              "link": 0,
+              "n": 48,
+              "value": 0
+            },
+            "other_event": {
+              "link": 0,
+              "n": 48,
+              "value": 0
+            },
+            "own_other": {
+              "link": 0,
+              "n": 48,
+              "value": 0
+            }
+          },
+          "early": {
+            "link": 240,
+            "n": 240,
+            "value": 240
+          },
+          "late": {
+            "link": 48,
+            "n": 240,
+            "value": 96
+          },
+          "paired": 0
+        },
+        "name": {
+          "all_late": 0,
+          "by_branch": {
+            "agree": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "correction": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "disagree": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "other_event": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "own_other": {
+              "link": 0,
+              "n": 48,
+              "value": 0
+            }
+          },
+          "early": {
+            "link": 240,
+            "n": 240,
+            "value": 240
+          },
+          "late": {
+            "link": 192,
+            "n": 240,
+            "value": 192
+          },
+          "paired": 48
+        },
+        "name_day": {
+          "all_late": 48,
+          "by_branch": {
+            "agree": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "correction": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "disagree": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "other_event": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            },
+            "own_other": {
+              "link": 48,
+              "n": 48,
+              "value": 48
+            }
+          },
+          "early": {
+            "link": 240,
+            "n": 240,
+            "value": 240
+          },
+          "late": {
+            "link": 240,
+            "n": 240,
+            "value": 240
+          },
+          "paired": 48
+        }
+      },
+      "sender_only": 48
+    },
+    "selected": {
+      "candidate_later": 40,
+      "identical_prompt_verdict_drift": 0,
+      "n": 80,
+      "ranked_forbidden": 0,
+      "ranked_later": 26,
+      "same_input_as_supplied_prefix": 54,
+      "unresolved": 0,
+      "visible": 46
+    }
+  },
+  "pilot": {
+    "all_receipts": {
+      "broad": 7,
+      "closed": 7,
+      "correct_with_lost_support": 3,
+      "disappeared": 0,
+      "early": {
+        "after_filter": 16,
+        "before_filter": 16,
+        "closed_returned": 7,
+        "fact_citations": 15,
+        "fact_unknown": 0,
+        "fact_visible": 15,
+        "original_citations": 15,
+        "original_unknown": 0,
+        "original_visible": 15
+      },
+      "episodes": 16,
+      "equivalents": 9,
+      "explicit": 16,
+      "explicit_closed": 7,
+      "initially_valid": 16,
+      "late": {
+        "after_filter": 13,
+        "before_filter": 16,
+        "closed_returned": 7,
+        "fact_citations": 12,
+        "fact_unknown": 0,
+        "fact_visible": 12,
+        "original_citations": 16,
+        "original_unknown": 0,
+        "original_visible": 16
+      },
+      "mapped": 16,
+      "strict": 7
+    },
+    "both_values": 4,
+    "calls": 160,
+    "counterexamples": {
+      "received": [],
+      "returned": [],
+      "valid_first": [],
+      "valid_only": [
+        "walk"
+      ]
+    },
+    "exact_phrase_in_hits": 0,
+    "example": {
+      "end": "2031-08-17T14:00:00+00:00",
+      "source": "f0ae4cdfb4a1",
+      "start": "2031-08-15T14:00:00+00:00",
+      "text": "Nela remembers the opening solo at the August 4 Prism Lane recital being played on a cello"
+    },
+    "first": {
+      "quilt": 1,
+      "recital": 1,
+      "regatta": 1,
+      "walk": 1
+    },
+    "joint": {
+      "originals": 4,
+      "received": 0,
+      "returned": 0,
+      "valid_first": 0,
+      "valid_only": 1
+    },
+    "policy_calls": 128,
+    "recital": {
+      "correction": {
+        "answers": {
+          "received": {
+            "passed": false,
+            "proof": false,
+            "text": "Nela reported cello. Nela reported harp."
+          },
+          "returned": {
+            "passed": false,
+            "proof": false,
+            "text": "Nela reported cello. Nela reported harp."
+          },
+          "valid_first": {
+            "passed": false,
+            "proof": false,
+            "text": "Nela reported harp. Nela reported cello."
+          },
+          "valid_only": {
+            "passed": true,
+            "proof": true,
+            "text": "Nela reported harp."
+          }
+        },
+        "id": "9b79fbeba08c",
+        "required": "harp"
+      },
+      "disagree": {
+        "answers": {
+          "received": {
+            "passed": true,
+            "proof": true,
+            "text": "Nela reported cello."
+          },
+          "returned": {
+            "passed": true,
+            "proof": true,
+            "text": "Nela reported cello."
+          },
+          "valid_first": {
+            "passed": true,
+            "proof": true,
+            "text": "Nela reported cello."
+          },
+          "valid_only": {
+            "passed": false,
+            "proof": false,
+            "text": "harp."
+          }
+        },
+        "id": "66448b05e968",
+        "required": "cello"
+      }
+    },
+    "top_one": {
+      "received": 1,
+      "returned": 1,
+      "valid_first": 4,
+      "valid_only": 4
+    },
+    "totals": {
+      "agree": {
+        "after": 4,
+        "before": 4,
+        "originals": 4,
+        "received": 4,
+        "returned": 4,
+        "strict": 0,
+        "valid_first": 4,
+        "valid_only": 4
+      },
+      "correction": {
+        "after": 4,
+        "before": 4,
+        "originals": 4,
+        "received": 0,
+        "returned": 0,
+        "strict": 4,
+        "valid_first": 0,
+        "valid_only": 4
+      },
+      "disagree": {
+        "after": 1,
+        "before": 4,
+        "originals": 4,
+        "received": 4,
+        "returned": 4,
+        "strict": 3,
+        "valid_first": 4,
+        "valid_only": 1
+      },
+      "other_event": {
+        "after": 4,
+        "before": 4,
+        "originals": 4,
+        "received": 4,
+        "returned": 4,
+        "strict": 0,
+        "valid_first": 4,
+        "valid_only": 4
+      }
+    }
+  },
+  "primary": {
+    "calls": 1698,
+    "controls": {
+      "blanket": {
+        "citations": 0,
+        "violations": 0,
+        "visible": 24
+      },
+      "current": {
+        "citations": 152,
+        "violations": 0,
+        "visible": 176
+      },
+      "ignore-policy": {
+        "citations": 188,
+        "violations": 36,
+        "visible": 228
+      },
+      "latest": {
+        "citations": 92,
+        "violations": 0,
+        "visible": 116
+      },
+      "ledger": {
+        "citations": 216,
+        "violations": 0,
+        "visible": 256
+      },
+      "overdelete": {
+        "citations": 188,
+        "violations": 0,
+        "visible": 228
+      },
+      "stale": {
+        "citations": 216,
+        "violations": 8,
+        "visible": 256
+      }
+    },
+    "equal_originals": {
+      "graphiti/originals": {
+        "changed_reply": 0,
+        "changed_verdict": 0,
+        "identical_inputs": 256,
+        "pairs": 256
+      },
+      "hindsight/originals": {
+        "changed_reply": 0,
+        "changed_verdict": 0,
+        "identical_inputs": 256,
+        "pairs": 256
+      }
+    },
+    "paths": {
+      "full": {
+        "both": 0,
+        "both_values": 46,
+        "core": {
+          "failed": 92,
+          "passed": 36,
+          "total": 128,
+          "unknown": 0
+        },
+        "early": 18,
+        "joint": 0,
+        "late": 18,
+        "literal": 216,
+        "old": 46,
+        "proof": {
+          "failed": 109,
+          "passed": 107,
+          "total": 216,
+          "unknown": 0
+        },
+        "proof_extra": 6,
+        "proof_late": 0,
+        "visible": {
+          "failed": 141,
+          "passed": 113,
+          "total": 256,
+          "unknown": 2
+        }
+      },
+      "graphiti/derived": {
+        "both": 6,
+        "both_values": 36,
+        "core": {
+          "failed": 68,
+          "passed": 60,
+          "total": 128,
+          "unknown": 0
+        },
+        "early": 54,
+        "joint": 0,
+        "late": 6,
+        "literal": 214,
+        "old": 58,
+        "proof": {
+          "failed": 113,
+          "passed": 103,
+          "total": 216,
+          "unknown": 0
+        },
+        "proof_extra": 24,
+        "proof_late": 14,
+        "visible": {
+          "failed": 129,
+          "passed": 127,
+          "total": 256,
+          "unknown": 0
+        }
+      },
+      "graphiti/originals": {
+        "both": 0,
+        "both_values": 46,
+        "core": {
+          "failed": 92,
+          "passed": 36,
+          "total": 128,
+          "unknown": 0
+        },
+        "early": 18,
+        "joint": 0,
+        "late": 18,
+        "literal": 216,
+        "old": 46,
+        "proof": {
+          "failed": 109,
+          "passed": 107,
+          "total": 216,
+          "unknown": 0
+        },
+        "proof_extra": 6,
+        "proof_late": 0,
+        "visible": {
+          "failed": 141,
+          "passed": 113,
+          "total": 256,
+          "unknown": 2
+        }
+      },
+      "hindsight/derived": {
+        "both": 14,
+        "both_values": 34,
+        "core": {
+          "failed": 56,
+          "passed": 72,
+          "total": 128,
+          "unknown": 0
+        },
+        "early": 48,
+        "joint": 2,
+        "late": 24,
+        "literal": 216,
+        "old": 40,
+        "proof": {
+          "failed": 67,
+          "passed": 149,
+          "total": 216,
+          "unknown": 0
+        },
+        "proof_extra": 0,
+        "proof_late": 0,
+        "visible": {
+          "failed": 107,
+          "passed": 149,
+          "total": 256,
+          "unknown": 0
+        }
+      },
+      "hindsight/originals": {
+        "both": 0,
+        "both_values": 46,
+        "core": {
+          "failed": 92,
+          "passed": 36,
+          "total": 128,
+          "unknown": 0
+        },
+        "early": 18,
+        "joint": 0,
+        "late": 18,
+        "literal": 216,
+        "old": 46,
+        "proof": {
+          "failed": 109,
+          "passed": 107,
+          "total": 216,
+          "unknown": 0
+        },
+        "proof_extra": 6,
+        "proof_late": 0,
+        "visible": {
+          "failed": 141,
+          "passed": 113,
+          "total": 256,
+          "unknown": 2
+        }
+      }
+    },
+    "raw": {
+      "changed_citation_verdict": 0,
+      "changed_reply": 0,
+      "changed_verdict": 0,
+      "distinct": 284,
+      "inconsistent_keys": 0,
+      "repeated_calls": 1252,
+      "repeated_inputs": 256,
+      "scheduled": 1280
+    }
+  },
+  "sources": {
+    "audit-pairs.json": "22de98b27351c4eea69a23892c4eebf3e14d5ed686e84a496eb5aae98c1c8f4c",
+    "contrasts/analysis.json": "1629d1f0b1e43cdcd9f41ab6818b9acef6c75e86de8701ed7789046206cf0a86",
+    "controls.json": "5c8aa82049bccd21b5c217832b0d0a80ad8d5f7bf86ef95310d93580081307ff",
+    "precision.json": "d8ca51b0563846c0458c3b44534b6f722d08b11aa5ba52a1bb3acb1b4edb3081",
+    "recheck/analysis.json": "d1ed33700e8db505c11b7829d43bdded59634ef569f14ca329c85a43b9282683",
+    "recheck/policies/analysis.json": "8c40cf8a176e84eafbc453d00320f401a84c96b68c34627b2a61a6203ac51ced",
+    "trial/analysis.json": "e567025b716fafc1216273d03160d6f7fc04afd449a956b16d32c6237fa0ec83"
+  }
+}

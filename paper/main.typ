@@ -1,0 +1,18 @@
+#import "theme.typ": *
+#let title = "When the same message is a correction"
+#show: setup.with(title,"Speaker identity and report time")
+#include "opening.typ"
+#pagebreak()
+#include "protocol.typ"
+#pagebreak()
+#include "methods.typ"
+#pagebreak()
+#include "pilot.typ"
+#pagebreak()
+#include "histories.typ"
+#pagebreak()
+#include "discussion.typ"
+#pagebreak()
+#include "supplement.typ"
+#pagebreak()
+#include "sources.typ"

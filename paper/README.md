@@ -1,9 +1,33 @@
 # When the same message is a correction
 
-Working materials for a research paper on testimony, speaker identity and time in conversational memory. The initial [evidence](../reports/README.md) includes a four-story development trial and a separate [two-report comparison](../docs/two-reports.md). The [matched study](../docs/attribution-study.md) and [writer check](../docs/sensitivity.md) have separate specifications and denominators.
+[Read the working paper](memory-benchmark.pdf) · [Typesetting source](main.typ) · [Numerical tables](evidence.json)
+
+This draft concerns testimony, speaker identity and time in conversational memory. The initial [evidence](../reports/README.md) includes a four-story development trial and a separate [two-report comparison](../docs/two-reports.md). The [matched study](../docs/attribution-study.md) and [writer check](../docs/sensitivity.md) have separate specifications and denominators.
 
 * [What prior work establishes](../docs/position.md) and [claim checks](../docs/paper.md)
 * [Paired runs](../docs/contrasts.md) and [local replication](../docs/runtime.md)
 * [Sources cited](references.json), [figures](figures.typ) and [local typesetting](render.py)
 
 This is an internal research draft. An AI assistant helped design the experiments, generate synthetic examples, write code, analyze results, select literature and prepare the text and diagrams. Human review and authorship are pending. No venue has been contacted. Follow the [publication notes](../docs/publishing.md) before using any of these materials for submission.
+
+## Check and rebuild
+
+From the repository root, use the standard library to verify the original journals and numerical inputs. The first command runs the second one as part of the final check when the manuscript is present.
+
+```sh
+python3.11 -ISB integrations/reproduce.py
+python3.11 -ISB paper/tables.py --check
+```
+
+The reader and graph libraries are unnecessary for typesetting. A separate Python environment with the two [pinned packages](requirements.txt) can rebuild and inspect the PDF. Installation of the packages needs a wheel source. The actual compilation uses embedded fonts and local files.
+
+```sh
+python3.11 -m venv .runs/typeset
+.runs/typeset/bin/python -m pip install -r paper/requirements.txt
+.runs/typeset/bin/python -IB paper/render.py --check paper/memory-benchmark.pdf
+.runs/typeset/bin/python -IB paper/render.py --proofs .runs/page-proofs
+```
+
+The proof directory must be new. It receives the PDF, text and a page image per sheet. Use `--output` with a new filename for a separate PDF. The compiler ignores system fonts and uses a fixed date. `--check` performs a byte comparison. The tables command compares the derived evidence file with a fresh summary of the records in this checkout. It checks numerical inputs, not the meaning of every sentence. Inspect the prose, limitations, source papers and examples before sharing.
+
+The [history of technical failures](../docs/collection.md) records how interrupted or unobserved cells enter the denominators. The benchmark uses exclusively synthetic conversation data. Bibliographic names describe cited works.

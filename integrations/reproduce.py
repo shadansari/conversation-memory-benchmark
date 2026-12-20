@@ -77,6 +77,10 @@ def main():
         run("-IS", "integrations/blind.py", "--out", str(folder))
         mapping = json.loads((folder / "organizer.json").read_text("utf-8"))
         check(sum(len(ids) for ids in mapping.values()) == 1280, "Blind forms cover the full primary trial")
+    if (ROOT / "paper").is_dir():
+        run("-IS", "paper/tables.py", "--check")
+        check((ROOT / "paper/memory-benchmark.pdf").read_bytes().startswith(b"%PDF-"),
+              "Manuscript tables and PDF presence")
     if args.gatemem:
         folder = str(args.gatemem.resolve(strict=True))
         for script, filename in [("check_gatemem", "gatemem"), ("compare_rules", "rules")]:

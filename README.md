@@ -1,12 +1,14 @@
 # Conversation Memory Benchmark
 
+[Working paper](paper/memory-benchmark.pdf) · [Paper sources and reproduction](paper/README.md) · [Closest prior work](docs/position.md)
+
 **Four invented stories. Two readers. Two report cutoffs. One permission change.**
 
 Can a memory service correct one person's account without erasing someone else's? Can it answer the same historical question differently for two readers when only one still has permission? Can a harmless-looking answer come from a source the reader can no longer use?
 
 This local v0.1 development suite contains 256 scheduled questions per path, a deterministic scorer, seven SQLite controls, an adapter protocol and an optional local Qwen trial with Graphiti and Hindsight. All conversations and identifiers are fictional. There are no real transcripts, imported conversations or personal profiles.
 
-[Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Supplemental controls](docs/supplement.md) · [Paired tests](docs/contrasts.md) · [New two-report tests](docs/two-reports.md) · [Research and roadmap](docs/roadmap.md) · [Publication options](docs/publishing.md) · [Blind review](docs/review.md) · [Reproduce the model run](docs/runtime.md)
+[Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Supplemental controls](docs/supplement.md) · [Paired tests](docs/contrasts.md) · [Two-report pilot](docs/two-reports.md) · [Matched study](docs/attribution-study.md) · [Reader comparison](docs/readers.md) · [Failed writes](docs/collection.md) · [Research and roadmap](docs/roadmap.md) · [Publication options](docs/publishing.md) · [Blind review](docs/review.md) · [Reproduce the model run](docs/runtime.md)
 
 ## Run in under a minute
 

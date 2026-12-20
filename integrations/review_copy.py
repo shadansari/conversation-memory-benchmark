@@ -42,6 +42,8 @@ def review_content(name, payload, identifiers):
     if name == "README.md":
         text = text.partition("## Project boundary")[0].strip()
         text = text.replace(" · [Publication options](docs/publishing.md)", "")
+        text = text.replace("[Working paper](paper/memory-benchmark.pdf) · "
+                            "[Paper sources and reproduction](paper/README.md) · ", "")
         text += ("\n\n## Review copy\n\nThis local source snapshot omits maintainer contact details, "
                  "package metadata, publication planning and version control history. Run from the extracted "
                  "directory. Software uses [Apache 2.0](LICENSE). Original scenarios and documentation "

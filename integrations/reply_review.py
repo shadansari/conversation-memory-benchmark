@@ -36,6 +36,8 @@ def items(root,insert,message):
     folder = root/"readers-study"
     original = value_sensitivity.build(root,"study")
     require(original==strict_json((folder/"values.json").read_text("utf-8")),"Answer grades changed")
+    observed = strict_json((root/"study/path.json").read_text("utf-8"))
+    complete = set(observed["early"]["complete"])
     episodes = {(ep["name"],ep["variant"]):ep for ep in crossread.planned_episodes("study")}
     out = {}
     for model in crossread.MODELS:
@@ -62,7 +64,7 @@ def items(root,insert,message):
                 require(s not in group[b]["missing"],"Question incorrectly marked absent")
                 grades[level] = None if s in group[b]["unresolved"][p] else s in group[b]["passed"][p]
             insert(out,visible,dict(story=s,branch=b,model=model,policy=p,grades=grades,
-                                    call=r["call"],query=q["id"]))
+                                    call=r["call"],query=q["id"],complete=s in complete))
         require(len(covered)==192,"Incomplete set of original responses")
     return out
 
@@ -106,6 +108,7 @@ def summary(ratings, originals):
     models = {}
     for model in crossread.MODELS:
         human = {}
+        complete = {}
         machine = {v:{} for v in value_sensitivity.LEVELS}
         for code,entry in originals.items():
             graded = joint([MARKS[ratings[code][k]] for k in LABELS])
@@ -115,10 +118,12 @@ def summary(ratings, originals):
                 key = link["story"],link["branch"],link["policy"]
                 require(key not in human,"Repeated response")
                 human[key] = graded
+                if link["complete"]:
+                    complete[key] = graded
                 for level,items_ in machine.items():
                     items_[key] = link["grades"][level]
         require(len(human)==192,"Incomplete reader assignments")
         comparisons = {k:disagreement(human,values) for k,values in machine.items()}
-        models[model] = dict(**contrast(human),automatic=comparisons)
+        models[model] = dict(**contrast(human),automatic=comparisons,complete=contrast(complete))
     return dict(unique=len(originals),occurrences=sum(len(v["links"]) for v in originals.values()),
                 readers=models)

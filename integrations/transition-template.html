@@ -60,6 +60,7 @@ footer{font-size:13px;color:var(--muted);padding-bottom:32px}footer p{max-width:
 <noscript>This local figure uses JavaScript. The complete results are also available in matched.md.</noscript>
 <div class="tools">
 <label id="phaseLabel" hidden>Wording<select id="phase"><option value="study">Original</option><option value="wording">Revised</option></select></label>
+<label>Cases<select id="scope"><option value="complete">Five completed branches</option><option value="observed">All scheduled situations</option></select></label>
 <label>Reader<select id="model"><option value="ministral">Ministral 3 8B</option><option value="qwen">Qwen3.5 9B</option></select></label>
 <label>Value rule<select id="rule"><option value="exact">Exact</option><option value="article">Allow an article</option><option value="term">Match the word</option></select></label>
 <span class="explain" id="ruleText"></span>
@@ -89,7 +90,8 @@ footer{font-size:13px;color:var(--muted);padding-bottom:32px}footer p{max-width:
 </main>
 <footer>
 <div class="notes">
-<p>Each situation contributes two late questions. Both require the right short answer and its direct citation. A pair passes only when both questions pass. Counts at the top cover all complete pairs, regardless of the case filter.</p>
+<p><b>Five completed branches</b> is the original plan for matched reader comparisons. It requires agreement, disagreement, correction and two other-incident histories to have run. <b>All scheduled situations</b> shows every case and counts each observed disagreement and correction pair, including any whose other histories failed.</p>
+<p>Each situation contributes two late questions. Both require the right short answer and its direct citation. A pair passes only when both questions pass. The case filter changes the tiles below the scores. It leaves the top counts unchanged.</p>
 <p><b>Exact</b> uses the original grading contract. The two extra value rules were added after inspecting replies. They leave speaker and citation checks in place. Neither substitutes for human review.</p>
 <p>The evidence graphs were written by Qwen. “Filtered” keeps only hits valid at the supplied cutoff. A missing label prevents a correct citation in this interface. All reports are fictional and readable by every participant.</p>
 </div>
@@ -120,8 +122,9 @@ function classify(row,m,r){
   const changed=[...l,...h].some(v=>v&&levels.some(k=>v.grades[k]!==v.grades.exact));
   return {row,l,h,x,y,include:{all:true,lost,gained,swap,missing,changed,open}};
 }
-function summarize(pack,m,rule){
-  const cells=pack.items.map(row=>classify(row,m,rule));
+function summarize(pack,m,rule,scope){
+  const cohort=scope==="complete"?pack.items.filter(row=>pack.complete.includes(row.id)):pack.items;
+  const cells=cohort.map(row=>classify(row,m,rule));
   let stats={n:0,returned:0,valid_only:0,gain:0,loss:0,retained:0,miss:0,unknown:0,swaps:0,pair:[0,0]};
   let columns=[[0,0],[0,0]];
   for(const c of cells){
@@ -138,7 +141,7 @@ function summarize(pack,m,rule){
       }
     }
   }
-  const reference=pack.totals[m][rule];
+  const reference=(scope==="complete"?pack.complete_totals:pack.totals)[m][rule];
   for(const [k,value] of Object.entries(stats)){
     if(JSON.stringify(reference[k])!==JSON.stringify(value))throw Error("Grade mismatch · "+k);
   }
@@ -180,7 +183,8 @@ function card(c,state){
     <div class="quote"><b>Report 2 · ${esc(r.peer)} or ${esc(r.person)} · August 17</b>${esc(r.reports[1])}</div>
     ${entries.join("")}
     <div class="flex"><a href="paired.html#${esc(query.toString())}">Inspect graph and replies ↗</a><button id="back" type="button">Back to cases</button></div>
-    <p class="minor">Reports are numbered by receipt order. The evidence viewer uses the original exact rule.</p>`;
+    <p class="minor">Reports are numbered by receipt order. The evidence viewer uses the original exact rule.</p>
+    ${D[state.phase].complete.includes(r.id)?"":'<p class="labelgone">At least one of this situation’s five histories failed during collection.</p>'}`;
 }
 function tile(c,id){
   const r=c.row;
@@ -191,7 +195,8 @@ function tile(c,id){
 function initial(){
   const q=new URLSearchParams(location.hash.slice(1));
   const valid=(k,arr)=>arr.includes(q.get(k))?q.get(k):arr[0];
-  return {phase:valid("phase",Object.keys(D)),model:valid("model",models),rule:valid("rule",levels),
+  return {phase:valid("phase",Object.keys(D)),scope:valid("scope",["complete","observed"]),
+          model:valid("model",models),rule:valid("rule",levels),
           filter:valid("filter",states),item:q.get("item")||D.study.items[0].id};
 }
 const state=initial();
@@ -217,14 +222,14 @@ function select(id,move=false){
 }
 function paint(){
   const pack=D[state.phase];
-  summary=summarize(pack,state.model,state.rule);
+  summary=summarize(pack,state.model,state.rule,state.scope);
   const {columns,stats:s}=summary;
   $("before").innerHTML=column("Returned graph facts",...columns[0],s.n);
   $("after").innerHTML=column("After validity filtering",...columns[1],s.n);
   $("changes").innerHTML=`<small>Scored questions</small><div class="num">${s.gain+s.loss} changed</div>
     <p class="chartkey">${s.gain} gained · ${s.loss} lost · ${s.unknown} ungraded</p>`;
   $("interpret").textContent=`Both questions passed in ${s.pair[0]} of ${s.n} situations before filtering and ${s.pair[1]} after. ${s.swaps} ${s.swaps===1?"situation lost":"situations lost"} the disagreement and gained the correction.`+
-    (s.n<pack.items.length?` ${pack.items.length-s.n} incomplete pairs are excluded from these counts.`:"");
+    (s.n<pack.items.length?` ${pack.items.length-s.n} of ${pack.items.length} situations excluded for ${state.scope==="complete"?"incomplete histories":"unobserved pairs"}.`:"");
   $("ruleText").textContent=explanations[state.rule];
   shown=summary.cells.filter(c=>c.include[state.filter]);
   $("tiles").innerHTML=shown.map(c=>tile(c,state.item)).join("");
@@ -234,7 +239,7 @@ function paint(){
 }
 $("legend").innerHTML=Object.entries(words).map(([k,[sym,label]])=>`<span><b class="${k}">${sym}</b> ${label}</span>`).join("");
 $("phaseLabel").hidden=!D.wording;
-for(const k of ["phase","model","rule","filter"]){
+for(const k of ["phase","scope","model","rule","filter"]){
   $(k).value=state[k];
   $(k).onchange=()=>{state[k]=$(k).value;paint()};
 }

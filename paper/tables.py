@@ -244,6 +244,7 @@ def build():
     payload["examples"] = paired.inspect_examples(read, REPORTS)
     payload["answer_checks"] = paired.answer_checks(read, "study", payload["sensitivity"], payload["exchanges"])
     payload["first_source"] = paired.first_source(read, "study", payload["matched"], payload["exchanges"])
+    payload["populations"] = paired.populations(read, "study", payload["study"], payload["matched"])
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

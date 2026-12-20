@@ -62,11 +62,11 @@
 }
 
 
-#let turnover(model, before, after) = block(width:100%,breakable:false)[
+#let turnover(model, before, after, total) = block(width:100%,breakable:false)[
   #set par(leading:2pt,justify:false)
   #set text(size:9.2pt,number-type:"lining",number-width:"tabular")
   #let linebar(row) = {
-    let band(n,paint) = box(width: n / 96 * 100%, height: 16pt, fill: paint)[
+    let band(n,paint) = box(width: n / total * 100%, height: 16pt, fill: paint)[
       #place(center+horizon)[#text(weight:"bold",fill:white,str(n))]
     ]
     box(height:16pt, width:100%,fill:pale)[#band(row.peer,ocean)#band(row.correction,dark)]

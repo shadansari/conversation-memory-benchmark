@@ -601,3 +601,45 @@ def first_source(read,phase,readers,exchanges):
         require(sum(out[k]["n"] for k in ("matched","remainder"))==v["n"] and
                     sum(out[k]["swaps"][model] for k in ("matched","remainder"))==v["exchanges"], "Inconsistent exchange subsets")
     return out
+
+
+def populations(read,phase,graph,readers):
+    """The graph diagnostic uses all attempts. Match readers on complete histories first."""
+    data = read("readers-"+phase+"/populations.json")
+    require(data["phase"]==phase and len(data["scheduled"])==graph["cases"],"Changed schedule")
+    groups = {}
+    for tag,denominator in (("complete","complete"),("observed","paired")):
+        group = data[tag]
+        require(group["n"]==graph[denominator],"Coverage differs from the graph records")
+        condensed = {}
+        for model,checks in group["readers"].items():
+            compact = {}
+            for name,row in checks.items():
+                table = {k:dict(**transitions(v),blocked=len(v["blocked"])) for k,v in row["changes"].items()}
+                table["pooled"] = transitions(row["pooled"])
+                table["swaps"] = len(row["exchanges"])
+                require(all(table["pooled"][k]==sum(table[b][k] for b in CORE)
+                            for k in ("gain","loss","before","after","open","n")),
+                        "Pooled answers hide a missing comparison")
+                compact[name] = table
+            policies = {}
+            for key,results in checks["exact"]["policies"].items():
+                original = readers[model]["policies"][key]
+                require(original["complete_pair" if tag=="complete" else "pair"]==results["pair"],
+                        "Changed pair scores")
+                policies[key] = dict(results,peer=results["disagree"],observed_pair=original["pair"],
+                                     **{k:original[k] for k in ("late","early","all")})
+            condensed[model] = dict(policies=policies,**compact)
+        groups[tag] = dict(n=group["n"],readers=condensed,
+                           lost=group["branches"]["disagree"]["late"]["direct"]["lost"])
+    topics = {}
+    for k,v in data["topics"].items():
+        total = v["disagreements"]
+        outcomes = {m:transitions(c["exact"]["changes"]["pair"])
+                    for m,c in v["complete"]["readers"].items()}
+        require(total["late"]["direct"]["lost"]==graph["topics"][k]["lost"],
+                "Different loss count by topic")
+        topics[k] = dict(n=len(v["scheduled"]),observed=total["n"],complete=v["complete"]["n"],
+                          strict=total["strict"],direct=total["late"]["direct"],
+                          named=total["late"]["attributed"],either=total["late"]["either"],**outcomes)
+    return dict(topics=topics,**groups)

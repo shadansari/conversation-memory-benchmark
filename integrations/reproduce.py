@@ -66,7 +66,7 @@ def verify_repeat():
 
 def verify_matched(phase):
     for name in ("reader_audit","reader_matrix","citation_limit","proof_sensitivity",
-                 "action_changes","value_sensitivity","first_source"):
+                 "action_changes","value_sensitivity","first_source","populations"):
         run("-IS", f"integrations/{name}.py", "--experiment", phase, "--check")
     run("-IS", "integrations/branch_patterns.py", "--experiment", phase, "--with-readers", "--check")
     matrix = expected(f"readers-{phase}/matrix.json")
@@ -77,6 +77,14 @@ def verify_matched(phase):
           len(set(value["distinct_calls"] for value in audits.values())) == 1,
           phase + " · Graph paths, answer receipts, policies, proof criteria and incompatible requests")
     if phase == "study":
+        complete = json.loads(run("-IS", "integrations/verify_readers.py", "--complete"))
+        groups = expected(f"readers-{phase}/populations.json")["complete"]
+        for model,data in complete.items():
+            scores = groups["readers"][model]["exact"]["policies"]
+            check(all(item["n"]==groups["n"]==47 and item["count"]==scores[v]["pair"] and
+                      all(item[b]==scores[v][b] for b in ("disagree","correction")) and
+                      item["pairs"]==matrix["readers"][model]["policies"][v]["pair_on_complete"]
+                      for v,item in data.items()),"Matched reader recount on complete situations · " + model)
         counts = json.loads(run("-IS", "integrations/verify_readers.py"))
         for model,data in counts.items():
             p = matrix["readers"][model]["policies"]

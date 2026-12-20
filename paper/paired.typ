@@ -28,11 +28,11 @@
   let r = data.at(reader)
   exhibit(
     (if reader == "qwen" { [Qwen] } else { [Ministral] },
-     [Peer], [Self], [Pair], [Limit], [Complete], [Late], [Early], [Ten], [Open]),
+     [Peer], [Self], [Pair], [Limit], [Pair / 48], [Late], [Early], [Ten], [Open]),
     arms.map(((key,label)) => {
       let a = r.policies.at(key)
-      (label, a.peer, a.correction, a.pair, a.ceiling.pair, a.complete_pair,
-       a.late, a.early, a.all, a.open_pair)
+      (label, a.peer, a.correction, a.pair, a.ceiling, a.observed_pair,
+       a.late, a.early, a.all, a.open)
     }), (1.82fr,0.7fr,0.7fr,0.66fr,0.75fr,1.03fr,0.69fr,0.72fr,0.64fr,0.7fr),
     fillrows: (2,4), pad: 3pt, size: 9.6pt,
   )
@@ -44,9 +44,9 @@
     (("qwen", [Qwen]), ("ministral", [Ministral])).map(((key, name)) => {
       let m = data.at(key)
       (("disagree", [Disagreement]), ("correction", [Correction])).map(((b,label)) => {
-        let r = m.changes.at(b).observed
+        let r = m.exact.at(b)
         (name, label, r.before, r.after, r.both, r.gain, r.loss, r.neither, r.open,
-         m.filtering.at(b).blocked_regression)
+         r.blocked)
       })
     }).join(),
     (1fr,1.58fr,0.83fr,0.7fr,0.7fr,0.7fr,0.7fr,0.7fr,0.7fr,0.92fr),

@@ -64,6 +64,10 @@ class ReplyReviewTests(unittest.TestCase):
             values = json.loads((ROOT/"reports/readers-study/values.json").read_text())["readers"]
             for model,r in first["readers"].items():
                 ref = values[model]["criteria"]["exact"]
+                self.assertEqual(r["complete"]["observed"],47)
+                planned = json.loads((ROOT/"reports/readers-study/populations.json").read_text())["complete"]
+                self.assertEqual(r["complete"]["pair"]["matrix"],
+                                 planned["readers"][model]["exact"]["changes"]["pair"]["matrix"])
                 for g in ("pair","correction","disagree"):
                     self.assertEqual(ref[g]["comparison"],r[g])
                     self.assertEqual(result["second"]["paired"]["readers"][model][g]["scoreable"],0)

@@ -4,7 +4,9 @@
 
 **Can a memory system tell a disagreement from a correction when only the sender changes?**
 
-In [48 fictional situations](reports/matched.md), removing ended graph facts **hurt answers about disagreements and helped answers about corrections**. For Ministral, correct cited answers fell from 36 to 17 on the first question and rose from 14 to 33 on the second. The exact score stayed at 50 out of 96 even as 40 questions changed pass status. Allowing a leading article changed the totals to 53 and 54. Qwen’s exact pair score fell from 39 to 20 out of 48. See the [two-reader breakdown](reports/matched.md#what-changed-for-two-readers) and [wording sensitivity of the grader](reports/matched.md#how-strict-is-the-answer-rule).
+Removing ended graph facts **hurt answers about disagreements and helped answers about corrections**. We scheduled [48 fictional situations](reports/matched.md). On the 47 with all five histories complete, Ministral’s correct, cited answers fell from 35 to 17 on disagreements and rose from 14 to 33 on corrections. The total moved from 49 to 50 out of 94, with 39 changes in pass status. Qwen’s successes on both questions in a pair fell from 38 to 20 out of 47.
+
+One agreement failed. Counting its two observed companion questions gives [all 48 pairs](reports/matched.md#what-changed-for-two-readers). On that set Ministral stays at 50 out of 96, with 40 questions changing pass status. The tie depends on the [grading rule](reports/matched.md#how-strict-is-the-answer-rule) and the inclusion rule. [Switch between both sets in Figure 3](reports/transitions.html).
 
 The matched study builds on [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26). Applying its released ordering to our disagreement searches helped rank a later submission first and hurt the original speaker’s account. Removing ended facts altogether eliminated the last returned fact with that speaker’s value and source in 24 cases. The answer depended on what the reader could still see.
 
@@ -12,7 +14,8 @@ Run a quick [recount](integrations/verify_primary.py) from the raw journal and i
 
 ```sh
 python3.11 -ISB integrations/verify_primary.py
-python3.11 -ISB integrations/verify_readers.py
+python3.11 -ISB integrations/verify_readers.py --complete --brief
+python3.11 -ISB integrations/verify_readers.py --brief
 ```
 
 ## What the benchmark tests

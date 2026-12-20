@@ -20,7 +20,7 @@
 #note(pad:9pt)[
   #set text(size:9pt)
   #raw("python3.11 -ISB integrations/verify_primary.py") \
-  #raw("python3.11 -ISB integrations/verify_readers.py") \
+  #raw("python3.11 -ISB integrations/verify_readers.py --complete --brief") \
   #raw("python3.11 -ISB integrations/reproduce.py")
 ]
 #v(4pt)

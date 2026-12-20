@@ -85,6 +85,29 @@ The released rule treats an absent validity end as current. Our interval test al
 
 These results neither reproduce scores on StaleBench data nor retest its original backend. They isolate the selection rule. The [additional reader test](../docs/objectives.md) asks different questions on the same evidence.
 
+## Which situations count?
+
+The [study plan](../docs/attribution-study.md#estimands) gives the main evidence endpoint all 48 scheduled disagreements. Its [freeze record](../docs/attribution-study.md#freeze-record) designates a complete five-branch situation as the primary unit for matched comparisons. The [amendment](../docs/collection.md) after the failed agreement asks for both that set and every observed pair. The store attempts alone determine inclusion. Earlier summaries emphasized the 48 pairs.
+
+* **All 48 scheduled disagreements** have observed searches. Of 46 with a linked value at the start, 24 lost it. Within the 47 complete situations the corresponding figures are 45 and 23.
+* **All five branches completed in 47 situations.** On that set, Ministral’s cited total changed by one, with 20 gains and 19 losses. Qwen had 2 gains, 20 losses and one ungraded comparison. The paired scores and the two directions of change are more informative than either aggregate.
+* **All 48 critical pairs were observed.** The extra outdoor weather situation lacked the agreement graph. Ministral passed its unfiltered disagreement alone. This adds one unfiltered pass and no filtered passes. Qwen passed both unfiltered questions and only the filtered correction.
+
+| Reader and subset | Disagreement | Correction | Both | Individual passes | Gains | Losses | Open |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen, complete 47 | 40 → 20 | 39 → 40 | 38 → 20 | 79 → 60 | 2 | 20 | 1 |
+| Qwen, observed 48 | 41 → 20 | 40 → 41 | 39 → 20 | 81 → 61 | 2 | 21 | 1 |
+| Ministral, complete 47 | 35 → 17 | 14 → 33 | 13 → 14 | 49 → 50 | 20 | 19 | 0 |
+| Ministral, observed 48 | 36 → 17 | 14 → 33 | 13 → 14 | 50 → 50 | 20 | 20 | 0 |
+
+Read left to right from returned to validity-filtered facts. Gains, losses and open comparisons count individual questions, 94 or 96 per row. On complete situations, Qwen gained one pair and lost 18, with one unresolved comparison. Ministral gained eight pairs and lost seven. All other tables below show **every observed pair** unless specified. The [topic and population breakdown](readers-study/populations.json) includes each branch comparison and sensitivity screen. [Figure 3](transitions.html) starts with the 47 complete situations.
+
+~~~sh
+python3.11 -ISB integrations/verify_readers.py --complete --brief
+python3.11 -ISB integrations/verify_readers.py --brief
+python3.11 -ISB integrations/populations.py --experiment study --check
+~~~
+
 ## What changed for two readers?
 
 **An unchanged exact score concealed 40 changes in pass status.** The [alternative value checks](#how-strict-is-the-answer-rule) preserve the opposing directions while changing the totals. On the 48 disagreements and 48 corrections, Ministral gave 50 correct answers with direct citations on both the returned and validity-filtered lists. Its 19 fewer disagreement successes exactly offset 19 more correction successes. Qwen lost 21 disagreement successes and gained one correction success in the same comparison. The totals describe these two questions only. The other 382 observed questions include earlier deadlines, agreements and reports about different incidents.

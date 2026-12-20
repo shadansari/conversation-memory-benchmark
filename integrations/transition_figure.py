@@ -102,7 +102,23 @@ def details(root,phase):
             totals[m][level]["swaps"]=len(group["exchanges"])
             totals[m][level]["pair"]=[scope["pair"]["comparison"][tag] for tag in ("before","after")]
     require(len(items)==48,"Unexpected figure denominator")
-    return dict(items=items,totals=totals,suite=fingerprint(schedule))
+    groups=strict_json((path/"populations.json").read_text("utf-8"))
+    complete=groups["complete"]["cases"]
+    require(groups["phase"]==phase and set(complete)<=set(names),"Unexpected population")
+    def compact(results):
+        pooled=results["pooled"]
+        matrix=pooled["matrix"]
+        pair=results["changes"]["pair"]
+        return dict(n=results["n"],returned=pooled["before"],valid_only=pooled["after"],
+                    gain=matrix["miss"]["pass"],loss=matrix["pass"]["miss"],
+                    retained=matrix["pass"]["pass"],miss=matrix["miss"]["miss"],
+                    unknown=pooled["n"]-pooled["scoreable"],swaps=len(results["exchanges"]),
+                    pair=[pair["before"],pair["after"]])
+    def scope(key):
+        return {m:{k:compact(groups[key]["readers"][m][k]) for k in LEVELS} for m in MODELS}
+    require(totals==scope("observed"),"Pair totals inconsistent")
+    return dict(items=items,totals=totals,complete=complete,complete_totals=scope("complete"),
+                suite=fingerprint(schedule))
 
 
 def render(studies):

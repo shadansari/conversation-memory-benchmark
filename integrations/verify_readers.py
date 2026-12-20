@@ -1,4 +1,5 @@
 """Recount the 48 late pairs without importing the experiment, grader or table generators."""
+import argparse
 import gzip
 import json
 from pathlib import Path
@@ -19,9 +20,13 @@ def raw(path):
 def targets():
     key = design()
     rows = raw(ROOT/"reports/study/graphiti.jsonl.gz")
+    seen = {s:set() for s in key}
     expected = {}
     for _,one,two,_,late in zip(*([rows]*5),strict=True):
         story,branch = late["story"],late["variant"]
+        if branch in seen[story]:
+            raise ValueError("Duplicate graph")
+        seen[story].add(branch)
         if branch not in BRANCHES:
             continue
         owner,a,b = key[story]
@@ -35,11 +40,13 @@ def targets():
             expected[story,branch,view] = (late["id"],shown,value,owner,source)
     if len(expected)!=48*len(BRANCHES)*len(VIEWS):
         raise ValueError("Missing case")
-    return key,expected
+    all_five = {"agree","other_event","own_other",*BRANCHES}
+    return set(key),expected,{s for s,v in seen.items() if v==all_five}
 
 
-def recount(model):
-    key,expected = targets()
+def recount(model,complete=False):
+    scheduled,expected,all_five = targets()
+    key = all_five if complete else scheduled
     folder = ROOT/"reports/readers-study"/model
     answers = list(raw(folder/"answers.jsonl.gz"))
     links = json.loads((folder/"analysis.json").read_bytes())["rows"]
@@ -62,10 +69,19 @@ def recount(model):
     if results.keys()!=expected.keys():
         raise ValueError("Missing response")
     passes = {p:{s for s in key if all(results[s,b,p] for b in BRANCHES)} for p in VIEWS}
-    return {p:dict(disagree=sum(results[s,"disagree",p] for s in key),
+    return {p:dict(n=len(key),disagree=sum(results[s,"disagree",p] for s in key),
                    correction=sum(results[s,"correction",p] for s in key),
                    pairs=sorted(passes[p]), count=len(passes[p])) for p in VIEWS}
 
 
 if __name__ == "__main__":
-    print(json.dumps({m:recount(m) for m in ("qwen","ministral")},indent=2,sort_keys=True))
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--complete",action="store_true",help="require all five successful graphs")
+    cli.add_argument("--brief",action="store_true",help="omit lists of case names")
+    args = cli.parse_args()
+    result = {m:recount(m,args.complete) for m in ("qwen","ministral")}
+    if args.brief:
+        for table in result.values():
+            for row in table.values():
+                del row["pairs"]
+    print(json.dumps(result,indent=2,sort_keys=True))

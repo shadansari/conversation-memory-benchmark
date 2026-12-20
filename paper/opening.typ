@@ -2,9 +2,10 @@
 #import "figures.typ": chime
 #let e = json("evidence.json")
 #let d = e.main
-#let m = e.matched.ministral.policies
-#let a = e.answer_checks.ministral.levels.article
-#let x = e.exchanges.ministral
+#let matched = e.populations.complete.readers
+#let m = matched.ministral.policies
+#let q = matched.qwen.policies
+#let x = matched.ministral.exact.pooled
 #let change = json("evidence.json").ranking.coverage.valid_first
 #smallcap([Research draft    /    Conversational memory], color: ocean) #h(1fr) #folio([20 DECEMBER 2026])
 #v(3pt)
@@ -20,7 +21,7 @@
 #block(inset: (left: 10pt, right: 7pt, top: 1pt, bottom: 2pt), stroke: (left: ocean + 1.6pt))[
   #set text(size: 10.9pt)
   #set par(leading: 0.52em)
-  *Abstract.* Prior work shows that prioritizing valid graph facts can help answer questions about current values. What if the question asks what one person reported? We pair 48 synthetic disagreements with corrections by changing only the sender of the second message. On fixed Graphiti disagreement lists, StaleBench’s released ordering raises first-place coverage of the latest submission from #change.latest1.before to #change.latest1.after while lowering coverage of the named account from #change.named1.before to #change.named1.after. Removing ended facts eliminates the first speaker’s linked value in #d.lost disagreements. Ministral’s correct, cited answers fall from #m.returned.peer to #m.valid_only.peer on disagreements and rise from #m.returned.correction to #m.valid_only.correction on corrections. The exact score stays at #x.before of 96 despite #x.changed changes in pass status. Allowing an initial article gives #a.before and #a.after successes and preserves the tradeoff. Qwen’s successes on both questions in a pair fall from #d.ordinary_pairs to #e.matched.qwen.policies.valid_only.pair. Reporting both directions reveals costs that aggregate accuracy can hide.
+  *Abstract.* Prior work shows that prioritizing valid graph facts can help answer questions about current values. What if the question asks what one person reported? We pair 48 synthetic disagreements with corrections by changing only the sender of the second message. On fixed Graphiti disagreement lists, StaleBench’s released ordering raises first-place coverage of the latest submission from #change.latest1.before to #change.latest1.after while lowering coverage of the named account from #change.named1.before to #change.named1.after. Removing ended facts eliminates the first speaker’s linked value in #d.lost disagreements. On #e.populations.complete.n situations with all five histories complete, Ministral’s cited successes fall from #m.returned.peer to #m.valid_only.peer on disagreements and rise from #m.returned.correction to #m.valid_only.correction on corrections. Its total moves from #x.before to #x.after of #x.n despite #(x.loss + x.gain) changes in pass status. Qwen’s successes on both questions in a pair fall from #q.returned.pair to #q.valid_only.pair. A small aggregate change can hide large costs for one kind of question.
 ]
 #v(4pt)
 #columns(2)[

@@ -68,3 +68,20 @@ Use a separate set of reader calls on all 128 scheduled queries, even if a graph
 In every condition, **present the selected messages in ascending receipt order**. Only selection uses rank. Keep the existing prompt, decoding, source headers and reuse key. For the all-eight control compare matched inputs and replies with the graph experiment wherever both exist. Keep full counts for the raw-message comparison and restrict cross-experiment comparisons to common questions. The external comparison cannot hold the number of tokens, source labels, message types or competing evidence constant.
 
 The main comparison in this supplement is the change in directly cited answers on *both* disagreement questions in the same situation, from recent five to BM25 five. Also give the named disagreement and correction pair, each of the eight individual questions and complete sets. Give paired gains and losses, unresolved comparisons and ceilings from missing labels. Compare BM25 five to all eight. Reconcile each retrieved source against the recorded rankings. A useful failure is a required value and link being available but the model still choosing the wrong report. Use counts on these sixteen authored situations, with no statistical extrapolation or claim about longer histories.
+
+The selection plan requires 382 distinct requests per model for 384 presentations. It is specified in revision `7ee0de0`. The compiled assignment has digest `2b15f65cde1acc4c048bced47ad22161aaa1a3ae2387d385d4d3d9b5ba7b4865`. All three lists can be reconstructed directly from the log.
+
+~~~sh
+python3.11 -ISB integrations/log_read.py --plan
+python3.11 -ISB integrations/crossread.py --experiment log --plan
+~~~
+
+Use `--experiment log` and a new destination with the [local reader procedure](readers.md). Store the portable copy in `reports/readers-log` for comparison. The [analysis](../integrations/log_read.py) reads the separate eight-message graph receipts only after forming the raw-log requests. It requires the matching graph reader records to compare the all-eight control. The graph collection cannot influence the raw-log eligibility list.
+
+~~~sh
+python3.11 -ISB integrations/crossread.py --experiment log
+python3.11 -ISB integrations/log_read.py --out reports/readers-log/comparison.json
+python3.11 -ISB integrations/log_read.py --check
+~~~
+
+Use a new output path when regenerating a comparison that already exists. The check runs against the repository path above.

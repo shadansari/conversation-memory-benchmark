@@ -32,8 +32,9 @@ def groups(plan):
     return {key:{s:tests for s in cases} for key,tests in criteria.items()}
 
 
-def read(root, model, jobs, executable, target):
-    folder = root/"readers-crowded"/model
+def read(root, model, jobs, executable, target, phase="crowded"):
+    require(phase in ("crowded","log"), "Unexpected eight-message reader phase")
+    folder = root/("readers-"+phase)/model
     result = crossread.analyze(jobs,crossread.MODELS[model],folder,executable)
     crossread.policies.verify(folder,result)
     answers = load_records(folder,"answers")
@@ -41,7 +42,7 @@ def read(root, model, jobs, executable, target):
     for r in result["rows"]:
         k = r["story"],r["branch"],r["cutoff"],r["policy"]
         idx = r["call"]-1
-        require(k not in cells and k in target and r["section"] == "crowded" and r["answerable"],
+        require(k not in cells and k in target and r["section"] == phase and r["answerable"],
                 "Unexpected or duplicate question")
         status = reader_audit.format_status(answers[idx]["result"])
         require((status == "scored") == (r["visible"] is not None),"Unknown reply state")

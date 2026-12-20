@@ -24,7 +24,7 @@ Can a memory service correct one person's account without erasing someone else's
 
 The paired testimony set has 480 questions. A separate four-story suite has 256 scheduled questions per path and adds privacy changes. The local code includes deterministic scoring, seven SQLite controls, an adapter protocol and reproducible trials with Graphiti and Hindsight. All conversations and identifiers are fictional. There are no real transcripts, imported conversations or personal profiles.
 
-[Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Supplemental controls](docs/supplement.md) · [Paired tests](docs/contrasts.md) · [Two-report pilot](docs/two-reports.md) · [Matched study](docs/attribution-study.md) · [Reader comparison](docs/readers.md) · [Failed writes](docs/collection.md) · [Research and roadmap](docs/roadmap.md) · [Publication options](docs/publishing.md) · [Blind review](docs/review.md) · [Reproduce the model run](docs/runtime.md)
+[Architecture](docs/architecture.md) · [Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Supplemental controls](docs/supplement.md) · [Paired tests](docs/contrasts.md) · [Two-report pilot](docs/two-reports.md) · [Matched study](docs/attribution-study.md) · [Reader comparison](docs/readers.md) · [Failed writes](docs/collection.md) · [Research and roadmap](docs/roadmap.md) · [Publication options](docs/publishing.md) · [Blind review](docs/review.md) · [Reproduce the model run](docs/runtime.md)
 
 ## Verify the full checkout offline
 

@@ -1,12 +1,12 @@
 # Research position and roadmap
 
-[Home](../README.md) · [Trial design](design.md) · [Claim register](paper.md) · [Results](../reports/README.md)
+[Home](../README.md) · [Architecture](architecture.md) · [Trial design](design.md) · [Claim register](paper.md) · [Results](../reports/README.md)
 
 ## Decision
 
 Keep the independent evaluator small. A maintainer can run a replay before and after an indexing, summarization or policy change and see where the first incorrect transition appeared. The critical question is whether the extra state and provenance checks change that maintainer's diagnosis after a strong answer evaluator has already done its job. Preserve a GateMem export so the experiment also works as a case pack.
 
-A public comparison of vendors would be premature. The four authored stories exercise one common structure. They are useful for debugging and too correlated to support population estimates.
+The paper takes priority. The specific question is when a selection rule suited to current facts hides a source that still answers a named person's report question. The [48-situation study](../reports/matched.md) isolates a sender change. The [eight-message task](crowded.md) puts two incidents on the same day and issues a separate search for each question. These examples, the pilot and the four development histories are too closely related to support vendor rankings or population estimates.
 
 ## Closest alternatives
 
@@ -31,7 +31,7 @@ The following is a focused method comparison through 20 December 2026. Some refe
 | [Losing Track of Sources](https://arxiv.org/abs/2612.28144) | Otsuka and colleagues already measure forgotten support and retained claims after removing a source in three stores, including Graphiti. Their result limits novelty claims for synthetic support-set checks. A viewer-specific restriction with the original source retained for another reader is a separate case. The present external adapters apply the policy outside the store. |
 | [Audience-Bound Persistent Memory](https://arxiv.org/abs/2609.36373), [Beyond Source Records](https://arxiv.org/abs/2612.06827) and [LLM Memory After Source Revocation](https://arxiv.org/abs/2612.12564) | Restrictions on derived artifacts, regeneration and the tension between usefulness and withdrawal are prior art. Explicitly distinguish a harmless shared answer from use of its withdrawn derivation. |
 
-The defensible research question concerns the **combination** of source-local revision, current access, a historical reporting boundary and a directly observable storage transition. Each individual capability has precedent. Correct final answers concealing other defects is a motivation shared by several papers. A stronger contribution would identify a specific, recurring failure mechanism and show how it changes downstream behavior.
+The wider benchmark combines source-specific revisions, current access and historical reporting deadlines. The paper tests one part under fixed permissions. Mixing access changes into this contrast would make a lost source harder to explain. Keep the privacy experiments separate and include them in a later claim only when an instrumented system makes the underlying dependencies observable.
 
 ## Interoperability
 
@@ -49,9 +49,12 @@ The checker verifies four pinned source digests, copies just those files to a te
 
 | Stage | Work and decision |
 |---|---|
-| Development, v0.1 | Freeze a four-story matrix, compare an independent SQL calculation with the history scan and a hand-transcribed key, run two optional stores with a common reader, preserve incomplete attempts and inspect disagreements. |
+| Implemented foundation | Verify the four-history suite with an independent SQL calculation, a history scan and a hand-transcribed key. Run either optional store on the isolated local setup or replay the [recorded trial](../reports/README.md) offline. |
+| Matched study | Audit the [complete reader comparison](../reports/matched.md#which-situations-count) and every observed pair. Preserve ungraded replies, counterexamples, short-template shortcuts and the one missing agreement. |
+| Tests of scope | Keep the [second writer](sensitivity.md), [wording](wording.md), [second store](transfer.md), [query goal](objectives.md), [limited budget](crowded.md) and [simple log search](log-search.md) distinct. A negative result limits the paper’s claim. |
+| Paper and review | Prepare a human-authored argument and a reproducible artifact. Use separate [review assignments](review.md) for source eligibility, evidence interpretation and reply scoring. Report ambiguity and disagreement. Check the venue's current rules before any submission. |
 | Replication | Ask a second operator to repeat the clean build. Have two reviewers independently derive a key and label suspected false alarms blind to system identity. Record disagreements. Repeat with the reporter order and losing reader changed within each story. |
-| Mechanism study | Distinguish an active-edge filter from unfiltered retrieval. Hold a reader input constant while changing a single validity or access decision. Compare a bounded report prefix, complete source text and linked evidence. Try to disprove additional yield over a strong conventional grader. |
+| Privacy extension | Compare histories with and without a change of audience. Obtain intermediate observations from the product under test. Test the loss of authorized evidence as well as exposure of unauthorized material. Include cases where the visible answer stays the same. |
 | Broader pilot | Author 24 fresh stories across six families. Use two development, one validation and one sealed story per family. Keep the current four permanently in development. Include delayed and incomplete turns, real changes, quoted sources, partial corrections, time uncertainty, alternate proofs and access restoration. Keep variants together. |
 | Release decision | Publish a benchmark alpha if independent replication and blind review establish useful additional diagnoses across distinct settings. If most value comes from ordinary answer annotations, prefer a portable case pack plus a small optional source audit. Only expand the test set for a ranking after estimating cluster-level uncertainty on genuinely independent stories. |
 

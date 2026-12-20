@@ -14,7 +14,7 @@
 #let ids = ("clocks", "zep", "long", "locomo", "group", "track", "stale", "state", "rahbar",
             "ops", "shift", "trace", "conflict", "tangle", "speaker", "eg", "persist",
             "hindsight", "gate", "revoke", "contrast", "checklist", "attribution", "timeline",
-            "discern", "recon", "alce", "provenance", "collision", "restore")
+            "discern", "recon", "alce", "provenance", "collision", "restore", "flips", "ragflip", "fang")
 #let refwork(..keys) = {
   let parts = keys.pos().map(k => {
     let n = ids.position(id => id == k)

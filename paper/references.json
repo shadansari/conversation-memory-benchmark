@@ -470,5 +470,51 @@
     "version": "v1",
     "arxiv": "2609.08279",
     "url": "https://arxiv.org/abs/2609.08279v1"
+  },
+  "flips": {
+    "authors": [
+      "Sijie Yan",
+      "Yuanjun Xiong",
+      "Kaustav Kundu",
+      "Shuo Yang",
+      "Siqi Deng",
+      "Meng Wang",
+      "Wei Xia",
+      "Stefano Soatto"
+    ],
+    "year": "2021",
+    "title": "Positive-Congruent Training: Towards Regression-Free Model Updates",
+    "source": "CVPR 2021",
+    "booktitle": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+    "url": "https://arxiv.org/abs/2011.09161v3"
+  },
+  "ragflip": {
+    "authors": [
+      "Elyas Irankhah",
+      "Muhammad Arif"
+    ],
+    "year": "2026",
+    "title": "RAGFlip: Measuring Query-Level Negative Flips in Retriever Upgrades",
+    "version": "v1",
+    "arxiv": "2610.07266",
+    "url": "https://arxiv.org/abs/2610.07266v1"
+  },
+  "fang": {
+    "authors": [
+      "Bowen Fang",
+      "Xiaobin Wang",
+      "Tianshu Xiao",
+      "Kangning Zhang",
+      "Xiaoqing Zhang",
+      "Liang Wang",
+      "Xiaonan Shi",
+      "Junming Chen",
+      "Pengjun Xie"
+    ],
+    "year": "2026",
+    "title": "Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop",
+    "version": "v2",
+    "arxiv": "2611.39847",
+    "url": "https://arxiv.org/abs/2611.39847v2"
   }
 }

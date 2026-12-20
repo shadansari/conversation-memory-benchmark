@@ -49,6 +49,13 @@
   pad: 3pt, fillrows:(2,3),
 )
 #caption([Table H2], [*Before the second receipt.* Future counts early presentations linked to a later report and Empty counts those with no evidence, out of 239. Vary counts changed presentations across the five histories of 47 complete situations. Reply counts different rendered answers and Mixed counts cases with both a cited success and a scored failure. Q and M identify the readers.])
+#columns(2)[
+  == Precedents for the comparison
+  Yan et al. measure regressions on examples the earlier model got right #refwork("flips"). RAGFlip separates losses from fixes in retrieval support and examines downstream answers #refwork("ragflip"). Under its conditional definition, 24 of 46 previously supported disagreement queries lose support here.
+  #colbreak()
+  == What stays fixed
+  Fang et al. measure changes even without a memory system edit #refwork("fang"). Our policy comparisons keep retrieval fixed and reuse equal requests. New runs are needed to measure variability. We consulted these three works after observing the two-reader counts.
+]
 #note[
   All reports are authorized. The earlier deadline restricts which statements count as answers. A later link alone establishes neither a privacy breach nor reliance on that report. The original messages through the deadline agree within every situation. A repeated request with the same label map and key reuses a single reply within a phase.
 ]

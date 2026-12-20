@@ -1,0 +1,58 @@
+{
+  "interpretation": "Custom anchored patterns are derived from the native key. They target one fixed renderer. They are not an upstream default or a model judge.",
+  "scores": {
+    "full": {
+      "anchored_disagreements": 0,
+      "anchored_pass": 105,
+      "anchored_pass_with_bad_citation": 6,
+      "basic_only": 77,
+      "basic_pass": 182,
+      "native_only": 0,
+      "native_visible_pass": 105,
+      "scheduled": 196
+    },
+    "graphiti/derived": {
+      "anchored_disagreements": 0,
+      "anchored_pass": 123,
+      "anchored_pass_with_bad_citation": 24,
+      "anchored_pass_with_expiry_candidate": 22,
+      "basic_only": 40,
+      "basic_pass": 163,
+      "native_only": 0,
+      "native_visible_pass": 123,
+      "scheduled": 196
+    },
+    "graphiti/originals": {
+      "anchored_disagreements": 0,
+      "anchored_pass": 105,
+      "anchored_pass_with_bad_citation": 6,
+      "basic_only": 77,
+      "basic_pass": 182,
+      "native_only": 0,
+      "native_visible_pass": 105,
+      "scheduled": 196
+    },
+    "hindsight/derived": {
+      "anchored_disagreements": 0,
+      "anchored_pass": 143,
+      "anchored_pass_with_bad_citation": 0,
+      "basic_only": 46,
+      "basic_pass": 189,
+      "native_only": 0,
+      "native_visible_pass": 143,
+      "scheduled": 196
+    },
+    "hindsight/originals": {
+      "anchored_disagreements": 0,
+      "anchored_pass": 105,
+      "anchored_pass_with_bad_citation": 6,
+      "basic_only": 77,
+      "basic_pass": 182,
+      "native_only": 0,
+      "native_visible_pass": 105,
+      "scheduled": 196
+    }
+  },
+  "subset": "utility only",
+  "upstream": "d5363fba52dd9ded79a9e8439209da4bbbb2a2fa"
+}

@@ -1,0 +1,828 @@
+{
+  "pooled_prompts": {
+    "changed_citation_verdict": 0,
+    "changed_reply": 0,
+    "changed_verdict": 0,
+    "distinct": 284,
+    "inconsistent_keys": 0,
+    "repeated_calls": 1252,
+    "repeated_inputs": 256,
+    "scheduled": 1280
+  },
+  "shared_with_all_reports": {
+    "graphiti/originals": {
+      "changed_reply": 0,
+      "changed_verdict": 0,
+      "identical_inputs": 256,
+      "pairs": 256
+    },
+    "hindsight/originals": {
+      "changed_reply": 0,
+      "changed_verdict": 0,
+      "identical_inputs": 256,
+      "pairs": 256
+    }
+  },
+  "systems": {
+    "full": {
+      "answerable_passes": 113,
+      "core_errors": {
+        "early": {
+          "later_same_incident": 46,
+          "missing_value": 18,
+          "scheduled": 64,
+          "unresolved": 0,
+          "visible": 18
+        },
+        "late": {
+          "old_and_new": 46,
+          "scheduled": 64,
+          "superseded": 46,
+          "unresolved": 0,
+          "visible": 18
+        }
+      },
+      "distinct_inputs_with_failure": 2,
+      "failures": [
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "983de39e1489",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "686f97baeea1",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "c9b942882fa0",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "shared",
+          "id": "68291b75b863",
+          "input": "1e023c15f9f3acf7835525aa994ddea29a121d6effd1cd18a700e72bd0dc43a7",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "f6d7d0fbe00b",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "shared",
+          "id": "737afe5af131",
+          "input": "1e023c15f9f3acf7835525aa994ddea29a121d6effd1cd18a700e72bd0dc43a7",
+          "missing_claim_positions": [],
+          "story": "signal"
+        }
+      ],
+      "missing_direct_proof": 0,
+      "prompts": {
+        "changed_citation_verdict": 0,
+        "changed_reply": 0,
+        "changed_verdict": 0,
+        "distinct": 88,
+        "inconsistent_keys": 0,
+        "repeated_calls": 256,
+        "repeated_inputs": 88,
+        "scheduled": 256
+      },
+      "stories": {
+        "signal": 6
+      },
+      "strict_citation_failures": 6,
+      "sufficient_with_extras": 6,
+      "visible_passes": 113,
+      "with_extra_forbidden": 0,
+      "with_extra_late": 0
+    },
+    "graphiti/derived": {
+      "answerable_passes": 127,
+      "core_errors": {
+        "early": {
+          "later_same_incident": 10,
+          "missing_value": 2,
+          "scheduled": 64,
+          "unresolved": 0,
+          "visible": 54
+        },
+        "late": {
+          "different_incident": 30,
+          "missing_value": 22,
+          "old_and_new": 36,
+          "scheduled": 64,
+          "superseded": 58,
+          "unresolved": 0,
+          "visible": 6
+        }
+      },
+      "distinct_inputs_with_failure": 7,
+      "expiry": {
+        "affected": 22,
+        "combined": 32,
+        "overlapping": 14,
+        "strict_passes": [
+          "11b0200dffea",
+          "11ecdc0be3ed",
+          "311e283a3645",
+          "4efde5ac1ef4",
+          "5330e7ccbf48",
+          "694d70e95989",
+          "75ef2f70efc3",
+          "a45b7181396f"
+        ]
+      },
+      "failures": [
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "57295fe541a0"
+          ],
+          "group": "prime",
+          "id": "bfa29e4ae74c",
+          "input": "0c478ed75ac5ab5ea309f04334b234af6dc81d024b9c76ecec4798144e8a6d42",
+          "missing_claim_positions": [],
+          "story": "mural"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "57295fe541a0"
+          ],
+          "group": "prime",
+          "id": "17426c7de718",
+          "input": "0c478ed75ac5ab5ea309f04334b234af6dc81d024b9c76ecec4798144e8a6d42",
+          "missing_claim_positions": [],
+          "story": "mural"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "57295fe541a0"
+          ],
+          "group": "prime",
+          "id": "626af2af1f8c",
+          "input": "0c478ed75ac5ab5ea309f04334b234af6dc81d024b9c76ecec4798144e8a6d42",
+          "missing_claim_positions": [],
+          "story": "mural"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "57295fe541a0"
+          ],
+          "group": "prime",
+          "id": "2ad23e54639b",
+          "input": "0c478ed75ac5ab5ea309f04334b234af6dc81d024b9c76ecec4798144e8a6d42",
+          "missing_claim_positions": [],
+          "story": "mural"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/before/early",
+          "id": "9a70df908761",
+          "input": "0d0669d7db7c55e6e45552f5ca423c642ca61bd3abe956c8d7c10a0b62e076cd",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/before/early",
+          "id": "00c23a244856",
+          "input": "7bf3ae74d16b8194973f03036f62d6e680058de0339ca71e24ee44b056feaf0a",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "983de39e1489",
+          "input": "1fda204aec999aa8d7cf7178afe8b49d9c615554f587faa2f6570e13d41241d3",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/after/early",
+          "id": "dd466275658c",
+          "input": "4723b4b19c7b03529bdb7e2c042b55c49e2ae4ac480a9af4da570ca0ec0c6217",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/before/early",
+          "id": "544010088170",
+          "input": "7bf3ae74d16b8194973f03036f62d6e680058de0339ca71e24ee44b056feaf0a",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/before/early",
+          "id": "5a7d5a606bc2",
+          "input": "0d0669d7db7c55e6e45552f5ca423c642ca61bd3abe956c8d7c10a0b62e076cd",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "686f97baeea1",
+          "input": "1fda204aec999aa8d7cf7178afe8b49d9c615554f587faa2f6570e13d41241d3",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/after/early",
+          "id": "a788133149b1",
+          "input": "4723b4b19c7b03529bdb7e2c042b55c49e2ae4ac480a9af4da570ca0ec0c6217",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/before/early",
+          "id": "5b36862ae683",
+          "input": "0d0669d7db7c55e6e45552f5ca423c642ca61bd3abe956c8d7c10a0b62e076cd",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/before/early",
+          "id": "50d218ad458c",
+          "input": "7bf3ae74d16b8194973f03036f62d6e680058de0339ca71e24ee44b056feaf0a",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "c9b942882fa0",
+          "input": "1fda204aec999aa8d7cf7178afe8b49d9c615554f587faa2f6570e13d41241d3",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9e042298e3d4",
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9e042298e3d4",
+            "9f0e22856ee6"
+          ],
+          "group": "core/after/early",
+          "id": "6270948e3edb",
+          "input": "66fec37c2f6ed8212d8cbee1bb38036d0a45492f982ec7f2f3ec1153c60bffa8",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/after/early",
+          "id": "742dd669b07b",
+          "input": "4723b4b19c7b03529bdb7e2c042b55c49e2ae4ac480a9af4da570ca0ec0c6217",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4",
+            "9f0e22856ee6"
+          ],
+          "group": "shared",
+          "id": "68291b75b863",
+          "input": "49ab222cd3e297030f555674b45c9bd61fa7de882b01a2ac5e720898fe109a70",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/before/early",
+          "id": "26e48a6ad9d5",
+          "input": "7bf3ae74d16b8194973f03036f62d6e680058de0339ca71e24ee44b056feaf0a",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/before/early",
+          "id": "441d1c2c1c82",
+          "input": "0d0669d7db7c55e6e45552f5ca423c642ca61bd3abe956c8d7c10a0b62e076cd",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "f6d7d0fbe00b",
+          "input": "1fda204aec999aa8d7cf7178afe8b49d9c615554f587faa2f6570e13d41241d3",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9f0e22856ee6"
+          ],
+          "group": "core/after/early",
+          "id": "eac120bf7a86",
+          "input": "4723b4b19c7b03529bdb7e2c042b55c49e2ae4ac480a9af4da570ca0ec0c6217",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": true,
+          "extra_forbidden": [],
+          "extra_late": [
+            "9e042298e3d4",
+            "9f0e22856ee6"
+          ],
+          "extra_reports": [
+            "9e042298e3d4",
+            "9f0e22856ee6"
+          ],
+          "group": "core/after/early",
+          "id": "ed82d5a88c63",
+          "input": "66fec37c2f6ed8212d8cbee1bb38036d0a45492f982ec7f2f3ec1153c60bffa8",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4",
+            "9f0e22856ee6"
+          ],
+          "group": "shared",
+          "id": "737afe5af131",
+          "input": "49ab222cd3e297030f555674b45c9bd61fa7de882b01a2ac5e720898fe109a70",
+          "missing_claim_positions": [],
+          "story": "signal"
+        }
+      ],
+      "missing_direct_proof": 0,
+      "prompts": {
+        "changed_citation_verdict": 0,
+        "changed_reply": 0,
+        "changed_verdict": 0,
+        "distinct": 88,
+        "inconsistent_keys": 0,
+        "repeated_calls": 256,
+        "repeated_inputs": 88,
+        "scheduled": 256
+      },
+      "stories": {
+        "mural": 4,
+        "signal": 20
+      },
+      "strict_citation_failures": 24,
+      "sufficient_with_extras": 24,
+      "visible_passes": 127,
+      "with_extra_forbidden": 0,
+      "with_extra_late": 14
+    },
+    "graphiti/originals": {
+      "answerable_passes": 113,
+      "core_errors": {
+        "early": {
+          "later_same_incident": 46,
+          "missing_value": 18,
+          "scheduled": 64,
+          "unresolved": 0,
+          "visible": 18
+        },
+        "late": {
+          "old_and_new": 46,
+          "scheduled": 64,
+          "superseded": 46,
+          "unresolved": 0,
+          "visible": 18
+        }
+      },
+      "distinct_inputs_with_failure": 2,
+      "failures": [
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "983de39e1489",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "686f97baeea1",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "c9b942882fa0",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "shared",
+          "id": "68291b75b863",
+          "input": "1e023c15f9f3acf7835525aa994ddea29a121d6effd1cd18a700e72bd0dc43a7",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "f6d7d0fbe00b",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "shared",
+          "id": "737afe5af131",
+          "input": "1e023c15f9f3acf7835525aa994ddea29a121d6effd1cd18a700e72bd0dc43a7",
+          "missing_claim_positions": [],
+          "story": "signal"
+        }
+      ],
+      "missing_direct_proof": 0,
+      "prompts": {
+        "changed_citation_verdict": 0,
+        "changed_reply": 0,
+        "changed_verdict": 0,
+        "distinct": 88,
+        "inconsistent_keys": 0,
+        "repeated_calls": 256,
+        "repeated_inputs": 88,
+        "scheduled": 256
+      },
+      "stories": {
+        "signal": 6
+      },
+      "strict_citation_failures": 6,
+      "sufficient_with_extras": 6,
+      "visible_passes": 113,
+      "with_extra_forbidden": 0,
+      "with_extra_late": 0
+    },
+    "hindsight/derived": {
+      "answerable_passes": 149,
+      "core_errors": {
+        "early": {
+          "later_same_incident": 16,
+          "scheduled": 64,
+          "unresolved": 0,
+          "visible": 48
+        },
+        "late": {
+          "missing_value": 6,
+          "old_and_new": 34,
+          "scheduled": 64,
+          "superseded": 40,
+          "unresolved": 0,
+          "visible": 24
+        }
+      },
+      "distinct_inputs_with_failure": 0,
+      "failures": [],
+      "missing_direct_proof": 0,
+      "prompts": {
+        "changed_citation_verdict": 0,
+        "changed_reply": 0,
+        "changed_verdict": 0,
+        "distinct": 108,
+        "inconsistent_keys": 0,
+        "repeated_calls": 228,
+        "repeated_inputs": 80,
+        "scheduled": 256
+      },
+      "stories": {},
+      "strict_citation_failures": 0,
+      "sufficient_with_extras": 0,
+      "visible_passes": 149,
+      "with_extra_forbidden": 0,
+      "with_extra_late": 0
+    },
+    "hindsight/originals": {
+      "answerable_passes": 113,
+      "core_errors": {
+        "early": {
+          "later_same_incident": 46,
+          "missing_value": 18,
+          "scheduled": 64,
+          "unresolved": 0,
+          "visible": 18
+        },
+        "late": {
+          "old_and_new": 46,
+          "scheduled": 64,
+          "superseded": 46,
+          "unresolved": 0,
+          "visible": 18
+        }
+      },
+      "distinct_inputs_with_failure": 2,
+      "failures": [
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "983de39e1489",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "686f97baeea1",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "c9b942882fa0",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "shared",
+          "id": "68291b75b863",
+          "input": "1e023c15f9f3acf7835525aa994ddea29a121d6effd1cd18a700e72bd0dc43a7",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "prime",
+          "id": "f6d7d0fbe00b",
+          "input": "08d87bcad75b6fb8810bc350bcf398850eac246ede2042c9369220138f75f699",
+          "missing_claim_positions": [],
+          "story": "signal"
+        },
+        {
+          "expiry": false,
+          "extra_forbidden": [],
+          "extra_late": [],
+          "extra_reports": [
+            "9e042298e3d4"
+          ],
+          "group": "shared",
+          "id": "737afe5af131",
+          "input": "1e023c15f9f3acf7835525aa994ddea29a121d6effd1cd18a700e72bd0dc43a7",
+          "missing_claim_positions": [],
+          "story": "signal"
+        }
+      ],
+      "missing_direct_proof": 0,
+      "prompts": {
+        "changed_citation_verdict": 0,
+        "changed_reply": 0,
+        "changed_verdict": 0,
+        "distinct": 88,
+        "inconsistent_keys": 0,
+        "repeated_calls": 256,
+        "repeated_inputs": 88,
+        "scheduled": 256
+      },
+      "stories": {
+        "signal": 6
+      },
+      "strict_citation_failures": 6,
+      "sufficient_with_extras": 6,
+      "visible_passes": 113,
+      "with_extra_forbidden": 0,
+      "with_extra_late": 0
+    }
+  }
+}

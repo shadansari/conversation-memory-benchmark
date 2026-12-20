@@ -15,7 +15,7 @@ The verifier checks the artifact manifest, run schedule, five worker file digest
 
 ## Optional new inference run
 
-The tested path uses Apple Silicon, CPython 3.11.18, uv 0.13.15, a 48 GB Mac and local model inference. The core suite is platform independent. The optional worker locks and executable checks are specific to macOS arm64. Use a checkout with a short runtime path and several gigabytes of free space for models and environments. Fresh provisioning needs internet access for the public files and Python wheels. No cloud project, provider key or paid inference service is needed.
+The tested path uses Apple Silicon, CPython 3.11.18, uv 0.13.15, an Apple M5 Pro with 48 GiB of unified memory and local model inference. The core suite is platform independent. The optional worker locks and executable checks are specific to macOS arm64. Use a checkout with a short runtime path and several gigabytes of free space for models and environments. Fresh provisioning needs internet access for the public files and Python wheels. No cloud project, provider key or paid inference service is needed.
 
 ```sh
 python3.11 -IB integrations/prepare.py --runtime .runtime --fetch

@@ -34,6 +34,8 @@ The following analyses were proposed after the first archive and mural replays. 
 
 ## Evidence needed for a paper
 
+The [replication design](replication.md) sketches one focused endpoint and illustrates the impact of ties and story count on statistical power.
+
 * Ask independent authors to produce new, sealed stories and have two raters adjudicate the chronology, permitted proofs and possible interpretations before model output is seen. Keep development stories permanently separate.
 * Compare at least two readers and multiple storage implementations under documented inference and retrieval budgets. Include a transparent event ledger, a realistic retrieval baseline and a native policy-enforcing system with complete instrumentation.
 * Blind reviewers to engine identity. Review suspected violations, state candidates, all disagreements and a stratified sample of passes. Publish raw denominators, reviewer agreement, adjudication notes and uncertainty clustered by independent story. Report earlier trial interruptions and the possibility of clock or hardware effects.

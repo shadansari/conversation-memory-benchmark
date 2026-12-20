@@ -11,6 +11,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
 from analyze import bundle, verify
+import policies
 from contrasts import as_of
 from diagnostics import active, equivalent, resources
 from harness import walk, worker
@@ -48,11 +49,16 @@ def run(args):
     sys.addaudithook(loopback_only)
     with tempfile.TemporaryDirectory(prefix="mb-recheck-") as td:
         model = Qwen(args.runtime, Path(td), args.out, spec["layers"])
-        with model.running() as config, worker(args, "graphiti", config) as exchange:
-            for i, episode in enumerate(cases(), 1):
-                walk(args, "graphiti", episode, model, exchange)
-                print(i, "of 16", episode["name"], episode["variant"], len(model.calls), flush=True)
-    (args.out / "finished").write_text(str(len(model.calls)) + "\n", encoding="utf-8")
+        with model.running() as config:
+            with worker(args, "graphiti", config) as exchange:
+                for i, episode in enumerate(cases(), 1):
+                    walk(args, "graphiti", episode, model, exchange)
+                    print(i, "of 16", episode["name"], episode["variant"], len(model.calls), flush=True)
+            (args.out / "finished").write_text(str(len(model.calls)) + "\n", encoding="utf-8")
+            if args.policies:
+                _, packets, _ = analyze(args.out)
+                jobs = policies.plan(packets, model.calls)
+                policies.generate(model, jobs, args.out / "policies")
     print("Model stopped", flush=True)
 
 
@@ -159,6 +165,7 @@ def main():
     parser.add_argument("--primary", type=Path, default=HERE.parent / "reports/trial")
     parser.add_argument("--bundle", type=Path)
     parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--policies", action="store_true", help="also run or require the separate read-policy study")
     args = parser.parse_args()
     if args.plan:
         print(canonical(design()))
@@ -170,11 +177,19 @@ def main():
         args.out = args.out.resolve()
         run(args)
     folder = args.out or HERE.parent / "reports/recheck"
-    result, _, _ = analyze(folder)
+    result, packets, _ = analyze(folder)
     if args.bundle:
         bundle(folder, args.bundle, result, replay=analyze)
     if (folder / "checksums.json").exists():
         verify(folder, result)
+    if args.policies or (folder / "policies").exists():
+        jobs = policies.plan(packets, load_records(folder, "calls"))
+        stats = policies.analyze(jobs, folder / "policies")
+        if args.bundle:
+            policies.portable(folder / "policies", args.bundle / "policies", stats)
+        if (folder / "checksums.json").exists():
+            policies.verify(folder / "policies", stats)
+        print("Separate read policies", stats["overall"])
     print(json.dumps(result["overall"], indent=2))
     for k, group in result["conditions"].items():
         print(k, group["strict"], "strict,", group["broad"], "source-linked,", group["episodes"], "episodes")

@@ -11,6 +11,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integrations"))
 from analyze import bundle, verify
+import policies
 from harness import walk
 from recheck import analyze, design, transition
 from test_reader_replay import Stub
@@ -88,7 +89,7 @@ class TrialTests(unittest.TestCase):
             for episode in cases():
                 walk(Namespace(out=raw, smoke=False), "graphiti", episode, model, exchange)
             (raw / "finished").write_text(str(len(model.calls)) + "\n")
-            report, _, _ = analyze(raw)
+            report, packets, _ = analyze(raw)
             self.assertEqual(report["reader_calls"], 64)
             self.assertEqual(report["overall"]["strict"], 16)
             self.assertEqual(report["overall"]["early"]["after_filter"], 16)
@@ -99,6 +100,23 @@ class TrialTests(unittest.TestCase):
             portable = folder / "portable"
             bundle(raw, portable, report, replay=analyze)
             verify(portable, analyze(portable)[0])
+            jobs = policies.plan(packets, model.calls)
+            self.assertEqual(len(jobs), 32)
+            for arm in CONDITIONS:
+                for cutoff in ("early", "late"):
+                    orders = [j["order"] for j in jobs if j["arm"] == arm and j["cutoff"] == cutoff]
+                    for position in zip(*orders):
+                        self.assertEqual(set(position), set(policies.ARMS))
+            policies.generate(model, jobs, raw / "policies")
+            result = policies.analyze(jobs, raw / "policies")
+            self.assertEqual(result["calls"], 128)
+            self.assertEqual(len(model.calls), 64)
+            self.assertEqual(result["overall"]["returned"]["any_support"], 28)
+            self.assertEqual(result["overall"]["valid_only"]["any_support"], 16)
+            self.assertEqual(result["overall"]["received"]["any_support"], 28)
+            self.assertEqual(result["overall"]["valid_first"]["same_input"], 32)
+            policies.portable(raw / "policies", portable / "policies", result)
+            policies.verify(portable / "policies", policies.analyze(jobs, portable / "policies"))
             bad = json.loads((portable / "run.json").read_text())
             bad["episode_sha256"] = "changed"
             (portable / "run.json").write_text(canonical(bad))

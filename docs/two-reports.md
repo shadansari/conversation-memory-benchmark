@@ -25,16 +25,29 @@ Use the unchanged Graphiti adapter, inference settings, extraction instructions 
 4. At each cutoff compare literal support before and after applying the stored validity range to the returned results. Score the two ordinary reader paths separately. There are no filtered reader calls in this exercise. The visible and citation checks use the same deterministic reference as the main trial.
 5. Show each story and every contrary example. If only the initial four stories show the effect, narrow the claim accordingly. Even a consistent four-story directional pattern is descriptive. This is a probe of one configuration and interpretation of testimony, with no independent human rating or evidence about population frequency.
 
+## Separate read-policy experiment
+
+After the new stories and main comparisons were frozen in `b86bb6c`, a closer reading of [StaleBench, Table 20](https://arxiv.org/pdf/2611.19752) motivated a further test. This section was specified before running any of the new two-report examples. In those authors' study a valid-first ordering improves current fact retrieval. The benchmark here asks about a particular speaker as of a date. The backend, version, question and scoring differ. This is a related diagnostic.
+
+After closing the graph worker, reuse the recorded hits for the 32 searches. Issue **four fresh requests per search** on the same local reader. Rotate presentation order across stories within each condition and cutoff. There is no answer cache. Preserve original search order within a partition. Keep the question and decoding settings fixed.
+
+* **Returned** supplies all retrieved facts in their original order. Match each control input digest to the earlier unfiltered one.
+* **Valid first** stably puts hits valid at the requested day's end ahead of other hits. It retains the entire top ten.
+* **Valid only** drops hits outside that interval with no refill.
+* **Received** keeps only hits with a nonempty, fully mapped source list, all currently permitted and received by the question's deadline. The deadline is supplied from the key. This filter does not identify corrections.
+
+Check whether the first fact and the full fact list literally support the required claim. Compare visible answers, direct proof, gains, losses, control drift and identical-input mismatches separately. Focus on the contrast between disagreement and correction at the late cutoff. The early cutoff controls for a second report which should have no effect on the required answer. Distinguish losing evidence from losing a correct answer. A useful result can include divergence between the two. With four stories per condition the individual cases matter more than percentages. Keep these 128 calls separate from the 64 ordinary reader calls.
+
 ## Reproduction
 
 ```sh
 python3.11 -ISB integrations/recheck.py --plan
-python3.11 -ISB integrations/recheck.py
+python3.11 -ISB integrations/recheck.py --policies
 ```
 
 The first command prints the input design and digest. The second verifies a saved run offline. For a fresh run use the same [local runtime](runtime.md) as the main trial.
 
 ```sh
-python3.11 -IB integrations/recheck.py --runtime .runtime --out .runs/recheck --bundle .runs/recheck-portable
-python3.11 -ISB integrations/recheck.py --out .runs/recheck-portable
+python3.11 -IB integrations/recheck.py --runtime .runtime --policies --out .runs/recheck --bundle .runs/recheck-portable
+python3.11 -ISB integrations/recheck.py --out .runs/recheck-portable --policies
 ```

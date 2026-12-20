@@ -18,6 +18,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = {"membench", "integrations", "schema", "tests", "docs", "reports", "adapters"}
 EXCLUDE = {"docs/publishing.md", "integrations/review_copy.py"}
+EXTRA = {"tests/worksheet_ui.js"}
 ROOT_FILES = {"README.md", "DATA-LICENSE.md", "LICENSE"}
 
 
@@ -31,7 +32,7 @@ def source_files():
                 continue
             if (entry.name not in ROOT_FILES and path.parts[0] not in INCLUDE) or entry.name in EXCLUDE:
                 continue
-            if entry.name not in ROOT_FILES and path.name != "finished" and not (
+            if entry.name not in ROOT_FILES|EXTRA and path.name != "finished" and not (
                     path.suffix in {".json", ".md", ".py", ".html", ".txt"} or path.name.endswith(".jsonl.gz")):
                 raise ValueError("Inspect new file type before sharing " + entry.name)
             yield entry.name, source.extractfile(entry).read()

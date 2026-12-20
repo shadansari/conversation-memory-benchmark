@@ -22,7 +22,7 @@ def assignment(items, task, reviewer):
         require(set(values)==set(state_review.FIELDS[task]), "Unexpected fields in blind assignment")
         rows.append(dict(item=code,**{k:blind.field(v) for k,v in values.items()}))
     return dict(task=task,reviewer=reviewer,fields=state_review.fields(task),rows=rows,
-                labels=state_review.LABELS[task])
+                steps=list(state_review.LABELS[task]),labels=state_review.LABELS[task])
 
 
 def render(data):

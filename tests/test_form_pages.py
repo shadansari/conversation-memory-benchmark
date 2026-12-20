@@ -25,6 +25,11 @@ class Worksheets(unittest.TestCase):
             self.assertEqual(p.external,[])
             doc = json.loads(p.data)
             task, r = doc["task"],doc["reviewer"]
+            steps = {"key":["required_source","wording"],"evidence":["meaning","first_source"]}
+            self.assertEqual(doc["steps"],steps[task])
+            self.assertEqual(doc["fields"][-3:-1],steps[task])
+            self.assertIn("const keys=D.steps",html)
+            self.assertNotIn("Object.keys(D.labels)",html)
             self.assertIn(r,("a","b"))
             self.assertTrue(filename.endswith("-"+r+".html"))
             codes = orders[task,r] = [row["item"] for row in doc["rows"]]

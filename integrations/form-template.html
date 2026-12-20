@@ -85,7 +85,10 @@ footer{margin-top:20px;font-size:13px;color:var(--dim)}
 "use strict";
 const D=JSON.parse(document.getElementById("dataset").textContent);
 const $=id=>document.getElementById(id);
-const keys=Object.keys(D.labels), keyTask=D.task==="key";
+// The serialized object keys are sorted. Only the step list preserves the judgment order.
+const keys=D.steps, keyTask=D.task==="key";
+if(keys.length!==2||new Set(keys).size!==2||keys.some(k=>!Array.isArray(D.labels[k])))
+  throw Error("Invalid worksheet sequence.");
 const labelText={
   required_source:["Which message supplies the answer?",{
     first:["First message","Only the first report qualifies."],second:["Second message","Only the second report qualifies."],

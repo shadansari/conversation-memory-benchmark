@@ -1,9 +1,9 @@
 #import "theme.typ": *
 #chapter([Reading record   /   20 December 2026], [References])
 #columns(2)[
-  #bibliography(names: ids.slice(0, 13))
+  #bibliography(names: ids.slice(0, 14))
   #colbreak()
-  #bibliography(names: ids.slice(13))
+  #bibliography(names: ids.slice(14))
 ]
 #v(3pt)
 #rule()

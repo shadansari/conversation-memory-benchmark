@@ -819,6 +819,184 @@
       }
     }
   },
+  "pilot_limits": {
+    "full": {
+      "all": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 3
+      },
+      "early": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 3
+      },
+      "late": {
+        "ceiling": 4,
+        "ministral": 2,
+        "qwen": 4
+      },
+      "pair": {
+        "ceiling": 4,
+        "ministral": 2,
+        "qwen": 4
+      }
+    },
+    "guarded": {
+      "all": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "early": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "late": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "pair": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      }
+    },
+    "name": {
+      "all": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "early": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "late": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "pair": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      }
+    },
+    "name_day": {
+      "all": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "early": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "late": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "pair": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      }
+    },
+    "received": {
+      "all": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 0
+      },
+      "early": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "late": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 0
+      },
+      "pair": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 0
+      }
+    },
+    "returned": {
+      "all": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 0
+      },
+      "early": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 3
+      },
+      "late": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 0
+      },
+      "pair": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 0
+      }
+    },
+    "valid_first": {
+      "all": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 0
+      },
+      "early": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 3
+      },
+      "late": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 0
+      },
+      "pair": {
+        "ceiling": 4,
+        "ministral": 0,
+        "qwen": 0
+      }
+    },
+    "valid_only": {
+      "all": {
+        "ceiling": 1,
+        "ministral": 1,
+        "qwen": 1
+      },
+      "early": {
+        "ceiling": 4,
+        "ministral": 4,
+        "qwen": 4
+      },
+      "late": {
+        "ceiling": 1,
+        "ministral": 1,
+        "qwen": 1
+      },
+      "pair": {
+        "ceiling": 1,
+        "ministral": 1,
+        "qwen": 1
+      }
+    }
+  },
   "primary": {
     "calls": 1698,
     "controls": {
@@ -1515,6 +1693,7 @@
     "paired-templates/summary.json": "6b6cea7d0e5ee3e85db592561b28a616b47b0bc903888c140e452aba2892ce90",
     "precision.json": "d8ca51b0563846c0458c3b44534b6f722d08b11aa5ba52a1bb3acb1b4edb3081",
     "readers-pilot/audit.json": "881b87aef7327f23bc77f2747e3662991cd5704e50a441023a1718ac2836cc6f",
+    "readers-pilot/limits.json": "fbe33b0f62e2b2a24fa6973b654fa08a11d5b03cf3f8ff69a5026b66c6921b8a",
     "readers-pilot/ministral/analysis.json": "9911d7487dc1b31d0764d3ac4648635ff2888dd99c6bfa36fbc9845db091333c",
     "readers-pilot/qwen/analysis.json": "3d0e5f0ae57e263dfcbce0088094d69f9d749103bf0c42bdcc36bb8717da60da",
     "recheck/analysis.json": "d1ed33700e8db505c11b7829d43bdded59634ef569f14ca329c85a43b9282683",

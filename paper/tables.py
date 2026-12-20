@@ -178,6 +178,28 @@ def reader_checks():
     return result
 
 
+def pilot_limits():
+    data = read("readers-pilot/limits.json")
+    checks = data["policies"]
+    for name, expected in (("returned",4), ("valid_only",1), ("guarded",4)):
+        row = checks[name]["pair"]
+        require(row["observed"] == row["visible_ceiling"] == 4 and row["ceiling"] == expected,
+                "Changed pilot ceiling")
+    require(checks["valid_only"]["pair"]["possible"] == ["walk"] and
+            set(data["filtering"]["disagree"]["late"]["removed_and_lost"]) == {"recital","regatta","quilt"},
+            "Pilot article needs a revised example")
+    scenarios = load_records(REPORTS / "recheck", "graphiti")
+    for branch, speaker in (("disagree","Imre"), ("correction","Nela")):
+        rows = [r for r in scenarios if r["story"] == "recital" and r["variant"] == branch]
+        a, b = rows[1]["id"], rows[2]["id"]
+        first, second = rows[-1]["hits"]
+        require(first["sources"] == [a] and second["sources"] == [b] and first["invalid_at"] is not None
+                and second["invalid_at"] is None and first["text"].startswith("Nela remembers") and
+                second["text"].startswith(speaker + " remembers"), "Moving labels in recital example changed")
+    return {p:{k:dict(ceiling=v["ceiling"], **{m:x["passed"] for m,x in v["readers"].items()})
+               for k,v in checks[p].items() if k in ("pair","all","early","late")} for p in checks}
+
+
 def shortcut():
     controls = read("paired-controls/summary.json")
     test = read("paired-templates/summary.json")
@@ -210,7 +232,7 @@ def shortcut():
 def build():
     SOURCES.clear()
     payload = dict(primary=format_primary(), contrasts=contrasts(), pilot=feasibility(), readers=reader_checks(),
-                   shortcut=shortcut())
+                   shortcut=shortcut(), pilot_limits=pilot_limits())
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

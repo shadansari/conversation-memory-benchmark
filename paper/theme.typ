@@ -14,7 +14,7 @@
 #let ids = ("clocks", "zep", "long", "locomo", "group", "track", "stale", "state", "rahbar",
             "ops", "shift", "trace", "conflict", "tangle", "speaker", "eg", "persist",
             "hindsight", "gate", "revoke", "contrast", "checklist", "attribution", "timeline",
-            "discern", "recon")
+            "discern", "recon", "alce", "provenance")
 #let refwork(..keys) = {
   let parts = keys.pos().map(k => {
     let n = ids.position(id => id == k)
@@ -108,13 +108,13 @@
   )
 }
 #let bibliography(names: ids) = {
-  set par(justify: false, leading: 0.47em, spacing: 0.65em)
-  set text(size: 9.3pt)
+  set par(justify: false, leading: 0.43em, spacing: 0.6em)
+  set text(size: 9.15pt)
   for k in names {
     let i = ids.position(id => k == id)
     let w = works.at(k)
     let venue = if "source" in w { w.source } else { "arXiv:" + w.arxiv + w.version }
-    block(breakable: false, below: 6pt)[
+    block(breakable: false, below: 4.5pt)[
       #grid(columns: (17pt, 1fr),
         text(fill: ocean, weight: "bold")[#(i + 1).],
         [#if w.authors.len() > 6 {

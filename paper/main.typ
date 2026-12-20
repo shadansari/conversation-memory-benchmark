@@ -19,4 +19,6 @@
 #pagebreak()
 #include "shortcut.typ"
 #pagebreak()
+#include "bounds.typ"
+#pagebreak()
 #include "sources.typ"

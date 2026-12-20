@@ -25,6 +25,8 @@ Literature checked through 20 December 2026. This comparison covers selected clo
 
 [Wallat et al.](https://doi.org/10.1145/3731120.3744592) distinguish citation correctness from faithful use of the cited evidence. The [difference adapter](paired-adapter.md) provides a transparent temporal example. It needs the timely report that it cites and also a second, later report to locate the answer word. This diagnosis follows from inspecting the actual algorithm and withholding the later text. It cannot be inferred from the model's citations alone.
 
+[ALCE, Figure 4](https://aclanthology.org/2023.emnlp-main.398.pdf#page=8) compares reader correctness to the coverage available from retrieval. [Zhu et al., §3](https://arxiv.org/pdf/2612.17422v1#page=5) resolve submitted local labels into stable source records and distinguish provenance from correctness. Both ideas have precedent. In the [paired analysis](reader-limits.md), the source that must remain citable changes with the sender. We check which of the *same* situations permit a correct proof in both branches and how often losing a linked literal makes supplying the required label impossible.
+
 ## Counterevidence matters
 
 * A graph edge may express the world state. The log author can also be an incidental mention. A state flag requires independent interpretation before alleging a bad update.

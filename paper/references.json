@@ -388,5 +388,29 @@
     "version": "v2",
     "arxiv": "2607.16716",
     "url": "https://arxiv.org/abs/2607.16716v2"
+  },
+  "alce": {
+    "authors": [
+      "Tianyu Gao",
+      "Howard Yen",
+      "Jiatong Yu",
+      "Danqi Chen"
+    ],
+    "year": "2023",
+    "title": "Enabling Large Language Models to Generate Text with Citations",
+    "source": "EMNLP 2023",
+    "url": "https://aclanthology.org/2023.emnlp-main.398/"
+  },
+  "provenance": {
+    "authors": [
+      "Qingchuan Zhu",
+      "Shuyue Tong",
+      "Pengju Ren"
+    ],
+    "year": "2026",
+    "title": "Disentangling Answer Correctness and Evidence Provenance in Retrieval-Augmented Generation for Engineering Standards",
+    "version": "v1",
+    "arxiv": "2612.17422",
+    "url": "https://arxiv.org/abs/2612.17422v1"
   }
 }

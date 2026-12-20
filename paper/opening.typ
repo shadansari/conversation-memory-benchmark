@@ -1,6 +1,7 @@
 #import "theme.typ": *
-#import "figures.typ": recital
-#let d = json("evidence.json")
+#import "figures.typ": chime
+#let d = json("evidence.json").main
+#let change = json("evidence.json").ranking.coverage.valid_first
 #smallcap([Research draft    /    Conversational memory], color: ocean) #h(1fr) #folio([20 DECEMBER 2026])
 #v(3pt)
 #rule(color: ocean, weight: 1pt)
@@ -9,30 +10,32 @@
   #set par(justify: false, leading: 4pt)
   #text(size: 26.5pt, weight: "bold", fill: dark, hyphenate: false)[When the same message is a correction]
   #v(3pt)
-  #text(size: 15pt, fill: muted)[A paired study of speaker identity and time in conversational memory]
+  #text(size: 15pt, fill: muted)[Speaker identity, report time and the evidence a reader can still cite]
 ]
 #v(3pt)
 #block(inset: (left: 10pt, right: 7pt, top: 1pt, bottom: 2pt), stroke: (left: ocean + 1.6pt))[
   #set text(size: 10.9pt)
   #set par(leading: 0.52em)
-  *Abstract.* When two people describe one event differently, the second account need not replace the first. A memory system can return both accounts even after assigning the first a validity end. We study what happens when an application uses that end to filter evidence for a question about a named speaker. In four synthetic pilot situations, filtering corrected all four wrong answers after explicit revisions, yet broke three of four correct answers after independent disagreement. In separate histories, filtering improved the pooled score from 60 to 68 of 128, hiding 30 gains and 22 losses. We specify a sender-only comparison, count direct evidence separately from answers and require paired success on preservation and revision. These are pilot results. The larger 48-situation experiment is in progress.
+  *Abstract.* Prior work shows that prioritizing valid graph facts helps recover current values. What happens when the task is to cite a particular person’s account? We use 48 synthetic situations in which changing only the second sender turns disagreement into correction. On the same disagreement lists, StaleBench’s released ordering raises first-place coverage of the latest submission from #change.latest1.before to #change.latest1.after but lowers coverage of the named account from #change.named1.before to #change.named1.after. Removing ended facts eliminates the first speaker’s linked value in #d.lost disagreements. Qwen had already answered #d.lost_ordinary_cited of these correctly with a citation. With ordinary Graphiti search, Qwen answers and cites both branches correctly in #d.ordinary_pairs situations. After filtering, only #d.both_labels_still_available pairs still offer both required citation labels. A reader restricted to those labels cannot recover the original paired score.
 ]
 #v(4pt)
 #columns(2)[
   = Two plausible uses of time
-  A log says the solo was on a cello. A second report says harp. A fact checker might try to establish what was played. An interviewer reconstructing what Nela said has a different task. Who sent the second report determines whether the required answer changes.
+  A new message says the chime was copper. Should the earlier report of bronze still be available? For an inventory clerk updating a material field, keeping one current value may make sense. An interviewer reconstructing what a witness said needs to know who sent the new report.
   #colbreak()
-  Filtering an ended relationship is tempting when the goal is current state. But a relationship's end can describe the object or an interpretation of the latest evidence. The log can still contain a valid record of Nela’s testimony. Figure 1 shows the problem on two observed runs.
+  The distinction matters even if storage keeps both statements and ordinary search retrieves them. A later policy can remove the only source that a reader needs to cite. Figure 1 traces this decision in the first situation on our schedule.
 ]
 #v(5pt)
-#recital()
-#caption([Figure 1], [*One incident, two separate follow-ups.* Reports and answers are shortened from the synthetic recital pilot. The graph ended the cello relationship at the second receipt in both runs. Selecting valid facts therefore left the same instrument on both sides. The pilot explicitly signaled correction on the right. Section 2 removes this wording difference.])
+#chime()
+#caption([Figure 1], [*The two follow-ups use identical words.* Reports and question are shortened. Both graphs ended the bronze relationship at the second receipt. The ordinary reader saw both facts. The last two rows describe the evidence available after filtering. Only one branch still permits a correct citation.])
 #columns(2)[
-  The distinction matters even when the ordinary answer and its source are correct. A downstream change to filtering can leave the reader without the evidence needed to produce that answer.
+  == Starting point
+  StaleBench found that ordinary search retrieved invalidated edges. Moving active edges first improved answers to current-fact questions #refwork("stale"). Table 20 of that study also reports retrieval after dropping ended facts. We apply the same three selection operations to our own searches and ask which testimony survives.
 
-  StaleBench found that Graphiti could retrieve invalidated edges and that prioritizing valid edges helped answer questions about current facts in its configuration #refwork("stale"). A keying error can also hide a value that remains current #refwork("state"). Both results make the application’s objective central. Which versions should a history of *who said what* retain?
+  A system that updates the wrong record can hide a current value #refwork("state"). For testimony, a value might remain the right answer even if the system reasonably ends a relationship about the world.
   #colbreak()
-  We audit three decisions separately. Did a stored relationship change? Did the presented evidence still contain the required report? Was the reader's answer correct and directly cited? Each question admits a different remedy.
+  == A joint test
+  We follow one source from the first write through the next graph snapshot, search and evidence selection to the reader’s reply. A test must reward keeping the first value when a peer disagrees *and* replacing it after a correction. We also change the incident day. A speaker can report something new about a different event without revising the first account.
 
-  The proposed contribution is a paired diagnostic. We change the sender of the second message while preserving its words, then track a relationship from the first write through search, evidence selection and citation. The test also contains cases where a simple source lookup should suffice. Those controls put a useful limit on what the task measures.
+  We change the relevance key on a fixed search list to study ranking. We separately test the reader’s answers and their citations. That distinction matters whenever a correct string can be produced without its source.
 ]

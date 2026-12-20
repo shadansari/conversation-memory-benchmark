@@ -2,7 +2,9 @@
 
 [Read the working paper](memory-benchmark.pdf) · [Typesetting source](main.typ) · [Numerical tables](evidence.json)
 
-This draft concerns testimony, speaker identity and time in conversational memory. The initial [evidence](../reports/README.md) includes a four-story development trial and a separate [two-report comparison](../docs/two-reports.md). The [matched study](../docs/attribution-study.md) and [writer check](../docs/sensitivity.md) have separate specifications and denominators.
+This draft asks whose report a memory system can still cite after it receives a conflicting claim. It starts from [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26) and checks the authors’ [published selection rules](../integrations/check_stalebench.py) on our own searches. The central evidence comes from [48 matched synthetic situations](../reports/matched.md). One agreement failed. All disagreement and correction pairs are observed.
+
+The [four-history trial](../reports/README.md) and the separate [pilot with explicit corrections](../docs/two-reports.md) motivated the design. The [matched study](../docs/attribution-study.md), [writer check](../docs/sensitivity.md) and [reader question change](../docs/objectives.md) have separate specifications and denominators.
 
 * [What prior work establishes](../docs/position.md) and [claim checks](../docs/paper.md)
 * [Paired runs](../docs/contrasts.md) and [local replication](../docs/runtime.md)

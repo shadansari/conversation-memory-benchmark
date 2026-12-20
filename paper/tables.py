@@ -11,7 +11,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 REPORTS = ROOT / "reports"
-sys.path[:0] = [str(ROOT), str(ROOT / "integrations")]
+sys.path[:0] = [str(ROOT), str(ROOT / "integrations"), str(HERE)]
+import paired_tables as paired
 from receipts import require, load_records
 from membench.runner import strict_json
 
@@ -233,6 +234,9 @@ def build():
     SOURCES.clear()
     payload = dict(primary=format_primary(), contrasts=contrasts(), pilot=feasibility(), readers=reader_checks(),
                    shortcut=shortcut(), pilot_limits=pilot_limits())
+    payload["study"] = paired.graph_tables(read, "study")
+    payload["main"] = paired.main_observations(read, REPORTS)
+    payload["ranking"] = paired.priorities(read, "study")
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

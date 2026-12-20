@@ -7,7 +7,7 @@
   The design asks for testimony. Two people can disagree about the same object without either retracting a statement. A system can reasonably update a single world-state relationship after that disagreement. It can then serve an unsuitable view to an application reconstructing one person’s report. The observation alone does not establish an error in the storage library.
 
   == Closest empirical comparisons
-  StaleBench tested current values on changing fact streams. Its Table 20 compares Graphiti search with reranking valid edges first and dropping invalidated edges. Reader outcomes there compare the returned and valid-first arms. Graphiti 0.29.2, FalkorDB, the model and the retrieval budget differ from our setup #refwork("stale"). Our comparison asks when an ended report remains necessary. It measures both reordering and exclusion at the reader. Niksarli and Baheti report lower temporal recall after filtering a candidate pool in a different system #refwork("timeline"). Both mechanisms have precedent. Our question is which speaker can change the required answer.
+  StaleBench’s ordering addresses the retrieval of current values #refwork("stale"). Niksarli and Baheti already report lower temporal recall after filtering a candidate pool in a different system #refwork("timeline"). The contribution here is a matched test of which speaker can change the required answer, together with a way to locate the loss of its last citable source. A single retrieval ranking can favor opposite answers under different scoring keys.
 
   Deng and Sinchaisri show how incorrect revision keys can lose current values before generation #refwork("state"). Rahbar inspects stores and answers under matched changes in speaker-relative references #refwork("rahbar"). Here the speakers refer to the same object. Merging object identities can be appropriate while merging their testimony loses a necessary distinction.
 
@@ -31,7 +31,7 @@
 
 #v(9pt)
 #note(pad: 10pt)[
-  #smallcap([Status of the follow-up], color: ocean)
+  #smallcap([Order of analysis], color: ocean)
   #v(3pt)
-  The larger study was designed after the first histories and the close reading of StaleBench. Its inputs and endpoint were recorded in version control before the new graphs were built. There is no external preregistration. During collection the second write in one agreement case exhausted four generation attempts. The collection amendment retains the evidence for this failure. No result from a partially collected graph is included in the empirical tables. Table 2 uses only selection rules on the fixed input text.
+  We designed the matched study after the four histories, the explicit correction pilot and a close reading of StaleBench. We recorded the inputs and primary source-loss endpoint in version control before collection. There was no external preregistration. The collection amendment documents one failed graph. The two-key ranking analysis and case overlap counts followed inspection of the primary result. We keep all development runs separate.
 ]

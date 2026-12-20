@@ -14,8 +14,8 @@
   #v(6pt)
   #pairmatrix(r.both_pass,r.gain,r.loss,r.both_fail)
 ]
+#chapter([Appendix F    /    Development histories], [Why the deadline matters])
 #columns(2)[
-  = Why the deadline matters
   The initial four histories that motivated this study ask a broader question. Each asks for *each contributor's* account of one incident. A second incident, a self-correction, a second reader and a possible change of audience complicate the answer. The same requester can ask about the original incident before or after the correction was received.
 
   We replayed each story with both reader orders and both unchanged and narrowed audiences. Each of the 16 resulting episodes crossed two requesters, two access phases and two report cutoffs. All questions were asked after all reports arrived.
@@ -28,7 +28,7 @@
 #v(8pt)
 #grid(columns: (1fr,1fr), gutter: 18pt,
       panel([Earlier report cutoff], rust, early), panel([Later report cutoff], ocean, late))
-#caption([Figure 2], [*The same filter across two deadlines.* All bars start at zero and use a maximum of 64. The matrices give matched outcomes for the same question before and after filtering. Each of four authored histories contributes 16 questions to each panel, including repeated prompts.])
+#caption([Figure F1], [*The same filter across two deadlines.* All bars start at zero and use a maximum of 64. The matrices give matched outcomes for the same question before and after filtering. Each of four authored histories contributes 16 questions to each panel, including repeated prompts.])
 #columns(2)[
   == Checking the denominator
   Collapsing identical ordered prompt pairs with the same sources and reference key leaves 20 per deadline. Early passes fall from #early.distinct.passed to #early.distinct.filtered. Late passes rise from #late.distinct.passed to #late.distinct.filtered. Omitting one story at a time preserves both directions, with one to five fewer early passes and four to eight more late passes on distinct pairs. The ranges indicate sensitivity to individual stories.

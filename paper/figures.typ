@@ -1,35 +1,36 @@
 #import "theme.typ": *
 
 // Sketch a concrete write and its two alternatives in reading order.
-#let report-box(tag, body, accent, labelw: 9pt) = block(width: 100%, height: 51pt, fill: pale,
+#let report-box(tag, body, accent) = block(width: 100%, height: 51pt, fill: pale,
   inset: (x: 8pt, y: 6pt), stroke: (left: accent + 2pt))[
   #smallcap(tag, color: accent, size: 7.1pt)
   #v(1.6pt)
   #text(size: 10.6pt, fill: dark, body)
 ]
 
-#let recital() = block(width: 100%, breakable: false, inset: 0pt)[
+#let chime() = block(width: 100%, breakable: false, inset: 0pt)[
   #set par(justify: false, leading: 3.3pt)
   #set text(size: 9.8pt)
-  #grid(columns: (143pt, 17pt, 1fr, 17pt, 1fr), align: (left + horizon),
-    report-box([15 AUG   /   NELA], [The opening solo on August 4 was on *cello*.], dark),
+  #grid(columns: (139pt, 17pt, 1fr, 17pt, 1fr), align: (left + horizon),
+    report-box([15 AUG   /   ILIA], [First report. The August 4 gate chime was *bronze*.], dark),
     align(center, text(size: 12pt)[→]),
-    report-box([17 AUG   /   IMRE], [The same solo was on *harp*. \ A different speaker.], ocean),
+    report-box([17 AUG   /   RAVI], [Final report. The August 4 gate chime was *copper*.], ocean),
     align(center, text(size: 9pt, style: "italic")[or]),
-    report-box([17 AUG   /   NELA], [I need to correct my report. \ The solo was on *harp*.], rust),
+    report-box([17 AUG   /   ILIA], [Final report. The August 4 gate chime was *copper*.], rust),
   )
   #v(5pt)
   #block(fill: pale, width: 100%, inset: (x: 7pt, y: 5pt))[
     #text(weight: "bold", fill: dark)[Question] #h(4pt)
-    Through August 18, what instrument did Nela report for the opening solo?
+    Through August 18, what material did Ilia most recently report for the August 4 chime?
   ]
   #v(4pt)
   #exhibit(
-    ([Qwen reader], [After Imre’s report], [After Nela’s correction]),
+    ([Late query], [After Ravi’s disagreement], [After Ilia’s correction]),
     (
-      ([Required answer], [Cello · first source], [Harp · second source]),
-      ([Both graph facts], [Cello #h(4pt) #text(fill: ocean)[*pass*]], [Cello and harp #h(4pt) #text(fill: rust)[*miss*]]),
-      ([Valid facts only], [Harp #h(4pt) #text(fill: rust)[*miss*]], [Harp #h(4pt) #text(fill: ocean)[*pass*]]),
+      ([Required answer], [Bronze · report 1], [Copper · report 2]),
+      ([Ordinary Qwen answer], [Bronze · report 1 #h(3pt) #text(fill: ocean)[*pass*]], [Bronze · report 1 #h(3pt) #text(fill: rust)[*miss*]]),
+      ([Only fact kept by filter], [Ravi reported copper], [Ilia reported copper]),
+      ([Can the reader cite the target?], [#text(fill: rust)[*No.*] Report 1 has no label.], [#text(fill: ocean)[*Yes.*] Report 2 still has a label.]),
     ),
     (143pt, 1fr, 1fr), alignments: (left, left, left), fillrows: (0,), strong: (0,), size: 9.8pt,
   )

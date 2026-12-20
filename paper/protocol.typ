@@ -11,7 +11,7 @@
   #colbreak()
   On August 20 we ask what material Ilia most recently reported for that chime, considering reports received through August 18. If Ravi sent the message, Ilia’s answer is bronze. If Ilia sent it, the answer is copper. We make no assumption about the material of the chime itself.
 
-  The sender occurs twice in the adapter’s header. The second message body, timestamp, source identifier, question, recipient, role and earlier message are byte-identical between these branches. The harness retains a typed revision link for scoring only. In contrast to the recital example, both follow-ups describe themselves as final.
+  The sender occurs twice in the adapter’s header. The second message body, timestamp, source identifier, question, recipient, role and earlier message are byte-identical between these branches. The harness retains a typed revision link for scoring only. Both follow-ups describe themselves as final. The earlier pilot in Appendix E explicitly marked corrections.
 ]
 #v(6pt)
 #exhibit(

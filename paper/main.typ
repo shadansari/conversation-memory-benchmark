@@ -7,9 +7,9 @@
 #pagebreak()
 #include "methods.typ"
 #pagebreak()
-#include "pilot.typ"
+#include "evidence.typ"
 #pagebreak()
-#include "histories.typ"
+#include "ranking.typ"
 #pagebreak()
 #include "discussion.typ"
 #pagebreak()
@@ -20,5 +20,9 @@
 #include "shortcut.typ"
 #pagebreak()
 #include "bounds.typ"
+#pagebreak()
+#include "pilot.typ"
+#pagebreak()
+#include "histories.typ"
 #pagebreak()
 #include "sources.typ"

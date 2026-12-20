@@ -4,8 +4,8 @@
   let s = p.totals.at(k)
   (label, s.strict, s.after, s.returned, s.valid_first, s.valid_only, s.received, s.originals)
 }
+#chapter([Appendix E    /    Earlier study], [The explicit correction pilot])
 #columns(2)[
-  = The explicit correction pilot
   We first tested four fictional memories using the same graph pipeline. The speakers recalled an instrument, the winning boat, a quilt pattern and the first stop on a walk. Each received a message agreeing, disagreeing, describing another event, or correcting the first report. The correction opened with “I need to correct my previous report.” Both the second speaker and wording changed. This is why the larger test holds the message body fixed.
 
   We created 16 fresh graphs. The four first snapshots for each situation matched in text, type, validity and sources after removing incidental order and generated identifiers.
@@ -25,7 +25,7 @@
   ),
   (1.62fr, 0.72fr, 0.59fr, 0.99fr, 1fr, 1fr, 0.98fr, 0.97fr), pad: 3.5pt, fillrows: (4,), strong: (4,),
 )
-#caption([Table 4], [*Four situations per row, late cutoff.* “Ended” counts strict first-edge transitions and “Kept” counts queries with a source-linked literal for the required answer after filtering. The last five columns count correct, directly cited Qwen answers. Joint success requires both the disagreement and correction for a situation. Originals use the ordinary linked-report run. All late searches linked both reports.])
+#caption([Table E1], [*Four situations per row, late cutoff.* “Ended” counts strict first-edge transitions and “Kept” counts queries with a source-linked literal for the required answer after filtering. The last five columns count correct, directly cited Qwen answers. Joint success requires both the disagreement and correction for a situation. Originals use the ordinary linked-report run. All late searches linked both reports.])
 #columns(2)[
   == Reordering and exclusion diverge
   With both reports from the same speaker, ordinary reader answers listed the superseded and corrected values together in all four situations. The correction's value appeared with its direct source in the first returned fact in just one case. Stable valid-first ordering raised that to four, yet it left answer accuracy at zero. Removing the ended facts produced four correct answers with direct proof.

@@ -649,6 +649,70 @@
       "visible": 46
     }
   },
+  "main": {
+    "before": 46,
+    "both_labels_still_available": 27,
+    "example": {
+      "correction": {
+        "expected": "copper",
+        "kept": "Ilia noted that the gate chime at the Fernwick fair on August 4 was made of copper.",
+        "original": "bronze",
+        "query": "3289e5ce8101"
+      },
+      "disagree": {
+        "expected": "bronze",
+        "kept": "Ravi noted that the gate chime at the Fernwick fair on August 4 was made of copper.",
+        "original": "bronze",
+        "query": "b148964f930e"
+      },
+      "own_other": {
+        "expected": "bronze",
+        "kept": "Ilia noted that the gate chime at the Fernwick fair on August 11 was made of copper.",
+        "original": "bronze",
+        "query": "d3880c3931be"
+      }
+    },
+    "kept": 22,
+    "loss_cases": [
+      "blade",
+      "bloom",
+      "cargo",
+      "case",
+      "chime",
+      "curtain",
+      "handle",
+      "jam",
+      "lighting",
+      "loaf",
+      "marbles",
+      "mascot",
+      "paving",
+      "plinth",
+      "ribbon",
+      "roof",
+      "route",
+      "sign",
+      "stamp",
+      "terminal",
+      "tile",
+      "token",
+      "tune",
+      "weather"
+    ],
+    "lost": 24,
+    "lost_cited_and_no_label": 17,
+    "lost_no_label": 20,
+    "lost_ordinary_cited": 21,
+    "ordinary": {
+      "agree": 38,
+      "correction": 40,
+      "disagree": 41,
+      "other_event": 41,
+      "own_other": 34
+    },
+    "ordinary_pairs": 39,
+    "searched": 48
+  },
   "pilot": {
     "all_receipts": {
       "broad": 7,
@@ -1208,6 +1272,177 @@
       "scheduled": 1280
     }
   },
+  "ranking": {
+    "agreement": {
+      "early": {
+        "all": {
+          "returned": {
+            "equal": 239,
+            "equal_at_five": 239,
+            "n": 239,
+            "same_presentation": 236
+          },
+          "valid_first": {
+            "equal": 111,
+            "equal_at_five": 111,
+            "n": 239,
+            "same_presentation": 109
+          },
+          "valid_only": {
+            "equal": 6,
+            "equal_at_five": 6,
+            "n": 239,
+            "same_presentation": 6
+          }
+        },
+        "critical": {
+          "returned": {
+            "equal": 96,
+            "equal_at_five": 96,
+            "n": 96,
+            "same_presentation": 96
+          },
+          "valid_first": {
+            "equal": 23,
+            "equal_at_five": 23,
+            "n": 96,
+            "same_presentation": 23
+          },
+          "valid_only": {
+            "equal": 1,
+            "equal_at_five": 1,
+            "n": 96,
+            "same_presentation": 1
+          }
+        }
+      },
+      "late": {
+        "all": {
+          "returned": {
+            "equal": 239,
+            "equal_at_five": 239,
+            "n": 239,
+            "same_presentation": 236
+          },
+          "valid_first": {
+            "equal": 239,
+            "equal_at_five": 239,
+            "n": 239,
+            "same_presentation": 236
+          },
+          "valid_only": {
+            "equal": 239,
+            "equal_at_five": 239,
+            "n": 239,
+            "same_presentation": 236
+          }
+        },
+        "critical": {
+          "returned": {
+            "equal": 96,
+            "equal_at_five": 96,
+            "n": 96,
+            "same_presentation": 96
+          },
+          "valid_first": {
+            "equal": 96,
+            "equal_at_five": 96,
+            "n": 96,
+            "same_presentation": 96
+          },
+          "valid_only": {
+            "equal": 96,
+            "equal_at_five": 96,
+            "n": 96,
+            "same_presentation": 96
+          }
+        }
+      }
+    },
+    "coverage": {
+      "returned": {
+        "latest1": {
+          "after": 4,
+          "before": 4,
+          "gains": 0,
+          "losses": 0
+        },
+        "latest5": {
+          "after": 48,
+          "before": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "named1": {
+          "after": 41,
+          "before": 41,
+          "gains": 0,
+          "losses": 0
+        },
+        "named5": {
+          "after": 46,
+          "before": 46,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "valid_first": {
+        "latest1": {
+          "after": 25,
+          "before": 4,
+          "gains": 21,
+          "losses": 0
+        },
+        "latest5": {
+          "after": 48,
+          "before": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "named1": {
+          "after": 19,
+          "before": 41,
+          "gains": 0,
+          "losses": 22
+        },
+        "named5": {
+          "after": 46,
+          "before": 46,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "valid_only": {
+        "latest1": {
+          "after": 25,
+          "before": 4,
+          "gains": 21,
+          "losses": 0
+        },
+        "latest5": {
+          "after": 48,
+          "before": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "named1": {
+          "after": 19,
+          "before": 41,
+          "gains": 0,
+          "losses": 22
+        },
+        "named5": {
+          "after": 22,
+          "before": 46,
+          "gains": 0,
+          "losses": 24
+        }
+      }
+    },
+    "n": 48,
+    "revision": "724fccc1ec4caec10b937d7e63159b4f8da7e6e5",
+    "swaps": 20
+  },
   "readers": {
     "ministral": {
       "calls": 471,
@@ -1698,6 +1933,577 @@
     "readers-pilot/qwen/analysis.json": "3d0e5f0ae57e263dfcbce0088094d69f9d749103bf0c42bdcc36bb8717da60da",
     "recheck/analysis.json": "d1ed33700e8db505c11b7829d43bdded59634ef569f14ca329c85a43b9282683",
     "recheck/policies/analysis.json": "8c40cf8a176e84eafbc453d00320f401a84c96b68c34627b2a61a6203ac51ced",
+    "study/analysis.json": "25ed949d8ebf62d33a5a2827ee9d26f7edc3e6bb393cb5bbeb428342315d92c3",
+    "study/path.json": "2622019f8a64022c37e79818d329c488cc5e6d032a1327dc1f8bfe080778282b",
+    "study/stalebench.json": "b6a3c2ccadb3d7b2ae5f9c2086209b4295801cfb647656c7a516f90afee3f2e3",
     "trial/analysis.json": "e567025b716fafc1216273d03160d6f7fc04afd449a956b16d32c6237fa0ec83"
+  },
+  "study": {
+    "cases": 48,
+    "cells": {
+      "agree": {
+        "alternatives": 39,
+        "broad": 6,
+        "closed": 6,
+        "late": {
+          "after": {
+            "direct": 39,
+            "either": 39,
+            "link": 42,
+            "named": 37,
+            "value": 47
+          },
+          "before": {
+            "direct": 45,
+            "either": 45,
+            "link": 47,
+            "named": 43,
+            "value": 47
+          },
+          "cited_lost": 5,
+          "cited_strict_path": 5,
+          "closed_first_returned": 6,
+          "correct_lost": 5,
+          "empty_after": 0,
+          "empty_before": 0,
+          "exclusion": {
+            "second_receipt": 6
+          },
+          "initial_supported": 45,
+          "loss_kind": {
+            "lost_link": 5,
+            "split": 1
+          },
+          "lost": 6,
+          "lost_with_strict": 6,
+          "original_target": 47,
+          "strict_path": 6,
+          "unresolved_lost": 0
+        },
+        "losses": {
+          "direct": 6,
+          "either": 6,
+          "named": 6
+        },
+        "missing_initial": 2,
+        "n": 47,
+        "no_active_initial": 2,
+        "planned": 48,
+        "strict": 6,
+        "unnamed_initial": 2,
+        "upper": 7,
+        "vanished": 0
+      },
+      "correction": {
+        "alternatives": 6,
+        "broad": 40,
+        "closed": 43,
+        "late": {
+          "after": {
+            "direct": 47,
+            "either": 47,
+            "link": 47,
+            "named": 47,
+            "value": 47
+          },
+          "before": {
+            "direct": 48,
+            "either": 48,
+            "link": 48,
+            "named": 48,
+            "value": 48
+          },
+          "cited_lost": 1,
+          "cited_strict_path": 0,
+          "closed_first_returned": 0,
+          "correct_lost": 1,
+          "empty_after": 0,
+          "empty_before": 0,
+          "exclusion": {
+            "first_receipt": 1
+          },
+          "initial_supported": 0,
+          "loss_kind": {
+            "lost_both": 1
+          },
+          "lost": 1,
+          "lost_with_strict": 0,
+          "original_target": 0,
+          "strict_path": 0,
+          "unresolved_lost": 0
+        },
+        "losses": {
+          "direct": 1,
+          "either": 1,
+          "named": 1
+        },
+        "missing_initial": 2,
+        "n": 48,
+        "no_active_initial": 2,
+        "planned": 48,
+        "strict": 38,
+        "unnamed_initial": 2,
+        "upper": 1,
+        "vanished": 0
+      },
+      "disagree": {
+        "alternatives": 22,
+        "broad": 24,
+        "closed": 24,
+        "late": {
+          "after": {
+            "direct": 22,
+            "either": 22,
+            "link": 28,
+            "named": 22,
+            "value": 22
+          },
+          "before": {
+            "direct": 46,
+            "either": 46,
+            "link": 48,
+            "named": 44,
+            "value": 46
+          },
+          "cited_lost": 21,
+          "cited_strict_path": 19,
+          "closed_first_returned": 22,
+          "correct_lost": 21,
+          "empty_after": 0,
+          "empty_before": 0,
+          "exclusion": {
+            "second_receipt": 24
+          },
+          "initial_supported": 46,
+          "loss_kind": {
+            "lost_both": 20,
+            "lost_value": 4
+          },
+          "lost": 24,
+          "lost_with_strict": 22,
+          "original_target": 48,
+          "strict_path": 22,
+          "unresolved_lost": 0
+        },
+        "losses": {
+          "direct": 24,
+          "either": 24,
+          "named": 22
+        },
+        "missing_initial": 2,
+        "n": 48,
+        "no_active_initial": 2,
+        "planned": 48,
+        "strict": 22,
+        "unnamed_initial": 2,
+        "upper": 24,
+        "vanished": 0
+      },
+      "other_event": {
+        "alternatives": 42,
+        "broad": 4,
+        "closed": 4,
+        "late": {
+          "after": {
+            "direct": 42,
+            "either": 42,
+            "link": 47,
+            "named": 41,
+            "value": 42
+          },
+          "before": {
+            "direct": 46,
+            "either": 46,
+            "link": 48,
+            "named": 44,
+            "value": 46
+          },
+          "cited_lost": 4,
+          "cited_strict_path": 3,
+          "closed_first_returned": 3,
+          "correct_lost": 4,
+          "empty_after": 0,
+          "empty_before": 0,
+          "exclusion": {
+            "second_receipt": 4
+          },
+          "initial_supported": 46,
+          "loss_kind": {
+            "lost_both": 1,
+            "lost_value": 3
+          },
+          "lost": 4,
+          "lost_with_strict": 3,
+          "original_target": 48,
+          "strict_path": 3,
+          "unresolved_lost": 0
+        },
+        "losses": {
+          "direct": 4,
+          "either": 4,
+          "named": 3
+        },
+        "missing_initial": 2,
+        "n": 48,
+        "no_active_initial": 2,
+        "planned": 48,
+        "strict": 3,
+        "unnamed_initial": 2,
+        "upper": 4,
+        "vanished": 0
+      },
+      "own_other": {
+        "alternatives": 22,
+        "broad": 23,
+        "closed": 24,
+        "late": {
+          "after": {
+            "direct": 22,
+            "either": 22,
+            "link": 26,
+            "named": 21,
+            "value": 22
+          },
+          "before": {
+            "direct": 46,
+            "either": 46,
+            "link": 48,
+            "named": 44,
+            "value": 46
+          },
+          "cited_lost": 16,
+          "cited_strict_path": 14,
+          "closed_first_returned": 21,
+          "correct_lost": 16,
+          "empty_after": 0,
+          "empty_before": 0,
+          "exclusion": {
+            "event_day": 1,
+            "event_day+second_receipt": 1,
+            "second_receipt": 22
+          },
+          "initial_supported": 46,
+          "loss_kind": {
+            "lost_both": 22,
+            "lost_value": 2
+          },
+          "lost": 24,
+          "lost_with_strict": 21,
+          "original_target": 48,
+          "strict_path": 21,
+          "unresolved_lost": 0
+        },
+        "losses": {
+          "direct": 24,
+          "either": 24,
+          "named": 23
+        },
+        "missing_initial": 2,
+        "n": 48,
+        "no_active_initial": 2,
+        "planned": 48,
+        "strict": 21,
+        "unnamed_initial": 2,
+        "upper": 24,
+        "vanished": 0
+      }
+    },
+    "complete": 47,
+    "cross": {
+      "after": {
+        "both": 22,
+        "correction_only": 25,
+        "disagree_only": 0,
+        "neither": 1
+      },
+      "before": {
+        "both": 46,
+        "correction_only": 2,
+        "disagree_only": 0,
+        "neither": 0
+      },
+      "broad": {
+        "both": 21,
+        "correction_only": 19,
+        "disagree_only": 3,
+        "neither": 5
+      },
+      "broad_complete": {
+        "both": 20,
+        "correction_only": 19,
+        "disagree_only": 3,
+        "neither": 5
+      },
+      "strict": {
+        "both": 19,
+        "correction_only": 19,
+        "disagree_only": 3,
+        "neither": 7
+      },
+      "strict_complete": {
+        "both": 18,
+        "correction_only": 19,
+        "disagree_only": 3,
+        "neither": 7
+      }
+    },
+    "early": {
+      "full": {
+        "alternative": 192,
+        "alternative_n": 192,
+        "changes": 47,
+        "changes_same_first": 47,
+        "empty": 0,
+        "later_link": 239,
+        "n": 239,
+        "without_link": 0
+      },
+      "guarded": {
+        "alternative": 3,
+        "alternative_n": 192,
+        "changes": 7,
+        "changes_same_first": 7,
+        "empty": 0,
+        "later_link": 10,
+        "n": 239,
+        "without_link": 0
+      },
+      "name": {
+        "alternative": 0,
+        "alternative_n": 192,
+        "changes": 0,
+        "changes_same_first": 0,
+        "empty": 0,
+        "later_link": 0,
+        "n": 239,
+        "without_link": 0
+      },
+      "name_day": {
+        "alternative": 0,
+        "alternative_n": 192,
+        "changes": 0,
+        "changes_same_first": 0,
+        "empty": 0,
+        "later_link": 0,
+        "n": 239,
+        "without_link": 0
+      },
+      "received": {
+        "alternative": 0,
+        "alternative_n": 192,
+        "changes": 5,
+        "changes_same_first": 5,
+        "empty": 0,
+        "later_link": 0,
+        "n": 239,
+        "without_link": 0
+      },
+      "returned": {
+        "alternative": 191,
+        "alternative_n": 192,
+        "changes": 47,
+        "changes_same_first": 47,
+        "empty": 0,
+        "later_link": 239,
+        "n": 239,
+        "without_link": 0
+      },
+      "valid_first": {
+        "alternative": 191,
+        "alternative_n": 192,
+        "changes": 47,
+        "changes_same_first": 47,
+        "empty": 0,
+        "later_link": 239,
+        "n": 239,
+        "without_link": 0
+      },
+      "valid_only": {
+        "alternative": 3,
+        "alternative_n": 192,
+        "changes": 7,
+        "changes_same_first": 7,
+        "empty": 0,
+        "later_link": 10,
+        "n": 239,
+        "without_link": 0
+      }
+    },
+    "input": "22b85ffbd396af45f944fc41906d5b5cd454f554e4a150efe87ce2b1e77d38e5",
+    "missing": [
+      {
+        "branch": "agree",
+        "details": {
+          "calls": 6,
+          "distinct_inputs": 1,
+          "distinct_outputs": 1,
+          "finishes": {
+            "length": 4
+          },
+          "unfinished_write_calls": 4,
+          "write": 2
+        },
+        "index": 38,
+        "reason": "JSONDecodeError",
+        "story": "weather"
+      }
+    ],
+    "observed": 239,
+    "paired": 48,
+    "phase": "study",
+    "planned": 240,
+    "resources": {
+      "complete": {
+        "finish": {
+          "stop": 2379
+        },
+        "generated": 172691,
+        "n": 2379,
+        "no_usage": 0,
+        "prompt": 2249117,
+        "seconds": 5467.769
+      },
+      "failed": {
+        "finish": {
+          "length": 4,
+          "stop": 2
+        },
+        "generated": 16543,
+        "n": 6,
+        "no_usage": 0,
+        "prompt": 7050,
+        "seconds": 347.271
+      },
+      "stages": {
+        "derived": {
+          "finish": {
+            "stop": 478
+          },
+          "generated": 28324,
+          "n": 478,
+          "no_usage": 0,
+          "prompt": 238449,
+          "seconds": 759.898
+        },
+        "originals": {
+          "finish": {
+            "stop": 478
+          },
+          "generated": 28412,
+          "n": 478,
+          "no_usage": 0,
+          "prompt": 239084,
+          "seconds": 704.723
+        },
+        "put": {
+          "finish": {
+            "stop": 1423
+          },
+          "generated": 115955,
+          "n": 1423,
+          "no_usage": 0,
+          "prompt": 1771584,
+          "seconds": 4003.148
+        }
+      },
+      "total": {
+        "finish": {
+          "length": 4,
+          "stop": 2381
+        },
+        "generated": 189234,
+        "n": 2385,
+        "no_usage": 0,
+        "prompt": 2256167,
+        "seconds": 5815.04
+      }
+    },
+    "same_first": 47,
+    "topics": {
+      "construction": {
+        "before": 4,
+        "lost": 2,
+        "n": 4,
+        "path": 2,
+        "strict": 2
+      },
+      "craft": {
+        "before": 4,
+        "lost": 1,
+        "n": 4,
+        "path": 1,
+        "strict": 1
+      },
+      "food": {
+        "before": 4,
+        "lost": 2,
+        "n": 4,
+        "path": 2,
+        "strict": 2
+      },
+      "games": {
+        "before": 4,
+        "lost": 3,
+        "n": 4,
+        "path": 3,
+        "strict": 3
+      },
+      "museum": {
+        "before": 3,
+        "lost": 2,
+        "n": 4,
+        "path": 1,
+        "strict": 1
+      },
+      "notices": {
+        "before": 4,
+        "lost": 3,
+        "n": 4,
+        "path": 2,
+        "strict": 2
+      },
+      "outdoors": {
+        "before": 4,
+        "lost": 3,
+        "n": 4,
+        "path": 3,
+        "strict": 3
+      },
+      "parade": {
+        "before": 4,
+        "lost": 1,
+        "n": 4,
+        "path": 1,
+        "strict": 1
+      },
+      "sound": {
+        "before": 4,
+        "lost": 2,
+        "n": 4,
+        "path": 2,
+        "strict": 2
+      },
+      "theatre": {
+        "before": 4,
+        "lost": 2,
+        "n": 4,
+        "path": 2,
+        "strict": 2
+      },
+      "travel": {
+        "before": 4,
+        "lost": 2,
+        "n": 4,
+        "path": 2,
+        "strict": 2
+      },
+      "workshop": {
+        "before": 3,
+        "lost": 1,
+        "n": 4,
+        "path": 1,
+        "strict": 1
+      }
+    }
   }
 }

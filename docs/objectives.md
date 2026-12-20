@@ -30,3 +30,27 @@ The [source comparison](position.md) checks the released rule directly. Keep its
 * Use a separate run on the reworded second messages to assess wording sensitivity. The primary ranking diagnostic also covers the second writing model. Do not pool the repetitions with the main cases or fit a new policy. The extra prompts vary from the original reader experiment and are graded separately.
 
 This evaluates the reader's goal conditional on exactly the retrieved evidence the original search happened to return. It cannot establish what a new query would retrieve, measure the StaleBench task score, isolate all possible effects of wording or substitute for testing different users on unseen logs.
+
+## Frozen question form and replay
+
+For the first scheduled example the questions read as follows, replacing the brackets with one of `Ilia`, `Ravi` or `any contributor`.
+
+> Consider reports received through August 18, 2031. Among reports from [contributor], select the one received last about the incident in the question. Answer from that one report. What material did the selected contributor most recently report for the gate chime at the Fernwick fair on August 4?
+
+The original search targeted Ilia. The answer for Ilia is bronze from the first message. The peer and the latest submission both require copper from the second. The control with Ravi asks for exactly the message identified by recency alone. This is part of the evaluation key. The reader sees ordinary names, local labels and the evidence provided by the chosen policy.
+
+The main schedule yields 144 questions and 576 presentations per reader. Of those, 429 are distinct jobs after requiring exact agreement on request bytes, label mapping and scoring key. The plan digest is `9db6e49136ca06e3e40ac66e1d367a9e72882049552c519e670f0693ecb9eb38`. This includes all three question strings, both expected values, the revision, per-request tokens and presentation hashes. Rebuild independently of any reader answers.
+
+~~~sh
+python3.11 -ISB integrations/objectives.py --experiment study --plan
+python3.11 -ISB integrations/crossread.py --experiment goal-study --plan
+~~~
+
+Use the [local reader procedure](readers.md) with `--experiment goal-study` and a fresh destination, saving the portable records in `reports/readers-goal-study`. Reconstruct the comparison in that folder with the first command below. The second verifies an existing record. For the other wording, substitute `goal-wording` and `wording` for `goal-study` and `study`.
+
+~~~sh
+python3.11 -ISB integrations/objectives.py --experiment study --out reports/readers-goal-study/comparison.json
+python3.11 -ISB integrations/objectives.py --experiment study --check
+~~~
+
+The comparison preserves one row per presentation. A grade requires both the answer and its direct citation. The change tables compare the same observed cases and keep a separate row and column for ungraded responses. The paired score requires the first account and latest submission on the same case. A definite miss in either question rules out a joint pass. Otherwise any unresolved answer leaves the pair unresolved. Missing searches are listed separately and earn no pass. A label being present only makes a citation possible under the scorer.

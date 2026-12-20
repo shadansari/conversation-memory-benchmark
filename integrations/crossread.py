@@ -146,6 +146,9 @@ def plan(root, experiment):
         trial.verify(root / experiment, report)
         graph_bank(bank, packets, calls, "matched")
         executable = report["inputs"]["runtime_sha256"]
+    elif experiment in {"goal-study","goal-wording"}:
+        import objectives
+        executable = objectives.populate(bank, root, experiment.removeprefix("goal-"))
     elif experiment == "transfer":
         import transfer
         report, packets, calls = transfer.analyze(root / experiment)
@@ -304,7 +307,7 @@ def main():
     parser.add_argument("--runtime", type=Path)
     parser.add_argument("--alt-dir", type=Path, help="folder containing the verified Ministral GGUF")
     parser.add_argument("--reports", type=Path, default=HERE.parent / "reports")
-    parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot", "transfer"))
+    parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot", "transfer", "goal-study", "goal-wording"))
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--bundle", type=Path)

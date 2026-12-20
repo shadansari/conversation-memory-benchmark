@@ -15,7 +15,9 @@ def check_failure(ep, rows, calls, error, engine="graphiti"):
     """An incomplete, before-query attempt ending in a documented worker response error."""
     require(engine in ("graphiti","hindsight"), "Unknown store")
     require(error in WRITES, "Unrecognized extraction failure")
-    require(len(rows) in (1,2) and ep["ops"][len(rows)]["op"] == "put", "Expected failure at write")
+    require(1 <= len(rows) < len(ep["ops"]) and ep["ops"][len(rows)]["op"] == "put"
+            and rows[0]["op"] == "reset" and all(r["op"] == "put" for r in rows[1:]),
+            "Expected failure at write")
     require([c["id"] for c in calls] == list(range(1, len(calls)+1)), "Bad partial sequence")
     _, used = replay_engine(engine, rows, [ep], calls, partial=True)
     idx = len(used)

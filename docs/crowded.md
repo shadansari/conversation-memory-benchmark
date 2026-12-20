@@ -48,3 +48,28 @@ python3.11 -ISB integrations/crowded_cases.py --show
 ~~~
 
 For example, Tavi sees an orange flag at the dawn race. Another message describes purple at the same race or at dusk. The messages around it include a report of white at dusk, the whistle, fog, the number of boats, the finish line and the winner's name. The named query asks about the dawn flag from Tavi's reports. The other query replaces “Tavi” with “any contributor”. Only a later account about the dawn flag from Tavi can change both answers.
+
+## Reproduce the extension
+
+Use a new destination with the assets and worker versions in [the runtime notes](runtime.md) and [reader comparison](readers.md). The collector uses the ordinary trial's settings, builds the synthetic histories with a local Qwen writer and makes two ordinary Qwen calls per search. Each matched reader subsequently sees six evidence presentations per search. The stems are issued as part of each search. Never reuse a result from the named search as if the search for any contributor had produced it.
+
+~~~sh
+python3.11 -ISB integrations/crowded.py --plan
+python3.11 -IB integrations/collect.py --runtime .runtime --phases crowded \
+  --out .runs/new-collection --bundle .runs/new-reports
+python3.11 -IB integrations/crossread.py --runtime .runtime --alt-dir .runtime/assets \
+  --experiment crowded --reports .runs/new-reports --out .runs/reader-crowded \
+  --bundle .runs/new-reports/readers-crowded
+python3.11 -ISB integrations/crowded_compare.py --reports .runs/new-reports \
+  --out .runs/new-reports/readers-crowded/comparison.json
+~~~
+
+The first command below verifies the graph records and regenerates the ranking summaries. Optionally add `--upstream /path/to/diag_graphiti.py` to execute the two reviewed selector functions from [the pinned StaleBench source](position.md). The remaining commands check each local model response against a reconstruction of the request, then verify the group and pair tables.
+
+~~~sh
+python3.11 -ISB integrations/crowded.py
+python3.11 -ISB integrations/crossread.py --experiment crowded
+python3.11 -ISB integrations/crowded_compare.py --check
+~~~
+
+The three five-hit selections use the names `returned`, `valid_first` and `valid_only`. The controls are `ten` for the entire returned list, `linked` for original messages from the first five returned hits and `full` for all eight originals. Only `ten` repeats the ordinary derived call exactly. The ordinary second reader path uses originals linked from *all* returned hits. These differ whenever a source first appears below fifth place.

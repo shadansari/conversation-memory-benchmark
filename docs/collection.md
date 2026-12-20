@@ -13,7 +13,9 @@ During the peer agreement branch of the outdoor weather item, the first write co
 3. Give both scheduled and observed denominators. For support loss, separate failure of the store from a successful search with no literal. Give the number of observed losses over the 48 scheduled situations, the range allowing each failed graph to have lost or preserved support, and the fraction among observed searches that had support initially. Treat missing answers as non-passes on the scheduled task. For paired comparisons, show results on pairs with both graphs observed and on the stricter set with all five. An unrelated failed branch does not remove an otherwise observed pair.
 4. The matched reader phase uses the same observed searches for all eight policies. This deliberately withholds the three direct-original presentations at missing searches too. They could have run without a graph. Report that restriction alongside the source-only analysis over all 240 story variants. A completely missing search receives no model response and no imputed grade. Cross-writer comparisons use the intersection of available rows and list unmatched items. Keep calibration repeats separate.
 
-The first worker failure motivated collecting independent item receipts. This record is an internal account. It is neither an external registration nor a statement that production failures occur at a particular rate.
+The first worker failure motivated collecting independent item receipts. The [eight-report comparison](crowded.md) applies the same rule to any of its eight pre-query writes. A preserved failure must have a reset, zero or more completed writes in order and one recognized failed write. A failure after a query cannot enter through this path.
+
+This record is an internal account. It is neither an external registration nor a statement that production failures occur at a particular rate.
 
 ## Running and verifying the collector
 

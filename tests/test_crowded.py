@@ -1,0 +1,76 @@
+"""Check the eight-report budget, failure prefixes and matched grades with simulated transport only."""
+from argparse import Namespace
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"integrations"))
+import collect
+import crowded
+import crowded_compare
+import crossread
+import host
+from test_collection import GraphWithFailure
+from test_reader_replay import Stub
+
+
+def simulate(root, missing):
+    episodes = crowded.corpus()
+    spec = dict(crowded.design(episodes),runtime_sha256="stub")
+    dest = root/"crowded"
+    raw = root/"collected"
+    (raw/"episodes").mkdir(parents=True)
+    server = GraphWithFailure(raw,missing,at=8)
+    with patch.object(collect,"main_service",server.service), patch.object(collect.harness,"worker",server.worker), (
+            patch.object(collect.host,"digest",return_value="stub")):
+        collect.collect(Namespace(runtime=root),"crowded",raw,spec,episodes,0,1)
+    collect.export(raw,dest,"crowded",episodes,spec,None)
+    return crowded.analyze(dest)
+
+
+def read(root):
+    jobs, executable = crossread.plan(root,"crowded")
+    folder = root/"readers-crowded"
+    folder.mkdir()
+    for k, model in crossread.MODELS.items():
+        raw = root/k
+        raw.mkdir()
+        with patch.object(host,"MODEL",model):
+            crossread.generate(Stub(raw),jobs,raw)
+        stats = crossread.analyze(jobs,model,raw,executable)
+        crossread.policies.portable(raw,folder/k,stats)
+    return jobs
+
+
+class DepthTests(unittest.TestCase):
+    def test_untruncated_and_displaced(self):
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            root = Path(tmp)
+            missed = {("raceflag","disagree"),("glaze","correction")}
+            stats,packets,calls = simulate(root,missed)
+            self.assertEqual((stats["planned"],stats["completed"],stats["reader_calls"]),(64,62,248))
+            self.assertEqual(stats["primary"]["missing"],["raceflag"])
+            self.assertEqual(len(calls),62*12)
+            self.assertEqual(stats["resources"]["total"]["n"],len(calls)+16)
+            self.assertTrue(all(r["details"]["write"] == 8 for r in stats["failed"]))
+            self.assertEqual(crowded.check_policies(packets,crowded.bridge.selectors),124)
+            a = stats["primary"]
+            self.assertEqual((a["n"],a["before"],a["after"]),(15,15,12))
+            self.assertEqual((a["loss"],a["removed"]),(a["displaced"],[]))
+            depth = stats["branches"]["disagree"]["named"]["retrieval"]
+            self.assertEqual(depth["valid_first"]["10"]["literal"]["loss"],[])
+            self.assertEqual(depth["valid_only"]["10"]["literal"]["removed"],a["loss"])
+            jobs = read(root)
+            self.assertEqual(sum(len(j["occurrences"]) for j in jobs),62*12)
+            result = crowded_compare.build(root)
+            self.assertEqual(result["limits"]["full"]["all"]["ceiling"],14)
+            self.assertEqual(result["limits"]["full"]["pair"]["missing"],["glaze","raceflag"])
+            for reader in result["readers"].values():
+                self.assertEqual(reader["views"]["full"]["all"]["passed"],[])
+                self.assertEqual(reader["vs_returned"]["valid_first"]["pair"]["n"],14)
+                self.assertEqual(reader["compared_to_first_qwen"]["response"],0)

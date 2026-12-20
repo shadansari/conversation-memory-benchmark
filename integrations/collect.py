@@ -16,6 +16,7 @@ import harness
 import host
 import study
 import transfer
+import crowded
 import writer_check as writer
 import wording
 from membench.fixtures import canonical, fingerprint
@@ -23,8 +24,8 @@ from membench.runner import strict_json
 from receipts import load_records, require
 from stitch import write_jsonl
 
-PHASES = ("main", "repeat", "alternate", "wording", "transfer")
-WITH_ANSWERS = {"main": study, "wording": wording, "transfer": transfer}
+PHASES = ("main", "repeat", "alternate", "wording", "transfer", "crowded")
+WITH_ANSWERS = {"main": study, "wording": wording, "transfer": transfer, "crowded": crowded}
 
 
 def write(path, obj):

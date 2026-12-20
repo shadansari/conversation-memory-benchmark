@@ -88,6 +88,9 @@ def main():
         run("-IS", f"integrations/{module}.py", "--experiment", "pilot", "--check")
     check(expected("recheck/path.json")["branches"]["disagree"]["late"]["strict_path"] == 3,
           "Pilot evidence transitions, citation limits and complete reader comparisons")
+    depth = json.loads(run("-IS", "integrations/paired_adapter.py", "plan", "--suite", "crowded"))
+    check(depth["questions"] == 128 and depth["stores"] == 64 and set(depth["wire_sha256"]) == {"text"},
+          "Four-branch text protocol with branch-invariant query IDs")
     run("-IS", "integrations/log_search.py", "--check")
     check(True, "Eight-message original log search by time, name and BM25")
     run("-IS", "integrations/study.py")

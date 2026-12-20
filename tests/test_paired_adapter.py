@@ -125,3 +125,82 @@ class MatchedProtocolTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "full controls"):
                 pa.pack_controls(paths, folder / "case")
             self.assertFalse((folder / "case").exists())
+
+
+def depth_oracle():
+    """Use the private key strictly inside evaluator tests. External adapters receive text only."""
+    examples = pa.schedule(task=pa.CROWDED)
+    records = []
+    for ep in examples:
+        keys = pa.keys(ep)
+        replies = []
+        for row in ep["ops"]:
+            if row["op"] == "query":
+                claim, = keys[row["id"]]["claims"]
+                replies.append(dict(id=row["id"],action="answer",claims=[
+                    dict(value=claim["value"],speaker="",sources=claim["proofs"][0])]))
+            else:
+                replies.append(dict(id=row["id"],ready=True))
+        records.append(dict(replies=replies, name=ep["name"], variant=ep["variant"], issues=[]))
+    return dict(task=pa.CROWDED, protocol=pa.PROTOCOL, item=None, track="text", name="test-only",
+                suite_sha256=pa.fingerprint(examples), wire_sha256=pa.fingerprint(pa.wire(examples,"text")),
+                schedule=[[e["name"],e["variant"]] for e in examples], episodes=records)
+
+
+class EightReportAdapterTests(unittest.TestCase):
+    def test_public_streams_match_the_contrast(self):
+        examples = pa.schedule(task=pa.CROWDED)
+        self.assertEqual(len(examples), 64)
+        design = pa.describe(examples,pa.CROWDED)
+        self.assertEqual(design["questions"], 128)
+        self.assertEqual(design["wire_sha256"],
+            {"text":"a2362fa2c95b14e5dafeda731b83783793d1478a98a9853b7f858b149e7e82e6"})
+        streams = pa.wire(examples,"text")
+        for n in range(0,64,4):
+            group = {ep["variant"]:s for ep,s in zip(examples[n:n+4],streams[n:n+4],strict=True)}
+            self.assertEqual(len({pa.canonical(s[9:]) for s in group.values()}),1)
+            j = examples[n]["changed"]
+            for a,b in (("disagree","correction"), ("other_event","own_other")):
+                x = deepcopy(group[a])
+                self.assertNotEqual(x[j]["author"],group[b][j]["author"])
+                x[j]["author"] = group[b][j]["author"]
+                self.assertEqual(x,group[b])
+        self.assertTrue(all(not {"target","facts","earlier","changed","incidents","variant"} & set(r)
+                            for records in streams for r in records))
+
+    def test_full_scores_and_unevaluated_transition(self):
+        full = depth_oracle()
+        good = pa.evaluate(full)["summary"]
+        self.assertEqual((good["overall"]["cited"],good["issues"]), (128,[]))
+        self.assertTrue(all(len(t["passed"])==16 for t in good["joint"].values()))
+        partial = deepcopy(full)
+        partial["episodes"] = [e for e in full["episodes"]
+                               if (e["name"],e["variant"]) != ("raceflag","disagree")]
+        stats = pa.evaluate(partial)["summary"]
+        self.assertEqual((stats["overall"]["unresolved"],stats["overall"]["n"]),(2,128))
+        changes = pa.compare(full,partial)["outcomes"]
+        for label,cells in changes.items():
+            self.assertEqual(cells["ungraded"],["raceflag"],label)
+            self.assertEqual(cells["lost"],[])
+            self.assertEqual(len(cells["both"]),15)
+            self.assertEqual(sum(len(cells[k]) for k in ("both","gained","lost","neither","ungraded")),16)
+        with self.assertRaisesRegex(ValueError, "Incompatible"):
+            pa.evaluate(dict(full,track="structured"))
+        with self.assertRaisesRegex(ValueError,"Different tests"):
+            pa.compare(full,ledger_receipt())
+
+    def test_no_structured_export(self):
+        with TemporaryDirectory() as td:
+            directory = Path(td)/"test"
+            group = pa.schedule("lanes",pa.CROWDED)
+            with self.assertRaisesRegex(ValueError,"track"):
+                pa.export(group,"structured",directory,pa.CROWDED)
+            self.assertFalse(directory.exists())
+            pa.export(group,"text",directory,pa.CROWDED)
+            index = pa.read(directory/"evaluator/index.json")
+            self.assertEqual(index["design"]["task"],pa.CROWDED)
+            self.assertEqual(len(index["episodes"]),4)
+            for packet in (directory/"runner").iterdir():
+                rows = [pa.strict_json(r) for r in packet.read_text().splitlines()]
+                self.assertEqual(len(rows),11)
+                self.assertTrue(all("target" not in r and "facts" not in r for r in rows))

@@ -1,4 +1,4 @@
-"""Run a JSON Lines adapter on the five-branch testimony test and score matched situations."""
+"""Run a JSON Lines adapter on the matched testimony or eight-message situations."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
 from analyze import safe_payload
 from adapters import template_difference
+import crowded_cases
 from attribution import BRANCHES, corpus
 from membench import PROTOCOL
 from membench.fixtures import canonical, fingerprint, public, opaque
@@ -24,23 +25,40 @@ TASK = "reported-account/1"
 FOCUS = ("disagree", "correction")
 TIMES = ("early", "late")
 TRACKS = ("text", "structured")
+CROWDED = "reported-account-depth/1"
+SUITES = {"paired": TASK, "crowded": CROWDED}
 
 
-def schedule(item=None):
+def dimensions(task):
+    if task == CROWDED:
+        return crowded_cases.BRANCHES, crowded_cases.GOALS, ("text",)
+    require(task == TASK, "Unknown adapter task")
+    return BRANCHES, TIMES, TRACKS
+
+
+def schedule(item=None, task=TASK):
     """Keep the exact case text. Make transport query IDs invariant to the branch."""
-    episodes = [e for e in corpus() if item is None or e["name"] == item]
+    branches, _, _ = dimensions(task)
+    generate = crowded_cases.corpus if task == CROWDED else corpus
+    episodes = [e for e in generate() if item is None or e["name"] == item]
     require(bool(episodes), "Unknown situation")
     visible = defaultdict(dict)
     for ep in episodes:
         for op in ep["ops"]:
             if op["op"] == "query":
-                time = ep["groups"].pop(op["id"])
-                op["id"] = opaque(TASK, ep["name"], time)
-                ep["groups"][op["id"]] = time
+                group = ep["groups"].pop(op["id"])
+                op["id"] = opaque(task, ep["name"], group)
+                ep["groups"][op["id"]] = group
         require(len({r["id"] for r in ep["ops"]}) == len(ep["ops"]), "ID collision within episode")
+        if task == CROWDED:
+            crowded_cases.validate(ep)
         visible[ep["name"]][ep["variant"]] = [public(r) for r in ep["ops"]]
     for group in visible.values():
-        require(set(group) == set(BRANCHES), "Missing branch")
+        require(set(group) == set(branches), "Missing branch")
+        if task == CROWDED:
+            # The compiler checks every message contrast. Check both complete queries here.
+            require(len({canonical(ops[9:]) for ops in group.values()}) == 1, "Branch-specific query")
+            continue
         a, b = (group[k] for k in FOCUS)
         require(a[2]["author"] != b[2]["author"] and
                 [*a[:2], dict(a[2], author=b[2]["author"]), *a[3:]] == b, "Text contrast changed")
@@ -51,13 +69,15 @@ def wire(episodes, track):
     return [[public(r, track) for r in ep["ops"]] for ep in episodes]
 
 
-def describe(episodes):
-    return dict(task=TASK, situations=len(episodes) // len(BRANCHES), stores=len(episodes),
-                questions=len(episodes) * len(TIMES), suite_sha256=fingerprint(episodes),
-                wire_sha256={t: fingerprint(wire(episodes, t)) for t in TRACKS})
+def describe(episodes, task=TASK):
+    branches, goals, tracks = dimensions(task)
+    return dict(task=task, situations=len(episodes) // len(branches), stores=len(episodes),
+                questions=len(episodes) * len(goals), suite_sha256=fingerprint(episodes),
+                wire_sha256={t: fingerprint(wire(episodes, t)) for t in tracks})
 
 
-def export(episodes, track, folder):
+def export(episodes, track, folder, task=TASK):
+    require(track in dimensions(task)[2], "Incompatible track")
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
     packets, private = folder / "runner", folder / "evaluator"
     packets.mkdir(mode=0o700)
@@ -67,7 +87,7 @@ def export(episodes, track, folder):
         label = f"{n:03d}.jsonl"
         (packets / label).write_text("".join(canonical(r) + "\n" for r in rows), encoding="utf-8")
         index[label] = dict(story=ep["name"], variant=ep["variant"], groups=ep["groups"], keys=keys(ep))
-    save(private / "index.json", dict(track=track, design=describe(episodes), episodes=index))
+    save(private / "index.json", dict(track=track, design=describe(episodes,task), episodes=index))
 
 
 def save(path, data):
@@ -80,9 +100,10 @@ def read(path):
 
 
 def validate_receipt(receipt):
-    require(receipt["task"] == TASK and receipt["protocol"] == PROTOCOL and
-            receipt["track"] in TRACKS, "Incompatible protocol, task or track")
-    planned = schedule(receipt["item"])
+    task = receipt["task"]
+    require(receipt["protocol"] == PROTOCOL and receipt["track"] in dimensions(task)[2],
+            "Incompatible protocol, task or track")
+    planned = schedule(receipt["item"],task)
     require(receipt["schedule"] == [[e["name"], e["variant"]] for e in planned] and
             fingerprint(planned) == receipt["suite_sha256"] and
             fingerprint(wire(planned, receipt["track"])) == receipt["wire_sha256"],
@@ -106,10 +127,17 @@ def joint(rows):
     return True if all(r["cited"] for r in rows) else None
 
 
-def table(stories):
+def table(stories, task=TASK):
     tests = {"pair": [(k, "late") for k in FOCUS],
              "all_late": [(k, "late") for k in BRANCHES],
              "all_ten": [(k, t) for k in BRANCHES for t in TIMES]}
+    if task == CROWDED:
+        branches, goals, _ = dimensions(task)
+        tests = {"named_pair": [(b,"named") for b in FOCUS],
+                 "disagreement_both": [("disagree",g) for g in goals],
+                 "named_four": [(b,"named") for b in branches],
+                 "any_four": [(b,"any") for b in branches],
+                 "all_eight": [(b,g) for b in branches for g in goals]}
     totals = {}
     for label, cells in tests.items():
         outcomes = {name: joint([v[k] for k in cells]) for name, v in stories.items()}
@@ -137,10 +165,12 @@ def evaluate(receipt):
         if problems:
             issues.append(dict(story=key[0], branch=key[1], issues=sorted(problems)))
         episodes.append(report)
-    branches = {k: {t: tallies([v[k, t] for v in stories.values()]) for t in TIMES} for k in BRANCHES}
+    task = receipt["task"]
+    labels, goals, _ = dimensions(task)
+    branches = {k: {t: tallies([v[k,t] for v in stories.values()]) for t in goals} for k in labels}
     stats = tallies([r for st in stories.values() for r in st.values()])
-    totals = table(stories)
-    summary = dict(task=TASK, name=receipt["name"], track=receipt["track"], item=receipt["item"],
+    totals = table(stories, task)
+    summary = dict(task=task, name=receipt["name"], track=receipt["track"], item=receipt["item"],
                    suite_sha256=receipt["suite_sha256"], wire_sha256=receipt["wire_sha256"],
                    planned=len(planned), logged=len(seen), issues=issues, overall=stats,
                    branches=branches, joint=totals)
@@ -155,10 +185,11 @@ def compare(first, second):
     for label in a["joint"]:
         x, y = a["joint"][label], b["joint"][label]
         one, two = set(x["passed"]), set(y["passed"])
-        neither = (set(x["failed"]) | set(x["unresolved"])) - two
-        result["outcomes"][label] = dict(n=x["n"], both=sorted(one & two), gained=sorted(two - one),
-            lost=sorted(one - two), neither=sorted(neither), unresolved_first=x["unresolved"],
-            unresolved_second=y["unresolved"])
+        bad1, bad2 = set(x["failed"]), set(y["failed"])
+        unknown = set(x["unresolved"]) | set(y["unresolved"])
+        result["outcomes"][label] = dict(n=x["n"], both=sorted(one & two), gained=sorted(two & bad1),
+            lost=sorted(one & bad2), neither=sorted(bad1 & bad2), ungraded=sorted(unknown),
+            unresolved_first=x["unresolved"], unresolved_second=y["unresolved"])
     return result
 
 
@@ -218,15 +249,17 @@ def verify_controls(folder):
 
 
 def execute(args):
-    episodes = schedule(args.item)
+    task = SUITES[args.suite]
+    episodes = schedule(args.item,task)
     if args.control:
         cmd, track, name = control_command(args.control), "structured", args.control
     else:
         require(args.adapter and args.name, "Use --name and put --adapter COMMAND last")
         cmd, track, name = args.adapter, args.track or "text", args.name
+    require(track in dimensions(task)[2], "The eight-report task accepts text adapters only")
     args.out.mkdir(mode=0o700, parents=True, exist_ok=False)
     raw = run(episodes, cmd, track, name, args.timeout)
-    raw.update(task=TASK, item=args.item, wire_sha256=fingerprint(wire(episodes, track)))
+    raw.update(task=task, item=args.item, wire_sha256=fingerprint(wire(episodes, track)))
     save(args.out / "receipt.json", raw)
     result = evaluate(raw)
     save(args.out / "scores.json", result)
@@ -238,7 +271,8 @@ def main():
     action = cli.add_subparsers(dest="mode", required=True)
     for name in ("plan", "compile", "run"):
         p = action.add_parser(name)
-        p.add_argument("--item", help="one complete five-branch situation for debugging")
+        p.add_argument("--suite", choices=tuple(SUITES), default="paired")
+        p.add_argument("--item", help="one complete situation for debugging")
         if name != "plan":
             p.add_argument("--out", type=Path, required=True)
             p.add_argument("--track", choices=TRACKS)
@@ -269,10 +303,11 @@ def main():
         elif args.mode == "compare":
             result = compare(*map(read, args.receipts))
         else:
-            schedule_ = schedule(args.item)
-            result = describe(schedule_)
+            task = SUITES[args.suite]
+            schedule_ = schedule(args.item,task)
+            result = describe(schedule_,task)
             if args.mode == "compile":
-                export(schedule_, args.track or "text", args.out)
+                export(schedule_, args.track or "text", args.out,task)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
     except (ValueError, OSError, KeyError, TypeError) as exc:
         cli.error(str(exc))

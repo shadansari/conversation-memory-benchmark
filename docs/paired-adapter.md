@@ -67,3 +67,31 @@ python3.11 -ISB integrations/paired_adapter.py verify-controls reports/paired-te
 `runner/` contains one stream per history. Keep `evaluator/`, the filenames, schedule, future operations and sealed answers outside the adapter. Deliver one line at a time. The full text stream digest is `be690387ce9eb20c2d90abe20c813a508befd3ac5d540b1f2b01578d51043828`. This export maps the internal query IDs to branch-independent IDs before delivery. The original model reader never saw these IDs. The [main study](attribution-study.md) uses the original internal keys and unchanged evidence.
 
 To archive fresh controlled receipts, run `pack-controls` with the ledger and current paths in that order, or with four text receipts ordered first, name, day, prefix, and an unused `--out` directory. Timings differ between runs. The code tests trusted local adapters and clears inherited environment variables. A temporary working directory cannot isolate an untrusted executable. The task is public, so it is unsuitable as a hidden evaluation.
+
+## Eight reports on the same day
+
+Use `--suite crowded` to run the [second test](crowded.md). It changes the incident without changing its date. Sixteen situations each have four independently reset histories of eight messages and two queries. The adapter must resolve both a named person's latest account and the most recent submission from anyone about the incident. Every message is authorized throughout. Query order alternates across situations and stays constant within each one. The two query operations, including their IDs, are identical across all four branches within a situation. The transport schedule has its own digest because this step replaces internal query IDs.
+
+~~~sh
+python3.11 -ISB integrations/paired_adapter.py plan --suite crowded
+python3.11 -ISB integrations/paired_adapter.py compile --suite crowded --out .runs/packets-depth
+python3.11 -ISB integrations/paired_adapter.py run --suite crowded --name empty \
+  --out .runs/no-memory-depth --adapter "$(command -v python3.11)" -ISB "$PWD/adapters/no_memory.py"
+python3.11 -ISB integrations/paired_adapter.py score .runs/no-memory-depth/receipt.json
+~~~
+
+Add `--item raceflag` before `--adapter` to run four histories and eight queries on the first situation. Change `--out` for every invocation. The empty example above scores zero visible successes on the 128 questions. Supply a real adapter and its arguments last. The scorer rejects structured runs on this task because the private parsed target names the contributor of the latest eligible report even on the question about anyone. The `runner` folder contains the public operations. Keep the entire `evaluator` directory private. A public development suite cannot enforce that an adapter ignores source code and keys.
+
+The 16-situation joint counts require direct citations on the following combinations.
+
+| Field | Required successes in one situation |
+|---|---|
+| `named_pair` | Both named questions on disagreement and correction |
+| `disagreement_both` | Named and any-contributor questions in disagreement |
+| `named_four` | All named questions |
+| `any_four` | All any-contributor questions |
+| `all_eight` | Both questions on all four histories |
+
+`score` and `compare` infer the suite from the receipt and check the full schedule, including public stream digests. Use `compare` with two receipts from the same suite, track and item selection. Joint comparisons separate cases with an unresolved outcome on either side in `ungraded`. The other four counts include only definite outcomes in both runs. A known failure on any component makes its joint outcome a definite failure, even if a different component is ungraded.
+
+This interface tests an adapter's final answers. The [graph audit](crowded.md) separately freezes the number of retrieved facts, records intermediate representations and replays evidence presentations. Do not infer those internal measurements from an answer-only adapter.

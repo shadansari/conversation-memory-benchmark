@@ -15,6 +15,14 @@ The central unit of analysis would be a **source transition**. Retain the before
 | Checking all dependencies adds information beyond answer and citation accuracy. | A pair with identical visible words and citations, independently logged different ancestry and a documented source restriction. Seek a natural example in a system that keeps cross-reader caches. | A self-reported trace is incomplete, the example is only a seeded mutation, or genuine enforcement regenerates from allowed sources. |
 | Temporal selection can improve a reader without changing the store. | Compare identical questions under full and bounded original reports. Include genuine missing-information controls and later-incident distractors. | A prompt change explains the gain, or excluding evidence destroys legitimate earlier answers. |
 
+## Closest prior result and what would distinguish this study
+
+[StaleBench](https://arxiv.org/pdf/2611.19752), especially its Table 20, already documents a mismatch between Graphiti write-time invalidation and ordinary search. Its [released experiment](https://github.com/thenexuslab/stalebench-release) evaluates changing world facts. In its Graphiti 0.29.2 and FalkorDB configuration, prioritizing edges without invalidation improved retrieval of current facts. The finding that an ended edge can still be retrieved is prior work. This project uses a different version, backend, inference model and goal. No source records from that study enter the benchmark.
+
+One testable distinction is whether a policy that helps select the current value after a correction can also hide an independently reported value that still belongs in an answer. Distinguish a history of *who reported what* from the actual state of an object. Re-ordering a top ten and discarding entries are different interventions. A supplied cutoff is also different from a current-answer rule. See the [new two-report study](two-reports.md).
+
+[MemOps](https://arxiv.org/abs/2607.12893) already treats correct answers with questionable state as an evaluation problem. [MemShift](https://arxiv.org/abs/2611.02338) already separates noticing an update from producing the right replacement. A contribution here would require attributable evidence for a more specific mechanism or a useful test that changes a practical decision after those diagnostics. A negative result should narrow the scope of any paper.
+
 ## Follow-up contrasts
 
 The following analyses were proposed after the first archive and mural replays. Label them exploratory and keep them out of the primary counts.

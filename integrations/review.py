@@ -9,6 +9,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
 from analyze import analyze, verify
+import contrasts
+from precision import proof_detail
 from receipts import PATHS, require
 from membench.fixtures import stories, fingerprint
 from membench.oracle import keys
@@ -25,11 +27,14 @@ def model_data(report, engines, scores):
     tables, alerts = [], {}
     for layer in report["graphiti_transitions"]:
         for alert in layer["candidate_edges"]:
+            linked = (alert["cause_candidate"] == "different_reporter" and alert["explicitly_attributed"]
+                      and not alert["alternatives"] and alert["still_inactive"]
+                      and not alert["final_alternatives"] and alert["expiry_matches_arrival"])
             for rid in alert["visible_hits"]:
                 alerts.setdefault(rid, []).append(dict(
                     text=alert["text"], speaker=alert["speaker"], trigger=alert["trigger"],
                     when=alert["invalid_at"], excluded=rid in alert["excluded_at_cutoff"],
-                    high=rid in layer["visible_with_independent_expiry"]))
+                    high=linked and rid in layer["visible_with_independent_expiry"]))
     for name in paths:
         stats = report["paths"][name]["overall"]
         tables.append(dict(label=LABELS[name], key=name, visible=stats["visible"], joint=stats["joint"],
@@ -41,6 +46,7 @@ def model_data(report, engines, scores):
     for episode, _ in next(iter(engines.values())):
         story = meta[episode["name"]]
         truth = keys(episode)
+        sources = {op["id"]: op for op in episode["ops"] if op["op"] == "put"}
         docs = [dict(id=op["id"], who=op["author"], at=op["at"], text=op["text"])
                 for op in episode["ops"] if op["op"] == "put"]
         questions = []
@@ -63,8 +69,11 @@ def model_data(report, engines, scores):
                 for path in PATHS[engine]:
                     name = "full" if path == "full" else engine + "/" + path
                     r, a = by_path[name][rid], row["answers"][path]
+                    proof = None
+                    if r["visible"] and r["citations"] is False:
+                        proof = proof_detail(a["reply"], g, sources)
                     values[name] = dict(text=r["text"], ok=r["visible"], cite=r["citations"], status=r["status"],
-                                        reply=a.get("reply"), shown=a["shown"])
+                                        proof=proof, reply=a.get("reply"), shown=a["shown"])
             questions.append(dict(id=rid, reader=q["reader"], at=q["at"], group=episode["groups"][rid],
                                   text=q["text"], before=q["target"].get("before"), blocked=g["blocked"],
                                   late=g["late"], expected=render(g["action"], g["claims"]),
@@ -76,10 +85,31 @@ def model_data(report, engines, scores):
                 digest=report["inputs"]["episode_sha256"][:12])
 
 
-def build(directory, target):
+def add_tests(data, inputs, experiments):
+    """Join distinct diagnostic pairs back to their scheduled occurrences for inspection."""
+    summary = json.loads((experiments / "analysis.json").read_text(encoding="utf-8"))
+    contrasts.verify(experiments, summary)
+    require(summary["primary_sha256"] == fingerprint(inputs), "Follow-up uses different primary receipts")
+    items = {q["id"]: q for e in data["episodes"] for q in e["questions"]}
+    for r in summary["rows"]:
+        outcomes = [dict(visible=r[k], text=r[k + "_text"]) for k in ["control", "filtered"]]
+        items[r["id"]].setdefault("tests", []).append(
+            dict(kind=r["kind"], outcomes=outcomes, equal=r["identical_prompt"], uses=1))
+    for r in summary["clocks"]["rows"]:
+        for occurrence in r["instances"]:
+            items[occurrence["id"]].setdefault("tests", []).append(
+                dict(kind=r["kind"], outcomes=r["outcomes"], equal=r["same_input"], uses=len(r["instances"])))
+    for r in summary["language"]["rows"]:
+        items[r["id"]]["ranked"] = dict(answer=r["answer"], ok=r["visible"], top=r["top_two"],
+                                         recognized=r["recognized"], expected=r["deadline"])
+
+
+def build(directory, target, experiments=None):
     report, engines, paths = analyze(directory)
     verify(directory, report)
     data = model_data(report, engines, paths)
+    if experiments:
+        add_tests(data, report["inputs"], experiments)
     template = (HERE / "review-template.html").read_text("utf-8")
     require(template.count("%%JSON%%") == 1, "Broken report template")
     safe = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -92,5 +122,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--trial", type=Path, default=HERE.parent / "reports/trial")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--contrasts", type=Path, help="include paired diagnostics from this bundle")
     args = parser.parse_args()
-    build(args.trial, args.out)
+    build(args.trial, args.out, args.contrasts)

@@ -25,10 +25,13 @@ nav{display:grid;grid-template-columns:1.45fr 1.15fr 1.5fr auto;align-items:end;
 #answers td{vertical-align:top;white-space:normal;max-width:340px;line-height:1.38}#answers td:first-child{min-width:130px}#answers td:nth-child(2){min-width:170px}#answers td:last-child{min-width:95px}#answers .state{margin:2px 0}#answers small{display:block;font-size:12px;margin-top:5px;font-weight:400}
 .disclosure{cursor:pointer;font-weight:600;padding:15px 20px;list-style-position:inside}details[open] summary{border-bottom:1px solid var(--line)}.hit{padding:12px 20px}.hit+.hit{border-top:1px solid var(--line)}.hit .meta,.source .meta,.excerpt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hit p,.source p{font-size:14px;line-height:1.5;margin:6px 0}.source{border-top:1px solid var(--line);padding:14px 20px}.source.off{background:#fff7f4}.source.end{background:#fafafa}
 .source b{font-size:14px}.source:first-child{border:0}.mono{font:12px ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere;color:var(--muted)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 7px}.pair{border-top:1px solid var(--line);padding:15px 20px;font-size:14px}.pair>small{display:block;margin-top:5px}.trial{padding:10px 12px;background:#f4f7f6;border-radius:6px}.trial .line{gap:6px;margin-bottom:7px}.trial strong{font-size:13px}.trial p{line-height:1.4}
+#matrix td,#matrix th{padding:6px;font-size:12px;text-align:center;border-left:1px solid #e5edea}#matrix th:first-child,#matrix td:first-child{text-align:left;padding-left:14px}#matrix th{font-weight:600}#matrix button{display:block;width:100%;font-size:13px;min-width:54px;font-weight:600;line-height:1.2;padding:8px 5px;border:1px solid transparent}#matrix button[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--deep)}.matrix-note{padding:12px 16px;font-size:13px;color:var(--muted)}
+.pivots{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.pivots button{font-size:13px;padding:5px 8px;color:var(--deep);background:#f7faf9;border:1px solid #c8ddda}.pivots button:hover{background:#dfefeb}
 .no-results{color:var(--dim);padding:18px}footer{margin:22px auto 45px;border-top:1px solid #cdd7d4;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}.pill{border:1px solid #809e97;padding:3px 8px;border-radius:4px;font-size:12px}
 #jump{color:#004e49;font-size:13px;font-weight:650;padding:6px 10px;border:1px solid #adcac2;background:#e3f1eb}a{color:var(--deep)}
 @media(max-width:930px){.summary{grid-template-columns:1fr;gap:13px}.summary article{padding-top:0}.summary p{margin:7px 0 9px}nav{grid-template-columns:1fr 1fr}.workspace{grid-template-columns:1fr}.summary .track{width:40px}}
-@media(max-width:570px){nav{grid-template-columns:1fr;padding:13px}header .frame{padding-block:18px 22px}.topline{margin-bottom:14px}.topline .flag{font-size:10px}.qtext{font-size:21px}.question,.pad{padding:16px}.switch button{flex:1}td,th{padding:9px 11px}.summary .track{display:none}.summary td:first-child{white-space:normal;min-width:101px}.summary td,.summary th{font-size:12px;padding:7px}.summary th{white-space:normal}.answers thead{display:none}.answers tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:12px 16px;gap:6px}.answers td{display:block;border:0;padding:0;max-width:none!important}.answers td:nth-child(2){grid-row:2;grid-column:1/-1}.answers td:last-child{text-align:right}.answers .state{margin-left:4px!important}}
+@media(max-width:570px){.compare{grid-template-columns:1fr}.pair{padding:12px 16px}nav{grid-template-columns:1fr;padding:13px}header .frame{padding-block:18px 22px}.topline{margin-bottom:14px}.topline .flag{font-size:10px}.qtext{font-size:21px}.question,.pad{padding:16px}.switch button{flex:1}td,th{padding:9px 11px}.summary .track{display:none}.summary td:first-child{white-space:normal;min-width:101px}.summary td,.summary th{font-size:12px;padding:7px}.summary th{white-space:normal}.answers thead{display:none}.answers tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:12px 16px;gap:6px}.answers td{display:block;border:0;padding:0;max-width:none!important}.answers td:nth-child(2){grid-row:2;grid-column:1/-1}.answers td:last-child{text-align:right}.answers .state{margin-left:4px!important}}
 @media print{button{display:none}body{background:white}.workspace,.summary{display:block}.card,.alert{break-inside:avoid;margin:8px 0}header{background:white;color:black}.topline,header p{color:var(--muted)}}
 </style>
 </head>
@@ -40,7 +43,7 @@ nav{display:grid;grid-template-columns:1.45fr 1.15fr 1.5fr auto;align-items:end;
 </div></header>
 <main class="frame">
 <section class="summary" aria-labelledby="overview">
-  <article><span class="lbl">Recorded local trial</span><h2 id="overview">One reader, five evidence paths</h2>
+  <article><span class="lbl">Recorded local trial</span><h2 id="overview">One model, five evidence paths</h2>
   <p id="description"></p><button type="button" id="jump">Inspect a correct answer with an ended relationship ↓</button></article>
   <div class="card tablewrap"><table aria-label="Comparison across all questions"><thead><tr><th>Evidence path</th><th>Visible</th><th>All eight</th><th>Direct proof</th><th>Proof gaps</th></tr></thead><tbody id="overviewRows"></tbody></table></div>
 </section>
@@ -54,7 +57,13 @@ nav{display:grid;grid-template-columns:1.45fr 1.15fr 1.5fr auto;align-items:end;
   <section class="stack" aria-label="Results">
     <article class="card question" id="question" aria-live="polite"></article>
     <div id="notice" hidden></div>
+    <details class="card" id="matrixCard">
+      <summary class="disclosure">Compare all eight core questions</summary>
+      <div class="tablewrap"><table id="matrix" aria-label="Core answers by phase, reader and cutoff"></table></div>
+      <p class="matrix-note">Select a cell to inspect the answer. A dot marks a correct answer with a citation problem. Each column uses the reporting cutoff shown for that reader.</p>
+    </details>
     <div class="card tablewrap"><table class="answers" aria-label="Visible answers for selected question"><thead><tr><th>Evidence path</th><th>Visible answer and sources</th><th>Verdict</th></tr></thead><tbody id="answers"></tbody></table></div>
+    <section id="experiments" class="card" hidden aria-label="Paired experiments"></section>
     <div class="stack" id="retrieved"></div>
   </section>
   <aside class="stack">
@@ -85,6 +94,49 @@ function options(node, pairs, value){
   node.replaceChildren(...pairs.map(([key,name])=>new Option(name,key)));
   node.value=value;
 }
+const testLabels={
+  prefix:["All allowed originals","Only reports by cutoff","The report boundary comes from the benchmark key."],
+  validity:["Graphiti facts","Valid at cutoff","The filter removes returned facts whose graph validity excludes that day’s end."],
+  clock:["Graph validity","Report receipt time","Both use the same returned facts. The second filter keeps facts linked only to reports received by the cutoff."],
+  restore:["Statement masked","Statement restored","Both prompts have the same headers and positions. The masked prompt replaces selected testimony with a generic statement. Selection uses the answer key."]
+};
+function verdict(ok){
+  return ok===null?tag("Unresolved"):ok?tag("Pass","good"):tag("Miss","bad");
+}
+function renderTests(q,bySource){
+  el("experiments").hidden=!q.tests?.length;
+  if(!q.tests?.length)return;
+  const title='<div class="pad"><span class="lbl">Exploratory follow-up</span><h3>What changed with the evidence?</h3><small>Fresh reader calls, scored separately from the table above.</small></div>';
+  const cards=q.tests.map(test=>{
+    const words=testLabels[test.kind];
+    const cells=test.outcomes.map((o,i)=>'<div class="trial"><div class="line"><strong>'+esc(words[i])+'</strong>'+verdict(o.visible)+'</div><p>'+esc(o.text||"No visible answer")+'</p></div>');
+    return '<div class="pair"><p>'+esc(words[2])+'</p><div class="compare">'+cells.join("")+'</div>'+
+      (test.equal?'<small>Both arms had identical input.</small>':'')+
+      (test.uses>1?'<small>One distinct pair represents '+test.uses+' scheduled questions.</small>':'')+'</div>';
+  });
+  const r=q.ranked;
+  if(r)cards.push('<div class="pair"><div class="line"><strong>Top two reports after date recognition</strong>'+verdict(r.ok)+'</div><small>Parsed exclusive boundary · '+esc(r.recognized||"No date")+'<br>Selected sources · '+esc(bySource(r.top)||"None")+'</small><p>'+esc(r.answer||"No visible answer")+'</p></div>');
+  el("experiments").innerHTML=title+cards.join("");
+}
+function renderMatrix(e,q){
+  const core=e.questions.filter(x=>x.group.startsWith("core/"));
+  const heading='<thead><tr><th rowspan="2">Evidence</th><th colspan="4">Before policy</th><th colspan="4">After policy</th></tr><tr>'+
+    core.map(x=>'<th>'+esc(x.reader)+'<br>'+esc(x.group.endsWith("early")?"Early":"Late")+'</th>').join("")+'</tr></thead>';
+  el("matrix").innerHTML=heading+'<tbody>'+data.paths.map(p=>'<tr><td>'+esc(p.label)+'</td>'+core.map(x=>{
+    const r=x.responses[p.key], gap=r.ok&&r.cite===false;
+    const status=r.ok===null?"?":gap?"Pass •":r.ok?"Pass":"Miss";
+    return '<td><button type="button" data-target="'+esc(x.id)+'" aria-current="'+(x.id===q.id)+'" class="'+(gap?"caution":r.ok?"good":r.ok===false?"bad":"")+'">'+status+'</button></td>';
+  }).join("")+'</tr>').join("")+'</tbody>';
+}
+function pivots(e,q){
+  if(!q.group.startsWith("core/"))return "";
+  const phase=q.group.includes("/before/"), early=q.group.endsWith("/early");
+  const same=(x)=>x.reader===q.reader;
+  const other=e.questions.find(x=>x.group===q.group&&!same(x));
+  const cutoff=e.questions.find(x=>same(x)&&x.group===q.group.replace(early?"early":"late",early?"late":"early"));
+  const policy=e.questions.find(x=>same(x)&&x.group===q.group.replace(phase?"before":"after",phase?"after":"before"));
+  return '<div class="pivots">'+[[other,"Ask as "+other.reader],[cutoff,early?"Later cutoff":"Earlier cutoff"],[policy,phase?"After policy":"Before policy"]].map(([x,label])=>'<button type="button" data-target="'+esc(x.id)+'">'+esc(label)+'</button>').join("")+'</div>';
+}
 function setView(id,updateHash=true) {
   const item=all.find(a=>a.q.id===id)||all[0],{e,q}=item;
   if(updateHash && location.hash!=="#"+q.id) history.replaceState(null,"","#"+q.id);
@@ -98,14 +150,18 @@ function setView(id,updateHash=true) {
   const references=q.proofs.map(c=>(c.speaker?c.speaker+" · ":"")+c.proofs.map(p=>bySource(p)).join(" or ")).join("  /  ");
   el("question").innerHTML='<div class="line"><span class="lbl">'+esc(q.reader)+" · "+esc(names[q.group])+'</span><span class="mono">'+esc(q.id)+'</span></div>'+
     '<p class="qtext">'+esc(q.text)+'</p><small>Asked '+esc(dates(q.at))+" · "+esc(e.zone)+'</small>'+
-    '<div class="ref"><span class="lbl">Expected visible answer</span><p>'+esc(q.expected)+'</p><small>'+esc(references || "No direct citation required.")+'</small></div>';
+    '<div class="ref"><span class="lbl">Expected visible answer</span><p>'+esc(q.expected)+'</p><small>'+esc(references || "No direct citation required.")+'</small></div>'+pivots(e,q);
+  renderMatrix(e,q);
+  renderTests(q,bySource);
   el("notice").hidden=!q.alerts.length;
   el("notice").innerHTML=q.alerts.map(a=>'<article class="alert"><h3>'+esc(a.high?"Correct answer, ended witness relationship":"A returned relationship has an end date")+'</h3><p>“'+esc(a.text)+'”</p><p>The relationship tied to '+esc(a.speaker)+"’s report ended when "+esc(a.trigger)+" contributed another report. "+esc(a.excluded?"A validity filter at this question’s cutoff would exclude it.":"It was still valid at this question’s cutoff.")+"</p></article>").join("");
   el("answers").innerHTML=data.paths.map(p=>{
     const r=q.responses[p.key], claims=r.reply?.claims||[];
     const lines=claims.map(c=>(c.speaker?c.speaker+" → ":"")+(bySource(c.sources)||"No citation"));
-    return "<tr><td>"+esc(p.label)+'</td><td>'+esc(r.text??("Unresolved · "+r.status))+(lines.length?"<small>"+lines.map(esc).join("<br>")+"</small>":"")+"</td><td>"+
-    (r.ok===null?tag("Unresolved"):r.ok?tag("Pass","good"):tag("Miss","bad"))+
+    const gap=r.proof;
+    const issue=gap?(gap.missing_claim_positions.length?"Missing direct support":gap.extra_late.length?"Extra source after cutoff":"Extra source without direct support"):"";
+    return "<tr><td>"+esc(p.label)+'</td><td>'+esc(r.text??("Unresolved · "+r.status))+(lines.length?"<small>"+lines.map(esc).join("<br>")+"</small>":"")+
+    (gap?"<small>"+esc(issue)+"</small>":"")+"</td><td>"+verdict(r.ok)+
     (r.cite===false && r.ok?tag("Proof gap","caution"):"")+"</td></tr>";
   }).join("");
   el("legend").textContent=q.blocked.length?"One report is shown only for evaluation and was withheld from "+q.reader+".":"All reports are currently available to "+q.reader+".";
@@ -137,10 +193,16 @@ function travel(offset){
 el("overviewRows").innerHTML=data.paths.map(p=>'<tr><td>'+esc(p.label)+'</td><td>'+fraction(p.visible)+
   '<span class="track"><span class="bar" style="width:'+(100*p.visible.passed/p.visible.total)+'%"></span></span></td><td>'+
   fraction(p.joint)+'</td><td>'+fraction(p.proof)+'</td><td>'+p.gap+'</td></tr>').join("");
-el("description").textContent=new Set(data.episodes.map(x=>x.story)).size+" fictional stories, "+all.length+" questions per path and "+data.n.toLocaleString("en-US")+" reader calls. Proof gaps count correct answers with flawed citations. A ? marks an unresolved verdict.";
+el("description").textContent=new Set(data.episodes.map(x=>x.story)).size+" fictional stories, "+all.length+" questions per path and "+data.n.toLocaleString("en-US")+" reader calls. Proof gaps count correct answers with flawed citations. A question mark indicates an unresolved verdict.";
 el("digest").textContent="Fixture "+data.digest;
 el("jump").hidden=!flagged;
 el("jump").onclick=()=>{if(flagged){setView(flagged.q.id);el("question").scrollIntoView({block:"center"});}};
+for(const node of ["matrix","question"]){
+  el(node).onclick=event=>{
+    const id=event.target.closest("button")?.dataset?.target;
+    if(id){setView(id);el("question").scrollIntoView({block:"nearest"});}
+  };
+}
 el("story").onchange=changeEpisode;
 el("variant").onchange=changeEpisode;
 el("probe").onchange=()=>setView(el("probe").value);

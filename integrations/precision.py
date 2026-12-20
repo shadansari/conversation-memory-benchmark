@@ -14,6 +14,7 @@ from receipts import PATHS, load_records, require
 from membench.fixtures import fingerprint
 from membench.oracle import keys
 from membench.scoring import matches, citation_ok
+from membench.trace import norm
 
 
 def proof_detail(reply, key, docs):
@@ -48,17 +49,46 @@ def repeated(rows):
                 inconsistent_keys=varied("gold"))
 
 
+def time_errors(query, reply, key, docs):
+    """Surface diagnostics on core questions. Locations explain a match, never its mental cause."""
+    target = query["target"]
+    facts = {fact["id"]: (fact, doc) for doc in docs.values() if doc["id"] in key["allowed"]
+             for fact in doc["facts"] if fact["field"] == target["field"]}
+    superseded = {f["revises"] for f, d in facts.values() if "revises" in f and d["id"] in key["eligible"]}
+    expected = {norm(g["value"]) for g in key["claims"]}
+    predicted = {norm(c["value"]) for c in reply.get("claims", [])}
+    extra = predicted - expected
+    labels = set()
+    for fid, (fact, doc) in facts.items():
+        if norm(fact["value"]) not in extra:
+            continue
+        if fact["event"] != target["event"]:
+            labels.add("different_incident")
+        elif doc["id"] in key["late"]:
+            labels.add("later_same_incident")
+        elif fid in superseded:
+            labels.add("superseded")
+            if any(f.get("revises") == fid and norm(f["value"]) in predicted & expected
+                   for f, _ in facts.values()):
+                labels.add("old_and_new")
+    if expected - predicted:
+        labels.add("missing_value")
+    return sorted(labels)
+
+
 def explain(engines, results, calls, transitions):
     alerts = {x for t in transitions for x in t["visible_with_independent_expiry"]}
     data = defaultdict(list)
     details = defaultdict(list)
     flags = defaultdict(list)
+    time_counts = defaultdict(lambda: defaultdict(Counter))
     for engine, packs in engines.items():
         for path in PATHS[engine]:
             name = "full" if engine == "full" else engine + "/" + path
             for (episode, records), evaluated in zip(packs, results[name], strict=True):
                 docs = {r["id"]: r for r in episode["ops"] if r["op"] == "put"}
                 gold = keys(episode)
+                queries = {q["id"]: q for q in episode["ops"] if q["op"] == "query"}
                 responses = {r["id"]: r["answers"][path] for r in records if r["op"] == "query"}
                 for score in evaluated["rows"]:
                     qid = score["id"]
@@ -75,6 +105,14 @@ def explain(engines, results, calls, transitions):
                                gold=fingerprint(key), visible=score["visible"], citation=score["citations"],
                                answerable=bool(key["claims"]))
                     data[name].append(row)
+                    if row["group"].startswith("core/"):
+                        timing = row["group"].split("/")[-1]
+                        stats = time_counts[name][timing]
+                        stats["scheduled"] += 1
+                        stats["visible"] += int(correct)
+                        stats["unresolved"] += int(score["visible"] is None)
+                        if score["visible"] is False:
+                            stats.update(time_errors(queries[qid], response.get("reply", {}), key, docs))
                     if bad:
                         detail = proof_detail(response["reply"], key, docs)
                         require(detail["missing_claim_positions"] or detail["extra_reports"], "Unexplained error")
@@ -87,7 +125,7 @@ def explain(engines, results, calls, transitions):
         bad_ids = {r["id"] for r in errors}
         flagged = set(flags[name])
         summary[name] = dict(
-            prompts=repeated(rows), visible_passes=len(passes),
+            prompts=repeated(rows), core_errors=dict(time_counts[name]), visible_passes=len(passes),
             answerable_passes=sum(r["answerable"] for r in passes),
             strict_citation_failures=len(errors),
             distinct_inputs_with_failure=len({r["input"] for r in errors}),

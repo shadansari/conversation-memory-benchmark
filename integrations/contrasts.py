@@ -209,6 +209,17 @@ def portable(folder, target, analysis):
     (target / "checksums.json").write_text(canonical(hashes) + "\n", encoding="utf-8")
 
 
+def verify(out, analysis):
+    natural.verify(out / "language")
+    clock_pairs.verify(out / "clocks")
+    checks = json.loads((out / "checksums.json").read_text())
+    require(set(checks) == {"analysis.json", "calls.jsonl.gz", "paired.jsonl.gz", "finished"},
+            "Unexpected contrast checksums")
+    for key, h in checks.items():
+        require(sha256((out / key).read_bytes()).hexdigest() == h, "Contrast digest mismatch")
+    require(canonical(analysis) == (out / "analysis.json").read_text().strip(), "Analysis changed")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--primary", type=Path, default=HERE.parent / "reports/trial")
@@ -236,14 +247,7 @@ def main():
     if args.bundle:
         portable(out, args.bundle, analysis)
     if (out / "checksums.json").exists():
-        natural.verify(out / "language")
-        clock_pairs.verify(out / "clocks")
-        checks = json.loads((out / "checksums.json").read_text())
-        require(set(checks) == {"analysis.json", "calls.jsonl.gz", "paired.jsonl.gz", "finished"},
-                "Unexpected contrast checksums")
-        for key, h in checks.items():
-            require(sha256((out / key).read_bytes()).hexdigest() == h, "Contrast digest mismatch")
-        require(canonical(analysis) == (out / "analysis.json").read_text().strip(), "Analysis changed")
+        verify(out, analysis)
     print(json.dumps({k: v["overall"] for k, v in analysis["groups"].items()}, indent=2))
     print("Question-only recognition", analysis["language"]["stages"]["overall"])
     print("Early question readout", analysis["language"]["early"])

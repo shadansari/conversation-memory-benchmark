@@ -13,7 +13,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integrations"))
 import contrasts
 import clock_pairs
-from precision import proof_detail, repeated
+from precision import proof_detail, repeated, time_errors
 from host import Qwen
 from membench.fixtures import public, suite
 from membench.oracle import keys
@@ -102,6 +102,18 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(check(["d"], "Sky")["missing_claim_positions"], [0])
         self.assertEqual(check(["d"], "Sky")["extra_reports"], ["d"])
         self.assertEqual(check(["c", "d"], "Sky")["extra_reports"], ["d"])
+
+    def test_old_answer_plus_amendment_differs_from_later_value(self):
+        e = suite(["mural"], ["steady-ab"])[0]
+        docs = {r["id"]: r for r in e["ops"] if r["op"] == "put"}
+        truth = keys(e)
+        early, late = e["ops"][5], e["ops"][7]
+        reply = dict(claims=[dict(value=x) for x in ("heron", "otter", "fox")])
+        self.assertEqual(time_errors(early, reply, truth[early["id"]], docs), ["later_same_incident"])
+        self.assertEqual(time_errors(late, reply, truth[late["id"]], docs), ["old_and_new", "superseded"])
+        reply["claims"] = [dict(value="badger")]
+        self.assertEqual(time_errors(late, reply, truth[late["id"]], docs),
+                         ["different_incident", "missing_value"])
 
     def test_prompt_repetition_reports_both_inputs_and_calls(self):
         r = dict(input="a", reply="a", gold="a", visible=True, citation=False)

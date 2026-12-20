@@ -87,6 +87,15 @@ def main():
         run("-IS", f"integrations/{module}.py", "--experiment", "pilot", "--check")
     check(expected("recheck/path.json")["branches"]["disagree"]["late"]["strict_path"] == 3,
           "Pilot evidence transitions, citation limits and complete reader comparisons")
+    run("-IS", "integrations/study.py")
+    run("-IS", "integrations/evidence_path.py", "--experiment", "study", "--check")
+    study = expected("study/analysis.json")
+    proof = expected("study/path.json")
+    check(study["planned"] == 240 and study["completed"] == 239 and
+          study["pairs"]["paired"] == 48 and study["pairs"]["complete"] == 47 and
+          proof["absent"] == [["weather","agree"]] and proof["resources"]["total"]["n"] == 2385 and
+          proof["branches"]["disagree"]["late"]["lost"] == 24,
+          "Matched graph receipts, complete cases, write failure and primary loss")
     run("-IS", "integrations/pair_review.py", "--studies", "pilot", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     with tempfile.TemporaryDirectory() as td:
@@ -97,7 +106,8 @@ def main():
         run("-IS", "integrations/blind.py", "--out", str(folder))
         mapping = json.loads((folder / "organizer.json").read_text("utf-8"))
         check(sum(len(ids) for ids in mapping.values()) == 1280, "Blind forms cover the full primary trial")
-        for scope, task, size in [("pilot", "key", 32), ("study", "key", 480), ("pilot", "evidence", 38)]:
+        for scope, task, size in [("pilot", "key", 32), ("study", "key", 480), ("pilot", "evidence", 38),
+                                   ("study", "evidence", 599), ("wording", "key", 480)]:
             target = folder / (scope + "-" + task)
             run("-IS", "integrations/state_review.py", "--task", task, "--scope", scope, "--out", str(target))
             inventory = json.loads((target / "organizer.json").read_text("utf-8"))

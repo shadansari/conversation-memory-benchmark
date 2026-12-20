@@ -26,3 +26,13 @@ Contrast the two losses that leave the answer unchanged when **only** the speake
 ## Identical evidence for a different incident
 
 The [earlier feasibility check](reader-limits.md) called for testing exact input equality. Two unfiltered situations in the main set lost the distinction between correction and another incident from the same person. Both reader requests included the same speaker and receipt times, but the derived text omitted the incident day. Enumerate every such collision, the required normalized values and local labels, and whether the competing original messages still distinguished the incident day. Describe any stochastic disagreement separately. This check concerns the serialized input supplied to the reader. A different prompt may expose further fields from the store.
+
+## Reproduction
+
+~~~sh
+python3.11 -ISB integrations/branch_patterns.py --experiment study --with-readers --check
+~~~
+
+To compute the graph-only comparison before readers are available, omit `--with-readers` and replace `--check` with `--out` and a fresh local filename. For the alternate writing model substitute `alternate` for `study` and omit `--with-readers`. For the changed wording substitute `wording`. No step calls a model. The optional reader check reconstructs the exact request and scores for each colliding case from the portable journals. A reused request that would require a different scoring key is always run separately.
+
+The main graph comparison has 48 complete four-branch sets and 47 complete five-branch sets. Every four-branch set begins with the same normalized snapshot across its four graphs. An initially active edge with the required source and value exists for 46 sets. Two more lack the original speaker's name on that edge. The stricter transition occurs only after correction in nine of the 44 eligible sets. All 48 sets remain in the main comparison. Two cases lose incident information even in the ordinary presentation. The [wording notes](wording-quality.md) include an issue in one of them.

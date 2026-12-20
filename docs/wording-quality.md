@@ -1,0 +1,9 @@
+# Wording limitations in the fixed test cases
+
+The 48 situations are authored diagnostics. An inspection after collection of the first graph schedule found two English article mistakes caused by substituting both candidate values into a common template. In the original schedule `tracks` can say “a otter” and `window` can say “a oval window”. They should read “an otter” and “an oval window”. The alternative wording was written earlier and changes only the second sentence of the second report. The initial otter wording remains in that schedule.
+
+We preserve the actual sentences, including these defects. Editing the inputs after collecting the data would sever the connection between the evidence and the text that produced it. The metric and sample remain unchanged. The same text is used for peer disagreement and self-correction, so the article by itself cannot identify the second speaker. It could influence extraction and reading.
+
+The two situations both yielded correct, directly cited ordinary pairs, both retained the required labels after filtering, and neither lost direct support in the peer disagreement. A post-hoc sensitivity check omitting **both entire situations** leaves 24 losses among 46 disagreements, 37 ordinary successes on both branches and 25 pairs with both labels after filtering. The gap in those last two counts remains 12. The `window` case is one of two unfiltered [incident collisions](branch-patterns.md). The `heading` collision survives the omission. This arithmetic cannot tell us what would happen after changing the wording.
+
+Before a new data release, render every value as a complete sentence and independently check grammaticality, naturalness and whether the question has a unique direct source. Preserve the version and digest of any existing schedule. The [reviewer forms](review.md) can collect independent interpretations without disclosing the model output or key.

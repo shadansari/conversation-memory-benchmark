@@ -58,4 +58,6 @@ Only the development examples and the separately constructed access controls tes
 
 The canonical typed input digest for the 240 episodes is `22b85ffbd396af45f944fc41906d5b5cd454f554e4a150efe87ce2b1e77d38e5`. The schedule uses a fixed UTC calendar and an August 4 event. A second event, where present, occurred on August 11. Messages enter the log on August 15 and 17. Both questions are delivered on August 20. They explicitly request the named contributor's last or most recent account received through the 16th or the 18th. Each case uses two different short values. The preferred value position is reversed twice per topic. Contributor names are reused across independent graphs. The words “initial” and “final” make version intent explicit.
 
+An [audit of the rendered wording](wording-quality.md) records two article errors found after the first collection and a sensitivity check that omits both items. The frozen inputs are unchanged.
+
 The exposure count and outcome on a completed graph are always kept, including when no source reference was recovered. The primary unit for the matched comparison is a situation with all five branches. An incomplete technical attempt must be retained and described separately. The analysis should publish the amount of missing initial evidence and all family-specific denominators.

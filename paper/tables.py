@@ -178,9 +178,39 @@ def reader_checks():
     return result
 
 
+def shortcut():
+    controls = read("paired-controls/summary.json")
+    test = read("paired-templates/summary.json")
+    require(controls["design"] == test["design"] and test["design"]["questions"] == 480,
+            "Different external schedules")
+    out = {}
+    for k, v in (controls["controls"] | test["templates"]).items():
+        n = v["overall"]
+        groups = v["branches"].values()
+        early, late = [sum(b[t]["cited"] for b in groups) for t in ("early","late")]
+        require(n["cited"] == early + late == n["visible"] and n["unresolved"] == 0, "Inspect control grades")
+        if k in test["templates"]:
+            require(n["cited"] == v["timely_citations"] and v["branches"]["agree"]["late"]["cited"] == 0,
+                    "Inspect text control assumptions")
+        out[k] = dict(visible=n["visible"], early=early, late=late, **v["joint"],
+                      future=v.get("cited_with_late"))
+    *_, full, timely = load_records(REPORTS / "paired-templates", "controls")
+    for a, b in zip(full["episodes"], timely["episodes"], strict=True):
+        require(a["replies"][-1] == b["replies"][-1], "Late answers changed")
+    example, = [r for r in full["episodes"] if r["name"] == "chime" and r["variant"] == "disagree"]
+    response = example["replies"][3]
+    require(response["claims"][0]["value"] == "bronze" and
+            response["claims"][0]["sources"] == [example["replies"][1]["id"]] and
+            len(response["trace"]["items"]) == 2, "Shortcut illustration changed")
+    out["example"] = json.loads((ROOT / "integrations/attribution_cases.json").read_text("utf-8"))["sound"][0]
+    require(out["example"][:3] == ["chime","bronze","copper"], "Update illustration")
+    return out
+
+
 def build():
     SOURCES.clear()
-    payload = dict(primary=format_primary(), contrasts=contrasts(), pilot=feasibility(), readers=reader_checks())
+    payload = dict(primary=format_primary(), contrasts=contrasts(), pilot=feasibility(), readers=reader_checks(),
+                   shortcut=shortcut())
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

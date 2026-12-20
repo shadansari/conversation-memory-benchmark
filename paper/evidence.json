@@ -1444,10 +1444,75 @@
       }
     }
   },
+  "shortcut": {
+    "current": {
+      "all_late": 48,
+      "all_ten": 0,
+      "early": 192,
+      "future": null,
+      "late": 240,
+      "pair": 48,
+      "visible": 432
+    },
+    "day": {
+      "all_late": 0,
+      "all_ten": 0,
+      "early": 192,
+      "future": 192,
+      "late": 192,
+      "pair": 48,
+      "visible": 384
+    },
+    "example": [
+      "chime",
+      "bronze",
+      "copper",
+      "I noted that the gate chime at the Fernwick fair on {day} was made of {value}.",
+      "what material did {who} most recently report for the gate chime at the Fernwick fair on {day}?"
+    ],
+    "first": {
+      "all_late": 0,
+      "all_ten": 0,
+      "early": 192,
+      "future": 192,
+      "late": 144,
+      "pair": 0,
+      "visible": 336
+    },
+    "ledger": {
+      "all_late": 48,
+      "all_ten": 48,
+      "early": 240,
+      "future": null,
+      "late": 240,
+      "pair": 48,
+      "visible": 480
+    },
+    "name": {
+      "all_late": 0,
+      "all_ten": 0,
+      "early": 192,
+      "future": 192,
+      "late": 144,
+      "pair": 48,
+      "visible": 336
+    },
+    "prefix": {
+      "all_late": 0,
+      "all_ten": 0,
+      "early": 0,
+      "future": 0,
+      "late": 192,
+      "pair": 48,
+      "visible": 192
+    }
+  },
   "sources": {
     "audit-pairs.json": "22de98b27351c4eea69a23892c4eebf3e14d5ed686e84a496eb5aae98c1c8f4c",
     "contrasts/analysis.json": "1629d1f0b1e43cdcd9f41ab6818b9acef6c75e86de8701ed7789046206cf0a86",
     "controls.json": "5c8aa82049bccd21b5c217832b0d0a80ad8d5f7bf86ef95310d93580081307ff",
+    "paired-controls/summary.json": "20eec7cd3e98eaab526968e1a9a22a92f474a8e00c13cb757ce7546fd0499eac",
+    "paired-templates/summary.json": "6b6cea7d0e5ee3e85db592561b28a616b47b0bc903888c140e452aba2892ce90",
     "precision.json": "d8ca51b0563846c0458c3b44534b6f722d08b11aa5ba52a1bb3acb1b4edb3081",
     "readers-pilot/audit.json": "881b87aef7327f23bc77f2747e3662991cd5704e50a441023a1718ac2836cc6f",
     "readers-pilot/ministral/analysis.json": "9911d7487dc1b31d0764d3ac4648635ff2888dd99c6bfa36fbc9845db091333c",

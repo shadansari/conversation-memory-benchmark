@@ -6,6 +6,7 @@ This draft concerns testimony, speaker identity and time in conversational memor
 
 * [What prior work establishes](../docs/position.md) and [claim checks](../docs/paper.md)
 * [Paired runs](../docs/contrasts.md) and [local replication](../docs/runtime.md)
+* [Text-only shortcut and typed controls](../docs/paired-adapter.md), [reviewer forms](../docs/review.md) and [two readers](../docs/readers.md)
 * [Sources cited](references.json), [figures](figures.typ) and [local typesetting](render.py)
 
 This is an internal research draft. An AI assistant helped design the experiments, generate synthetic examples, write code, analyze results, select literature and prepare the text and diagrams. Human review and authorship are pending. No venue has been contacted. Follow the [publication notes](../docs/publishing.md) before using any of these materials for submission.

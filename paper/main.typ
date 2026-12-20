@@ -17,4 +17,6 @@
 #pagebreak()
 #include "repeat.typ"
 #pagebreak()
+#include "shortcut.typ"
+#pagebreak()
 #include "sources.typ"

@@ -291,5 +291,102 @@
     "title": "A Consensus Glossary of Temporal Database Concepts",
     "source": "SIGMOD Record 23(1), pp. 52–64",
     "url": "https://www2.cs.arizona.edu/~rts/pubs/SIGMODRecordMarch94p52.pdf"
+  },
+  "contrast": {
+    "authors": [
+      "Matt Gardner",
+      "Yoav Artzi",
+      "Victoria Basmov",
+      "Jonathan Berant",
+      "Ben Bogin",
+      "Sihao Chen",
+      "Pradeep Dasigi",
+      "Dheeru Dua",
+      "Yanai Elazar",
+      "Ananth Gottumukkala",
+      "Nitish Gupta",
+      "Hannaneh Hajishirzi",
+      "Gabriel Ilharco",
+      "Daniel Khashabi",
+      "Kevin Lin",
+      "Jiangming Liu",
+      "Nelson F. Liu",
+      "Phoebe Mulcaire",
+      "Qiang Ning",
+      "Sameer Singh",
+      "Noah A. Smith",
+      "Sanjay Subramanian",
+      "Reut Tsarfaty",
+      "Eric Wallace",
+      "Ally Zhang",
+      "Ben Zhou"
+    ],
+    "year": "2020",
+    "title": "Evaluating Models’ Local Decision Boundaries via Contrast Sets",
+    "source": "Findings of EMNLP 2020, pp. 1307–1323",
+    "doi": "10.18653/v1/2020.findings-emnlp.117",
+    "url": "https://aclanthology.org/2020.findings-emnlp.117/"
+  },
+  "checklist": {
+    "authors": [
+      "Marco Tulio Ribeiro",
+      "Tongshuang Wu",
+      "Carlos Guestrin",
+      "Sameer Singh"
+    ],
+    "year": "2020",
+    "title": "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+    "source": "ACL 2020, pp. 4902–4912",
+    "doi": "10.18653/v1/2020.acl-main.442",
+    "url": "https://aclanthology.org/2020.acl-main.442/"
+  },
+  "attribution": {
+    "authors": [
+      "Jonas Wallat",
+      "Maria Heuss",
+      "Maarten de Rijke",
+      "Avishek Anand"
+    ],
+    "year": "2025",
+    "title": "Correctness is not Faithfulness in Retrieval Augmented Generation Attributions",
+    "source": "ICTIR 2025",
+    "doi": "10.1145/3731120.3744592",
+    "url": "https://doi.org/10.1145/3731120.3744592"
+  },
+  "timeline": {
+    "authors": [
+      "Alp Niksarli",
+      "Gopesh Baheti"
+    ],
+    "year": "2026",
+    "title": "A Graph-Native Bitemporal Memory Store for Conversational AI Agents",
+    "version": "v1",
+    "arxiv": "2607.26520",
+    "url": "https://arxiv.org/abs/2607.26520v1"
+  },
+  "discern": {
+    "authors": [
+      "Chirag Ahuja",
+      "Vladislav Tanov",
+      "Ramcharan Kakarla",
+      "Jonathan Taws"
+    ],
+    "year": "2026",
+    "title": "DISCERN: Preserve at Write, Resolve at Read for Persistent LLM-Agent Memory",
+    "version": "v1",
+    "arxiv": "2611.15729",
+    "url": "https://arxiv.org/abs/2611.15729v1"
+  },
+  "recon": {
+    "authors": [
+      "Mihir Shriniwas Arya",
+      "Aarnav Kembhavi",
+      "Minal Moharir"
+    ],
+    "year": "2026",
+    "title": "RECON: Benchmarking Agent Memory for Compositional Reasoning over Long Contexts",
+    "version": "v2",
+    "arxiv": "2607.16716",
+    "url": "https://arxiv.org/abs/2607.16716v2"
   }
 }

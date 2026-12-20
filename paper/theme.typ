@@ -13,7 +13,8 @@
 #let works = json("references.json")
 #let ids = ("clocks", "zep", "long", "locomo", "group", "track", "stale", "state", "rahbar",
             "ops", "shift", "trace", "conflict", "tangle", "speaker", "eg", "persist",
-            "hindsight", "gate", "revoke")
+            "hindsight", "gate", "revoke", "contrast", "checklist", "attribution", "timeline",
+            "discern", "recon")
 #let refwork(..keys) = {
   let parts = keys.pos().map(k => {
     let n = ids.position(id => id == k)
@@ -116,7 +117,9 @@
     block(breakable: false, below: 6pt)[
       #grid(columns: (17pt, 1fr),
         text(fill: ocean, weight: "bold")[#(i + 1).],
-        [#w.authors.join(", ", last: " and ")#if "editors" in w { [ (eds.)] }. #w.year.
+        [#if w.authors.len() > 6 {
+            w.authors.slice(0, 3).join(", ") + " et al."
+          } else { w.authors.join(", ", last: " and ") }#if "editors" in w { [ (eds.)] }. #w.year.
           #emph(w.title). #link(w.url,venue).])
     ]
   }

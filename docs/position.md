@@ -15,6 +15,16 @@ Literature checked through 20 December 2026. This comparison covers selected clo
 | [MemConflict](https://arxiv.org/abs/2605.20926) and [TANGLE](https://arxiv.org/abs/2608.13921) | Relevance can depend on context. A conflict can have no well-defined resolution. | Under this benchmark contract there is a unique direct source for what the named speaker reported at the requested time. The underlying world state can be unknowable. |
 | [GateMem](https://arxiv.org/abs/2606.18829) and [Losing Track of Sources](https://arxiv.org/abs/2612.28144) | Permission-aware evaluation, loss of valid support and retention of revoked claims in memory systems have been studied directly. | The main experiment holds all access constant. The separate controls illustrate request-time restrictions on a stored derivation even if an alternative proof supports the same words. They do not test native erasure. |
 
+## Other checks that affect the claim
+
+[Gardner et al.](https://aclanthology.org/2020.findings-emnlp.117/) and [Ribeiro et al.](https://aclanthology.org/2020.acl-main.442/) established contrast sets and behavioral testing as ways to find local failures in NLP. The new element to evaluate is whether using two reporters with interchangeable message bodies helps diagnose the path from graph validity through search and evidence selection to an attributed answer. A paired design by itself is established practice.
+
+[Niksarli and Baheti, Table I and §V-E](https://arxiv.org/pdf/2607.26520) previously found that time-aware post-filtering can reduce retrieval recall in a conversational store. Their table changes the denominator for two empty results. On the same eight temporal questions the text reports five versus three retrieval hits. Their candidate pool, memory model and answer-overlap criterion differ. The present answer test applies multiple views to one observed list and includes failures in the scheduled counts.
+
+[DISCERN](https://arxiv.org/abs/2611.15729) retains competing versions for resolution at read time. [RECON](https://arxiv.org/abs/2607.16716) tests conflict, cascading invalidations and the survival of downstream conclusions through independent evidence. Neither preserving old records in general nor exploring the downstream consequences of revisions is a new proposal here.
+
+[Wallat et al.](https://doi.org/10.1145/3731120.3744592) distinguish citation correctness from faithful use of the cited evidence. The [difference adapter](paired-adapter.md) provides a transparent temporal example. It needs the timely report that it cites and also a second, later report to locate the answer word. This diagnosis follows from inspecting the actual algorithm and withholding the later text. It cannot be inferred from the model's citations alone.
+
 ## Counterevidence matters
 
 * A graph edge may express the world state. The log author can also be an incidental mention. A state flag requires independent interpretation before alleging a bad update.

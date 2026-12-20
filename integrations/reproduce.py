@@ -168,14 +168,22 @@ def main():
           simple["lost_cited_and_no_label"] == 17 and simple["both_labels_still_available"] == 27,
           "Standalone two-file recount matches the graded journals")
     source = ["--upstream", str(args.stalebench.resolve(strict=True))] if args.stalebench else []
-    for experiment in ("study",):
+    run("-IS", "integrations/writer_check.py", "--modes", "alternate")
+    run("-IS", "integrations/evidence_path.py", "--experiment", "alternate", "--check")
+    run("-IS", "integrations/branch_patterns.py", "--experiment", "alternate", "--check")
+    run("-IS", "integrations/writer_dates.py", "--experiment", "alternate", "--check")
+    alternate = expected("writers/alternate/dates.json")
+    check(alternate["matched"]["margins"] == [24, 4, 7, 22] and
+          alternate["comparison"]["all_early"]["dated"] == 33,
+          "Alternative writer · shifts between peer branches and receipt deadlines")
+    for experiment in ("study", "alternate"):
         run("-IS", "integrations/check_stalebench.py", "--experiment", experiment, "--check", *source)
         run("-IS", "integrations/evidence_budget.py", "--experiment", experiment, "--check")
         check(True, experiment + " · StaleBench selectors and attainable two-report coverage" +
               (" (released source verified)" if source else " (local implementation)"))
     verify_matched("study")
     verify_repeat()
-    run("-IS", "integrations/pair_review.py", "--studies", "study", "pilot", "--check", "reports/paired.html")
+    run("-IS", "integrations/pair_review.py", "--studies", "study", "pilot", "--writers", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     run("-IS", "integrations/show_chime.py", "--check", "reports/chime.html")
     check(True, "The two-message demonstration matches the six pairs of replies")
@@ -191,6 +199,7 @@ def main():
         check(sum(len(ids) for ids in mapping.values()) == 1280, "Blind forms cover the full primary trial")
         for scope, task, size in [("pilot", "key", 32), ("study", "key", 480), ("pilot", "evidence", 38),
                                    ("study", "evidence", 599), ("wording", "key", 480),
+                                   ("writers", "evidence", 1359),
                                    ("focus", "key", 96), ("focus", "evidence", 72), ("focus", "reply", 211)]:
             target = folder / (scope + "-" + task)
             run("-IS", "integrations/state_review.py", "--task", task, "--scope", scope, "--out", str(target))

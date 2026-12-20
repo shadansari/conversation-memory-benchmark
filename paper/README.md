@@ -4,6 +4,8 @@
 
 This draft asks whose report a memory system can still cite after it receives a conflicting claim. It starts from [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26) and checks the author’s [published selection rules](../integrations/check_stalebench.py) on our own searches. The central evidence comes from [48 matched synthetic situations](../reports/matched.md). One agreement failed. All disagreement and correction pairs are observed. The [planned reader comparison](../reports/matched.md#which-situations-count) uses the 47 situations with all five histories. On these, one net gain conceals 39 changed answers for Ministral. [Interactive Figure 3](../reports/transitions.html) switches between this comparison and the 48 observed pairs. [Inspect a pair locally](../reports/paired.html).
 
+[Changing the writer](../docs/sensitivity.md#alternative-writer-results) gives a useful limit. The primary ranking result did not repeat with Ministral writing. Fewer disagreements lost support and more reports about different days lost it. The [date audit](../docs/writer-dates.md) traces how an interval about an event can hide the only report received by the question’s cutoff.
+
 The [four-history trial](../reports/README.md) and the separate [pilot with explicit corrections](../docs/two-reports.md) motivated the design. The [matched study](../docs/attribution-study.md), [writer check](../docs/sensitivity.md) and [reader question change](../docs/objectives.md) have separate specifications and denominators.
 
 * [Decisions for a human author](author-brief.md) and [evidence budget](../docs/evidence-budget.md)

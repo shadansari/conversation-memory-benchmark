@@ -7,7 +7,7 @@
   The design asks for testimony. Two people can disagree about the same object without either retracting a statement. A system can reasonably update a single world-state relationship after that disagreement. It can then serve an unsuitable view to an application reconstructing one person’s report. The observation alone does not establish an error in the storage library.
 
   == Closest empirical comparisons
-  StaleBench’s ordering addresses the retrieval of current values #refwork("stale"). Niksarli and Baheti already report lower temporal recall after filtering a candidate pool in a different system #refwork("timeline"). The contribution here is a matched test of which speaker can change the required answer, together with a way to locate the loss of its last citable source. A single retrieval ranking can favor opposite answers under different scoring keys.
+  StaleBench’s ordering addresses the retrieval of current values #refwork("stale"). Niksarli and Baheti already report lower temporal recall after filtering a candidate pool in a different system #refwork("timeline"). The contribution here is a matched test of which speaker can change the required answer, together with a way to locate the loss of its last citable source. A single ranking change can favor opposite answers under different scoring keys. The advantage for the newest submission disappears when Ministral writes the graph (Appendix L).
 
   Deng and Sinchaisri show how incorrect revision keys can lose current values before generation #refwork("state"). Rahbar inspects stores and answers under matched changes in speaker-relative references #refwork("rahbar"). Here the speakers refer to the same object. Merging object identities can be appropriate while merging their testimony loses a necessary distinction.
 
@@ -29,12 +29,12 @@
 
   A value in a hit can be quoted, paraphrased, misattributed or tied to an object. A surviving node summary or lower-ranked hit can provide context that this edge audit misses. Co-occurrence with an answer cannot establish what the model used. We make no claim that the guard infers causes or that every loss is a deletion.
 
-  Independent writers should next test concealed scenarios with indirect corrections, same-day incidents, ambiguous references and distractors. Two reviewers should separately judge whether the disputed edges actually assert what a person reported.
+  Independent authors should next test concealed scenarios with indirect corrections, same-day incidents, ambiguous references and distractors. Two reviewers should separately judge whether the disputed edges actually assert what a person reported.
 ]
 
 #v(9pt)
 #note(pad: 10pt)[
   #smallcap([Order of analysis], color: ocean)
   #v(3pt)
-  We designed the matched study after the four histories, the explicit correction pilot and a close reading of StaleBench. We recorded the inputs and primary source-loss endpoint in version control before collection. There was no external preregistration. The collection amendment documents one failed graph. The two-key ranking and overlap analyses followed inspection of the main result. We keep all development runs separate.
+  We designed the matched study after the four histories, the explicit correction pilot and a close reading of StaleBench. We recorded the inputs and primary source-loss endpoint in version control before collection. There was no external preregistration. The collection amendment documents one failed graph. The two-key ranking and overlap analyses followed inspection of the main result. We compared exact dates after seeing both writers (Appendix M). We keep all development runs separate.
 ]

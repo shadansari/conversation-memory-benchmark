@@ -19,3 +19,24 @@ For every **early** search across all five branches, trace each hit with the fir
 No search was made after the first write. Comparing snapshots cannot tell us what that unissued search would have returned. The procedure can verify that a later write changed a stored interval, that the resulting edge reached the recorded search and that the interval check then removed it. A stored fact might describe the object’s state. Its interval can be appropriate for another question. The label for a later message can appear without the answer word. Showing that message to a currently authorized person creates no new permission grant.
 
 [Earlier analysis specification](secondary.md) · [Timing and clocks](protocol.md) · [Writer design](sensitivity.md) · [Source coverage](evidence-budget.md)
+
+## Observed result across writers
+
+Of the 96 searches in the peer branches, Qwen lost a required source-linked literal on 28 and Ministral on 29. There were 41 changes across 28 situations. In 12 situations Qwen lost only the same-day account while Ministral lost only the other-day account. The reverse move never occurred. Restricting to the 45 situations with initial support on all four searches leaves 28 losses for each writer in 90 comparisons with 40 changes. These are evidence outcomes, independent of reader scores.
+
+| Writer and second message | Searches | Early searches initially supported | Lost at early cutoff | Lost at late cutoff |
+|---|---:|---:|---:|---:|
+| Qwen, peer disagrees | 48 | 46 | 0 | 24 |
+| Qwen, peer on a different day | 48 | 46 | 0 | 4 |
+| Ministral, peer disagrees | 48 | 47 | 0 | 7 |
+| Ministral, peer on a different day | 48 | 47 | 17 | 22 |
+| Qwen, same speaker on a different day | 48 | 46 | 1 | 24 |
+| Ministral, same speaker on a different day | 47 | 46 | 16 | 30 |
+
+The last two rows include all observed cases for each writer. The earlier question lost no linked values in either the agreement or correction branch. For the Qwen writer the single early loss occurred among 229 initially supported searches out of 239. For the Ministral writer the 33 losses involved 23 situations, among 234 initially supported searches out of 239.
+
+Every one of the 33 losses follows the same recorded sequence. The first write produced a linked value valid at the requested cutoff. The second write preserved its ID, text, type, links and start. Its new end was August 11, the other event day. That is before either report arrived. The edge reached search. Filtering it out left the later submission’s link and competing value in all 33 presentations. In 28, the first link vanished altogether. Filtering the same searches by source receipt time kept the required linked value in all 33 and excluded the later link. These checks concern evidence available under the two rules. No reader answered the alternate-writer questions.
+
+For example, the second message in the **other-day** chime history is from Ravi about August 11. With Ministral the bronze fact starts on August 4 and acquires an end of August 11. With Qwen the bronze fact starts August 15 and remains open. Both searches recover bronze. Only the second timeline keeps it visible through August 16 under the interval rule.
+
+The [journal comparison](../reports/writers/alternate/dates.json) preserves the source and date checks for each query. The [replay code](../integrations/writer_dates.py) compares the full and supported populations and uses the previously recorded branch-level findings as a cross-check. For a fresh check run `python3.11 -ISB integrations/writer_dates.py --experiment alternate --check`.

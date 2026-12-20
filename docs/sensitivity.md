@@ -48,3 +48,42 @@ The repeat covers the first item per topic in two branches, on one machine with 
 python3.11 -ISB integrations/writer_check.py --modes repeat
 python3.11 -ISB integrations/evidence_path.py --experiment repeat --check
 ~~~
+
+## Alternative writer results
+
+The writer produces the notes in memory. The reader answers using selected notes. Changing the writer markedly changed which histories lost the requested evidence. We observed searches on 239 of 240 fresh graphs. All 48 disagreement and correction pairs completed. The failed item was the same-speaker other-day branch of `case`. Four calls during the second write reached 8,192 tokens with identical output digests, followed by a JSON decoding failure. The journal keeps nine calls for this graph and 1,946 for the others. The failed agreement in the primary run involved a different situation. There are 238 graph pairs with both writers observed.
+
+| Second report | Observed | Linked value found | Kept after filter | Lost | Strict end at receipt | Lost with the same strict edge retrieved |
+|---|---:|---:|---:|---:|---:|---:|
+| Agreement | 48 | 47 | 45 | 2 | 2 | 2 |
+| Disagreement | 48 | 47 | 40 | 7 | 3 | 3 |
+| Correction | 48 | 48 | 46 | 2 | 9 | 0 |
+| Peer, other day | 48 | 47 | 25 | 22 | 4 | 4 |
+| Original speaker, other day | 47 | 46 | 16 | 30 | 9 | 9 |
+
+The first three evidence columns concern the target value. The strict check follows the first edge even after a correction, which calls for the second source. On the last row the scheduled count of losses is bounded by 30 and 31. The [evidence paths](../reports/writers/alternate/path.json) include alternate screens and the per-topic observations. Every initial absence in a branch still targeting the first report involved `soup`.
+
+In each of the 47 complete situations the five first snapshots matched within this alternative run after normalization. All 238 common first snapshots differed across the two writers. Both the normalized final snapshots and the early and late sets of returned candidates differed on all common graphs. This comparison changes the model, template and tokenizer and rebuilds the graphs. It cannot identify the effect of a single component.
+
+| Late loss under the filter | Both writers observed | Both lost | Qwen only | Ministral only | Neither lost |
+|---|---:|---:|---:|---:|---:|
+| Agreement | 47 | 0 | 6 | 2 | 39 |
+| Disagreement | 48 | 6 | 18 | 1 | 23 |
+| Correction | 48 | 0 | 1 | 2 | 45 |
+| Peer, other day | 48 | 2 | 2 | 20 | 24 |
+| Original speaker, other day | 47 | 18 | 5 | 12 | 12 |
+
+For disagreement, `blade`, `chime`, `handle`, `loaf`, `mascot` and `roof` lost the linked value with both writers. The only Ministral-only disagreement loss was `drive`. Qwen’s list never supplied that value. On the 45 disagreements supported initially in both, Qwen lost 24 and Ministral lost six. The [comparison](../reports/writers/alternate/comparison.json) names every item in each cell. Initially and after filtering, the new writer supplied both required linked values on 47 and 39 of 48 disagreement/correction pairs, respectively.
+
+All seven disagreement losses had ends at the second receipt. Three lost both the value and its link. Four kept the source link on other text. Requiring the speaker name alongside the correct link and value gives three losses among 36 initially supported. Accepting either name or link gives seven among 47. Strictly ending the first relationship occurred on both branches in one situation, only after disagreement in two, only after correction in eight and in neither in 37. Four pairs of different required answers produced identical reader requests for unfiltered correction and same-speaker other-day histories. They involved `cargo`, `fastener`, `flag` and `ribbon`. We recorded the [input collisions](../reports/writers/alternate/patterns.json) without running any reader.
+
+**A failed generalization.** Putting active facts first increased the rank-one coverage of the latest submission and reduced it for the named source in the original writer run. With Ministral, coverage stayed at 25/48 for the named source with three gains and three losses, and 14/48 for the latest submission with two gains and two losses. There were two direct exchanges from named to latest. At five, either ordering retained both linked values on 47/48 disagreements. Removal left 38/48. The [selector check](../reports/writers/alternate/stalebench.json) compares all 478 searches with the released functions. At the late cutoff, the lists agreed with the interval rule for all 239 searches. At depth five some differed from presenting the full list. See the [capacity analysis](evidence-budget.md) and the [audit of event and receipt dates](writer-dates.md).
+
+~~~sh
+python3.11 -ISB integrations/writer_check.py
+python3.11 -ISB integrations/evidence_path.py --experiment alternate --check
+python3.11 -ISB integrations/check_stalebench.py --experiment alternate --check
+python3.11 -ISB integrations/branch_patterns.py --experiment alternate --check
+python3.11 -ISB integrations/evidence_budget.py --experiment alternate --check
+python3.11 -ISB integrations/writer_dates.py --experiment alternate --check
+~~~

@@ -30,6 +30,7 @@ These are short identifiers for this checkout. The first author metadata was cor
 | After both reader results | `5ab50be`, `c4fa57e`, `1f3bcfd`, `21941cb` | Alternative value screens, unchanged-input repeats, following the original source on both branches, and optional reply review. The two additional value rules followed inspection of the replies. |
 | Reconciliation with the original plan | `0cea392` | Earlier summaries emphasized 48 critical pairs. The manuscript now leads the matched analysis with all 47 complete situations and gives both sets by topic. No question, reply or score changed. |
 | Shared evidence budget | `cee4f61` | The [two-target coverage check](../docs/evidence-budget.md) followed the observed first-rank exchanges. The alternative writer was still running. We specified the categories before examining its graph results and before the rephrased and eight-report experiments. |
+| After both writers | `bdd3525` | The [date audit](../docs/writer-dates.md) followed inspection of both writers’ date patterns and the offsets between peer branches. It preceded collection of the rephrased histories. |
 
 ## Check the historical files
 

@@ -69,7 +69,7 @@ python3.11 -ISB integrations/state_review.py --task evidence --scope study \
   --compare .runs/statements/a.csv .runs/statements/b.csv
 ~~~
 
-For a smaller calibration exercise use `--scope pilot` with either task. The pilot includes 32 questions and 38 distinct statement sets representing 145 observations. Report pilot judgments separately. For the full study and both writer checks together use `--task evidence --scope writers`. The same question assignment applies to all writers.
+For a smaller calibration exercise use `--scope pilot` with either task. The pilot includes 32 questions and 38 distinct statement sets representing 145 observations. Report pilot judgments separately. For the full study and both writer checks together use `--task evidence --scope writers`. The same question assignment applies to all writers. This combined evidence assignment has 1,359 distinct items covering 5,116 observations.
 
 The evidence form includes the first and second snapshots, their respective active subsets at the instant of the second receipt, the late returned hits, the subset valid immediately before the late cutoff and individual edges from both snapshots. The questionnaire conceals writer, system, selection policy, order by rank, edge IDs, validity fields, grades and experimental labels. People may recognize the wording. Statements that have the same text and links in the same first-message context collapse to one item across views. The organizer key maps each item to all occurrences and lists the edge identifiers in the displayed order. Never count duplicate occurrences as separate judgments.
 

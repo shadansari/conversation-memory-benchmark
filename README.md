@@ -10,7 +10,7 @@ Removing ended graph facts **hurt answers about disagreements and helped answers
 
 One agreement failed. Counting its two observed companion questions gives [all 48 pairs](reports/matched.md#what-changed-for-two-readers). On that set Ministral stays at 50 out of 96, with 40 questions changing pass status. The tie depends on the [grading rule](reports/matched.md#how-strict-is-the-answer-rule) and the inclusion rule. [Switch between both sets in Figure 3](reports/transitions.html).
 
-The matched study builds on [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26). Applying its released ordering to our disagreement searches helped rank a later submission first and hurt the original speaker’s account. Removing ended facts altogether eliminated the last returned fact with that speaker’s value and source in 24 cases. The answer depended on what the reader could still see.
+The matched study builds on [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26). Applying its released ordering to our disagreement searches helped rank a later submission first and hurt the original speaker’s account. Removing ended facts altogether eliminated the last returned fact with that speaker’s value and source in 24 cases. [Changing the writer](docs/sensitivity.md#alternative-writer-results) from Qwen to Ministral reduced those losses to seven and the ranking advantage disappeared. The same change increased losses when a different person described a different day. [Inspect the dates](docs/writer-dates.md).
 
 Run a quick [recount](integrations/verify_primary.py) from the raw journal and input file with no dependencies.
 

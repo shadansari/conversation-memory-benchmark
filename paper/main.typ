@@ -37,6 +37,10 @@
 #pagebreak()
 #include "populations.typ"
 #pagebreak()
+#include "writers.typ"
+#pagebreak()
+#include "intervals.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

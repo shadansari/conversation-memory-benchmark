@@ -34,3 +34,16 @@ For a separate run substitute `study` or `wording` for either command. For the f
 The [pilot path summary](../reports/recheck/path.json) links the two snapshots and search outcomes. Of the four late peer disagreements, the three losses each removed the only required literal and every link to its source. All three left a nonempty list. For the four corrections, the target itself changes. An ended original edge can then coexist with continued support for the required new value.
 
 The [pilot answer table](../reports/readers-pilot/matrix.json) shows the effect of requiring an explicit repeated name. For the guarded policy, the original rule gives four cited pairs to each reader. Requiring both successful replies to repeat the name gives Qwen four and Ministral three. The four cases have no additional same-speaker incident. Every policy that produced the same early evidence in all four branches also produced the same graded answers within the comparison, as expected under exact input reuse. Equal replies alone could also be consistently wrong.
+
+## Sensitivity to what counts as a good citation
+
+**Additional exploratory comparison.** This was specified after inspecting the ordinary Qwen results and pilot grades. Qwen had finished the matched reader run and Ministral was still running. We had not summarized the matched reader results. The primary outcome remains source-linked literal loss.
+
+A reader can give the right value with the wrong citation. It can also pick the right source while including irrelevant references. Measure the following four nested criteria on the original disagreement and correction pair, then on the wording variant. Keep the same unknown grades under each criterion. Restrict reported comparisons to the same observed questions. Retain the scheduled count of 48 per phase, without treating rephrased items as additional evidence about prevalence.
+
+1. The visible answer passes the fixed grading contract, without requiring the citation to be correct.
+2. The visible answer passes and the claim includes the required report even if it also cites other reports.
+3. The visible answer passes and the citation contains exactly the required report. This is the original paired outcome.
+4. The preceding condition holds and the displayed evidence contains the exact word linked to that report. A failure here can reflect a valid paraphrase. A pass can coexist with a misleading or negated sentence. This is a sensitivity check on display, without an entailment or faithfulness claim.
+
+Compare the issued lists and validity filter for both branches and for joint success. Preserve gain, loss, miss, pass, unresolved and absent cells. Among lost strict successes, distinguish wrong visible answers, correct visible answers missing their evidence and correct answers carrying surplus citations. Cross-tabulate the affected situations between readers. An ungraded reply is never recoded to choose the more favorable answer. An absent report label prevents both citation-based criteria even if extra sources would otherwise be tolerated. Reconstruct comparisons by direct report ID and actual field content. Use the original scores unmodified.

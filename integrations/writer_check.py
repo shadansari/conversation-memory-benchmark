@@ -15,6 +15,7 @@ sys.path[:0] = [str(HERE.parent), str(HERE)]
 import analyze as journal
 import host
 import study
+import attempts
 from attribution import corpus
 from crossread import ALT, BASE, WEIGHTS
 from diagnostics import resources
@@ -216,17 +217,16 @@ def summarize(rows):
         require(r["branch"] not in by_story[r["story"]], "Repeated branch")
         by_story[r["story"]][r["branch"]] = r
     branches = sorted({r["branch"] for r in rows})
-    require(all(set(d) == set(branches) and set(MAIN) <= set(d) for d in by_story.values()),
-            "Unpaired schedule")
+    paired = {story: data for story, data in by_story.items() if set(MAIN) <= set(data)}
     joint = {a: cross(*[{s: v[k]["queries"]["late"]["support"][a]["direct"]
-                         for s, v in by_story.items()} for k in MAIN]) for a in ARMS}
-    transitions = {a: cross(*[{s: v[k]["transition"][a] for s, v in by_story.items()} for k in MAIN])
+                         for s, v in paired.items()} for k in MAIN]) for a in ARMS}
+    transitions = {a: cross(*[{s: v[k]["transition"][a] for s, v in paired.items()} for k in MAIN])
                    for a in ("broad", "strict")}
     topics = sorted({r["topic"] for r in rows})
     return dict(branches={k: tabulate([r for r in rows if r["branch"] == k]) for k in branches},
-                joint=joint, transitions=transitions, stories=len(by_story),
+                joint=joint, transitions=transitions, stories=len(by_story), paired=len(paired),
                 identical_first=sum(len({r["transition"]["first_state"] for r in d.values()}) == 1
-                                    for d in by_story.values()),
+                                    for d in by_story.values() if set(d) == set(branches)),
                 topics={t: tabulate([r for r in rows if r["topic"] == t and r["branch"] == "disagree"])
                         for t in topics})
 
@@ -234,30 +234,38 @@ def summarize(rows):
 def analyze(folder):
     spec = strict_json((folder / "run.json").read_text("utf-8"))
     expected = design(spec["mode"])
-    require(set(spec) == set(expected) | {"runtime_sha256"}, "Unexpected configuration")
+    require(set(spec) - {"collection"} == set(expected) | {"runtime_sha256"}, "Unexpected configuration")
     require(all(spec[k] == v for k, v in expected.items()), "Writer specification drift")
     calls = load_records(folder, "calls")
     require(int((folder / "finished").read_text()) == len(calls), "Missing calls")
     rows = load_records(folder, "graphiti")
-    packets = replay(schedule(spec["mode"]), rows, calls)
+    planned = schedule(spec["mode"])
+    retained = attempts.observed(spec, planned, calls)
+    packets = replay(retained, rows, calls)
     data = [diagnostics(e, r) for e, r in packets]
     out = dict(inputs=spec, partial=False, calls=len(calls), resources=resources("graphiti", packets, calls),
-               errors=sum("error" in c for c in calls), rows=data, summary=summarize(data))
+               errors=sum("error" in c for c in calls), rows=data, summary=summarize(data),
+               planned=len(planned), completed=len(retained), failed=attempts.missing(spec))
     return out, packets, calls
 
 
-def compare(main, other):
+def compare(main, other, scheduled=None):
     by_key = {(r["story"], r["branch"]): r for r in main}
-    arms = sorted({r["branch"] for r in other})
+    arms = (sorted({e["variant"] for e in scheduled}) if scheduled is not None else
+            sorted({r["branch"] for r in other}))
     results = {}
     for branch in arms:
         rows = [r for r in other if r["branch"] == branch]
-        pairs = [(by_key[(r["story"], branch)], r) for r in rows]
+        pairs = [(by_key[(r["story"], branch)], r) for r in rows if (r["story"],branch) in by_key]
+        names = ({e["name"] for e in scheduled if e["variant"] == branch}
+                 if scheduled is not None else {r["story"] for r in rows})
 
         def cells(extract):
             return cross(*[{pair[i]["story"]: extract(pair[i]) for pair in pairs} for i in (0, 1)])
 
-        change = dict(n=len(rows),
+        change = dict(n=len(pairs), scheduled=len(names),
+                      missing_primary=sorted(s for s in names if (s,branch) not in by_key),
+                      missing_second=sorted(names - {r["story"] for r in rows}),
                       strict=cells(lambda r: r["transition"]["strict"]),
                       broad=cells(lambda r: r["transition"]["broad"]),
                       different_first=[a["story"] for a, b in pairs if
@@ -309,7 +317,7 @@ def main():
         result, _, _ = analyze(folder)
         require(result["inputs"]["mode"] == stage and result["inputs"]["runtime_sha256"] ==
                 reference["inputs"]["runtime_sha256"], "Different runtime or mode")
-        comparison = compare(main_rows, result["rows"])
+        comparison = compare(main_rows, result["rows"], schedule(stage))
         if args.bundle:
             destination = args.bundle / stage
             journal.bundle(folder, destination, result, replay=analyze)

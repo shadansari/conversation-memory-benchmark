@@ -14,3 +14,29 @@ During the peer agreement branch of the outdoor weather item, the first write co
 4. The matched reader phase uses the same observed searches for all eight policies. This deliberately withholds the three direct-original presentations at missing searches too. They could have run without a graph. Report that restriction alongside the source-only analysis over all 240 story variants. A completely missing search receives no model response and no imputed grade. Cross-writer comparisons use the intersection of available rows and list unmatched items. Keep calibration repeats separate.
 
 The first worker failure motivated collecting independent item receipts. This record is an internal account. It is neither an external registration nor a statement that production failures occur at a particular rate.
+
+## Running and verifying the collector
+
+The [runtime](runtime.md) and the [reader instructions](readers.md) give the exact local assets. From a checkout, the following commands use per-graph receipts from the start. Keep the initial comparison data at `reports/trial`. Use a fresh output folder and a new location for every published bundle.
+
+```sh
+python3.11 -IB integrations/collect.py --runtime .runtime --phases main \
+  --out .runs/collection --bundle .runs/reports
+python3.11 -ISB integrations/study.py --out .runs/reports/study
+python3.11 -IB integrations/collect.py --runtime .runtime --alt-dir .runtime/assets \
+  --phases repeat alternate --out .runs/collection --reports .runs/reports --bundle .runs/reports
+python3.11 -ISB integrations/writer_check.py --out .runs/reports/writers --study .runs/reports/study
+```
+
+For the specific failure encountered with the earlier serial study launcher, these are the separate import and continuation steps. A stopped run needs an actual confirmed worker error and an intact prefix.
+
+```sh
+python3.11 -ISB integrations/collect.py --phases main --adopt .runs/original --prepare \
+  --out .runs/collection --bundle .runs/reports
+python3.11 -IB integrations/collect.py --phases main --resume \
+  --runtime .runtime --out .runs/collection --bundle .runs/reports
+```
+
+The import checks the worker configuration, data digest, episode order, call phases, contiguous call sequence and missing operation. It reconstructs and compares the complete prefix, then checks the worker error category. The portable run header records the attempted schedule, session index, completed subset digest and each failed prefix with all its calls. The uncompressed first run remains a local operational record. The compact call journal covers completed cases. Recover original session-local order by traversing the schedule, inserting failed calls at the listed zero-based indices and counting within each session. The completed marker authenticates no individual and provides no record of unobserved model deliberation.
+
+The offline analyses verify that completed and failed cases are disjoint and cover the original schedule exactly once. The result field `partial` describes coverage of attempts. Always inspect `planned`, `completed` and `failed` when reporting technical success. A complete schedule of attempts may contain unavailable searches.

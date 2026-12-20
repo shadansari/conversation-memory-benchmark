@@ -194,7 +194,7 @@ def summary(rows):
     return out
 
 
-def matched(rows):
+def matched(rows, planned=None):
     """One row per item, branch and cutoff. Keep all non-passes in joint outcomes."""
     by_id = defaultdict(dict)
     for r in rows:
@@ -202,27 +202,40 @@ def matched(rows):
         require(r["policy"] not in by_id[point], "Duplicate policy cell")
         by_id[point][r["policy"]] = r
     require(all(set(x) == set(POLICIES) for x in by_id.values()), "Incomplete policy comparison")
-    cases = sorted({key[0] for key in by_id})
+    expected = (set(by_id) if planned is None else
+                {(e["name"], e["variant"], t) for e in planned for t in ("early", "late")})
+    require(set(by_id) <= expected, "Unscheduled presentation")
+    cases = sorted({key[0] for key in expected})
+    late = {s: sorted(k for k in expected if k[0] == s and k[2] == "late") for s in cases}
+    main = {s: [(s, k, "late") for k in ("disagree","correction")] for s in cases}
+    complete = [s for s in cases if all(key in by_id for key in late[s])]
+    paired = [s for s in cases if all(key in by_id for key in main[s])]
     def passed(cell):
-        return cell["visible"] is True and cell["proof"] is True
+        return cell is not None and cell["visible"] is True and cell["proof"] is True
     joint = {}
     for arm in POLICIES:
-        core = {s: all(passed(by_id[(s, branch, "late")][arm]) for branch in ("disagree", "correction"))
-                for s in cases}
-        all_late = {s: all(passed(v[arm]) for (item, _, t), v in by_id.items() if item == s and t == "late")
-                    for s in cases}
+        core = {s: all(passed(by_id.get(key, {}).get(arm)) for key in main[s]) for s in cases}
+        all_late = {s: all(passed(by_id.get(key, {}).get(arm)) for key in late[s]) for s in cases}
         joint[arm] = dict(passed=sum(core.values()), n=len(cases), all_late=sum(all_late.values()),
                           cases=[s for s in cases if core[s]])
+        if planned is not None:
+            joint[arm].update(paired_n=len(paired), complete_n=len(complete),
+                              core_on_complete=sum(core[s] for s in complete),
+                              all_late_cases=[s for s in cases if all_late[s]])
     for arm, data in joint.items():
         for base in ("returned", "valid_only"):
             a, b = set(joint[base]["cases"]), set(data["cases"])
             data["vs_" + base] = dict(both=len(a & b), gained=sorted(b-a), lost=sorted(a-b),
                                        neither=len(cases) - len(a | b))
-    return dict(joint=joint, by_branch={k: {t: summary([r for r in rows if r["branch"] == k and r["cutoff"] == t])
+    output = dict(joint=joint, by_branch={k: {t: summary([r for r in rows if r["branch"] == k and r["cutoff"] == t])
                 for t in ("early", "late")} for k in sorted({r["branch"] for r in rows})})
+    if planned is not None:
+        output.update(missing_presentations=[list(key) for key in sorted(expected - by_id.keys())],
+                      complete=complete, paired=paired)
+    return output
 
 
-def analyze(jobs, model, folder, executable):
+def analyze(jobs, model, folder, executable, planned=None):
     answers, calls = load_records(folder, "answers"), load_records(folder, "calls")
     require(len(jobs) == len(calls) == int((folder / "finished").read_text()), "Incomplete comparison")
     rows = []
@@ -244,7 +257,7 @@ def analyze(jobs, model, folder, executable):
         events = [r for r in rows if r["section"] == section]
         block = dict(overall=summary(events))
         if section in ("matched", "feasibility"):
-            block.update(matched(events))
+            block.update(matched(events, planned if section == "matched" else None))
         if section == "development":
             block.update(by_cutoff={k: summary([r for r in events if r["cutoff"].endswith("/" + k)])
                                     for k in ("early", "late")})
@@ -293,6 +306,7 @@ def main():
           "occurrences", flush=True)
     if args.plan:
         return
+    planned = study.corpus() if args.experiment == "study" else None
     for name in args.models:
         model = MODELS[name]
         folder = (args.out or args.reports / ("readers-" + args.experiment)) / name
@@ -303,11 +317,11 @@ def main():
                        folder, model, executable) as reader:
                 generate(reader, jobs, folder)
             print("Model stopped", flush=True)
-        stats = analyze(jobs, model, folder, executable)
+        stats = analyze(jobs, model, folder, executable, planned)
         if args.bundle:
             args.bundle.mkdir(mode=0o700, exist_ok=True, parents=True)
             policies.portable(folder, args.bundle / name, stats)
-            replay = analyze(jobs, model, args.bundle / name, executable)
+            replay = analyze(jobs, model, args.bundle / name, executable, planned)
             policies.verify(args.bundle / name, replay)
             require(replay == stats, "Export differs from local journal")
         if (folder / "checksums.json").exists():

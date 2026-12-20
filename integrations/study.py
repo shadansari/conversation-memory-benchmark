@@ -13,6 +13,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
 from analyze import bundle, verify
+import attempts
 from attribution import BRANCHES, corpus, choices, POLICIES
 from diagnostics import resources
 from harness import walk, worker
@@ -146,21 +147,28 @@ def summarize(rows):
     return out
 
 
-def summarize_pairs(rows):
+def summarize_pairs(rows, episodes=None):
     by_story = defaultdict(dict)
     for r in rows:
+        require(r["branch"] not in by_story[r["story"]], "Duplicate episode")
         by_story[r["story"]][r["branch"]] = r
-    require(all(set(x) == set(BRANCHES) for x in by_story.values()), "Incomplete matched design")
-    result = dict(stories=len(by_story),
+    planned = {e["name"] for e in episodes} if episodes is not None else set(by_story)
+    complete = {k: v for k,v in by_story.items() if set(v) == set(BRANCHES)}
+    core = {k: v for k,v in by_story.items() if {"disagree","correction"} <= set(v)}
+    result = dict(stories=len(planned), complete=len(complete), paired=len(core),
+                  incomplete=sorted(planned - complete.keys()), missing_pair=sorted(planned - core.keys()),
                   identical_first=sum(len({r["transition"]["first_state"] for r in v.values()}) == 1
-                                      for v in by_story.values()))
+                                      for v in complete.values()))
     for metric in ("broad", "strict"):
-        counts = Counter()
-        for group in by_story.values():
+        counts, all_five = Counter(), Counter()
+        for story, group in core.items():
             x, y = [group[k]["transition"][metric] for k in ("disagree", "correction")]
             label = "both" if x and y else "disagree_only" if x else "correction_only" if y else "neither"
             counts[label] += 1
+            if story in complete:
+                all_five[label] += 1
         result[metric] = dict(counts)
+        result[metric + "_complete"] = dict(all_five)
     return result
 
 
@@ -168,21 +176,30 @@ def analyze(folder):
     ep = corpus()
     spec = strict_json((folder / "run.json").read_text("utf-8"))
     expected = design(ep)
-    require(spec.keys() == set(expected) | {"runtime_sha256"}, "Unexpected study header")
+    require(set(spec) - {"collection"} == set(expected) | {"runtime_sha256"}, "Unexpected study header")
     require(all(spec[k] == v for k, v in expected.items()), "Attribution design changed")
     calls = load_records(folder, "calls")
     require([c["id"] for c in calls] == list(range(1, len(calls) + 1)), "Broken call sequence")
     require(int((folder / "finished").read_text()) == len(calls), "Missing completion marker")
-    packets, used = replay_engine("graphiti", load_records(folder, "graphiti"), ep, calls)
+    kept = attempts.observed(spec, ep, calls)
+    packets, used = replay_engine("graphiti", load_records(folder, "graphiti"), kept, calls)
     require(Counter(used) == Counter(c["id"] for c in calls), "Unaccounted calls")
     facts, orig = to_scores(packets, "derived"), to_scores(packets, "originals")
     rows = [inspect(e, rs, d, o) for (e, rs), d, o in zip(packets, facts, orig, strict=True)]
     result = dict(inputs=spec, partial=False, calls=len(calls),
                   reader_calls=sum(c["phase"].endswith(("/derived", "/originals")) for c in calls),
-                  resources=resources("graphiti", packets, calls), rows=rows, pairs=summarize_pairs(rows),
+                  resources=resources("graphiti", packets, calls), rows=rows, pairs=summarize_pairs(rows,ep),
+                  planned=len(ep), completed=len(rows), failed=attempts.missing(spec),
                   branches={k: summarize([r for r in rows if r["branch"] == k]) for k in BRANCHES},
                   topics={name: summarize([r for r in rows if r["topic"] == name and r["branch"] == "disagree"])
-                          for name in sorted({r["topic"] for r in rows})})
+                          for name in sorted({r["family"] for r in ep})})
+    for k, summary in result["branches"].items():
+        planned = sum(e["variant"] == k for e in ep)
+        summary["planned"] = planned
+        summary["unavailable"] = planned - summary["n"]
+        for cutoff in ("early","late"):
+            lost = summary[cutoff]["direct"]["lost"]
+            summary[cutoff]["loss_bounds"] = [lost, lost + summary["unavailable"]]
     return result, packets, calls
 
 

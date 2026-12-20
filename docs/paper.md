@@ -1,0 +1,35 @@
+# Publication opportunity register
+
+**Status** · Pilot, no submission decision. The main trial design and scoring criteria were frozen in `855d6791a3ee5f42037bc7b1e623a56978910002`. This register was started after observing early development results. It is not a preregistration. See [prior work](roadmap.md) and [trial results](../reports/README.md).
+
+## Candidate question
+
+Can independent testimony be marked obsolete as a side effect of another person's report, yet remain retrievable enough to support an apparently correct answer? When does a subsequent change in reader access expose that distinction?
+
+The central unit of analysis would be a **source transition**. Retain the before and after representation, the intervening write, the author's actual correction scope, the reader's permissible report prefix and the downstream answer. Compare the ordinary verdict to the additional information provided by those records. A benchmark is worth maintaining if the extra information changes a concrete engineering diagnosis.
+
+| Candidate claim | Evidence to require | What would weaken it |
+|---|---|---|
+| Another speaker's disagreement can invalidate a still-current attributed account. | Same mapped relationship changes validity at the independent report, no same-author revision, no equivalent active representation, and replication across independently authored scenarios. | The active equivalent survived elsewhere, the relationship represented an objective state instead of testimony, or a source-specific correction actually occurred. |
+| A correct answer can mask that transition. | A correct attributed answer and a matched retrieved inactive relationship. Repeat with explicit as-of filtering and review whether the evidence disappears. | Alternative legal evidence alone proves the answer, headers reconstruct it independently, or the state never influences any downstream decision. Presence in context alone does not prove causal use. |
+| Checking all dependencies adds information beyond answer and citation accuracy. | A pair with identical visible words and citations, independently logged different ancestry and a documented source restriction. Seek a natural example in a system that keeps cross-reader caches. | A self-reported trace is incomplete, the example is only a seeded mutation, or genuine enforcement regenerates from allowed sources. |
+| Temporal selection can improve a reader without changing the store. | Compare identical questions under full and bounded original reports. Include genuine missing-information controls and later-incident distractors. | A prompt change explains the gain, or excluding evidence destroys legitimate earlier answers. |
+
+## Follow-up contrasts
+
+The following analyses were proposed after the first archive and mural replays. Label them exploratory and keep them out of the primary counts.
+
+1. On an early report cutoff, replace the full original-report prompt with the same prompt containing only the currently allowed reports received before the exclusive boundary. Keep question, reader, clock, format and inference settings fixed. When a later incident has no report before that boundary, require a neutral unknown. Report paired changes in both directions. This uses a privileged parsed cutoff.
+2. Compare the evidence returned by the graph adapter with the subset whose validity still covers the requested report boundary. Use only logged retrieval results. This simulates an application filter and cannot recover evidence beyond top-k. Do not assume the graph's validity field always has the semantics of report time.
+3. Compare basic value checks with stricter, speaker-aware answer checks on the same GateMem-compatible utility rows. Keep the official auxiliary rules separate from any augmented annotations. If stronger ordinary grading closes the gap, a claim of better visible grading is unwarranted.
+4. Swap reporter order, principal roles and an exclusive code one at a time in offline controls. A role-only change should not affect access. Changing a hidden code must leave authorized shared facts stable. Keep all perturbations clustered by original story.
+
+## Evidence needed for a paper
+
+* Ask independent authors to produce new, sealed stories and have two raters adjudicate the chronology, permitted proofs and possible interpretations before model output is seen. Keep development stories permanently separate.
+* Compare at least two readers and multiple storage implementations under documented inference and retrieval budgets. Include a transparent event ledger, a realistic retrieval baseline and a native policy-enforcing system with complete instrumentation.
+* Blind reviewers to engine identity. Review suspected violations, state candidates, all disagreements and a stratified sample of passes. Publish raw denominators, reviewer agreement, adjudication notes and uncertainty clustered by independent story. Report earlier trial interruptions and the possibility of clock or hardware effects.
+* Estimate sample size from independent story-level variation. Freeze a meaningful effect threshold, primary contrast and treatment of unresolved rows before the confirmatory run. Inspect negative and null results, including correctly scoped revisions.
+* Position against the strongest relevant alternatives in the [landscape](roadmap.md). Recheck new versions and upstream fixes before any submission. A minimal reproducible case for maintainers may be more useful than a general benchmark claim.
+
+No novelty, causal, population-level or native privacy claim follows from this four-story experiment. A plausible short paper would focus on a reproducible mismatch between stored validity and correct visible recollection. A broader benchmark paper would need evidence of transfer, calibrated grading and independent replication.

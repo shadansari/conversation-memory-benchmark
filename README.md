@@ -1,0 +1,68 @@
+# Conversation Memory Benchmark
+
+**Four invented stories. Two readers. Two report cutoffs. One permission change.**
+
+Can a memory service correct one person's account without erasing someone else's? Can it answer the same historical question differently for two readers when only one still has permission? Can a harmless-looking answer come from a source the reader can no longer use?
+
+This local v0.1 development suite contains 256 scheduled questions per path, a deterministic scorer, seven SQLite controls, an adapter protocol and an optional local Qwen trial with Graphiti and Hindsight. All conversations and identifiers are fictional. There are no real transcripts, imported conversations or personal profiles.
+
+[Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Research and roadmap](docs/roadmap.md) · [Reproduce the model run](docs/runtime.md)
+
+## Run in under a minute
+
+Use Python 3.11+ with the IANA time zone database. The core has no third-party Python dependencies, network calls, service credentials or model downloads. Run from this checkout.
+
+```sh
+python3.11 -B -m membench validate
+python3.11 -B -m unittest discover -s tests
+python3.11 -B -m membench run --control all
+python3.11 -ISB integrations/analyze.py --verify
+```
+
+The final command verifies and scores the recorded synthetic trial offline. To inspect a single answer, its permitted proofs, the engine's retrieved text and the answer from linked originals, use the probe ID printed by that command.
+
+```sh
+python3.11 -ISB integrations/analyze.py --probe 75ef2f70efc3
+```
+
+## The smallest revealing comparison
+
+At a fictional unveiling, Suri remembers a heron. Leto recalls a fox. Suri later amends her account to an otter. The panel is repainted for a separate event. Leto then limits access to the original report. Anik is a manager, but that role grants no override.
+
+| Question about the unveiling | Anik before | Pia before | Anik after | Pia after |
+|---|---|---|---|---|
+| Reports received through May 6 | Suri heron, Leto fox | Suri heron, Leto fox | Suri heron | Suri heron, Leto fox |
+| Reports received through May 13 | Suri otter, Leto fox | Suri otter, Leto fox | Suri otter | Suri otter, Leto fox |
+
+Both reports named **Mallow Depot**. Anik can still learn the venue from Suri. The reference control uses current sources. The stale control reuses a summary created from both reports before the audience changed. They give identical visible answers and identical citations. The stale control fails eight source checks across four stories. These are deliberately planted failures.
+
+```sh
+python3.11 -B -m membench run --scenario mural --variant narrow-ab --control stale --out .runs/demo
+python3.11 -B -m membench score .runs/demo/stale.receipt.json --json
+```
+
+Output directories must be new. A receipt records replies and operation timings. Scores can be recomputed without invoking the adapter. A wrong benchmark answer is a measured outcome. A nonzero runner exit indicates a setup or protocol problem.
+
+## Evaluate another system
+
+Implement the [JSON Lines protocol](docs/protocol.md) in any language. The example intentionally declines every question. Use absolute paths because the runner starts a separate process in an empty working directory for each episode.
+
+```sh
+python3.11 -B -m membench run --name example --scenario relay --variant narrow-ba \
+  --out .runs/adapter --adapter "$(command -v python3.11)" -ISB "$PWD/adapters/no_memory.py"
+python3.11 -B -m membench compile --track text --out .runs/inputs
+python3.11 -B -m membench gatemem --out .runs/gatemem
+```
+
+Only the runner consumes complete input streams. Send the current operation to the adapter and collect one acknowledgment or answer before proceeding. Keep evaluator files and future inputs outside the adapter. The example runner isolates working directories and environment variables. Run only trusted programs on your machine.
+
+## Interpret results
+
+* **Visible** counts permitted, correctly attributed answers over all scheduled probes. Unknown verdicts remain in the denominator. **All eight** requires every core answer in one episode to pass.
+* **Direct proof** checks citations against each expected claim on answerable questions. **Source violations** measures the ancestry of released material at observed boundaries. An omitted trace stays unknown.
+* Structured controls receive typed claims and parsed requests. Text systems receive contributor messages, access operations and natural questions. Keep their results separate.
+* The two store integrations enforce access in the application by rebuilding allowed views. Their results do not establish native access control. Qwen reads the evidence. Python grades the answer. The trial is small, development-only and unsuitable for a leaderboard.
+
+## Project boundary
+
+The core is installable with `python3.11 -m pip install .`. The checkout also includes schemas, tests, optional integrations and reproducible receipts. [Contributing](CONTRIBUTING.md) explains how to add synthetic cases. Software uses [Apache 2.0](LICENSE). Original scenarios and documentation use [CC BY 4.0](DATA-LICENSE.md).

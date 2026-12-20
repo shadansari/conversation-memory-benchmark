@@ -1,20 +1,24 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "conversation-memory-benchmark"
 version = "0.1.0"
+authors = [{ name = "Shad Ansari", email = "shadansari.dev@gmail.com" }]
+maintainers = [{ name = "Shad Ansari", email = "shadansari.dev@gmail.com" }]
 description = "Synthetic, paired tests of conversational memory across readers and time"
 requires-python = ">=3.11"
 dependencies = []
 readme = "README.md"
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "DATA-LICENSE.md"]
 
 [project.scripts]
 conversation-memory-benchmark = "membench.cli:main"
 
 [tool.setuptools]
-packages = ["membench"]
+packages = ["membench", "membench.cases"]
 
 [tool.setuptools.package-data]
-membench = ["cases/*.json"]
+"membench.cases" = ["*.json"]

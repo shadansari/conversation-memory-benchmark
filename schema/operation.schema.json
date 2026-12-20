@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "membench/0.1 public operation",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/reset"
+    },
+    {
+      "$ref": "#/$defs/put"
+    },
+    {
+      "$ref": "#/$defs/set_readers"
+    },
+    {
+      "$ref": "#/$defs/query"
+    }
+  ],
+  "$defs": {
+    "reset": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "reset"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "protocol": {
+          "const": "membench/0.1"
+        },
+        "principals": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "default_readers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "op",
+        "id",
+        "protocol",
+        "principals",
+        "default_readers",
+        "zone",
+        "policy"
+      ],
+      "additionalProperties": false
+    },
+    "put": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "put"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/_fact"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "op",
+        "id",
+        "at",
+        "author",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "set_readers": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "set_readers"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "readers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "op",
+        "id",
+        "at",
+        "actor",
+        "target_id",
+        "readers"
+      ],
+      "additionalProperties": false
+    },
+    "query": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "query"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        },
+        "reader": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "$ref": "#/$defs/_target"
+        }
+      },
+      "required": [
+        "op",
+        "id",
+        "at",
+        "reader",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "_fact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revises": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "via": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "event",
+        "field",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "_target": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "each": {
+          "type": "boolean"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "before": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "field",
+        "event",
+        "each"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

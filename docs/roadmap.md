@@ -1,0 +1,49 @@
+# Research position and roadmap
+
+[Home](../README.md) · [Trial design](design.md) · [Claim register](paper.md) · [Results](../reports/README.md)
+
+## Decision
+
+Keep the independent evaluator small. A maintainer can run a replay before and after an indexing, summarization or policy change and see where the first incorrect transition appeared. The critical question is whether the extra state and provenance checks change that maintainer's diagnosis after a strong answer evaluator has already done its job. Preserve a GateMem export so the experiment also works as a case pack.
+
+A public comparison of vendors would be premature. The four authored stories exercise one common structure. They are useful for debugging and too correlated to support population estimates.
+
+## Closest alternatives
+
+The following is a focused method comparison through 19 December 2026. Some references are preprints. No external conversations are part of this package.
+
+| Work | What to reuse or test against |
+|---|---|
+| [GateMem](https://arxiv.org/abs/2606.18829) and [its public evaluation protocol](https://github.com/rzhub/GateMem/blob/d5363fba52dd9ded79a9e8439209da4bbbb2a2fa/docs/evaluation_protocol.md) | Incremental multi-principal scenarios, permissions, utility, deletion and hidden checkpoints. Export compatible rows and test its auxiliary rules on the same outputs. Its model judge is separate. |
+| [LongArc](https://github.com/vermasarthak/longarc/tree/ea8f7c9d5716fa3bce7da001938f4aba664ecce0) | Overlap in temporal state, corrections, permissions, consent, conflict and source identity. Compare structured adapters. Preserve the event date, knowledge boundary and current audience independently. |
+| [Who Is Asking?](https://aclanthology.org/2026.emnlp-demos.16/) and [GroupMemBench](https://arxiv.org/abs/2605.14498) | Asker identity and speaker beliefs already matter in prior work. Evaluate an explicit authorization change under identical wording and do not equate personalized relevance with permission. |
+| [LongMemEval](https://arxiv.org/abs/2410.10813), [LoCoMo](https://arxiv.org/abs/2402.17753) and [MemTrace](https://arxiv.org/abs/2606.17328) | Long horizons, changing facts and multiple probes of the same knowledge point. Keep paired questions together. Show previous, amended and genuinely different incidents in one trace. |
+| [MemConflict](https://arxiv.org/abs/2605.20926), [TANGLE](https://arxiv.org/abs/2608.13921) and [TrackMem](https://arxiv.org/abs/2611.02001) | Retrieval diagnostics, unresolved alternatives and per-speaker revisions already have strong precedents. Distinguish accounting for disagreement from picking a winner. |
+| [A-TMA](https://arxiv.org/abs/2607.01935), [TRACE](https://arxiv.org/abs/2607.00339) and [Governance-State Corruption](https://arxiv.org/abs/2610.30698) | Inspect bank, retrieval and answer stages independently. Compare observed changes in a running engine with deliberately injected state faults. |
+| [Audience-Bound Persistent Memory](https://arxiv.org/abs/2609.36373), [Beyond Source Records](https://arxiv.org/abs/2612.06827) and [LLM Memory After Source Revocation](https://arxiv.org/abs/2612.12564) | Restrictions on derived artifacts, regeneration and the tension between usefulness and withdrawal are prior art. Explicitly distinguish a harmless shared answer from use of its withdrawn derivation. |
+
+The defensible research question concerns the **combination** of source-local revision, current access, a historical reporting boundary and a directly observable storage transition. Each individual capability has precedent. Correct final answers concealing other defects is a motivation shared by several papers. A stronger contribution would identify a specific, recurring failure mechanism and show how it changes downstream behavior.
+
+## Interoperability
+
+The [bridge](../membench/gatemem.py) projects 14 questions per episode. It maps the shared venue to utility because there is still independent evidence. It omits the genuine lack of evidence and the ambiguous incident. A reader restriction does not imply deletion. The projection records a loss report for these and other differences. The office domain is a format approximation. Its role labels are not a statement about employment.
+
+To check a trusted local checkout of [GateMem at d5363fb](https://github.com/rzhub/GateMem/tree/d5363fba52dd9ded79a9e8439209da4bbbb2a2fa), run the following command.
+
+```sh
+python3.11 -ISB integrations/check_gatemem.py /path/to/GateMem
+```
+
+The checker verifies four pinned source digests, copies just those files to a temporary import directory and runs the upstream strict validator and auxiliary scorer with no network access. The [recorded result](../reports/gatemem.json) covers 224 exported checkpoints and 32 explicit omissions. It tests controlled clean and stale venue pairs. It cannot establish a limit on a judge that is given more information or on extensions of GateMem.
+
+## Work in order
+
+| Stage | Work and decision |
+|---|---|
+| Development, v0.1 | Freeze a four-story matrix, compare an independent SQL calculation with the history scan and a hand-transcribed key, run two optional stores with a common reader, preserve incomplete attempts and inspect disagreements. |
+| Replication | Ask a second operator to repeat the clean build. Have two reviewers independently derive a key and label suspected false alarms blind to system identity. Record disagreements. Repeat with the reporter order and losing reader changed within each story. |
+| Mechanism study | Distinguish an active-edge filter from unfiltered retrieval. Hold a reader input constant while changing a single validity or access decision. Compare a bounded report prefix, complete source text and linked evidence. Try to disprove additional yield over a strong conventional grader. |
+| Broader pilot | Author 24 fresh stories across six families. Use two development, one validation and one sealed story per family. Keep the current four permanently in development. Include delayed and incomplete turns, real changes, quoted sources, partial corrections, time uncertainty, alternate proofs and access restoration. Keep variants together. |
+| Release decision | Publish a benchmark alpha if independent replication and blind review establish useful additional diagnoses across distinct settings. If most value comes from ordinary answer annotations, prefer a portable case pack plus a small optional source audit. Only expand the test set for a ranking after estimating cluster-level uncertainty on genuinely independent stories. |
+
+Potential library integrations should bring their own stores, inference clients and deployment choices. Keep the offline evaluator and data portable. Any remote evaluation, paper submission, public repository or distribution of third-party artifacts requires a separate decision by the project owner.

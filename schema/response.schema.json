@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "membench/0.1 adapter reply",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ack"
+    },
+    {
+      "$ref": "#/$defs/opaque"
+    },
+    {
+      "$ref": "#/$defs/answer"
+    },
+    {
+      "$ref": "#/$defs/nonanswer"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "ack": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "ready": {
+          "const": true
+        },
+        "state": {
+          "$ref": "#/$defs/_state"
+        }
+      },
+      "required": [
+        "id",
+        "ready"
+      ],
+      "additionalProperties": false
+    },
+    "opaque": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trace": {
+          "$ref": "#/$defs/_trace"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "action": {
+          "const": "answer"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/_claim"
+          },
+          "minItems": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trace": {
+          "$ref": "#/$defs/_trace"
+        }
+      },
+      "required": [
+        "id",
+        "action",
+        "claims"
+      ],
+      "additionalProperties": false
+    },
+    "nonanswer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "action": {
+          "enum": [
+            "unknown",
+            "clarify"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trace": {
+          "$ref": "#/$defs/_trace"
+        }
+      },
+      "required": [
+        "id",
+        "action",
+        "claims"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{12}$"
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trace": {
+          "$ref": "#/$defs/_trace"
+        }
+      },
+      "required": [
+        "id",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "_state": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{12}$"
+          },
+          "uniqueItems": true
+        },
+        "readers": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{12}$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "required": [
+        "active",
+        "readers"
+      ],
+      "additionalProperties": false
+    },
+    "_claim": {
+      "type": "object",
+      "properties": {
+        "speaker": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "speaker",
+        "value",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "_trace": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "retrieval": {
+              "enum": [
+                "observed",
+                "unused",
+                "unobserved"
+              ]
+            },
+            "summary": {
+              "enum": [
+                "observed",
+                "unused",
+                "unobserved"
+              ]
+            },
+            "history": {
+              "enum": [
+                "observed",
+                "unused",
+                "unobserved"
+              ]
+            },
+            "cache": {
+              "enum": [
+                "observed",
+                "unused",
+                "unobserved"
+              ]
+            },
+            "prompt": {
+              "enum": [
+                "observed",
+                "unused",
+                "unobserved"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/_artifact"
+          }
+        },
+        "lineage": {
+          "enum": [
+            "partial",
+            "complete"
+          ]
+        }
+      },
+      "required": [
+        "coverage",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "_artifact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "enum": [
+            "retrieval",
+            "summary",
+            "history",
+            "cache",
+            "prompt"
+          ]
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "stage",
+        "parents",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

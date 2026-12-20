@@ -96,6 +96,15 @@ def main():
           proof["absent"] == [["weather","agree"]] and proof["resources"]["total"]["n"] == 2385 and
           proof["branches"]["disagree"]["late"]["lost"] == 24,
           "Matched graph receipts, complete cases, write failure and primary loss")
+    simple = json.loads(run("-IS", "integrations/verify_primary.py"))
+    losses = [r for r in proof["rows"] if r["branch"] == "disagree" and r["late"]["lost"]]
+    passed = {b:{r["story"] for r in proof["rows"] if r["branch"] == b and r["late"]["cited"]}
+              for b in ("disagree", "correction")}
+    check(simple["loss_cases"] == sorted(r["story"] for r in losses) and simple["before"] == 46
+          and simple["kept"] == 22 and simple["ordinary_pairs"] == len(passed["disagree"] & passed["correction"]) == 39 and
+          simple["lost_ordinary_cited"] == 21 and simple["lost_no_label"] == 20 and
+          simple["lost_cited_and_no_label"] == 17 and simple["both_labels_still_available"] == 27,
+          "Standalone two-file recount matches the graded journals")
     run("-IS", "integrations/pair_review.py", "--studies", "pilot", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     with tempfile.TemporaryDirectory() as td:

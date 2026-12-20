@@ -2,15 +2,25 @@
 
 [Working paper](paper/memory-benchmark.pdf) · [Paper sources and reproduction](paper/README.md) · [Closest prior work](docs/position.md) · [Inspect paired testimony](reports/paired.html) · [Export analysis tables](docs/analysis-data.md)
 
-**Four invented stories. Two readers. Two report cutoffs. One permission change.**
+**Can a memory system tell a disagreement from a correction when only the sender changes?**
+
+In a [matched test of 48 fictional situations](reports/matched.md), Qwen correctly answered and cited both branches 39 times on the returned facts. Filtering for graph validity removed the first speaker’s linked value after 24 disagreements. After this filter only 27 pairs still allowed both required citations. The memory remained searchable. The application changed which evidence the reader could use.
+
+Run a quick [recount](integrations/verify_primary.py) from the raw journal and input file with no dependencies.
+
+```sh
+python3.11 -ISB integrations/verify_primary.py
+```
+
+## What the benchmark tests
 
 Can a memory service correct one person's account without erasing someone else's? Can it answer the same historical question differently for two readers when only one still has permission? Can a harmless-looking answer come from a source the reader can no longer use?
 
-This local v0.1 development suite contains 256 scheduled questions per path, a deterministic scorer, seven SQLite controls, an adapter protocol and an optional local Qwen trial with Graphiti and Hindsight. All conversations and identifiers are fictional. There are no real transcripts, imported conversations or personal profiles.
+The paired testimony set has 480 questions. A separate four-story suite has 256 scheduled questions per path and adds privacy changes. The local code includes deterministic scoring, seven SQLite controls, an adapter protocol and reproducible trials with Graphiti and Hindsight. All conversations and identifiers are fictional. There are no real transcripts, imported conversations or personal profiles.
 
 [Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Supplemental controls](docs/supplement.md) · [Paired tests](docs/contrasts.md) · [Two-report pilot](docs/two-reports.md) · [Matched study](docs/attribution-study.md) · [Reader comparison](docs/readers.md) · [Failed writes](docs/collection.md) · [Research and roadmap](docs/roadmap.md) · [Publication options](docs/publishing.md) · [Blind review](docs/review.md) · [Reproduce the model run](docs/runtime.md)
 
-## Run in under a minute
+## Verify the full checkout offline
 
 Use Python 3.11+ with the IANA time zone database. The core has no third-party Python dependencies, network calls, service credentials or model downloads. To verify the full development snapshot in one command, run this from the checkout.
 

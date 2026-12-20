@@ -1,6 +1,6 @@
 # Results from the four-story development trial
 
-[Evidence explorer](review.html) · [Trial design](../docs/design.md) · [Reproduction](../docs/runtime.md) · [Research notes](../docs/paper.md)
+[48-situation study and main result](matched.md) · [Evidence explorer](review.html) · [Trial design](../docs/design.md) · [Reproduction](../docs/runtime.md) · [Research notes](../docs/paper.md)
 
 **The evidence source changed which temporal questions the same reader could answer.** With Graphiti facts, Qwen answered 54 of 64 early questions correctly and 6 of 64 later questions. With Hindsight facts those counts were 48 and 24. In every later miss on either facts path, the response still contained the original value after the reporter had corrected it. A correct answer sometimes included an extraneous citation or coexisted with a questionable validity interval.
 

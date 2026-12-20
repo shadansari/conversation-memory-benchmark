@@ -70,46 +70,62 @@ def design(engines, results):
     return instances
 
 
-def create(trial, out):
+def trial_items(trial):
     report, engines, paths = analyze(trial)
     verify(trial, report)
-    instances = design(engines, paths)
-    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    return design(engines, paths)
+
+
+def write_forms(out, instances, form=FORM, prefix=""):
     for reviewer in ["a", "b"]:
         order = sorted(instances, key=lambda k: fingerprint([reviewer, k]))
-        with (out / (reviewer + ".csv")).open("x", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=FORM)
+        with (out / (prefix + reviewer + ".csv")).open("x", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=form)
             writer.writeheader()
             for item in order:
                 inputs = instances[item]["content"]
                 writer.writerow(dict(item=item, **{k: field(v) for k, v in inputs.items()}))
+
+
+def create(trial, out):
+    instances = trial_items(trial)
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    write_forms(out, instances)
     key = {item: v["links"] for item, v in instances.items()}
     (out / "organizer.json").write_text(canonical(key) + "\n", encoding="utf-8")
     print(len(instances), "unique items for", sum(map(len, key.values())), "response records")
     print("Share one CSV per reviewer with the rubric. Keep organizer.json separate.")
 
 
-def read_form(path):
+def read_form(path, form=FORM, labels=LABELS, *, expected=None):
     rows = {}
     with path.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
-        require(reader.fieldnames == FORM, "Changed column names")
+        require(reader.fieldnames == form, "Changed column names")
         for row in reader:
+            require(None not in row and None not in row.values(), "Incomplete or surplus columns")
             require(row["item"] and row["item"] not in rows, "Missing or repeated ID")
-            for label, options in LABELS.items():
+            if expected is not None:
+                require(row["item"] in expected, "Unexpected review item")
+                original = expected[row["item"]]["content"]
+                require(all(row[k] == field(v) for k, v in original.items()), "Modified review content")
+            for label, options in labels.items():
                 require(row[label] in options, f"Complete {label} for item {row['item']}")
             rows[row["item"]] = row
     require(bool(rows), "Empty review")
+    if expected is not None:
+        require(rows.keys() == expected.keys(), "Incomplete original assignment")
     return rows
 
 
-def agreement(a, b):
+def agreement(a, b, form=FORM, labels=LABELS):
     require(a.keys() == b.keys() and a, "Mismatched forms")
     for k in a:
-        require(all(a[k][name] == b[k][name] for name in FORM[:8]), "Different review inputs")
+        require(all(a[k][name] == b[k][name] for name in form if name not in labels and name != "notes"),
+                "Different review inputs")
     n = len(a)
     results = {}
-    for label, options in LABELS.items():
+    for label, options in labels.items():
         diff = sorted(k for k in a if a[k][label] != b[k][label])
         left, right = [Counter(r[label] for r in rows.values()) for rows in [a, b]]
         agreement_rate = (n - len(diff)) / n
@@ -130,6 +146,10 @@ if __name__ == "__main__":
     actions.add_argument("--compare", nargs=2, type=Path, metavar=("FORM_A", "FORM_B"))
     args = parser.parse_args()
     if args.compare:
-        print(json.dumps(agreement(*map(read_form, args.compare)), sort_keys=True, indent=2))
+        if args.compare[0].samefile(args.compare[1]):
+            parser.error("Supply different, independently completed forms")
+        originals = trial_items(args.trial)
+        results = agreement(*(read_form(path, expected=originals) for path in args.compare))
+        print(json.dumps(results, sort_keys=True, indent=2))
     else:
         create(args.trial, args.out)

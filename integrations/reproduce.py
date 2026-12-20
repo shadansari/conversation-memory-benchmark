@@ -82,6 +82,11 @@ def main():
         run("-IS", "integrations/blind.py", "--out", str(folder))
         mapping = json.loads((folder / "organizer.json").read_text("utf-8"))
         check(sum(len(ids) for ids in mapping.values()) == 1280, "Blind forms cover the full primary trial")
+        for scope, task, size in [("pilot", "key", 32), ("study", "key", 480), ("pilot", "evidence", 38)]:
+            target = folder / (scope + "-" + task)
+            run("-IS", "integrations/state_review.py", "--task", task, "--scope", scope, "--out", str(target))
+            inventory = json.loads((target / "organizer.json").read_text("utf-8"))
+            check(len(inventory) == size, f"Blind {scope} forms for {task}")
     if (ROOT / "paper").is_dir():
         run("-IS", "paper/tables.py", "--check")
         check((ROOT / "paper/memory-benchmark.pdf").read_bytes().startswith(b"%PDF-"),

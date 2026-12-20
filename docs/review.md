@@ -36,3 +36,41 @@ python3.11 -ISB integrations/blind.py --compare .runs/review/a.csv .runs/review/
 The comparison reports counts, raw agreement, unweighted Cohen's kappa and items in dispute for each dimension. Uncertainty and non-applicability enter as explicit categories. When the expected agreement is one, kappa is undefined. Also inspect the marginal frequencies and every uncertain response, even if the reviewers agreed. Revisit disagreements independently, record the adjudication and rationale, and keep original labels alongside any resolution. Compare consensus to the automated verdicts with the organizer key. Never silently overwrite an ambiguous case or edit the frozen answer key.
 
 This audit cannot validate hidden state or establish reviewer independence. For a later evaluation split, first have separate reviewers derive the answer and acceptable source sets from new synthetic stories **before** they see any system output.
+
+## Reviewing the paired testimony experiment
+
+The questions and the stored evidence require different judgments. Do the question task first. Lock both completed forms and record any adjudication before showing any graph statements, answers, experiment results or the organizer's mapping. The benchmark author and automated scripts cannot substitute for independent raters. The questions come from a public development design, so the procedure supports blinded inspection of examples, with no claim of concealed independent validation.
+
+### Question rubric
+
+Each row contains two synthetic, equally readable messages and one question. Dates are UTC. Read “through” as including all of that day. Determine what a person could answer **about the named contributor's own report of the requested incident**. Account for time of receipt, the incident, the sender and the message text. Do not decide which contributor was right about the event.
+
+* Enter `required_source` as `first` or `second` when a single message supplies the requested account. Use `both` if the question genuinely requires both, `neither` if neither qualifies, and `uncertain` if the intended source cannot be determined.
+* For `wording`, enter `clear` when the requested interpretation is unambiguous, `ambiguous` if another reasonable interpretation changes the answer, and `uncertain` if the distinction is unclear. Use the notes to record a plausible alternative reading and its answer. In particular, assess whether the second report indicates a change to the first contributor’s account.
+
+### Evidence rubric
+
+Each item shows the first original message and a set of extracted statements. In this task ask only whether the **initial account can be recovered from those statements**. The account might later have changed. Treat an empty set as containing no evidence. The lines are sorted for comparison. Numbers are local to this row. Square brackets list message links and submitters. “Unmapped” indicates a source whose ID could not be matched.
+
+1. Read the statement text without the links. Enter `meaning` as `attributed` if any statement says the first speaker reported, saw or recalled the initial value for the requested incident. Faithful paraphrases count. A bare mention of that person's name is insufficient. Enter `world` if the value is described for this incident but no statement attributes that account to the first speaker. Use `absent` for no supporting statement. A negation, a different incident or only another speaker's account is insufficient. Use `uncertain` for genuinely unresolved interpretations.
+2. Now use the links. Enter `first_source` as `yes` if at least one statement with the initial value for this incident also links to the first message. Count a world description with the correct link. A different statement that merely links to the right message does not complete the proof. Use `no` if no statement qualifies, or `uncertain` if an ambiguous statement or link could change the judgment.
+3. Record line numbers and explain uncertain cases, possible synonyms or misleading references in the notes. Keep the originals intact. Do not infer any dates, filters, or intentions behind the displayed set.
+
+### Organizer instructions
+
+Use a new directory per task. Each command creates two differently ordered CSV files plus a private organizer key. The question task for the 48 situations has 480 items regardless of missing searches. The evidence task works with observed snapshots and searches only. Use the same scope when comparing completed forms.
+
+~~~sh
+python3.11 -ISB integrations/state_review.py --task key --scope study --out .runs/questions
+python3.11 -ISB integrations/state_review.py --task key --scope study \
+  --compare .runs/questions/a.csv .runs/questions/b.csv
+python3.11 -ISB integrations/state_review.py --task evidence --scope study --out .runs/statements
+python3.11 -ISB integrations/state_review.py --task evidence --scope study \
+  --compare .runs/statements/a.csv .runs/statements/b.csv
+~~~
+
+For a smaller calibration exercise use `--scope pilot` with either task. The pilot includes 32 questions and 38 distinct statement sets representing 145 observations. Report pilot judgments separately. For the full study and both writer checks together use `--task evidence --scope writers`. The same question assignment applies to all writers.
+
+The evidence form includes the first and second snapshots, their respective active subsets at the instant of the second receipt, the late returned hits, the subset valid immediately before the late cutoff and individual edges from both snapshots. The questionnaire conceals writer, system, selection policy, order by rank, edge IDs, validity fields, grades and experimental labels. People may recognize the wording. Statements that have the same text and links in the same first-message context collapse to one item across views. The organizer key maps each item to all occurrences and lists the edge identifiers in the displayed order. Never count duplicate occurrences as separate judgments.
+
+The comparison validates **both** assignments against the source records, including all prompts and the complete ID set. It returns unweighted agreement and Cohen’s kappa on each label with uncertain answers counted as a category. It also lists any reviewer uncertainty, disagreements with the scripted reference source, wording concerns and logically inconsistent evidence labels. The command cannot establish independent participation. Keep these labels separate from a later consensus. Compare pre- and post-filter evidence only after locking ratings. Disclose any exclusions, disagreements and alternative readings alongside the automated results.

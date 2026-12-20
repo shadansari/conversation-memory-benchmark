@@ -2,12 +2,14 @@
 #columns(2)[
   = What changes for an evaluator?
   == Validity depends on the question
-  Temporal databases distinguish when a proposition holds from when the database records it #refwork("clocks"). Zep’s graph architecture represents time on facts #refwork("zep"). A log’s receipt time is an application attribute. An event on August 4 can be reported on the 15th and queried on the 20th. Neither database insertion time nor the event date by itself answers which reports were available through the 16th.
+  Temporal databases distinguish the time a proposition holds from the time a database records it #refwork("clocks"). Zep represents time on facts #refwork("zep"). An application can have a third clock. A person can report an August 4 event on August 15 and enter the database still later. Which reports had arrived by the 16th?
 
-  The design asks for testimony. Two people can disagree about the same object without either retracting a statement. A system can reasonably update a single world-state relationship after that disagreement. It can then serve an unsuitable view to an application reconstructing one person’s report. The observation alone does not establish an error in the storage library.
+  Two people can disagree without either retracting a statement. Updating a single description of the object may be reasonable. A service reconstructing one person’s testimony needs a different view. Our evidence alone cannot establish an error in the storage library.
 
   == Closest empirical comparisons
-  StaleBench’s ordering addresses the retrieval of current values #refwork("stale"). Niksarli and Baheti already report lower temporal recall after filtering a candidate pool in a different system #refwork("timeline"). The contribution here is a matched test of which speaker can change the required answer, together with a way to locate the loss of its last citable source. A single ranking change can favor opposite answers under different scoring keys. The advantage for the newest submission disappears when Ministral writes the graph (Appendix L).
+  StaleBench’s ordering addresses the retrieval of current values #refwork("stale"). Niksarli and Baheti already report lower temporal recall after filtering a candidate pool in a different system #refwork("timeline"). We test when a speaker change alters the required answer and locate the loss of its last citable source. The ranking advantage for the newest submission disappears when Ministral writes the graph (Appendix L).
+
+  Jiang et al. show that retaining ended facts helps retrieve the value in force before an update #refwork("jiang"). Here an ended fact can still supply the *latest* report by the requested speaker. Its loss from the reader’s input can occur even after successful storage and retrieval.
 
   Deng and Sinchaisri show how incorrect revision keys can lose current values before generation #refwork("state"). Rahbar inspects stores and answers under matched changes in speaker-relative references #refwork("rahbar"). Here the speakers refer to the same object. Merging object identities can be appropriate while merging their testimony loses a necessary distinction.
 
@@ -36,5 +38,5 @@
 #note(pad: 10pt)[
   #smallcap([Order of analysis], color: ocean)
   #v(3pt)
-  We designed the matched study after the four histories, the explicit correction pilot and a close reading of StaleBench. We recorded the inputs and primary source-loss endpoint in version control before collection. There was no external preregistration. The collection amendment documents one failed graph. The two-key ranking and overlap analyses followed inspection of the main result. We compared exact dates after seeing both writers (Appendix M). We keep all development runs separate.
+  The pilots and StaleBench informed the design. We committed the inputs and primary endpoint before collection, without external preregistration. The failure amendment followed one failed graph. The two-key ranking and overlap analyses followed the main results. We compared dates after seeing both writers (Appendix M).
 ]

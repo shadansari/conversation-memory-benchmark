@@ -15,7 +15,9 @@
   table-row(writer,phase,g,"own_other",[Self, other day]))
 #chapter([Appendix M   /   Two clocks], [A fact can end before its source arrives])
 #columns(2)[
-  What if the question asks about reports through August 16? Every second message arrived on August 17. The right source is always the first message. Yet in #t.losses of #t.before initially supported searches with Ministral as writer, the interval rule removed the first linked value. All involved a report about another day. Qwen showed this pattern once in #d.primary.total.before initially supported searches.
+  TypedMemEval pairs the current record of a past state with an earlier view of that record #refwork("typed"). Here we hold the earlier question fixed and vary the message that arrived later.
+
+  What does the record say through August 16? Every second message arrived on August 17. The right source is always the first message. Yet in #t.losses of #t.before initially supported searches with Ministral as writer, the interval rule removed the first linked value. All involved a report about another day. Qwen showed this pattern once in #d.primary.total.before initially supported searches.
   #colbreak()
   == Following the chime across dates
   In this history Ravi talks about a *different* fair date. With Ministral the bronze fact originally had an open end. After the second write that same fact had an end on August 11. An interval describing the object’s material can predate both reports. The filter treated that interval as if it described the availability of Ilia’s report.

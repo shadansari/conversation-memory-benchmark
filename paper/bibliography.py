@@ -32,7 +32,7 @@ def verify(references):
             expected = f'https://arxiv.org/abs/{row["arxiv"]}{row["version"]}'
             if row["url"] != expected or not re.fullmatch(r"\d{4}\.\d{5}v\d+",row["arxiv"]+row["version"]):
                 raise ValueError("Unpinned preprint "+key)
-        if urlsplit(row["url"]).scheme != "https":
+        if re.search(r"[{}%$&\\\s]",row["url"]) or urlsplit(row["url"]).scheme != "https":
             raise ValueError("Missing public source "+key)
     return order
 
@@ -47,12 +47,14 @@ def entry(key,source):
     kind = "article" if "journal" in source else "inproceedings" if "booktitle" in source else "misc"
     people = source["authors"] + source.get("contributors",[])
     fields = [("author"," and ".join(people)),("title",source["title"]),("year",source["year"])]
-    if kind == "misc":
+    if kind == "misc" and "howpublished" in source:
+        fields.append(("howpublished",source["howpublished"]))
+    elif kind == "misc":
         fields.extend([("archivePrefix","arXiv"),("eprint",source["arxiv"]+source["version"])])
     for k in ("booktitle","journal","volume","number","pages","doi","url"):
         if k in source:
             fields.append((k,source[k]))
-    content = ",\n".join("  "+k+" = {"+("{" if k=="title" else "")+escape(v)+
+    content = ",\n".join("  "+k+" = {"+("{" if k=="title" else "")+(v if k == "url" else escape(v))+
                           ("}" if k=="title" else "")+"}" for k,v in fields)
     return "@"+kind+"{"+key+",\n"+content+"\n}"
 

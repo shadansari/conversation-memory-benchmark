@@ -69,6 +69,11 @@ def main():
           and expected("recheck/policies/analysis.json")["calls"] == 128, "New stories and four read policies")
     run("-IS", "integrations/audit_pairs.py", "--check", "reports/audit-pairs.json")
     check(True, "Distinct prompts, source rules and evidence by rank")
+    run("-IS", "integrations/reader_audit.py", "--experiment", "pilot", "--check")
+    readers = expected("readers-pilot/audit.json")
+    check(set(readers) == {"qwen", "ministral"} and
+          all(r["presentations"] == 2056 and r["distinct_calls"] == 471 for r in readers.values()),
+          "Identical pilot evidence, reader receipts and paired unresolved outcomes")
     with tempfile.TemporaryDirectory() as td:
         html = Path(td) / "review.html"
         run("-IS", "integrations/review.py", "--contrasts", "reports/contrasts", "--out", str(html))

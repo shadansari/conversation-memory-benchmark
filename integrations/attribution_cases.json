@@ -1,0 +1,74 @@
+{
+  "sound": [
+    ["chime", "bronze", "copper", "I noted that the gate chime at the Fernwick fair on {day} was made of {value}.", "what material did {who} most recently report for the gate chime at the Fernwick fair on {day}?"],
+    ["tune", "Wanderer", "Firefly", "At the Reed Hall dance on {day} the opening tune I wrote down was {value}.", "which opening tune did {who} last name for the Reed Hall dance on {day}?"],
+    ["soundcheck", "drum", "flute", "I heard the {value} first in the sound check at Moss Stage on {day}.", "which instrument did {who} most recently say sounded first at the Moss Stage sound check on {day}?"],
+    ["recording", "rain", "thunder", "My listening notes from Hush Studio on {day} identify the background noise as {value}.", "what was the background noise at Hush Studio on {day} in the latest account from {who}?"]
+  ],
+  "outdoors": [
+    ["route", "ridge", "valley", "The hikers on {day} took the {value} route to Briar Camp, as I recall.", "which route to Briar Camp did {who} last report for the hike on {day}?"],
+    ["tracks", "badger", "otter", "I identified the tracks at Hollow Brook on {day} as those of a {value}.", "which animal made the tracks at Hollow Brook on {day}, according to the latest report from {who}?"],
+    ["bloom", "poppies", "daisies", "In my survey of Bell Meadow on {day}, the flowers covering the south slope were {value}.", "what flowers did {who} most recently identify on the south slope of Bell Meadow on {day}?"],
+    ["weather", "foggy", "sunny", "It looked {value} to me at Tide Bluff during the sunrise walk on {day}.", "how did {who} last describe the weather at Tide Bluff during the sunrise walk on {day}?"]
+  ],
+  "travel": [
+    ["terminal", "North", "West", "I recorded the Swift Cloud shuttle leaving from the {value} terminal on {day}.", "which departure terminal did {who} most recently give for the Swift Cloud shuttle on {day}?"],
+    ["ferry", "Osprey", "Merlin", "The ferry I saw at Wisp Pier at noon on {day} was called {value}.", "which ferry did {who} last report seeing at Wisp Pier at noon on {day}?"],
+    ["cargo", "wool", "salt", "According to my manifest the Dawn Finch carried {value} on its crossing on {day}.", "what cargo did {who} most recently list on the Dawn Finch crossing on {day}?"],
+    ["ticket", "purple", "yellow", "I remember the day pass for the High Reed tram on {day} being {value}.", "what color was the High Reed tram day pass on {day} in the most recent account by {who}?"]
+  ],
+  "craft": [
+    ["vase", "matte", "glossy", "The vase in the center of the Mudbank display on {day} had a {value} finish in my sketch.", "what finish did {who} last report on the central vase in the Mudbank display on {day}?"],
+    ["loom", "linen", "cotton", "At the Loomgate workshop on {day}, I noted that the sample was woven from {value}.", "which fiber did {who} most recently name for the Loomgate workshop sample on {day}?"],
+    ["handle", "ash", "oak", "I took the handle on the plow exhibited at Till House on {day} to be {value}.", "which wood did {who} last identify in the plow handle at Till House on {day}?"],
+    ["print", "comet", "lantern", "For the Stamp Yard demonstration on {day} my notes show a {value} on the printing block.", "what design on the printing block did {who} most recently record for the Stamp Yard demonstration on {day}?"]
+  ],
+  "games": [
+    ["marbles", "Ivory", "Ruby", "I put team {value} down as winner of the Slope Hall marble final on {day}.", "which team did {who} last name as winner of the Slope Hall marble final on {day}?"],
+    ["tile", "hexagon", "square", "The first tile drawn at the Tally Club game on {day} looked like a {value} to me.", "what shape did {who} most recently report for the first tile drawn at the Tally Club game on {day}?"],
+    ["flag", "striped", "plain", "I recall a {value} flag at the finish of the Birch Dash on {day}.", "how did {who} last describe the finish flag at the Birch Dash on {day}?"],
+    ["token", "crown", "shield", "The winning token at the Mapfold contest on {day} showed a {value} in my drawing.", "which symbol did {who} most recently report on the winning Mapfold contest token on {day}?"]
+  ],
+  "food": [
+    ["jam", "fig", "plum", "At the Thimble tasting on {day}, I marked the first jar as {value} jam.", "which flavor of jam did {who} last give for the first jar at the Thimble tasting on {day}?"],
+    ["tea", "mint", "ginger", "The tea served at Linden Desk on {day} tasted of {value} to me.", "which flavor did {who} most recently report in the tea served at Linden Desk on {day}?"],
+    ["loaf", "rye", "barley", "My entry for the Blue Oven bake on {day} lists {value} as the main grain in the long loaf.", "what main grain did {who} last name for the long loaf at the Blue Oven bake on {day}?"],
+    ["soup", "beans", "lentils", "I saw {value} in the soup at the Mill Lantern supper on {day}.", "what ingredient did {who} most recently mention seeing in the Mill Lantern soup on {day}?"]
+  ],
+  "construction": [
+    ["roof", "slate", "tile", "On my visit to Thatch Point on {day} I identified the roof covering of the model shed as {value}.", "what roof covering did {who} last report for the model shed at Thatch Point on {day}?"],
+    ["window", "round", "oval", "I sketched a {value} window in the display house at Larch Field on {day}.", "what shape did {who} most recently give for the display house window at Larch Field on {day}?"],
+    ["paving", "brick", "stone", "I logged {value} as the material on the test path at Garden Bend on {day}.", "what was the test path made of at Garden Bend on {day} according to the latest entry from {who}?"],
+    ["paint", "green", "blue", "The front door in the Fallow Street demonstration on {day} seemed {value} to me.", "what color did {who} last describe for the front door in the Fallow Street demonstration on {day}?"]
+  ],
+  "theatre": [
+    ["prop", "mirror", "suitcase", "I remember the lead carrying a {value} in the last scene of the Drift Room performance on {day}.", "what prop did {who} most recently report the lead carrying in the last scene at Drift Room on {day}?"],
+    ["curtain", "velvet", "silk", "In my account of the Hearth Playhouse tour on {day}, the stage curtain was {value}.", "which curtain fabric did {who} last name for the Hearth Playhouse tour on {day}?"],
+    ["costume", "mask", "crown", "On {day} at Silver Arch, I saw the dancer wearing a {value}.", "what did {who} most recently say the dancer wore at Silver Arch on {day}?"],
+    ["lighting", "amber", "violet", "I described the final light at the Echo Steps show on {day} as {value}.", "which color did {who} last give for the final light at the Echo Steps show on {day}?"]
+  ],
+  "notices": [
+    ["sign", "East", "South", "The arrow on the Park Dell noticeboard on {day} pointed {value}, according to my note.", "which direction did {who} last give for the arrow on the Park Dell noticeboard on {day}?"],
+    ["heading", "Market", "Parade", "On {day} I transcribed the heading of the Brass Lane poster as {value}.", "which heading did {who} most recently record for the Brass Lane poster on {day}?"],
+    ["stamp", "anchor", "acorn", "On {day} at Letter Nook I thought the stamp on the sample envelope showed an {value}.", "what did the sample stamp at Letter Nook on {day} depict in the most recent account by {who}?"],
+    ["ribbon", "red", "white", "I noted a {value} ribbon on the prize notice at Dune Pavilion on {day}.", "what ribbon color did {who} last report for the Dune Pavilion prize notice on {day}?"]
+  ],
+  "workshop": [
+    ["gauge", "pressure", "temperature", "I recorded that the gauge at Birch Works on {day} measured {value}.", "what quantity did {who} most recently say the Birch Works gauge measured on {day}?"],
+    ["drive", "chain", "belt", "My sketch of the model lift at Coil Lab on {day} shows a {value} drive.", "which drive type did {who} last report on the Coil Lab model lift on {day}?"],
+    ["blade", "curved", "straight", "The blade on the test tool at Whittle Hall on {day} appeared {value} to me.", "what blade shape did {who} most recently report on the Whittle Hall test tool on {day}?"],
+    ["fastener", "latch", "bolt", "I noticed a {value} securing the sample case at Spark Bench on {day}.", "which fastener did {who} most recently describe on the Spark Bench sample case on {day}?"]
+  ],
+  "parade": [
+    ["mascot", "panda", "tiger", "I identified the mascot in the Lake Loom procession on {day} as a {value}.", "which mascot did {who} last identify in the Lake Loom procession on {day}?"],
+    ["float", "castle", "ship", "In my notes, the first float in the Copper Row parade on {day} resembled a {value}.", "what shape did {who} most recently give for the first float in the Copper Row parade on {day}?"],
+    ["flowers", "roses", "lilies", "I saw {value} on the lead cart in the Wren Way march on {day}.", "what flowers did {who} last report on the lead cart at the Wren Way march on {day}?"],
+    ["banner", "sun", "moon", "I remember a {value} in the middle of the first banner at the Haven Loop procession on {day}.", "which symbol did {who} most recently report in the middle of the first banner at Haven Loop on {day}?"]
+  ],
+  "museum": [
+    ["clock", "Roman", "Arabic", "I described the clock face in the Old Vine exhibit on {day} as using {value} numerals.", "which numeral style did {who} last identify on the Old Vine exhibit clock on {day}?"],
+    ["fossil", "leaf", "shell", "I thought the fossil shown at Shale Court on {day} was a {value}.", "what did {who} most recently identify as the fossil at Shale Court on {day}?"],
+    ["plinth", "granite", "marble", "I noted that the plinth under the Dawn Column at Grove Museum on {day} was {value}.", "which material did {who} last name for the Dawn Column plinth at Grove Museum on {day}?"],
+    ["case", "wood", "glass", "In my catalog for the Finch Room display on {day}, the specimen case was made of {value}.", "what material did {who} most recently give for the specimen case in the Finch Room on {day}?"]
+  ]
+}

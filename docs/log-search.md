@@ -54,3 +54,17 @@ python3.11 -ISB integrations/log_search.py --check
 ~~~
 
 Use `--out` with a fresh filename to regenerate. The [implementation](../integrations/log_search.py) validates the public-input boundary. [Tests](../tests/test_log_search.py) include a hand-computed score, recency ties, name disambiguation and a complete recount.
+
+## Do readers use those five reports?
+
+We added this secondary question **after inspecting the raw-message ranking counts**, before writing any eight-report graph, collecting the following responses or inspecting the matched reader aggregate for the two-report test. It does not change the graph experiment, its six presentations or its outcomes. The motivating observation is unusually favorable to the simple baseline. All required reports occur within the first five BM25 results. A retrieval-only comparison cannot tell us what a reader will do with that opportunity.
+
+Use a separate set of reader calls on all 128 scheduled queries, even if a graph fails. Give Qwen and Ministral exactly the following presentations of the authorized original messages. Both five-message conditions show the same number of sources.
+
+* The last five by receipt.
+* The first five by unconditional BM25 as defined above. The author is one document token. There is no explicit author restriction.
+* All eight in receipt order as a fresh control.
+
+In every condition, **present the selected messages in ascending receipt order**. Only selection uses rank. Keep the existing prompt, decoding, source headers and reuse key. For the all-eight control compare matched inputs and replies with the graph experiment wherever both exist. Keep full counts for the raw-message comparison and restrict cross-experiment comparisons to common questions. The external comparison cannot hold the number of tokens, source labels, message types or competing evidence constant.
+
+The main comparison in this supplement is the change in directly cited answers on *both* disagreement questions in the same situation, from recent five to BM25 five. Also give the named disagreement and correction pair, each of the eight individual questions and complete sets. Give paired gains and losses, unresolved comparisons and ceilings from missing labels. Compare BM25 five to all eight. Reconcile each retrieved source against the recorded rankings. A useful failure is a required value and link being available but the model still choosing the wrong report. Use counts on these sixteen authored situations, with no statistical extrapolation or claim about longer histories.

@@ -52,3 +52,34 @@ The [structured controls](controls.json) illustrate a different gap. The ledger 
 The local Apple M5 Pro with 48 GiB unified memory served 1,698 model calls in the completed episodes, comprising 1,280 reader requests, 330 graph extraction calls and 88 Hindsight extraction calls. The runtime reported 1,731,153 prompt tokens and 181,770 completion tokens. Model calls took about 84.5 minutes in aggregate, excluding 23 unscored calls from the requested pause and the separate setup trials. Timing is descriptive on a shared machine. Every scored-session call finished normally. A normal finish can still contain a malformed answer.
 
 The [offline verifier](../integrations/reproduce.py) checks hashes and reconstructed reader prompts. The [rating workflow](../docs/review.md) generated 171 unique items for the 1,280 reader records once matching visible contexts, replies and citations were collapsed. There are no human ratings. The development cases and automatically derived keys share an authoring process. No training, real conversations or cross-project data entered this evaluation.
+## What happens when the application removes evidence?
+
+The [paired requests](contrasts/analysis.json) repeat the original Qwen prompt before changing only the presentation of evidence. They are [exploratory](../docs/contrasts.md). There was no control verdict drift across 208 repeated requests. There are still just four stories. The real unit is a matched request within a story.
+
+| Intervention | Requests | Original passes | After | Gains | Losses | Both pass | Both fail |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Originals, receipt cutoff on answerable early items | 64 | 18 | 64 | 46 | 0 | 18 | 0 |
+| Originals, earlier than any relevant report | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| Graph facts, validity filter at early cutoff | 64 | 54 | 36 | 4 | 22 | 32 | 6 |
+| Graph facts, validity filter at late cutoff | 64 | 6 | 32 | 26 | 0 | 6 | 32 |
+
+Removing later originals prevented a particular kind of confusion. It left all 16 questions about an incident without timely evidence incorrect. For example, on archive item `e586e8b29e5e`, the filtered answer switches from the later incident's date to a date for the wrong incident. A date boundary alone cannot identify the event.
+
+Filtering already-retrieved graph evidence to hits valid at the requested deadline raised the pooled score from 60 to 68 of 128. **Every one of the 22 regressions was an early question that lost a required source-linked value.** Of 60 items that lost a literal, the other 38 failed in both arms. This check looks for both source and literal in the same hit. Removing facts can also change report headers and label numbering. Evidence loss alone does not demonstrate that a reader relied on one fact, or that any graph update was incorrect.
+
+| Story | Passes before / 32 | After | Gains | Losses | Items losing at least one direct literal |
+|---|---:|---:|---:|---:|---:|
+| Archive | 10 | 4 | 2 | 8 | 28 |
+| Mural | 14 | 30 | 16 | 0 | 2 |
+| Relay | 16 | 16 | 0 | 0 | 16 |
+| Signal | 20 | 18 | 12 | 14 | 14 |
+
+### When equal totals hide changes
+
+The [two clock comparisons](../docs/contrasts.md) collapse identical pairs after checking source, answer and header mappings. On 40 distinct pairs representing 128 requests, a graph-validity filter and a receipt-time filter each yielded 22 correct answers. They passed together 14 times, each passed alone 8 times, and both failed 10 times. The 12 identical-input checks agreed. A rule chosen on pooled performance would miss the 16 exchanges of success.
+
+In a separate diagnostic, select questions about a source whose explicitly attributed hit ended when another report arrived. Compare the hit's original wording with a neutral sentence in its place. This uses privileged information about the required source. The evidence count, order, reporter headers and labels stay fixed. Token lengths differ. On 12 distinct pairs from **two stories** representing 42 requests, the masked presentation passed 0 and restoring the text passed 8, with direct citations. All eight gains were early questions. On the four late archive pairs the restored answer recovered the witness but still included a date from the wrong incident. This intervention uses the reference key for selection and is unsuitable as a general retrieval method.
+
+### Interpreting the natural deadline
+
+When given a question and time zone alone, Qwen extracted the exact date for 9 of 16 distinct timed wordings, covering 92 of 176 timed occurrences. It supplied no spurious deadline on untimed items. Of the 80 questions with a meaningful early boundary, 40 candidate pools still included a later report and 26 passed one into the two results shown. The reader passed 46 of 80 under that selection. The privileged receipt prefix produced 64 of 80. Ranking and date recognition both change in this comparison. On 54 identical presentations across the two paths there were no changed verdicts. The supplementary experiment used 628 fresh requests across all comparisons.

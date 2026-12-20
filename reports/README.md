@@ -83,3 +83,23 @@ In a separate diagnostic, select questions about a source whose explicitly attri
 ### Interpreting the natural deadline
 
 When given a question and time zone alone, Qwen extracted the exact date for 9 of 16 distinct timed wordings, covering 92 of 176 timed occurrences. It supplied no spurious deadline on untimed items. Of the 80 questions with a meaningful early boundary, 40 candidate pools still included a later report and 26 passed one into the two results shown. The reader passed 46 of 80 under that selection. The privileged receipt prefix produced 64 of 80. Ranking and date recognition both change in this comparison. On 54 identical presentations across the two paths there were no changed verdicts. The supplementary experiment used 628 fresh requests across all comparisons.
+
+## Four new situations with two reports
+
+The [two-report design](../docs/two-reports.md) built 16 new Graphiti stores. Each of four fictional situations was replayed under four conditions. Compare a report by someone else with a different value, an agreement, a different event, and an explicit self-correction. There were no access changes. The same Qwen model wrote and read the memories. The [record](recheck/analysis.json) accounts for 96 model calls during writes and 64 ordinary reader calls. Another [128 calls](recheck/policies/analysis.json) tested four ways of presenting the same hits. None of the 32 repeated unfiltered controls changed its verdict.
+
+All 16 first snapshots contained a linked hit explicitly naming the reporter and the value. Within each story, the four initial sets were identical after removing IDs, order and transaction timestamps. Seven old edges acquired an end at the second message. All seven still appeared in search, with no alternative detected by the active equivalent screen. The first value remained reachable in the four agreement and four different-event conditions. All four self-corrections ended the original edge. For an independent disagreement the original edge ended in the recital, regatta and quilt examples. It stayed active on the walk.
+
+| Late question | Returned | Valid first | Valid only | Received by cutoff | Linked originals |
+|---|---:|---:|---:|---:|---:|
+| Peer agrees | 4 / 4 | 4 / 4 | 4 / 4 | 4 / 4 | 4 / 4 |
+| Peer disagrees | 4 / 4 | 4 / 4 | 1 / 4 | 4 / 4 | 4 / 4 |
+| Peer reports different incident | 4 / 4 | 4 / 4 | 4 / 4 | 4 / 4 | 4 / 4 |
+| Original author explicitly corrects | 0 / 4 | 0 / 4 | 4 / 4 | 0 / 4 | 4 / 4 |
+| **Both disagreement and correction** | **0 / 4** | **0 / 4** | **1 / 4** | **0 / 4** | **4 / 4** |
+
+Entries are visibly correct with direct proof. The linked originals column uses the earlier ordinary trials. The other four columns use fresh policy calls. In the correction condition, promoting valid facts put the required value first in all four cases, yet every response still included the superseded value. Dropping invalid facts fixed these four and cost three correct independent accounts. Simply returning both original statements worked well for these very short, explicitly worded messages. On the early cutoff, 15 of 16 ordinary answers were correct on each path.
+
+**A useful counterexample.** Nela recalls a cello. Imre recalls a harp. The graph returns Nela’s ended relationship first. Qwen answers cello with the correct direct source. Restricting facts to those valid on August 18 leaves only Imre’s harp. The answer now says harp. When Nela explicitly corrects her own statement to harp, excluding the earlier fact prevents a two-instrument answer. A walk with two different stops produced no analogous loss of the first speaker’s report. Both the exception and the three positive examples are part of the evidence.
+
+The explicit correction changes wording and author at once. The [larger design](../docs/attribution-study.md) changes the second sender alone in its key contrast and adds a second incident reported by the same speaker. Keep these four feasibility examples separate from that study.

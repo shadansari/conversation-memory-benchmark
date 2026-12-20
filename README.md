@@ -54,7 +54,7 @@ Output directories must be new. A receipt records replies and operation timings.
 
 ## Test paired testimony
 
-The [side-by-side viewer](reports/paired.html) shows actual evidence and responses. Compare what the two speakers said, select a report deadline, toggle the reader and inspect the fact list before and after an evidence policy. It works offline.
+The [side-by-side viewer](reports/paired.html) shows actual evidence and responses. Compare what the two speakers said, select a report deadline, toggle the reader and inspect the fact list before and after an evidence policy. Use **Pair lacks a source label** to find cases where evidence selection makes a correct citation impossible. The [citation check](docs/reader-limits.md) explains the condition. The viewer works offline.
 
 The [paired test for external adapters](docs/paired-adapter.md) uses 48 separate synthetic situations, with five branches and two deadlines each. Its critical pair changes only the second sender in the public text stream. The complete test also catches a system that ignores earlier deadlines. The [deliberate word-comparison shortcut](adapters/template_difference.py) shows why even a perfect paired score can be misleading.
 

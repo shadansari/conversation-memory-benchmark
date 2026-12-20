@@ -80,6 +80,19 @@ class ViewerTests(unittest.TestCase):
         self.assertEqual(count,16*2*8*2)
         self.assertEqual(joint,{"qwen":["walk"],"ministral":["walk"]})
 
+    def test_citation_limits_follow_the_displayed_labels(self):
+        phase = self.payload["phases"]["pilot"]
+        path = review.HERE.parent/"reports/readers-pilot/limits.json"
+        limits = json.loads(path.read_text("utf-8"))
+        for p in self.payload["policies"]:
+            blocked = []
+            for item in phase["items"]:
+                pair = [item["variants"][k]["questions"]["late"] for k in ("disagree","correction")]
+                if any(q["source"] not in phase["library"][str(q["policies"][p]["call"])]["labels"].values()
+                       for q in pair):
+                    blocked.append(item["name"])
+            self.assertEqual(sorted(blocked),limits["policies"][p]["pair"]["no_label"])
+
     def test_require_writers_to_use_the_main_study(self):
         with self.assertRaisesRegex(ValueError, "Writer controls"):
             review.dataset(Path("."),["pilot"],True)

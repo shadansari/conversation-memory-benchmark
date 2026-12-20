@@ -102,6 +102,7 @@ tfoot,.below{margin-top:17px}.below{padding:6px 1px;color:var(--mute)}.below sum
 <option value="all">All situations</option><option value="lost">Peer loss · late</option><option value="retained">Peer kept · late</option>
 <option value="closed">Strict closure after peer</option><option value="cited">Late pair passed</option><option value="miss">Late pair did not pass</option>
 <option value="gain">Pair gained vs returned</option><option value="loss">Pair lost vs returned</option>
+<option value="blocked">Pair lacks a source label</option>
 <option value="missing">Write failure</option><option value="open">Ungraded answer</option></select></div>
 <div id="list" class="list"></div>
 <footer>Symbols show both critical late answers under the selected policy. <strong class="pos">✓</strong> Both cited &nbsp; <strong class="neg">×</strong> Miss &nbsp; <strong class="hold">?</strong> Missing or unresolved</footer>
@@ -206,6 +207,14 @@ function joint(item,policy,which=["disagree","correction"],times=["late"]){
   if(replies.some(r=>r?.cited===false))return false;
   return replies.every(r=>r?.cited===true)?true:null;
 }
+function sourceLabel(q,p){
+  const mapping=recording.library[q.policies[p].call].labels;
+  return Object.keys(mapping).find(label=>mapping[label]===q.source)||null;
+}
+function blockedPair(item,p){
+  const qs=["disagree","correction"].map(b=>question(item,b,"late"));
+  return qs.every(Boolean)&&qs.some(q=>!sourceLabel(q,p));
+}
 function proofLost(q){
   return !!q&&q.policies.returned.literal&&!q.policies.valid_only.literal;
 }
@@ -218,8 +227,9 @@ function filterRow(item,mode){
     case "closed":return !!item.variants.disagree?.transition?.strict;
     case "cited":return now===true;
     case "miss":return now!==true;
-    case "gain":return now===true&&baseline!==true;
-    case "loss":return now!==true&&baseline===true;
+    case "blocked":return blockedPair(item,state.policy);
+    case "gain":return now===true&&baseline===false;
+    case "loss":return now===false&&baseline===true;
     case "missing":return Object.values(item.variants).some(x=>x.failure);
     case "open":return Object.values(item.variants).some(x=>Object.values(x.questions||{}).some(v=>reply(v,state.policy)?.visible===null));
     default:return true;
@@ -231,15 +241,15 @@ function totals(){
   const v=Object.keys(recording.items[0].variants);
   const score=p=>{
     const count=(arms,times=["late"])=>recording.items.filter(r=>joint(r,p,arms,times)===true).length;
-    const cells=[count(["disagree"]),count(["correction"]),count(["disagree","correction"]),count(v),count(v,["early"]),count(v,["early","late"])];
+    const cells=[count(["disagree"]),count(["correction"]),count(["disagree","correction"]),recording.items.filter(item=>blockedPair(item,p)).length,count(v),count(v,["early"]),count(v,["early","late"])];
     return `<tr class="${state.policy===p?"highlight":""}"><th scope="row">${esc(choices[p][0])}</th>${cells.map((x,i)=>`<td>${i===2?`<b>${x}</b>`:x}</td>`).join("")}</tr>`;
   };
   const missing=recording.items.filter(d=>Object.values(d.variants).some(x=>x.failure));
   $("totals").innerHTML=`<h2>${state.model==="qwen"?"Qwen":"Ministral"} · cited passes out of ${n} situations</h2>
     <p class="intro">Full experiment, including all scheduled cases. The highlight marks the selected comparison. A pair requires success on both disagreement and correction at the late deadline.</p>
-    <div class="scroll"><table><thead><tr><th>Evidence</th><th>Disagree</th><th>Correction</th><th>Pair</th><th>All late</th><th>All early</th><th>All ${v.length*2}</th></tr></thead>
+    <div class="scroll"><table><thead><tr><th>Evidence</th><th>Disagree</th><th>Correction</th><th>Pair</th><th>Blocked pairs</th><th>All late</th><th>All early</th><th>All ${v.length*2}</th></tr></thead>
     <tbody>${D.policies.map(score).join("")}</tbody></table></div>
-    <p class="small">${v.length} branches per situation. Missing and ungraded replies earn no pass. ${missing.length?esc(missing.length+" situations include a failed store. Use the write failure filter to inspect them."):"Every scheduled graph completed."}</p>`;
+    <p class="small">${v.length} branches per situation. Blocked pairs have both searches but lack a required citation label in at least one. Missing and ungraded replies earn no pass. ${missing.length?esc(missing.length+" situations include a failed store. Use the write failure filter to inspect them."):"Every scheduled graph completed."}</p>`;
 }
 function updateList(){
   const needle=$("search").value.toLowerCase().trim();
@@ -273,11 +283,13 @@ function answer(q,p,item,v){
   const claims=r.response.reply?.claims||[];
   const citations=claims.map(c=>links(c.sources,item,v)).join(" / ")||"none";
   const body=r.rendered?esc(r.rendered):"No graded answer · "+esc(r.format.replaceAll("_"," "));
+  const label=sourceLabel(q,p);
   const ordering=ref.order===null?"Original reports":ref.order.length+(ref.order.length===1?" selected fact":" selected facts");
   return `<div class="answer ${p==="returned"?"":"focus"}">
     <div class="line"><strong>${esc(choices[p][0])}</strong>${summary}</div>
     <p>${body}</p>
     <div class="sub"><small>Cites ${esc(citations)}</small><small>${ordering} · ${ref.literal?"literal + link":"no linked literal"}</small></div>
+    <small class="${label?"":"neg"}">${label?"Required label · "+esc(label):"No label for the required report. A correct citation is impossible."}</small>
     <details><summary>Call ${ref.call} · reader input and response</summary>
     <p class="small">Local labels are assigned for this prompt only. Citations in the saved reply have been mapped back to source IDs.</p>
     <pre>${pretty({input:call.payload,source_ids:call.labels,parsed_result:r.response})}</pre></details>

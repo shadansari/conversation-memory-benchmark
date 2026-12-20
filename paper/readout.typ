@@ -12,7 +12,7 @@
   For each situation, a pair passes when the reader gives the required value and cites precisely its message on both late questions. Changing the sender must change both the value and its proof. Each reader sees #r.qwen.usage.occurrences presentations from #d.study.observed completed graphs.
   #colbreak()
   == The same 48 situations
-  With the returned facts, Qwen passed #q.returned.pair pairs and Ministral #m.returned.pair. The validity filter left #q.valid_only.pair and #m.valid_only.pair passes respectively. Both lost a previously correct pair in #loss.both of the same situations. Appendices H and I check scoring sensitivity.
+  With the returned facts, Qwen passed #q.returned.pair pairs and Ministral #m.returned.pair. The validity filter left #q.valid_only.pair and #m.valid_only.pair passes respectively. Both lost a previously correct pair in #loss.both of the same situations. Appendices H–J check grading and trace each source.
 ]
 #v(5pt)
 #grid(columns:(1fr,1fr),gutter:18pt,

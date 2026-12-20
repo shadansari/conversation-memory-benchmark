@@ -1245,6 +1245,374 @@
       "unknown": 1
     }
   },
+  "first_source": {
+    "correction": {
+      "absent_at_start": {
+        "changed_inputs": 0,
+        "lost_required": 0,
+        "ministral": {
+          "after": 1,
+          "before": 1,
+          "both": 1,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 2,
+          "neither": 1,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 2,
+        "qwen": {
+          "after": 1,
+          "before": 1,
+          "both": 1,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 2,
+          "neither": 1,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "label_lost": {
+        "changed_inputs": 37,
+        "lost_required": 0,
+        "ministral": {
+          "after": 25,
+          "before": 8,
+          "both": 7,
+          "from_open": 0,
+          "gain": 18,
+          "loss": 1,
+          "n": 37,
+          "neither": 11,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 37,
+        "qwen": {
+          "after": 32,
+          "before": 30,
+          "both": 30,
+          "from_open": 0,
+          "gain": 2,
+          "loss": 0,
+          "n": 37,
+          "neither": 5,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "only_literal_lost": {
+        "changed_inputs": 3,
+        "lost_required": 0,
+        "ministral": {
+          "after": 3,
+          "before": 1,
+          "both": 1,
+          "from_open": 0,
+          "gain": 2,
+          "loss": 0,
+          "n": 3,
+          "neither": 0,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 3,
+        "qwen": {
+          "after": 3,
+          "before": 3,
+          "both": 3,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 3,
+          "neither": 0,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "retained": {
+        "changed_inputs": 4,
+        "lost_required": 1,
+        "ministral": {
+          "after": 4,
+          "before": 4,
+          "both": 4,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 6,
+          "neither": 2,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 6,
+        "qwen": {
+          "after": 5,
+          "before": 6,
+          "both": 5,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 1,
+          "n": 6,
+          "neither": 0,
+          "open": 0,
+          "to_open": 0
+        }
+      }
+    },
+    "disagree": {
+      "absent_at_start": {
+        "changed_inputs": 0,
+        "lost_required": 0,
+        "ministral": {
+          "after": 0,
+          "before": 0,
+          "both": 0,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 2,
+          "neither": 2,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 2,
+        "qwen": {
+          "after": 0,
+          "before": 0,
+          "both": 0,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 2,
+          "neither": 2,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "label_lost": {
+        "changed_inputs": 20,
+        "lost_required": 20,
+        "ministral": {
+          "after": 0,
+          "before": 16,
+          "both": 0,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 16,
+          "n": 20,
+          "neither": 4,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 20,
+        "qwen": {
+          "after": 0,
+          "before": 17,
+          "both": 0,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 17,
+          "n": 20,
+          "neither": 3,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "only_literal_lost": {
+        "changed_inputs": 4,
+        "lost_required": 0,
+        "ministral": {
+          "after": 0,
+          "before": 3,
+          "both": 0,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 3,
+          "n": 4,
+          "neither": 1,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 4,
+        "qwen": {
+          "after": 0,
+          "before": 4,
+          "both": 0,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 3,
+          "n": 4,
+          "neither": 0,
+          "open": 1,
+          "to_open": 1
+        }
+      },
+      "retained": {
+        "changed_inputs": 0,
+        "lost_required": 0,
+        "ministral": {
+          "after": 17,
+          "before": 17,
+          "both": 17,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 22,
+          "neither": 5,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 22,
+        "qwen": {
+          "after": 20,
+          "before": 20,
+          "both": 20,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 0,
+          "n": 22,
+          "neither": 2,
+          "open": 0,
+          "to_open": 0
+        }
+      }
+    },
+    "matched": {
+      "correction": {
+        "changed_inputs": 18,
+        "lost_required": 0,
+        "ministral": {
+          "after": 13,
+          "before": 3,
+          "both": 3,
+          "from_open": 0,
+          "gain": 10,
+          "loss": 0,
+          "n": 18,
+          "neither": 5,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 18,
+        "qwen": {
+          "after": 15,
+          "before": 14,
+          "both": 14,
+          "from_open": 0,
+          "gain": 1,
+          "loss": 0,
+          "n": 18,
+          "neither": 3,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "disagree": {
+        "changed_inputs": 18,
+        "lost_required": 18,
+        "ministral": {
+          "after": 0,
+          "before": 14,
+          "both": 0,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 14,
+          "n": 18,
+          "neither": 4,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 18,
+        "qwen": {
+          "after": 0,
+          "before": 15,
+          "both": 0,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 15,
+          "n": 18,
+          "neither": 3,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "n": 18,
+      "swaps": {
+        "ministral": 9,
+        "qwen": 1
+      }
+    },
+    "remainder": {
+      "correction": {
+        "changed_inputs": 26,
+        "lost_required": 1,
+        "ministral": {
+          "after": 20,
+          "before": 11,
+          "both": 10,
+          "from_open": 0,
+          "gain": 10,
+          "loss": 1,
+          "n": 30,
+          "neither": 9,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 30,
+        "qwen": {
+          "after": 26,
+          "before": 26,
+          "both": 25,
+          "from_open": 0,
+          "gain": 1,
+          "loss": 1,
+          "n": 30,
+          "neither": 3,
+          "open": 0,
+          "to_open": 0
+        }
+      },
+      "disagree": {
+        "changed_inputs": 6,
+        "lost_required": 2,
+        "ministral": {
+          "after": 17,
+          "before": 22,
+          "both": 17,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 5,
+          "n": 30,
+          "neither": 8,
+          "open": 0,
+          "to_open": 0
+        },
+        "n": 30,
+        "qwen": {
+          "after": 20,
+          "before": 26,
+          "both": 20,
+          "from_open": 0,
+          "gain": 0,
+          "loss": 5,
+          "n": 30,
+          "neither": 4,
+          "open": 1,
+          "to_open": 1
+        }
+      },
+      "n": 30,
+      "swaps": {
+        "ministral": 2,
+        "qwen": 0
+      }
+    }
+  },
   "main": {
     "before": 46,
     "both_labels_still_available": 27,
@@ -5495,6 +5863,7 @@
     "readers-pilot/qwen/analysis.json": "3d0e5f0ae57e263dfcbce0088094d69f9d749103bf0c42bdcc36bb8717da60da",
     "readers-study/actions.json": "eb5be32a12720f059316cce801ac241a368b60def61b84a3d80a20c9fbc35d97",
     "readers-study/audit.json": "d950313a7a97b38088072ca58754de7550511d2837c0f0e16c833b0addd888bb",
+    "readers-study/first_source.json": "b87d6d34a8496ef303c51641c46b34483d7a8436243a9da51c934212b1ddd994",
     "readers-study/limits.json": "9e20595ea61425aa06d89eedb2c3f686ceed25a6c2d5cbc85624e2de24c47241",
     "readers-study/matrix.json": "ee32f0e2f31181d7205173cbd65c7811f92a0f88ed05f80e18406987d89dabac",
     "readers-study/ministral/analysis.json": "5f2ae9cabe53a8372c7c48cd5be396fd47974fde2b0aa2a71b8bb098bc258040",

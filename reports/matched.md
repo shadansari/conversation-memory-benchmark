@@ -166,3 +166,28 @@ Of 19 scored disagreement losses with Ministral, 12 requested clarification, six
 python3.11 -ISB integrations/action_changes.py --experiment study --check
 python3.11 -ISB integrations/value_sensitivity.py --experiment study --check
 ~~~
+
+## The same first source can play opposite roles
+
+On a disagreement, the question requires the first report. On a correction, the first report is the one to set aside. We tracked it in both branches after seeing the main two-reader results. “Word” below means an exact value with its link on a single returned hit. The label can survive elsewhere. Counts measure the original direct proof and answer grades.
+
+| Branch | What happened to the first report | Cases | Changed inputs | Required labels lost | Qwen before → after | Ministral before → after |
+|---|---|---:|---:|---:|---:|---:|
+| Disagreement | Lost word and label | 20 | 20 | 20 | 17 → 0 | 16 → 0 |
+| Disagreement | Lost word, kept label | 4 | 4 | 0 | 4 → 0* | 3 → 0 |
+| Disagreement | Kept word | 22 | 0 | 0 | 20 → 20 | 17 → 17 |
+| Disagreement | No word at start | 2 | 0 | 0 | 0 → 0 | 0 → 0 |
+| Correction | Lost word and label | 37 | 37 | 0 | 30 → 32 | 8 → 25 |
+| Correction | Lost word, kept label | 3 | 3 | 0 | 3 → 3 | 1 → 3 |
+| Correction | Kept word | 6 | 4 | 1 | 6 → 5 | 4 → 4 |
+| Correction | No word at start | 2 | 0 | 0 | 1 → 1 | 1 → 1 |
+
+*One Qwen disagreement was ungraded after filtering. The other three were scored failures.* For disagreements, every changed request also lost the first linked word. In the other 24 cases the returned and filtered views generated identical requests and reused a reply within the original phase. This makes it impossible to compare with filtering an unrelated fact while retaining that word in this branch. On corrections, removing the first label never made the required second citation impossible. One correction lost the **second** label while keeping the first linked word.
+
+In **18 situations**, both branches began with matching normalized snapshots, initially showed both linked values and lost the first label while keeping the second linked value. Qwen went from 15 successes to zero on disagreement and 14 to 15 on correction. Ministral went from 14 to zero and 3 to 13 respectively. Nine of its eleven same-situation reversals were in this group. These 18 cases were selected by the graph outcome. Other evidence can also change, so the figures do not isolate the effect of label removal.
+
+[Definition and limits](../docs/reader-limits.md#which-report-did-the-filter-remove) · [All four groups, remaining cases, gains, losses and open outcomes](readers-study/first_source.json)
+
+~~~sh
+python3.11 -ISB integrations/first_source.py --experiment study --check
+~~~

@@ -573,3 +573,31 @@ def answer_checks(read,phase,sensitivity,exchanges):
                     for z in source["added"]),"Changed banner example")
         result[name]=dict(levels=levels,actions=summary)
     return result
+
+
+def first_source(read,phase,readers,exchanges):
+    """Follow the first report in each branch, including where the answer changes."""
+    raw = read("readers-"+phase+"/first_source.json")
+    keys = ("n","changed_inputs","lost_required")
+    def brief(group):
+        return {k:group[k] for k in keys}|{m:transitions(row) for m,row in group["readers"].items()}
+    out = {b:{k:brief(v) for k,v in groups.items()} for b,groups in raw["strata"].items()}
+    for b,groups in out.items():
+        n = sum(g["n"] for g in groups.values())
+        require(n+len(raw["missing"][b])==raw["scheduled"] and raw["phase"]==phase,
+                "Different denominator for first source")
+        for model,r in readers.items():
+            counts = r["changes"][b]["observed"]
+            require(sum(g["changed_inputs"] for g in groups.values())+counts["same_input"]==n and
+                    all(counts[k]==sum(g[model][k] for g in groups.values())
+                        for k in ("before","after","n","gain","loss","both","neither","open")),
+                    "Inconsistent source breakdown")
+    for name in ("matched","remainder"):
+        group = raw[name]
+        out[name] = {b:brief(group[b]) for b in raw["strata"]}
+        out[name]["n"] = group["n"]
+        out[name]["swaps"] = {m:len(x) for m,x in group["exchanges"].items()}
+    for model,v in exchanges.items():
+        require(sum(out[k]["n"] for k in ("matched","remainder"))==v["n"] and
+                    sum(out[k]["swaps"][model] for k in ("matched","remainder"))==v["exchanges"], "Inconsistent exchange subsets")
+    return out

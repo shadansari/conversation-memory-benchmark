@@ -1,6 +1,6 @@
 # Publication opportunity register
 
-**Status** · Pilot, no submission decision. The main trial design and scoring criteria were frozen in `855d6791a3ee5f42037bc7b1e623a56978910002`. This register was started after observing early development results. It is not a preregistration. See [prior work](roadmap.md) and [trial results](../reports/README.md).
+**Status** · Pilot, no submission decision. The main trial design and scoring criteria were frozen in `855d6791a3ee5f42037bc7b1e623a56978910002`. This register was started after observing early development results. It is not a preregistration. See [prior work](roadmap.md), [trial results](../reports/README.md) and [publication options](publishing.md).
 
 ## Candidate question
 

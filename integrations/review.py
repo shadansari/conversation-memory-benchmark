@@ -1,0 +1,96 @@
+"""Build a standalone, read-only evidence explorer from the verified trial bundle."""
+from __future__ import annotations
+
+from pathlib import Path
+import argparse
+import json
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent), str(HERE)]
+from analyze import analyze, verify
+from receipts import PATHS, require
+from membench.fixtures import stories, fingerprint
+from membench.oracle import keys
+from membench.scoring import render
+
+LABELS = {"graphiti/derived": "Graphiti · facts", "graphiti/originals": "Graphiti · originals",
+          "hindsight/derived": "Hindsight · facts", "hindsight/originals": "Hindsight · originals",
+          "full": "All allowed reports"}
+
+
+def model_data(report, engines, scores):
+    paths = list(scores)
+    meta = {s["slug"]: s for s in stories()}
+    tables, alerts = [], {}
+    for layer in report["graphiti_transitions"]:
+        for alert in layer["candidate_edges"]:
+            for rid in alert["visible_hits"]:
+                alerts.setdefault(rid, []).append(dict(
+                    text=alert["text"], speaker=alert["speaker"], trigger=alert["trigger"],
+                    when=alert["invalid_at"], excluded=rid in alert["excluded_at_cutoff"],
+                    high=rid in layer["visible_with_independent_expiry"]))
+    for name in paths:
+        stats = report["paths"][name]["overall"]
+        tables.append(dict(label=LABELS[name], key=name, visible=stats["visible"], joint=stats["joint"],
+                           proof=stats["citations"], gap=stats["correct_answer_bad_citation"]))
+    by_path = {name: {r["id"]: r for e in results for r in e["rows"]} for name, results in scores.items()}
+    raw = {engine: {r["id"]: r for _, rows in packets for r in rows if r["op"] == "query"}
+           for engine, packets in engines.items()}
+    episodes, catalog = [], {}
+    for episode, _ in next(iter(engines.values())):
+        story = meta[episode["name"]]
+        truth = keys(episode)
+        docs = [dict(id=op["id"], who=op["author"], at=op["at"], text=op["text"])
+                for op in episode["ops"] if op["op"] == "put"]
+        questions = []
+        for q in (x for x in episode["ops"] if x["op"] == "query"):
+            rid = q["id"]
+            g = truth[rid]
+            values, hits = {}, {}
+            for engine in engines:
+                row = raw[engine][rid]
+                get_hits = []
+                for h in row["hits"]:
+                    data = dict(text=h["text"], sources=h["sources"],
+                                start=h.get("valid_at"), end=h.get("invalid_at"))
+                    item_id = fingerprint(data)[:16]
+                    require(item_id not in catalog or catalog[item_id] == data, "Hit ID conflict")
+                    catalog[item_id] = data
+                    get_hits.append(item_id)
+                if engine != "full":
+                    hits[engine] = get_hits
+                for path in PATHS[engine]:
+                    name = "full" if path == "full" else engine + "/" + path
+                    r, a = by_path[name][rid], row["answers"][path]
+                    values[name] = dict(text=r["text"], ok=r["visible"], cite=r["citations"], status=r["status"],
+                                        reply=a.get("reply"), shown=a["shown"])
+            questions.append(dict(id=rid, reader=q["reader"], at=q["at"], group=episode["groups"][rid],
+                                  text=q["text"], before=q["target"].get("before"), blocked=g["blocked"],
+                                  late=g["late"], expected=render(g["action"], g["claims"]),
+                                  proofs=g["claims"], responses=values, hits=hits, alerts=alerts.get(rid, [])))
+        episodes.append(dict(story=story["slug"], title=story["title"], variant=episode["variant"],
+                             zone=story["zone"], docs=docs, restricted=story["limited"],
+                             retained=story["retained"], questions=questions))
+    return dict(paths=tables, episodes=episodes, catalog=catalog, n=report["reader_calls"],
+                digest=report["inputs"]["episode_sha256"][:12])
+
+
+def build(directory, target):
+    report, engines, paths = analyze(directory)
+    verify(directory, report)
+    data = model_data(report, engines, paths)
+    template = (HERE / "review-template.html").read_text("utf-8")
+    require(template.count("%%JSON%%") == 1, "Broken report template")
+    safe = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    with target.open("x", encoding="utf-8") as f:
+        f.write(template.replace("%%JSON%%", safe))
+    print(len(data["episodes"]), "episodes,", data["n"], "reader responses")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--trial", type=Path, default=HERE.parent / "reports/trial")
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    build(args.trial, args.out)

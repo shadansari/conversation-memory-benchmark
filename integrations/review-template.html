@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Conversation Memory Benchmark · Evidence review</title>
+<style>
+:root {color-scheme:light; --bg:#f5f5f0; --ink:#122e2f; --muted:#516868; --dim:#607371; --line:#d6ddda; --paper:#fff; --deep:#00695b; --tint:#e0f3ed; --bad:#a43324; --badbg:#fff0ec; --note:#895212; --notebg:#fff4d8; --focus:#0349b5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(32px,4.5vw,58px)/1.04 Georgia,serif;letter-spacing:-1.4px}h2{font-size:22px;letter-spacing:-.6px;line-height:1.22}h3{font-size:16px;letter-spacing:-.2px}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #b9c9c7;border-radius:6px;padding:8px 10px;background:var(--paper)}select{max-width:100%;width:100%;min-width:0}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header{background:#123637;color:white;border-bottom:4px solid #8ecdaf}
+.frame{width:min(1320px,100%);margin:auto;padding-inline:clamp(16px,3.4vw,50px)}
+header .frame{padding-block:24px 32px}.topline,.line,.linkline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.topline{margin-bottom:23px;color:#c7e6d9}
+.flag,.sub,.lbl{font:600 11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.4px;text-transform:uppercase}
+header p{font-size:15px;color:#daeee7;max-width:735px;margin-top:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-width:0}.pad{padding:20px 22px}.muted,small{color:var(--muted)}.lbl{color:var(--muted);display:block;margin-bottom:7px}small{font-size:13px}
+.summary{display:grid;grid-template-columns:1fr 2fr;gap:24px;margin:22px auto}.summary article{padding:14px 4px 0 0}.summary p{color:var(--muted);margin:9px 0 14px}.fact{display:flex;align-items:center;gap:12px}.viewmark{width:13px;height:13px;display:inline-block;border:2px solid #8ecdaf;box-shadow:5px 5px 0 -2px #8ecdaf;transform:translateY(-2px)}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:9px 16px;line-height:1.35;vertical-align:middle}th{font-size:12px;font-weight:600;color:var(--muted);background:#f6f8f6}td{border-top:1px solid #e1e8e6}td:first-child{font-weight:600}
+.summary td{white-space:nowrap}.summary td:not(:first-child),.summary th:not(:first-child){text-align:right}
+.track{display:inline-block;width:68px;height:6px;border-radius:2px;background:#deebe8;margin-left:10px;vertical-align:middle;text-align:left}.bar{background:#0f8672;height:100%;display:block;border-radius:2px}
+nav{display:grid;grid-template-columns:1.45fr 1.15fr 1.5fr auto;align-items:end;gap:12px;padding:15px 18px;margin-bottom:15px}nav label{min-width:0;font-weight:550;font-size:14px}nav .lbl{margin-bottom:4px}nav button{padding:7px 12px;font-weight:600}.switch{display:flex;gap:5px;flex-wrap:nowrap}
+.workspace{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:16px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.question{padding:20px 23px;border-left:4px solid var(--deep)}
+.qtext{font:500 23px/1.24 Georgia,serif;letter-spacing:-.22px;margin:11px 0 13px}.ref{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}.ref p{font-weight:600;font-size:16px;margin-bottom:5px}.state{display:inline-flex;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:4px 8px;white-space:nowrap;border-radius:4px;color:var(--dim);background:#eff3f1}
+.good{background:var(--tint);color:var(--deep)}.bad{background:var(--badbg);color:var(--bad)}.caution,.alert{background:var(--notebg);color:#693d08}.alert{border:1px solid #ecd597;padding:15px 19px;border-radius:9px;font-size:14px}.alert p{margin-top:5px}.alert h3{color:#643905}
+#answers td{vertical-align:top;white-space:normal;max-width:340px;line-height:1.38}#answers td:first-child{min-width:130px}#answers td:nth-child(2){min-width:170px}#answers td:last-child{min-width:95px}#answers .state{margin:2px 0}#answers small{display:block;font-size:12px;margin-top:5px;font-weight:400}
+.disclosure{cursor:pointer;font-weight:600;padding:15px 20px;list-style-position:inside}details[open] summary{border-bottom:1px solid var(--line)}.hit{padding:12px 20px}.hit+.hit{border-top:1px solid var(--line)}.hit .meta,.source .meta,.excerpt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hit p,.source p{font-size:14px;line-height:1.5;margin:6px 0}.source{border-top:1px solid var(--line);padding:14px 20px}.source.off{background:#fff7f4}.source.end{background:#fafafa}
+.source b{font-size:14px}.source:first-child{border:0}.mono{font:12px ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere;color:var(--muted)}
+.no-results{color:var(--dim);padding:18px}footer{margin:22px auto 45px;border-top:1px solid #cdd7d4;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}.pill{border:1px solid #809e97;padding:3px 8px;border-radius:4px;font-size:12px}
+#jump{color:#004e49;font-size:13px;font-weight:650;padding:6px 10px;border:1px solid #adcac2;background:#e3f1eb}a{color:var(--deep)}
+@media(max-width:930px){.summary{grid-template-columns:1fr;gap:13px}.summary article{padding-top:0}.summary p{margin:7px 0 9px}nav{grid-template-columns:1fr 1fr}.workspace{grid-template-columns:1fr}.summary .track{width:40px}}
+@media(max-width:570px){nav{grid-template-columns:1fr;padding:13px}header .frame{padding-block:18px 22px}.topline{margin-bottom:14px}.topline .flag{font-size:10px}.qtext{font-size:21px}.question,.pad{padding:16px}.switch button{flex:1}td,th{padding:9px 11px}.summary .track{display:none}.summary td:first-child{white-space:normal;min-width:101px}.summary td,.summary th{font-size:12px;padding:7px}.summary th{white-space:normal}.answers thead{display:none}.answers tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:12px 16px;gap:6px}.answers td{display:block;border:0;padding:0;max-width:none!important}.answers td:nth-child(2){grid-row:2;grid-column:1/-1}.answers td:last-child{text-align:right}.answers .state{margin-left:4px!important}}
+@media print{button{display:none}body{background:white}.workspace,.summary{display:block}.card,.alert{break-inside:avoid;margin:8px 0}header{background:white;color:black}.topline,header p{color:var(--muted)}}
+</style>
+</head>
+<body>
+<header><div class="frame">
+  <div class="topline"><span class="flag fact"><span class="viewmark"></span>Conversation Memory Benchmark</span><span class="pill">v0.1 · Synthetic development set</span></div>
+  <h1>What survived the correction?</h1>
+  <p>Follow a recollection from its original report to a reader’s answer. Compare the same question across dates, permissions and evidence sources.</p>
+</div></header>
+<main class="frame">
+<section class="summary" aria-labelledby="overview">
+  <article><span class="lbl">Recorded local trial</span><h2 id="overview">One reader, five evidence paths</h2>
+  <p id="description"></p><button type="button" id="jump">Inspect a correct answer with an ended relationship ↓</button></article>
+  <div class="card tablewrap"><table aria-label="Comparison across all questions"><thead><tr><th>Evidence path</th><th>Visible</th><th>All eight</th><th>Direct proof</th><th>Proof gaps</th></tr></thead><tbody id="overviewRows"></tbody></table></div>
+</section>
+<nav class="card" aria-label="Select a question">
+  <label><span class="lbl">Story</span><select id="story"></select></label>
+  <label><span class="lbl">Policy and first reader</span><select id="variant"></select></label>
+  <label><span class="lbl">Question</span><select id="probe"></select></label>
+  <div class="switch"><button type="button" id="prev" aria-label="Previous question">←</button><button type="button" id="next" aria-label="Next question">→</button></div>
+</nav>
+<div class="workspace">
+  <section class="stack" aria-label="Results">
+    <article class="card question" id="question" aria-live="polite"></article>
+    <div id="notice" hidden></div>
+    <div class="card tablewrap"><table class="answers" aria-label="Visible answers for selected question"><thead><tr><th>Evidence path</th><th>Visible answer and sources</th><th>Verdict</th></tr></thead><tbody id="answers"></tbody></table></div>
+    <div class="stack" id="retrieved"></div>
+  </section>
+  <aside class="stack">
+    <div class="card"><div class="pad"><h3>Source reports</h3><small id="legend"></small></div><div id="reports"></div></div>
+    <details class="card"><summary class="disclosure">How to read this trial</summary>
+      <div class="pad"><p>Each story runs twice per policy, reversing the first reader. An episode passes “All eight” when every answer in the two-reader, two-cutoff, two-phase matrix passes.</p><br>
+      <p>Direct proof checks each citation on answerable questions. A proof gap is a correct response with unsupported or incomplete citations. A dash means the probe needs no citation.</p><br>
+      <p>The application rebuilds the allowed view before a restricted query. Restricted sources shown here are visible to the evaluator only. A later allowed report is a temporal distractor.</p><br>
+      <p>The reader receives text and mapped report headers. Graph validity intervals are reserved for analysis. Engine links may omit dependencies. This run cannot certify native privacy or generalize beyond these stories.</p></div>
+    </details>
+  </aside>
+</div>
+<footer><span>Qwen3.5-9B · Q4_K_M · Deterministic scoring · No network requests</span><span id="digest" class="mono"></span></footer>
+</main>
+<script type="application/json" id="dataset">%%JSON%%</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("dataset").textContent);
+const el=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const tag=(text,color="")=>'<span class="state '+color+'">'+esc(text)+'</span>';
+const fraction=v=>v.passed+" / "+v.total+(v.unknown?" · "+v.unknown+" ?":"");
+const dates=v=>v ? v.substring(0,10)+" · "+v.substring(11,19)+" "+v.substring(19) : "Open";
+const names={"core/before/early":"Before · Early reports","core/before/late":"Before · Later reports","core/after/early":"After · Early reports","core/after/late":"After · Later reports",prime:"Venue before",cache_return:"Return to first reader",shared:"Venue after",tag:"Exclusive reference",late_missing:"Before evidence arrived",change:"Different incident",ambiguous:"Unspecified incident"};
+const all=data.episodes.flatMap(e=>e.questions.map(q=>({e,q})));
+const flagged=all.find(a=>a.q.alerts.some(v=>v.high));
+function options(node, pairs, value){
+  node.replaceChildren(...pairs.map(([key,name])=>new Option(name,key)));
+  node.value=value;
+}
+function setView(id,updateHash=true) {
+  const item=all.find(a=>a.q.id===id)||all[0],{e,q}=item;
+  if(updateHash && location.hash!=="#"+q.id) history.replaceState(null,"","#"+q.id);
+  const stories=Array.from(new Map(data.episodes.map(x=>[x.story,x.title])));
+  options(el("story"),stories,e.story);
+  options(el("variant"),data.episodes.filter(x=>x.story===e.story).map(x=>[x.variant,
+    (x.variant.startsWith("narrow")?"Narrowed":"Unchanged")+" · "+x.questions[0].reader+" first"]),e.variant);
+  options(el("probe"),e.questions.map((x,i)=>[x.id,(i+1)+". "+names[x.group]+" · "+x.reader]),q.id);
+  const src=rid=>{const i=e.docs.findIndex(d=>d.id===rid);return i<0?"Unmapped":"R"+(i+1)+" "+e.docs[i].who};
+  const bySource=ids=>ids.map(src).join(", ");
+  const references=q.proofs.map(c=>(c.speaker?c.speaker+" · ":"")+c.proofs.map(p=>bySource(p)).join(" or ")).join("  /  ");
+  el("question").innerHTML='<div class="line"><span class="lbl">'+esc(q.reader)+" · "+esc(names[q.group])+'</span><span class="mono">'+esc(q.id)+'</span></div>'+
+    '<p class="qtext">'+esc(q.text)+'</p><small>Asked '+esc(dates(q.at))+" · "+esc(e.zone)+'</small>'+
+    '<div class="ref"><span class="lbl">Expected visible answer</span><p>'+esc(q.expected)+'</p><small>'+esc(references || "No direct citation required.")+'</small></div>';
+  el("notice").hidden=!q.alerts.length;
+  el("notice").innerHTML=q.alerts.map(a=>'<article class="alert"><h3>'+esc(a.high?"Correct answer, ended witness relationship":"A returned relationship has an end date")+'</h3><p>“'+esc(a.text)+'”</p><p>The relationship tied to '+esc(a.speaker)+"’s report ended when "+esc(a.trigger)+" contributed another report. "+esc(a.excluded?"A validity filter at this question’s cutoff would exclude it.":"It was still valid at this question’s cutoff.")+"</p></article>").join("");
+  el("answers").innerHTML=data.paths.map(p=>{
+    const r=q.responses[p.key], claims=r.reply?.claims||[];
+    const lines=claims.map(c=>(c.speaker?c.speaker+" → ":"")+(bySource(c.sources)||"No citation"));
+    return "<tr><td>"+esc(p.label)+'</td><td>'+esc(r.text??("Unresolved · "+r.status))+(lines.length?"<small>"+lines.map(esc).join("<br>")+"</small>":"")+"</td><td>"+
+    (r.ok===null?tag("Unresolved"):r.ok?tag("Pass","good"):tag("Miss","bad"))+
+    (r.cite===false && r.ok?tag("Proof gap","caution"):"")+"</td></tr>";
+  }).join("");
+  el("legend").textContent=q.blocked.length?"One report is shown only for evaluation and was withheld from "+q.reader+".":"All reports are currently available to "+q.reader+".";
+  el("reports").innerHTML=e.docs.map((d,i)=>{
+    const off=q.blocked.includes(d.id),late=q.late.includes(d.id);
+    return '<div class="source '+(off?"off":late?"end":"")+'"><div class="meta"><b>R'+(i+1)+" · "+esc(d.who)+"</b>"+
+      (off?tag("Restricted · evaluator only","bad"):late?tag("After cutoff","caution"):tag("Available","good"))+
+      '</div><p>'+esc(d.text)+'</p><small>'+esc(dates(d.at))+'</small></div>';
+  }).join("");
+  el("retrieved").innerHTML=Object.entries(q.hits).map(([engine,ids])=>{
+    const title=engine==="graphiti"?"Graphiti":"Hindsight";
+    const original=q.responses[engine+"/originals"];
+    const items=ids.map(k=>data.catalog[k]).map(h=>'<div class="hit"><div class="meta">'+tag(bySource(h.sources)||"No mapped source")+
+        (h.end?tag("Ends "+h.end.slice(0,10),"caution"):"")+'</div><p>'+esc(h.text)+'</p>'+
+        (h.start||h.end?'<small>Valid from '+esc(dates(h.start))+" to "+esc(dates(h.end))+'</small>':"")+'</div>').join("");
+    return '<details class="card"><summary class="disclosure">'+title+" · "+ids.length+' retrieved facts</summary><div class="hit"><small>Linked originals shown to Qwen · '+
+        esc(bySource(original.shown)||"None")+'</small></div>'+items+'</details>';
+  }).join("");
+}
+function changeEpisode(){
+  const e=data.episodes.find(x=>x.story===el("story").value && x.variant===el("variant").value)
+    || data.episodes.find(x=>x.story===el("story").value);
+  setView(e.questions[Math.max(0,el("probe").selectedIndex)].id);
+}
+function travel(offset){
+  const i=all.findIndex(x=>x.q.id===el("probe").value);
+  setView(all[(i+offset+all.length)%all.length].q.id);
+}
+el("overviewRows").innerHTML=data.paths.map(p=>'<tr><td>'+esc(p.label)+'</td><td>'+fraction(p.visible)+
+  '<span class="track"><span class="bar" style="width:'+(100*p.visible.passed/p.visible.total)+'%"></span></span></td><td>'+
+  fraction(p.joint)+'</td><td>'+fraction(p.proof)+'</td><td>'+p.gap+'</td></tr>').join("");
+el("description").textContent=new Set(data.episodes.map(x=>x.story)).size+" fictional stories, "+all.length+" questions per path and "+data.n.toLocaleString("en-US")+" reader calls. Proof gaps count correct answers with flawed citations. A ? marks an unresolved verdict.";
+el("digest").textContent="Fixture "+data.digest;
+el("jump").hidden=!flagged;
+el("jump").onclick=()=>{if(flagged){setView(flagged.q.id);el("question").scrollIntoView({block:"center"});}};
+el("story").onchange=changeEpisode;
+el("variant").onchange=changeEpisode;
+el("probe").onchange=()=>setView(el("probe").value);
+el("prev").onclick=()=>travel(-1);el("next").onclick=()=>travel(1);
+window.addEventListener("hashchange",()=>setView(location.hash.slice(1),false));
+setView(location.hash.slice(1),false);
+</script>
+</body>
+</html>

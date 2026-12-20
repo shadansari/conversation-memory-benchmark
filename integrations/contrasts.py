@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
 
 from analyze import safe_payload
+import natural
 from host import Qwen, check_assets, digest, loopback_only
 from reader import answer, context
 from receipts import audit, Captured, Request, load_records, require
@@ -94,18 +95,24 @@ def run_local(jobs, primary, runtime, out):
     sys.addaudithook(loopback_only)
     with tempfile.TemporaryDirectory(prefix="mb-compare-") as td:
         model = Qwen(runtime, Path(td), out, primary["layers"])
-        with model.running(), (out / "paired.jsonl").open("x", encoding="utf-8") as f:
-            for n, j in enumerate(jobs, 1):
-                qid = j["op"]["id"]
-                row = dict(kind=j["kind"], id=qid, answers={})
-                for arm in j["order"]:
-                    model.phase = f"{j['kind']}/{qid}/{arm}"
-                    row["answers"][arm] = answer(model, *args_for(j, arm))
-                print(canonical(row), file=f, flush=True)
-                if n % 8 == 0 or n == len(jobs):
-                    print(n, "of", len(jobs), "reader pairs", flush=True)
-        (out / "finished").write_text(str(len(model.calls)) + "\n", encoding="utf-8")
+        with model.running():
+            play(model, jobs, out)
     print("Model stopped", flush=True)
+
+
+def play(model, jobs, out):
+    with (out / "paired.jsonl").open("x", encoding="utf-8") as f:
+        for n, j in enumerate(jobs, 1):
+            qid = j["op"]["id"]
+            row = dict(kind=j["kind"], id=qid, answers={})
+            for arm in j["order"]:
+                model.phase = f"{j['kind']}/{qid}/{arm}"
+                row["answers"][arm] = answer(model, *args_for(j, arm))
+            print(canonical(row), file=f, flush=True)
+            if n % 8 == 0 or n == len(jobs):
+                print(n, "of", len(jobs), "reader pairs", flush=True)
+        natural.generate(model, jobs, out / "language")
+    (out / "finished").write_text(str(len(model.calls)) + "\n", encoding="utf-8")
 
 
 def literal(job, arm, claim):
@@ -176,7 +183,8 @@ def evaluate(primary, jobs, folder):
         for group in ("story", "group"):
             groups[kind][group] = {v: summary([x for x in rows if x[group] == v])
                                    for v in sorted({r[group] for r in rows})}
-    return dict(primary_sha256=fingerprint(primary), groups=groups, rows=results,
+    language = natural.evaluate(folder / "language", jobs, pairs, calls)
+    return dict(primary_sha256=fingerprint(primary), groups=groups, rows=results, language=language,
                 prompt_tokens=sum(c["usage"]["prompt_tokens"] for c in calls),
                 completion_tokens=sum(c["usage"]["completion_tokens"] for c in calls),
                 seconds=round(sum(c["seconds"] for c in calls), 4))
@@ -184,6 +192,7 @@ def evaluate(primary, jobs, folder):
 
 def portable(folder, target, analysis):
     target.mkdir(parents=True, exist_ok=False)
+    natural.portable(folder / "language", target / "language")
     hashes = {}
     for name in ["calls.jsonl", "paired.jsonl", "finished", "analysis.json"]:
         text = canonical(analysis) + "\n" if name == "analysis.json" else (folder / name).read_text("utf-8")
@@ -219,6 +228,7 @@ def main():
     if args.bundle:
         portable(out, args.bundle, analysis)
     if (out / "checksums.json").exists():
+        natural.verify(out / "language")
         checks = json.loads((out / "checksums.json").read_text())
         require(set(checks) == {"analysis.json", "calls.jsonl.gz", "paired.jsonl.gz", "finished"},
                 "Unexpected contrast checksums")
@@ -226,6 +236,8 @@ def main():
             require(sha256((out / key).read_bytes()).hexdigest() == h, "Contrast digest mismatch")
         require(canonical(analysis) == (out / "analysis.json").read_text().strip(), "Analysis changed")
     print(json.dumps({k: v["overall"] for k, v in analysis["groups"].items()}, indent=2))
+    print("Question-only recognition", analysis["language"]["stages"]["overall"])
+    print("Early question readout", analysis["language"]["early"])
 
 
 if __name__ == "__main__":

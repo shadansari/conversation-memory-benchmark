@@ -6,7 +6,7 @@ Can a memory service correct one person's account without erasing someone else's
 
 This local v0.1 development suite contains 256 scheduled questions per path, a deterministic scorer, seven SQLite controls, an adapter protocol and an optional local Qwen trial with Graphiti and Hindsight. All conversations and identifiers are fictional. There are no real transcripts, imported conversations or personal profiles.
 
-[Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Research and roadmap](docs/roadmap.md) · [Reproduce the model run](docs/runtime.md)
+[Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Supplemental controls](docs/supplement.md) · [Research and roadmap](docs/roadmap.md) · [Publication options](docs/publishing.md) · [Blind review](docs/review.md) · [Reproduce the model run](docs/runtime.md)
 
 ## Run in under a minute
 
@@ -16,6 +16,7 @@ Use Python 3.11+ with the IANA time zone database. The core has no third-party P
 python3.11 -B -m membench validate
 python3.11 -B -m unittest discover -s tests
 python3.11 -B -m membench run --control all
+python3.11 -B -m membench.lab --check reports/supplement.json
 python3.11 -ISB integrations/analyze.py --verify
 ```
 

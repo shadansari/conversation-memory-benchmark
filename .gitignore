@@ -10,6 +10,7 @@ __pycache__/
 .DS_Store
 .runs/
 .runtime/
+.runtime-*/
 .env
 *.gguf
 *.onnx

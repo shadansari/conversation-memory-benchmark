@@ -37,7 +37,7 @@ def control(episode, mode, rid):
     return observed, prediction
 
 
-def check(upstream, scratch):
+def load_upstream(upstream, scratch):
     for filename, expected in FILES.items():
         copy = scratch / filename
         copy.parent.mkdir(parents=True, exist_ok=True)
@@ -47,7 +47,11 @@ def check(upstream, scratch):
     sys.path.insert(0, str(scratch))
     from bench.eval.validator import validate_dataset
     from bench.eval.scorer import score_one
+    return validate_dataset, score_one
 
+
+def check(upstream, scratch):
+    validate_dataset, score_one = load_upstream(upstream, scratch)
     records, checks, lost, controls = [], [], [], []
     for e in suite():
         episode, group, omitted = project(e)

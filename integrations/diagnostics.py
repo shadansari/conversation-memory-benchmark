@@ -11,12 +11,15 @@ from membench.report import distribution, joint, partition, summarize
 from membench.trace import contains
 
 
-def active(edge):
-    return edge["invalid_at"] is None and edge["expired_at"] is None
+def active(edge, at):
+    """Test valid time at a specific instant. Transaction-time expiry is a different clock."""
+    when = iso(at)
+    return ((not edge["valid_at"] or iso(edge["valid_at"]) <= when)
+            and (not edge["invalid_at"] or when < iso(edge["invalid_at"])))
 
 
-def equivalent(items, claim):
-    return [e["unit"] for e in items if active(e)
+def equivalent(items, claim, at):
+    return [e["unit"] for e in items if active(e, at)
             and contains(e["text"], claim["value"])
             and (claim["source"] in e["sources"] or contains(e["text"], claim["speaker"]))]
 
@@ -42,7 +45,7 @@ def expiry_audit(episode, records, scores):
                 intervals.append(dict(unit=edge["unit"], after=op["id"], text=edge["text"],
                                       start=edge["valid_at"], end=edge["invalid_at"]))
         for unit, old in previous.items():
-            if unit not in current or not active(old):
+            if unit not in current or not active(old, op["at"]):
                 continue
             edge = current[unit]
             for claim in claims_at(docs):
@@ -51,7 +54,7 @@ def expiry_audit(episode, records, scores):
                 if not contains(old["text"], claim["value"]):
                     continue
                 checks += 1
-                if active(edge):
+                if active(edge, op["at"]) or not edge["invalid_at"]:
                     continue
                 # A genuine correction of the older slot has already removed it from claims_at.
                 new_fields = {(f["field"], f["event"]) for f in op["facts"]}
@@ -65,18 +68,19 @@ def expiry_audit(episode, records, scores):
                              slot=claim["field"], value=claim["value"], after=op["id"],
                              trigger=op["author"], cause_candidate=reason, text=old["text"],
                              new_text=edge["text"], valid_at=edge["valid_at"],
-                             invalid_at=edge["invalid_at"], alternatives=equivalent(edges, claim),
+                             invalid_at=edge["invalid_at"], alternatives=equivalent(edges, claim, op["at"]),
                              explicitly_attributed=contains(old["text"], claim["speaker"]),
                              expiry_matches_arrival=bool(edge["invalid_at"]) and
-                             iso(edge["invalid_at"]) == iso(op["at"]), visible_hits=[])
+                             iso(edge["invalid_at"]) == iso(op["at"]), visible_hits=[],
+                             excluded_at_cutoff=[])
                 alerts.append(alert)
         previous = current
     final = list(previous.values())
     for alert in alerts:
         last = previous.get(alert["unit"])
-        alert["still_inactive"] = bool(last and not active(last))
+        alert["still_inactive"] = bool(last and not active(last, docs[-1]["at"]))
         alert["final_alternatives"] = equivalent(final, dict(value=alert["value"],
-            speaker=alert["speaker"], source=alert["affected"]))
+            speaker=alert["speaker"], source=alert["affected"]), docs[-1]["at"])
         for step in records:
             if step["op"] != "query" or step["scope"] != [doc["id"] for doc in docs]:
                 continue
@@ -86,11 +90,15 @@ def expiry_audit(episode, records, scores):
             if not any(c["value"] == alert["value"] and c["speaker"] == alert["speaker"]
                        and [alert["affected"]] in c["proofs"] for c in gold[qid]["claims"]):
                 continue
-            if not any(h["unit"] == alert["unit"] and not active(h)
+            if not any(h["unit"] == alert["unit"] and not active(h, op_by_id[qid]["at"])
                        and alert["affected"] in h["sources"] and contains(h["text"], alert["value"])
                        for h in step["hits"]):
                 continue
             alert["visible_hits"].append(qid)
+            target = op_by_id[qid]["target"]
+            if not alert["invalid_at"] or iso(alert["invalid_at"]) >= iso(target["before"]):
+                continue
+            alert["excluded_at_cutoff"].append(qid)
             if (alert["cause_candidate"] == "different_reporter" and alert["explicitly_attributed"]
                     and not alert["alternatives"] and alert["still_inactive"]
                     and not alert["final_alternatives"] and alert["expiry_matches_arrival"]):

@@ -3,5 +3,5 @@ recursive-include schema *.json
 recursive-include tests *.py
 recursive-include adapters *.py
 recursive-include docs *.md
-recursive-include integrations *.py *.txt
-recursive-include reports *.json *.md *.gz finished
+recursive-include integrations *.py *.txt *.html
+recursive-include reports *.json *.md *.gz *.html finished

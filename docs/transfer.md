@@ -16,3 +16,29 @@ Use the 48 situations, all five branches, two report deadlines, original wording
 4. Analyze within this finite authored set. Report the change under a second store as an application of the paired test. It cannot establish the cause of a failure, estimate production rates, test another store's native permission enforcement or turn the two views of the same situations into independent observations.
 
 The second-store test uses exclusively synthetic inputs, private loopback services and a disposable local database. No hosted model or service account is required.
+
+## Replication
+
+Keep the original trial metadata at `reports/trial`. Use the [same assets](runtime.md) as the first Hindsight test and the additional model described in the [reader instructions](readers.md). The collection and comparison readers run sequentially. A fresh replay also needs the ordinary matched study journals and reader outputs at the chosen reports root for the last comparison.
+
+~~~sh
+python3.11 -ISB integrations/transfer.py --plan
+python3.11 -IB integrations/collect.py --runtime .runtime --phases transfer \
+  --out .runs/collection --bundle .runs/reports
+python3.11 -ISB integrations/transfer.py --out .runs/reports/transfer
+python3.11 -IB integrations/crossread.py --runtime .runtime --alt-dir .runtime/assets \
+  --experiment transfer --reports .runs/reports --out .runs/transfer-readers \
+  --bundle .runs/reports/readers-transfer
+python3.11 -ISB integrations/transfer_compare.py --reports .runs/reports \
+  --out .runs/reports/readers-transfer/comparison.json
+~~~
+
+To inspect the recorded outcomes with no new inference, use the following commands from a checkout that contains the corresponding reports.
+
+~~~sh
+python3.11 -ISB integrations/transfer.py
+python3.11 -ISB integrations/crossread.py --experiment transfer
+python3.11 -ISB integrations/transfer_compare.py --check
+~~~
+
+In `comparison.json`, `across` uses Graphiti as the first coordinate, Hindsight as the second. For `within` both coordinates use Hindsight, with the returned facts first. Each matrix lists rows then columns in the named order. A gain requires a scored miss followed by a scored pass. An ungraded reply with a known error elsewhere in the same group cannot change that group's failure. An ungraded reply with no known miss leaves the group unresolved. Group counts always treat unresolved and missing cases as non-passes.

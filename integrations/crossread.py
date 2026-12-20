@@ -146,7 +146,14 @@ def plan(root, experiment):
         trial.verify(root / experiment, report)
         graph_bank(bank, packets, calls, "matched")
         executable = report["inputs"]["runtime_sha256"]
+    elif experiment == "transfer":
+        import transfer
+        report, packets, calls = transfer.analyze(root / experiment)
+        trial.verify(root / experiment, report)
+        transfer.populate(bank, packets, calls, reference)
+        executable = report["inputs"]["runtime_sha256"]
     else:
+        require(experiment == "pilot", "Unknown reader experiment")
         executable = pilot_bank(bank, root)
     jobs = bank.ordered()
     return jobs, executable
@@ -297,7 +304,7 @@ def main():
     parser.add_argument("--runtime", type=Path)
     parser.add_argument("--alt-dir", type=Path, help="folder containing the verified Ministral GGUF")
     parser.add_argument("--reports", type=Path, default=HERE.parent / "reports")
-    parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot"))
+    parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot", "transfer"))
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--bundle", type=Path)

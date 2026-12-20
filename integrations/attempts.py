@@ -11,16 +11,17 @@ from membench.fixtures import fingerprint
 WRITES = {"JSONDecodeError", "ValidationError", "JSONSchemaError", "LengthFinishReasonError"}
 
 
-def check_failure(ep, rows, calls, error):
+def check_failure(ep, rows, calls, error, engine="graphiti"):
     """An incomplete, before-query attempt ending in a documented worker response error."""
+    require(engine in ("graphiti","hindsight"), "Unknown store")
     require(error in WRITES, "Unrecognized extraction failure")
     require(len(rows) in (1,2) and ep["ops"][len(rows)]["op"] == "put", "Expected failure at write")
     require([c["id"] for c in calls] == list(range(1, len(calls)+1)), "Bad partial sequence")
-    _, used = replay_engine("graphiti", rows, [ep], calls, partial=True)
+    _, used = replay_engine(engine, rows, [ep], calls, partial=True)
     idx = len(used)
     require(used == list(range(1, idx+1)) and idx < len(calls), "Missing failing call")
     last = ep["ops"][len(rows)]
-    expected = f"graphiti/{ep['name']}/{ep['variant']}/{last['id']}/put"
+    expected = f"{engine}/{ep['name']}/{ep['variant']}/{last['id']}/put"
     tail = calls[idx:]
     require(all(c["phase"] == expected and "error" not in c and "finish" in c for c in tail),
             "Failure outside the recorded model write")
@@ -62,7 +63,7 @@ def split_initial(episodes, rows, calls, reason):
     return units
 
 
-def consolidate(episodes, attempts):
+def consolidate(episodes, attempts, engine="graphiti"):
     """Separate failed writes from complete journals. Original indices are recoverable from offsets."""
     rows, calls, failed, accepted, sessions = [], [], [], [], []
     for i, (ep, unit) in enumerate(zip(episodes, attempts, strict=True)):
@@ -72,7 +73,7 @@ def consolidate(episodes, attempts):
         sessions.append(session)
         require([c["id"] for c in trace] == list(range(1, len(trace)+1)), "Corrupt local call IDs")
         if failure:
-            detail = check_failure(ep, records, trace, failure)
+            detail = check_failure(ep, records, trace, failure, engine)
             failed.append(dict(index=i, story=ep["name"], branch=ep["variant"], reason=failure,
                                details=detail, prefix=records, calls=trace))
         else:
@@ -103,7 +104,7 @@ def observed(spec, episodes, calls):
         require((ep["name"], ep["variant"]) == (failed["story"], failed["branch"]),
                 "Wrong failed graph")
         omitted.add(i)
-        detail = check_failure(ep, failed["prefix"], failed["calls"], failed["reason"])
+        detail = check_failure(ep, failed["prefix"], failed["calls"], failed["reason"], spec["engines"][0])
         require(failed["details"] == detail, "Inconsistent failure summary")
         total += len(failed["calls"])
     kept = [e for i,e in enumerate(episodes) if i not in omitted]

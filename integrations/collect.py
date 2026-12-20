@@ -1,4 +1,4 @@
-"""Collect frozen graph schedules with independent receipts for completed and failed writes."""
+"""Collect frozen store schedules with independent receipts for completed and failed writes."""
 from __future__ import annotations
 
 import argparse
@@ -15,6 +15,7 @@ import attempts
 import harness
 import host
 import study
+import transfer
 import writer_check as writer
 import wording
 from membench.fixtures import canonical, fingerprint
@@ -22,8 +23,8 @@ from membench.runner import strict_json
 from receipts import load_records, require
 from stitch import write_jsonl
 
-PHASES = ("main", "repeat", "alternate", "wording")
-WITH_ANSWERS = {"main": study, "wording": wording}
+PHASES = ("main", "repeat", "alternate", "wording", "transfer")
+WITH_ANSWERS = {"main": study, "wording": wording, "transfer": transfer}
 
 
 def write(path, obj):
@@ -58,13 +59,13 @@ def unit(root, i):
     return root / "episodes" / f"{i+1:03d}"
 
 
-def record(ep, index, folder, error, session, main):
-    rows = load_records(folder,"graphiti")
+def record(ep, index, folder, error, session, main, engine="graphiti"):
+    rows = load_records(folder,engine)
     calls = load_records(folder,"calls")
     if error is not None:
-        attempts.check_failure(ep, rows, calls, error)
+        attempts.check_failure(ep, rows, calls, error, engine)
     elif main:
-        _, links = attempts.replay_engine("graphiti", rows, [ep], calls)
+        _, links = attempts.replay_engine(engine, rows, [ep], calls)
         require(sorted(links) == list(range(1, len(calls)+1)), "Unassigned primary call")
     else:
         writer.replay([ep], rows, calls)
@@ -73,9 +74,9 @@ def record(ep, index, folder, error, session, main):
     write(folder / "receipt.json", stamp)
 
 
-def retrieve(ep, index, folder):
+def retrieve(ep, index, folder, engine="graphiti"):
     stamp = read(folder / "receipt.json")
-    rows = load_records(folder,"graphiti")
+    rows = load_records(folder,engine)
     calls = load_records(folder,"calls")
     require(stamp["index"] == index and stamp["episode"] == [ep["name"],ep["variant"]]
             and stamp["data_sha256"] == fingerprint([rows,calls]), "Changed individual receipt")
@@ -107,13 +108,13 @@ def adopt(source, root, spec, episodes, reason):
           len(calls)-len(ledger), "calls", flush=True)
 
 
-def prefix(root, episodes):
+def prefix(root, episodes, engine="graphiti"):
     count = session = 0
     for i,ep in enumerate(episodes):
         path = unit(root, i)
         if path.exists():
             require(count == i, "Noncontiguous completed episodes")
-            _, _, _, session = retrieve(ep, i, path)
+            _, _, _, session = retrieve(ep, i, path, engine)
             count += 1
     return count, session
 
@@ -131,6 +132,7 @@ def collect(args, phase, root, spec, episodes, start, session):
     """Never redo an accepted prefix. Start a new store worker after a write error."""
     require(host.digest(args.runtime / "assets/llama-b13360/llama-server") ==
             spec["runtime_sha256"], "Incompatible model runtime")
+    engine, = spec["engines"]
     logs = root / f"session-{session}"
     logs.mkdir(mode=0o700)
     service = main_service(args.runtime, logs) if phase in WITH_ANSWERS else (
@@ -145,7 +147,7 @@ def collect(args, phase, root, spec, episodes, start, session):
             launch = argparse.Namespace(runtime=args.runtime, out=work)
             pending = False
             try:
-                with harness.worker(launch, "graphiti", config) as exchange:
+                with harness.worker(launch, engine, config) as exchange:
                     while pos < len(episodes) and episodes[pos]["family"] == family:
                         ep = episodes[pos]
                         folder = unit(root, pos)
@@ -153,18 +155,18 @@ def collect(args, phase, root, spec, episodes, start, session):
                         model.calls, model.out = [], folder
                         pending = True
                         if phase in WITH_ANSWERS:
-                            harness.walk(argparse.Namespace(out=folder, smoke=False), "graphiti", ep, model, exchange)
+                            harness.walk(argparse.Namespace(out=folder, smoke=False), engine, ep, model, exchange)
                         else:
                             writer.collect(ep, exchange, model, folder)
                         pending = False
-                        record(ep, pos, folder, None, session, phase in WITH_ANSWERS)
+                        record(ep, pos, folder, None, session, phase in WITH_ANSWERS, engine)
                         pos += 1
                         print(phase, pos, "of", len(episodes), ep["name"], ep["variant"], "complete", flush=True)
             except RuntimeError as exc:
                 m = re.match(r"Worker failed \((\w+)\)", str(exc))
                 if not (pending and m and m.group(1) in attempts.WRITES):
                     raise
-                record(ep, pos, folder, m.group(1), session, phase in WITH_ANSWERS)
+                record(ep, pos, folder, m.group(1), session, phase in WITH_ANSWERS, engine)
                 pos += 1
                 print(phase, pos, "of", len(episodes), ep["name"], ep["variant"],
                       "failed write retained", m.group(1), flush=True)
@@ -172,13 +174,14 @@ def collect(args, phase, root, spec, episodes, start, session):
 
 
 def export(root, target, phase, episodes, spec, primary):
-    items = [retrieve(ep,i,unit(root,i)) for i,ep in enumerate(episodes)]
-    rows, calls, ledger = attempts.consolidate(episodes,items)
+    engine, = spec["engines"]
+    items = [retrieve(ep,i,unit(root,i),engine) for i,ep in enumerate(episodes)]
+    rows, calls, ledger = attempts.consolidate(episodes,items,engine)
     combined = root / "accepted"
     combined.mkdir(mode=0o700)
     write(combined / "run.json",dict(spec,collection=ledger))
     write_jsonl(combined,"calls",calls)
-    write_jsonl(combined,"graphiti",rows)
+    write_jsonl(combined,engine,rows)
     (combined / "finished").write_text(str(len(calls)) + "\n", encoding="utf-8")
     replay = WITH_ANSWERS[phase].analyze if phase in WITH_ANSWERS else writer.analyze
     report, _, _ = replay(combined)
@@ -197,7 +200,7 @@ def execute(args, phase):
     if phase in WITH_ANSWERS:
         reference = read(base / "trial/run.json")
         primary = None
-        destination = args.bundle / ("study" if phase == "main" else "wording")
+        destination = args.bundle / ("study" if phase == "main" else phase)
     else:
         report, packets, _ = study.analyze(base / "study")
         journal.verify(base / "study", report)
@@ -214,7 +217,7 @@ def execute(args, phase):
         write(root / "run.json", spec)
         if args.adopt:
             adopt(args.adopt,root,spec,episodes,args.reason)
-    start, last = prefix(root,episodes)
+    start, last = prefix(root,episodes,spec["engines"][0])
     print(phase,"preserved attempts",start,"next schedule index",start+1,flush=True)
     if args.prepare:
         return

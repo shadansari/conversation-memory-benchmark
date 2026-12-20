@@ -33,3 +33,15 @@ python3.11 -ISB integrations/crossread.py --experiment wording --reports .runs/r
 ```
 
 Omit the inference steps to verify existing reports. Use `--scope wording` with the [reviewer tools](review.md) for a separate, system-blind human check. All materials are synthetic.
+
+## Follow-up after viewing the main reader totals
+
+On the main wording, Ministral gave 50 correct, directly cited answers out of the 96 late disagreement and correction questions with both returned and filtered facts. Forty individual questions switched between scored success and failure. We noticed the equality after collection. We do not predict exact equality on another run.
+
+Before the revised statements were written to fresh stores, we recorded the following descriptive checks. Apply the same definitions to the new wording in addition to the original analyses above.
+
+1. Count both branch changes separately for both readers. Does filtering again hurt the disagreement count and help the correction count? Report every direction, including zeros.
+2. Count individual scored gains and losses and compare their sum with the net change. Report open comparisons and missing questions separately. For the sum over the two branches use only situations where both branches are observed. For each reader count the situations in which a disagreement regresses while the correction improves. In how many of those did the correct disagreement label disappear? Give both denominators and the overlap of situations across wordings.
+3. Check whether every pass on the visible-only criterion still passes with precise proof on these two late branches. Retain the [additional criteria](secondary.md) and report any differences. The original check on all eight presentations was descriptive.
+
+These additional comparisons were chosen in response to the first results. The second test changes phrasing and uses the same underlying situations. Neither phase is an independent sample of users.

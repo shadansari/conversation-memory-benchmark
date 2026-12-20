@@ -47,3 +47,9 @@ A reader can give the right value with the wrong citation. It can also pick the 
 4. The preceding condition holds and the displayed evidence contains the exact word linked to that report. A failure here can reflect a valid paraphrase. A pass can coexist with a misleading or negated sentence. This is a sensitivity check on display, without an entailment or faithfulness claim.
 
 Compare the issued lists and validity filter for both branches and for joint success. Preserve gain, loss, miss, pass, unresolved and absent cells. Among lost strict successes, distinguish wrong visible answers, correct visible answers missing their evidence and correct answers carrying surplus citations. Cross-tabulate the affected situations between readers. An ungraded reply is never recoded to choose the more favorable answer. An absent report label prevents both citation-based criteria even if extra sources would otherwise be tolerated. Reconstruct comparisons by direct report ID and actual field content. Use the original scores unmodified.
+
+~~~sh
+python3.11 -ISB integrations/proof_sensitivity.py --experiment study --check
+~~~
+
+Substitute `wording` for the second schedule. Use `--out` with a new filename to generate the comparison. The [audit](../integrations/proof_sensitivity.py) treats an answer as visible only under the original accepted action, complete set of values and attribution. Its relaxed measure changes only whether surplus claims of support disqualify an otherwise correct reply. The overlap table distinguishes a scored regression from an ungraded outcome in either reader.

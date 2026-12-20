@@ -15,3 +15,18 @@ Holding the writer fixed and swapping the reader isolates one source of variatio
 * Report item names, agree/disagree cells and opposing outcomes. There are no planned significance tests. Avoid pooling a second run on the same stories as independent evidence. An incomplete run may inform debugging, with the planned and achieved coverage made explicit.
 
 This diagnostic is secondary to completing the primary graph and both reader runs. It requires local loopback infrastructure. It cannot validate the generality of an answer change under a different writer, or substitute for multiple storage implementations and independently authored episodes.
+
+## Commands
+
+Use the runtime and second model file described in the [reader study](readers.md). Generate a fresh output folder. The script verifies the completed main bundle before either control. The ordinary model service must be closed before continuing in the same resource budget. No reader answer is manufactured for these experiments.
+
+```sh
+python3.11 -ISB integrations/writer_check.py --plan
+python3.11 -IB integrations/writer_check.py --runtime .runtime --alt-dir .runtime/assets \
+  --out .runs/writers --bundle .runs/reports/writers
+python3.11 -ISB integrations/writer_check.py --out .runs/reports/writers
+```
+
+The default study input is `reports/study`. Use `--study .runs/reports/study` for an independent primary run. The schedules are 24 episodes for `repeat` and 240 for `alternate`. Their canonical SHA-256 digests are `226a5b74a2db527c01f803d30921dc02aab141e3640ae309bbff3aae3e434d39` and `22b85ffbd396af45f944fc41906d5b5cd454f554e4a150efe87ce2b1e77d38e5`. Use `--modes repeat` or `--modes alternate` for exactly one phase. Fresh runs accept `--stop-at` in UTC.
+
+For each arm, the first coordinate of the cross-tabulation in `comparison.json` is the original Qwen study. The second coordinate is the named sensitivity run. First and second snapshots compare multisets of the text, edge type, mapped sources, count of unmapped sources, validity start and validity end. Ignore generated IDs and the transaction timestamp. A search with the same multiset and a different order counts as an ordering change alone. These comparisons do not count different identifiers for equivalent content as differences between writers.

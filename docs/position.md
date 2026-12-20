@@ -41,6 +41,10 @@ These four papers were considered when revising the argument after the main resu
 
 [Shen, §3](https://arxiv.org/pdf/2609.08279v1#page=3) already restores evidence at read time to separate eviction from retrieval failure. Our four-history check substitutes a neutral sentence in a fixed evidence slot, then puts back the retrieved language. The primary experiment instead asks whether source selection hides an accessible account. We do not estimate the irreversible loss caused by eviction.
 
+## When could a different ranking have kept both reports?
+
+[Zhai, Cohen and Lafferty](https://www.cs.cmu.edu/~czhai/paper/sigir2003-bir.pdf#page=2) compare subtopic coverage with the best attainable ranking. Apply their full-coverage criterion to a pool of at most ten facts and two required reports. An exchange of which account appears first can reflect a genuine one-slot constraint. An omission after selecting five hits may have a different cause. The [budget check](evidence-budget.md) separates missing candidates, insufficient space, removal and order. This is a diagnostic for sharing one evidence selection across two requests.
+
 ## Earlier work on gains and regressions
 
 [Yan et al.](https://arxiv.org/abs/2011.09161v3) track formerly correct examples that fail after a model change. [Irankhah and Arif, RAGFlip §3.2](https://arxiv.org/pdf/2610.07266v1#page=3) tabulate preserved support, losses, fixes and continuing failures at a retrieval depth. Their [reader experiment](https://arxiv.org/pdf/2610.07266v1#page=8) asks whether retrieval losses translate to answer losses. [Fang et al., §5](https://arxiv.org/pdf/2611.39847v2#page=8) measure repairs and regressions in evolving memory systems and evaluate how much changes absent an edit. These papers make clear that neither reporting opposing movements nor comparing downstream answers is itself novel.

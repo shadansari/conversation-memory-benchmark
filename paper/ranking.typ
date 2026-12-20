@@ -2,6 +2,8 @@
 #import "figures.typ": bar
 #let d = json("evidence.json").ranking
 #let c = d.coverage
+#let b = d.budget.literal.depths
+#let joint(arm, k) = b.at(arm).at(str(k)).both
 #let release = "https://github.com/thenexuslab/stalebench-release/blob/" + d.revision + "/stalebench/diag_graphiti.py#L43-L53"
 #let panel(title, key, color) = block(width: 100%)[
   #set par(justify: false)
@@ -32,6 +34,7 @@
 #grid(columns: (1fr,1fr), gutter: 20pt,
       panel([Named account     /     rank one], "named1", rust),
       panel([Latest submission     /     rank one], "latest1", ocean))
+#v(4pt)
 #caption([Figure 2], [*One ranking change, two relevance criteria.* Each bar counts first hits that contain the literal value with a link to the indicated report. Both panels use the same 48 lists before and after the same stable ordering. The scale runs from zero to 48.])
 #v(2pt)
 #exhibit(
@@ -41,10 +44,10 @@
   (1.85fr,1.04fr,1.06fr,0.66fr,0.66fr,1.12fr,0.66fr,0.66fr),
   fillrows: (2,), pad: 3.7pt,
 )
-#caption([Table 5], [*Change relative to the returned list.* A gain or loss changes the coverage indicator for one situation. Reordering preserves coverage at five hits for both keys. Dropping ended facts at that depth removes evidence of the named account in half the situations. These are retrieval counts.])
+#caption([Table 5], [*Change relative to the returned list.* Each gain or loss changes one situation’s coverage. Reordering preserves coverage at five hits for both keys. Dropping ended facts removes the named account in half the situations.])
 #columns(2)[
   == Checking the released rule
-  We ran the two list functions in the #link(release)[released diagnostic] and verified the resulting lists against a local implementation. The upstream rule keeps edges without a recorded validity end. Our main experiment checks the entire recorded interval at a supplied boundary. The two definitions can differ even for a graph with only two messages.
+  We ran the list functions in the #link(release)[released diagnostic] (#raw(d.revision.slice(0,12))) and verified the resulting lists against a local implementation. The upstream rule keeps edges without a recorded validity end. Our main experiment checks the entire recorded interval at a supplied boundary. The two definitions can differ even for a graph with only two messages.
 
   At the late cutoff all three lists matched across definitions on all 239 available graphs. In the 96 disagreement and correction searches, even the evidence text, order and local labels presented to our reader were identical when limiting the released selections to five hits. This check uses our own renderer for both.
   #colbreak()
@@ -55,5 +58,5 @@
 ]
 #v(5pt)
 #note(pad: 8pt)[
-  *Reproduction.* The offline audit records the revision, source digest, source ranks and case IDs behind every transition. The optional upstream check uses #raw("diag_graphiti.py") at revision #link(release, raw(d.revision.slice(0,12))). It requires no external conversations, benchmark examples or model calls.
+  *Could both reports fit?* Zhai et al. #refwork("subtopic") compare coverage with the best attainable order. Suppose one list must serve both questions. In all #d.budget.literal.needed exchanges at rank one, no single hit anywhere on the list carried both linked values. A choice was unavoidable at that depth. With two hits, #joint("returned",2) returned lists and #joint("valid_first",2) reordered lists covered both targets out of #b.returned.at("1").budget possible. With five hits, both orders attained that limit. Dropping ended hits left #joint("valid_only",5) lists covering both. Those losses cannot be explained by the five-hit limit.
 ]

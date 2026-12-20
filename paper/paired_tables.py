@@ -300,7 +300,21 @@ def priorities(read, folder):
                 set(latest["gain"]) - set(swap) == {"case"} and
                 all(arm["same_presentation"] == arm["n"] == 96 for arm in d["matched"]["late"]["critical"].values()),
                 "Update the matched explanation")
-    return dict(n=len(rows), coverage=counts, swaps=len(swap), agreement=d["matched"], revision=d["revision"])
+    joint = read(folder + "/budget.json")
+    plan = joint["groups"]["named"]
+    require(d["revision"] == joint["revision"] and d["schedule"] == joint["schedule"] and
+            plan["missing"] == d["missing_disagree"], "Different fixed-list comparison")
+    source = {r["query"]:r["arms"] for r in rows}
+    for row in plan["rows"]:
+        for arm, ranks in row["literal"].items():
+            require(all(ranks[g] == source[row["query"]][arm][g] for g in ("named","latest")),
+                    "Fixed ranks changed")
+    require(len(source) == len(plan["rows"]) and sorted(plan["screens"]["literal"]["exchange"]) == swap,
+            "Different first-position exchanges")
+    budget = {k:dict(needed=len(v["two_needed"]), exchanges=len(v["exchange"]), depths=v["ranks"])
+              for k,v in plan["screens"].items()}
+    return dict(n=len(rows), coverage=counts, swaps=len(swap), agreement=d["matched"],
+                revision=d["revision"], budget=budget)
 
 
 def patterns(read, folder):

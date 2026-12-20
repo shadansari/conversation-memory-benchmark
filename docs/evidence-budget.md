@@ -21,3 +21,22 @@ Assign each available list to the first applicable category for each selection r
 5. Both targets occur within the displayed prefix.
 
 The five categories sum to observed searches. Count the situations where prioritizing active hits exchanges first-place coverage of the named report for first-place coverage of the latest submission. Give how often a single hit somewhere else on that list could have covered both. At five, compare coverage of both reports before and after each operation. Retain item identifiers and first useful ranks. The upper bound concerns these recorded candidate hits. It says nothing about an unreturned edge, the wording of a generated response or which source a model used.
+
+## Original questions
+
+All 48 lists had both source links. No single hit carried both. Requiring the matching value with each link left 46 lists that could cover both targets. Each of the 20 rank-one exchanges therefore involved a real constraint. Even an ideal choice from the returned set could not have given both source-linked values in one hit.
+
+| Hits | Best possible within each returned list | Returned | Valid first | Valid only |
+|---:|---:|---:|---:|---:|
+| 1 | 0 | 0 | 0 | 0 |
+| 2 | 46 | 41 | 38 | 21 |
+| 5 | 46 | 46 | 46 | 22 |
+| 10 | 46 | 46 | 46 | 22 |
+
+These are counts of late disagreements with **both** linked values among 48. At depth two, ordering alone accounts for five misses on the returned lists and eight under valid first, in addition to the two lists missing a target entirely. Valid only removes a target in 24 and pushes one past the second slot in one further case. At five the entire difference is removal. Using links alone, 48, 48 and 28 lists retain both at five under the three policies. This diagnostic uses one disagreement list twice. The reader pair outcome uses two different histories.
+
+The [per-search record](../reports/study/budget.json) preserves first ranks, minimum attainable depths, first actual joint depths and the cases that exchanged targets. Check it from the graph journals with the following command.
+
+~~~sh
+python3.11 -ISB integrations/evidence_budget.py --experiment study --check
+~~~

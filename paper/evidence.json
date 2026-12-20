@@ -6633,6 +6633,200 @@
         }
       }
     },
+    "budget": {
+      "label": {
+        "depths": {
+          "returned": {
+            "1": {
+              "absent": 0,
+              "both": 0,
+              "budget": 48,
+              "order": 0,
+              "removed": 0
+            },
+            "10": {
+              "absent": 0,
+              "both": 48,
+              "budget": 0,
+              "order": 0,
+              "removed": 0
+            },
+            "2": {
+              "absent": 0,
+              "both": 44,
+              "budget": 0,
+              "order": 4,
+              "removed": 0
+            },
+            "5": {
+              "absent": 0,
+              "both": 48,
+              "budget": 0,
+              "order": 0,
+              "removed": 0
+            }
+          },
+          "valid_first": {
+            "1": {
+              "absent": 0,
+              "both": 0,
+              "budget": 48,
+              "order": 0,
+              "removed": 0
+            },
+            "10": {
+              "absent": 0,
+              "both": 48,
+              "budget": 0,
+              "order": 0,
+              "removed": 0
+            },
+            "2": {
+              "absent": 0,
+              "both": 44,
+              "budget": 0,
+              "order": 4,
+              "removed": 0
+            },
+            "5": {
+              "absent": 0,
+              "both": 48,
+              "budget": 0,
+              "order": 0,
+              "removed": 0
+            }
+          },
+          "valid_only": {
+            "1": {
+              "absent": 0,
+              "both": 0,
+              "budget": 48,
+              "order": 0,
+              "removed": 0
+            },
+            "10": {
+              "absent": 0,
+              "both": 28,
+              "budget": 0,
+              "order": 0,
+              "removed": 20
+            },
+            "2": {
+              "absent": 0,
+              "both": 27,
+              "budget": 0,
+              "order": 1,
+              "removed": 20
+            },
+            "5": {
+              "absent": 0,
+              "both": 28,
+              "budget": 0,
+              "order": 0,
+              "removed": 20
+            }
+          }
+        },
+        "exchanges": 21,
+        "needed": 21
+      },
+      "literal": {
+        "depths": {
+          "returned": {
+            "1": {
+              "absent": 2,
+              "both": 0,
+              "budget": 46,
+              "order": 0,
+              "removed": 0
+            },
+            "10": {
+              "absent": 2,
+              "both": 46,
+              "budget": 0,
+              "order": 0,
+              "removed": 0
+            },
+            "2": {
+              "absent": 2,
+              "both": 41,
+              "budget": 0,
+              "order": 5,
+              "removed": 0
+            },
+            "5": {
+              "absent": 2,
+              "both": 46,
+              "budget": 0,
+              "order": 0,
+              "removed": 0
+            }
+          },
+          "valid_first": {
+            "1": {
+              "absent": 2,
+              "both": 0,
+              "budget": 46,
+              "order": 0,
+              "removed": 0
+            },
+            "10": {
+              "absent": 2,
+              "both": 46,
+              "budget": 0,
+              "order": 0,
+              "removed": 0
+            },
+            "2": {
+              "absent": 2,
+              "both": 38,
+              "budget": 0,
+              "order": 8,
+              "removed": 0
+            },
+            "5": {
+              "absent": 2,
+              "both": 46,
+              "budget": 0,
+              "order": 0,
+              "removed": 0
+            }
+          },
+          "valid_only": {
+            "1": {
+              "absent": 2,
+              "both": 0,
+              "budget": 46,
+              "order": 0,
+              "removed": 0
+            },
+            "10": {
+              "absent": 2,
+              "both": 22,
+              "budget": 0,
+              "order": 0,
+              "removed": 24
+            },
+            "2": {
+              "absent": 2,
+              "both": 21,
+              "budget": 0,
+              "order": 1,
+              "removed": 24
+            },
+            "5": {
+              "absent": 2,
+              "both": 22,
+              "budget": 0,
+              "order": 0,
+              "removed": 24
+            }
+          }
+        },
+        "exchanges": 20,
+        "needed": 20
+      }
+    },
     "coverage": {
       "returned": {
         "latest1": {
@@ -7658,6 +7852,7 @@
     "recheck/analysis.json": "d1ed33700e8db505c11b7829d43bdded59634ef569f14ca329c85a43b9282683",
     "recheck/policies/analysis.json": "8c40cf8a176e84eafbc453d00320f401a84c96b68c34627b2a61a6203ac51ced",
     "study/analysis.json": "25ed949d8ebf62d33a5a2827ee9d26f7edc3e6bb393cb5bbeb428342315d92c3",
+    "study/budget.json": "b689c1aa18ea9d523498fb9bfc36cbf8cfaaca2dc7f4f4c2105d9b9a8a5391fd",
     "study/path.json": "2622019f8a64022c37e79818d329c488cc5e6d032a1327dc1f8bfe080778282b",
     "study/patterns.json": "29d8e6a834853762342062c4f72ce2181b6031e0b39c584271b45e845fdc6c0a",
     "study/stalebench.json": "b6a3c2ccadb3d7b2ae5f9c2086209b4295801cfb647656c7a516f90afee3f2e3",

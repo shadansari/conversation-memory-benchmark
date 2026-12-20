@@ -170,7 +170,8 @@ def main():
     source = ["--upstream", str(args.stalebench.resolve(strict=True))] if args.stalebench else []
     for experiment in ("study",):
         run("-IS", "integrations/check_stalebench.py", "--experiment", experiment, "--check", *source)
-        check(True, experiment + " · StaleBench list selectors, evidence equality and both relevance keys" +
+        run("-IS", "integrations/evidence_budget.py", "--experiment", experiment, "--check")
+        check(True, experiment + " · StaleBench selectors and attainable two-report coverage" +
               (" (released source verified)" if source else " (local implementation)"))
     verify_matched("study")
     verify_repeat()

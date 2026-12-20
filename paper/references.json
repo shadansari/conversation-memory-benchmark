@@ -573,5 +573,19 @@
     "version": "v1",
     "arxiv": "2609.03201",
     "url": "https://arxiv.org/abs/2609.03201v1"
+  },
+  "subtopic": {
+    "authors": [
+      "ChengXiang Zhai",
+      "William W. Cohen",
+      "John Lafferty"
+    ],
+    "year": "2003",
+    "title": "Beyond Independent Relevance: Methods and Evaluation Metrics for Subtopic Retrieval",
+    "source": "SIGIR, 10–17",
+    "booktitle": "Proceedings of the 26th Annual International ACM SIGIR Conference on Research and Development in Information Retrieval",
+    "pages": "10--17",
+    "doi": "10.1145/860435.860440",
+    "url": "https://www.cs.cmu.edu/~czhai/paper/sigir2003-bir.pdf"
   }
 }

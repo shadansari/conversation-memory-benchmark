@@ -29,6 +29,7 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Main reader outcomes | `fba1c21`, `3745cd6` | The wording check on aggregate cancellation was specified **after seeing the original matched scores**. The first commit and the results commit have the same timestamp. Neither is a prediction for the original run. |
 | After both reader results | `5ab50be`, `c4fa57e`, `1f3bcfd`, `21941cb` | Alternative value screens, unchanged-input repeats, following the original source on both branches, and optional reply review. The two additional value rules followed inspection of the replies. |
 | Reconciliation with the original plan | `0cea392` | Earlier summaries emphasized 48 critical pairs. The manuscript now leads the matched analysis with all 47 complete situations and gives both sets by topic. No question, reply or score changed. |
+| Shared evidence budget | `cee4f61` | The [two-target coverage check](../docs/evidence-budget.md) followed the observed first-rank exchanges. The alternative writer was still running. We specified the categories before examining its graph results and before the rephrased and eight-report experiments. |
 
 ## Check the historical files
 

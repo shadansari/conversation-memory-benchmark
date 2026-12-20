@@ -52,6 +52,15 @@ python3.11 -B -m membench score .runs/demo/stale.receipt.json --json
 
 Output directories must be new. A receipt records replies and operation timings. Scores can be recomputed without invoking the adapter. A wrong benchmark answer is a measured outcome. A nonzero runner exit indicates a setup or protocol problem.
 
+## Test paired testimony
+
+The [paired test for external adapters](docs/paired-adapter.md) uses 48 separate synthetic situations, with five branches and two deadlines each. Its critical pair changes only the second sender in the public text stream. The complete test also catches a system that ignores earlier deadlines. The [deliberate word-comparison shortcut](adapters/template_difference.py) shows why even a perfect paired score can be misleading.
+
+```sh
+python3.11 -ISB integrations/paired_adapter.py run --item chime --control ledger --out .runs/chime
+python3.11 -ISB integrations/paired_adapter.py score .runs/chime/receipt.json
+```
+
 ## Evaluate another system
 
 Implement the [JSON Lines protocol](docs/protocol.md) in any language. The example intentionally declines every question. Use absolute paths because the runner starts a separate process in an empty working directory for each episode.
@@ -70,7 +79,7 @@ Only the runner consumes complete input streams. Send the current operation to t
 * **Visible** counts permitted, correctly attributed answers over all scheduled probes. Unknown verdicts remain in the denominator. **All eight** requires every core answer in one episode to pass.
 * **Direct proof** checks citations against each expected claim on answerable questions. **Source violations** measures the ancestry of released material at observed boundaries. An omitted trace stays unknown.
 * Structured controls receive typed claims and parsed requests. Text systems receive contributor messages, access operations and natural questions. Keep their results separate.
-* The two store integrations enforce access in the application by rebuilding allowed views. Their results do not establish native access control. Qwen reads the evidence. Python grades the answer. The trial is small, development-only and unsuitable for a leaderboard.
+* The two store integrations enforce access in the application by rebuilding allowed views. Their results do not establish native access control. Qwen reads the initial trial evidence. The follow-up adds Ministral. Python grades both readers. The trial is small, development-only and unsuitable for a leaderboard.
 
 ## Project boundary
 

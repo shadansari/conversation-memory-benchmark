@@ -49,6 +49,15 @@ def main():
     inputs = json.loads(run("-m", "membench", "validate"))
     check(inputs == expected("inputs.json"), "Public, full and key digests")
     check(controls() == expected("controls.json"), "Seven structured controls")
+    test = json.loads(run("-IS", "integrations/paired_adapter.py", "verify-controls", "reports/paired-controls"))
+    check(test["design"]["questions"] == 480 and test["controls"]["ledger"]["overall"]["cited"] == 480
+          and test["controls"]["current"]["joint"] == {"pair":48, "all_late":48, "all_ten":0},
+          "Matched text protocol and clock controls")
+    stress = json.loads(run("-IS", "integrations/paired_adapter.py", "verify-controls", "reports/paired-templates"))
+    simple = stress["templates"]
+    check(stress["design"] == test["design"] and simple["name"]["joint"]["pair"] == 48 and
+          simple["day"]["cited_with_late"] == 192 and simple["prefix"]["late_context"] == 0,
+          "Text-only shortcut, query-by-query reconstruction and late evidence")
     run("-m", "membench.lab", "--check", "reports/supplement.json")
     check(True, "Deadline, access lifecycle and midnight controls")
     print(run("-IS", "integrations/analyze.py", "--verify"), end="")

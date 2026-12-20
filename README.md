@@ -1,6 +1,6 @@
 # Conversation Memory Benchmark
 
-[Working paper](paper/memory-benchmark.pdf) · [Paper sources and reproduction](paper/README.md) · [Closest prior work](docs/position.md) · [Inspect paired testimony](reports/paired.html) · [Export analysis tables](docs/analysis-data.md)
+[Working paper](paper/memory-benchmark.pdf) · [Paper sources and reproduction](paper/README.md) · [Closest prior work](docs/position.md) · [Explore Figure 3](reports/transitions.html) · [Inspect paired testimony](reports/paired.html) · [Export analysis tables](docs/analysis-data.md)
 
 **Can a memory system tell a disagreement from a correction when only the sender changes?**
 

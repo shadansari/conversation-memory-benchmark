@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>What changed behind the score? · Conversation Memory Benchmark</title>
+<style>
+:root{color-scheme:light;--navy:#112e40;--text:#203f4d;--muted:#476573;--line:#cad8db;--wash:#eff4f4;--pos:#05665b;--mint:#ddf2e9;--neg:#9d391b;--rose:#fcebe2;--dark:#182f3d}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:#f8faf8;font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header,footer{max-width:1300px;margin:auto;padding:0 clamp(16px,3.5vw,60px)}header{padding-top:24px}a{color:#005f60;text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,.num,.topic{font-family:Georgia,"Times New Roman",serif;color:var(--navy)}
+h1{font-size:clamp(31px,4vw,53px);line-height:1.05;letter-spacing:-.035em;margin:22px 0 12px}
+h2{font-size:25px;letter-spacing:-.025em;line-height:1.22}h3{font-size:16px}
+button,select{font:inherit;color:var(--navy);background:white;cursor:pointer;border:1px solid #adbec2;border-radius:6px;padding:8px 11px}
+select{max-width:100%;font-size:14px;font-weight:550}button:hover,select:hover{border-color:var(--pos);background:#e9f6f2}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #007ba1;outline-offset:3px}
+[hidden]{display:none!important}.top,.tools,.split,.flex,.legend,.minitop{display:flex;align-items:center;justify-content:space-between;gap:11px;flex-wrap:wrap}
+.top{border-top:4px solid var(--navy);padding-top:13px}.eyebrow,small,.mono{font:600 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{color:var(--pos)}.top a{font-size:13px}.intro{font-size:16px;max-width:77ch;color:var(--muted)}
+.tools{justify-content:flex-start;gap:10px 24px;margin:20px 0 13px}.tools label{font-weight:600;font-size:13px}.tools select{margin-left:6px}.tools .explain{font-size:13px;flex:1 1 275px;color:var(--muted)}
+.score{display:grid;grid-template-columns:1.2fr 1.16fr 1fr;background:white;border:1px solid var(--line);border-top:2px solid var(--navy);border-radius:4px;font-variant-numeric:tabular-nums}
+.score>div{padding:16px 21px;min-width:0}.score>div+div{border-left:1px solid var(--line)}.num{display:block;font-weight:600;font-size:34px;line-height:1.15;margin:6px 0 8px}.num em{font-size:22px;font-weight:400;font-style:normal;color:var(--muted)}
+.bar{display:flex;margin:6px 0;align-items:center;font-size:13px;gap:8px}.track{height:15px;background:var(--wash);border-radius:2px;overflow:hidden;display:flex;flex:1}.track i:first-child{background:var(--pos)}.track i+i{background:var(--navy)}
+.bar>span{width:69px}.bar>b{text-align:right;min-width:24px}
+.chartkey,.note{font-size:13px;color:var(--muted)}.chartkey b{color:var(--navy)}.chartkey .peer{color:var(--pos)}
+#changes{background:var(--navy);color:white}#changes .num,#changes small{color:#fff}#changes .chartkey{color:#e3f2f3}
+#interpret{padding:12px 17px;background:#ebf2f0;border-left:3px solid var(--pos);font-size:14px}
+.work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(354px,1fr);gap:clamp(20px,3vw,39px);margin:28px 0}
+.minor{color:var(--muted);font-size:13px}.split{margin:11px 0}.legend{gap:8px 14px;justify-content:flex-start;font-size:12px;margin-bottom:13px;line-height:1.6}
+.legend span{white-space:nowrap}.legend b{display:inline-block;min-width:21px;text-align:center;margin-right:3px;border-radius:3px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.case{padding:5px 5px 6px;background:white;min-width:0;display:block;font-size:12px;line-height:1.5;border-color:var(--line)}.case[aria-pressed=true]{outline:2px solid var(--navy);outline-offset:1px}
+.case>span{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-weight:530}.case>div{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:4px}.case b{font-size:16px;line-height:1.36;border-radius:3px;font-family:ui-monospace,monospace}
+.gain{background:var(--mint);color:var(--pos)}.loss{background:var(--rose);color:var(--neg)}.keep{background:#e6edf1;color:var(--navy)}.miss{background:#f2f3ef;color:#52616a}.open{background:#f5edcc;color:#715213}.absent{background:#e6e8e5;color:#485c64}
+.detail{align-self:start;background:white;border:1px solid var(--line);border-top:3px solid var(--navy);padding:20px;border-radius:4px;scroll-margin-top:16px;overflow-wrap:anywhere}
+.topic{font-weight:600;font-size:25px}.question{margin:12px 0;font:18px/1.33 Georgia,serif;color:var(--navy)}
+.quote{padding:8px 10px;border-left:2px solid #afc9c2;font-size:13px;margin-bottom:7px;background:#f6f9f8}.quote b{display:block;font-size:12px;color:#375a59}
+.entry{margin:15px 0}.entry .flex{margin:6px 0 3px}.badge{font-size:12px;padding:2px 7px;border-radius:4px;font-weight:600}
+.view{display:grid;grid-template-columns:67px 1fr 55px;gap:7px;border-top:1px solid #e5ecec;align-items:start;padding:7px 0;font-size:13px}
+.verdict{font-size:12px;font-weight:700;border-radius:3px;text-align:center;padding:1px 3px}
+.view small{display:block;letter-spacing:0;font:12px/1.4 -apple-system,sans-serif;text-transform:none;margin-top:2px}
+.detail a{font-size:14px;font-weight:600}.labelgone{font-size:12px;color:var(--neg)}.flex a{line-height:1.7}
+footer{font-size:13px;color:var(--muted);padding-bottom:32px}footer p{max-width:95ch}.notes{border-top:1px solid var(--line);padding-top:16px}.notes p+p{margin-top:6px}
+#empty{padding:18px;background:var(--wash)}#back{display:none}
+@media(max-width:1110px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.score>div{padding:14px}.num{font-size:31px}}
+@media(max-width:920px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.detail{padding:15px}.score{grid-template-columns:1fr 1fr}.score #changes{grid-column:span 2;display:flex;align-items:center;gap:7px 20px;flex-wrap:wrap}.score #changes .num{margin:0;font-size:26px}}
+@media(max-width:760px){.work{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.tools{gap:10px}.tools label{display:grid;gap:3px;flex:auto}.tools select{margin:0}.tools .explain{flex-basis:100%}#back{display:block}}
+@media(max-width:510px){.score{display:block}.score>div+div{border-left:0;border-top:1px solid var(--line)}.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.case{padding:4px}.top{gap:7px}.tools label{flex-basis:115px}h2{font-size:22px}}
+@media(max-width:350px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.view{grid-template-columns:57px 1fr 40px}.detail{padding:11px}}
+@media print{body{background:#fff;font-size:12px}.case,.score,.detail,#interpret{break-inside:avoid}.tools,.top a,#back{display:none}.work{display:block}.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}.detail{margin-top:20px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><span class="eyebrow">Conversation memory benchmark &nbsp; / &nbsp; Figure 3</span><a href="paired.html">Explore full evidence ↗</a></div>
+<h1>What changed behind the score?</h1>
+<p class="intro">One sender disagrees. Another corrects their own account using the same words. Compare the returned graph facts with the facts left after applying a validity filter.</p>
+</header>
+<main>
+<noscript>This local figure uses JavaScript. The complete results are also available in matched.md.</noscript>
+<div class="tools">
+<label id="phaseLabel" hidden>Wording<select id="phase"><option value="study">Original</option><option value="wording">Revised</option></select></label>
+<label>Reader<select id="model"><option value="ministral">Ministral 3 8B</option><option value="qwen">Qwen3.5 9B</option></select></label>
+<label>Value rule<select id="rule"><option value="exact">Exact</option><option value="article">Allow an article</option><option value="term">Match the word</option></select></label>
+<span class="explain" id="ruleText"></span>
+</div>
+<div class="score" role="group" aria-label="Cited answer counts">
+<div id="before"></div><div id="after"></div><div id="changes"></div>
+</div>
+<p id="interpret" aria-live="polite"></p>
+<div class="work">
+<section id="browse">
+<div class="flex"><h2>Explore the situations</h2><span id="count" class="minor"></span></div>
+<div class="split">
+<p class="minor">Left is disagreement. Right is correction.</p>
+<select id="filter" aria-label="Filter situations">
+<option value="all">All situations</option><option value="swap">Lost disagreement, gained correction</option>
+<option value="lost">Lost disagreement</option><option value="gained">Gained correction</option>
+<option value="missing">A citation became impossible</option><option value="changed">Value rule affects a grade</option>
+<option value="open">Ungraded or missing</option>
+</select>
+</div>
+<div id="legend" class="legend"></div>
+<div class="tiles" id="tiles"></div>
+<p id="empty" hidden>No cases match. <button id="clear" type="button">Clear filter</button></p>
+</section>
+<section id="detail" class="detail" aria-label="Selected situation" tabindex="-1"></section>
+</div>
+</main>
+<footer>
+<div class="notes">
+<p>Each situation contributes two late questions. Both require the right short answer and its direct citation. A pair passes only when both questions pass. Counts at the top cover all complete pairs, regardless of the case filter.</p>
+<p><b>Exact</b> uses the original grading contract. The two extra value rules were added after inspecting replies. They leave speaker and citation checks in place. Neither substitutes for human review.</p>
+<p>The evidence graphs were written by Qwen. “Filtered” keeps only hits valid at the supplied cutoff. A missing label prevents a correct citation in this interface. All reports are fictional and readable by every participant.</p>
+</div>
+</footer>
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const D=JSON.parse($("dataset").textContent);
+const branches=["disagree","correction"],models=["ministral","qwen"],levels=["exact","article","term"];
+const words={gain:["↑","Gained"],loss:["↓","Lost"],keep:["✓","Both pass"],miss:["×","Both miss"],open:["?","Ungraded"],absent:["–","Absent"]};
+const explanations={exact:"A normalized value must match the key. A correct citation is required.",article:"Also accepts a single initial a, an or the. Citation rules stay fixed.",term:"Accepts the required word without its competitor. This can admit a negation."};
+const states=["all","swap","lost","gained","missing","changed","open"];
+const esc=v=>String(v).replace(/[&<>"']/g,k=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[k]);
+const title=v=>v.charAt(0).toUpperCase()+v.slice(1);
+function outcome(pair,rule){
+  if(pair.some(x=>x===null))return "absent";
+  const [a,b]=pair.map(x=>x.grades[rule]);
+  if(a===null||b===null)return "open";
+  return a?(b?"keep":"loss"):(b?"gain":"miss");
+}
+function classify(row,m,r){
+  const [l,h]=branches.map(k=>row.result[k][m]);
+  const x=outcome(l,r),y=outcome(h,r);
+  const lost=x==="loss",gained=y==="gain",swap=lost&&gained;
+  const missing=[l,h].some(pair=>pair[0]?.label&&!pair[1]?.label);
+  const open=[x,y].some(c=>c==="absent"||c==="open");
+  const changed=[...l,...h].some(v=>v&&levels.some(k=>v.grades[k]!==v.grades.exact));
+  return {row,l,h,x,y,include:{all:true,lost,gained,swap,missing,changed,open}};
+}
+function summarize(pack,m,rule){
+  const cells=pack.items.map(row=>classify(row,m,rule));
+  let stats={n:0,returned:0,valid_only:0,gain:0,loss:0,retained:0,miss:0,unknown:0,swaps:0,pair:[0,0]};
+  let columns=[[0,0],[0,0]];
+  for(const c of cells){
+    if(c.x==="absent"||c.y==="absent")continue;
+    stats.n++;
+    if(c.include.swap)stats.swaps++;
+    for(const k of [c.x,c.y])stats[k==="keep"?"retained":k==="open"?"unknown":k]++;
+    for(let i=0;i<2;i++){
+      const scores=[c.l[i].grades[rule],c.h[i].grades[rule]];
+      if(scores.every(x=>x===true))stats.pair[i]++;
+      for(let j=0;j<2;j++)if(scores[j]===true){
+        columns[i][j]++;
+        stats[i===0?"returned":"valid_only"]++;
+      }
+    }
+  }
+  const reference=pack.totals[m][rule];
+  for(const [k,value] of Object.entries(stats)){
+    if(JSON.stringify(reference[k])!==JSON.stringify(value))throw Error("Grade mismatch · "+k);
+  }
+  return {cells,columns,stats};
+}
+function column(label,a,b,n){
+  return `<small>${esc(label)}</small><div class="num">${a+b} <em>of ${2*n}</em></div>
+    <div class="bar" aria-hidden="true"><div class="track"><i style="width:${n?a*50/n:0}%"></i><i style="width:${n?b*50/n:0}%"></i></div></div>
+    <p class="chartkey"><b class="peer">${a} disagreements</b> &nbsp; + &nbsp; <b>${b} corrections</b></p>`;
+}
+function view(pair,position,rule){
+  const v=pair[position],label=position===0?"Returned":"Filtered";
+  if(!v)return `<div class="view"><span>${label}</span>Missing search</div>`;
+  const grade=v.grades[rule],exempt=grade===true&&v.grades.exact!==true;
+  const [kind,word]=grade===null?["open","Open"]:grade?["gain","Pass"]:["loss","Miss"];
+  let result={clarify:"Asked for clarification",unknown:"Marked unknown",ungraded:"Ungraded output"}[v.action];
+  if(v.action==="answer")result=v.claims.map(c=>{
+    const cites=c.sources.map(k=>k?"Report "+k:"Unmapped label").join(", ")||"No citation";
+    return `<b>${esc(c.value)}</b>${c.speaker?" · "+esc(c.speaker):""}<small>${esc(cites)}${c.speaker?"":" · Speaker omitted"}</small>`;
+  }).join("<br>");
+  return `<div class="view"><span>${label}<small>Call ${v.call}</small></span><span>${result}
+    ${v.label?"":'<span class="labelgone">Required label unavailable</span>'}
+    ${exempt?'<small>Miss under exact scoring</small>':""}</span>
+    <span class="verdict ${kind}">${word}</span></div>`;
+}
+function card(c,state){
+  const r=c.row;
+  const query=new URLSearchParams({study:state.phase,item:r.id,time:"late",policy:"valid_only",model:state.model,a:"disagree",b:"correction"});
+  const entries=[c.l,c.h].map((pair,i)=>{
+    const code=i?c.y:c.x;
+    return `<section class="entry"><div class="flex"><h3>${i?"Correction":"Disagreement"} · ${esc(i?r.person:r.peer)}</h3>
+      <span class="badge ${code}">${words[code][0]} ${words[code][1]}</span></div>
+      <p class="minor">Required <b>${esc(r.required[i])}</b> from report ${i+1}</p>
+      ${view(pair,0,state.rule)}${view(pair,1,state.rule)}</section>`;
+  });
+  return `<div class="flex"><h2 class="topic">${esc(title(r.id))}</h2><small>${esc(r.topic)}</small></div>
+    <p class="question">${esc(r.question)}</p>
+    <div class="quote"><b>Report 1 · ${esc(r.person)} · August 15</b>${esc(r.reports[0])}</div>
+    <div class="quote"><b>Report 2 · ${esc(r.peer)} or ${esc(r.person)} · August 17</b>${esc(r.reports[1])}</div>
+    ${entries.join("")}
+    <div class="flex"><a href="paired.html#${esc(query.toString())}">Inspect graph and replies ↗</a><button id="back" type="button">Back to cases</button></div>
+    <p class="minor">Reports are numbered by receipt order. The evidence viewer uses the original exact rule.</p>`;
+}
+function tile(c,id){
+  const r=c.row;
+  const label=title(r.id)+" · Disagreement "+words[c.x][1]+" · Correction "+words[c.y][1];
+  return `<button type="button" class="case" data-item="${esc(r.id)}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${id===r.id}">
+    <span>${esc(title(r.id))}</span><div aria-hidden="true"><b class="${c.x}">${words[c.x][0]}</b><b class="${c.y}">${words[c.y][0]}</b></div></button>`;
+}
+function initial(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  const valid=(k,arr)=>arr.includes(q.get(k))?q.get(k):arr[0];
+  return {phase:valid("phase",Object.keys(D)),model:valid("model",models),rule:valid("rule",levels),
+          filter:valid("filter",states),item:q.get("item")||D.study.items[0].id};
+}
+const state=initial();
+let summary,shown=[];
+function select(id,move=false){
+  const selected=shown.find(c=>c.row.id===id)||shown[0];
+  $("detail").hidden=!selected;
+  if(selected){
+    state.item=selected.row.id;
+    $("detail").innerHTML=card(selected,state);
+    let current;
+    for(const b of $("tiles").querySelectorAll("button")){
+      const active=b.dataset.item===state.item;
+      if(active)current=b;
+      b.setAttribute("aria-pressed",String(active));
+    }
+    $("back").onclick=()=>current?.focus();
+    if(move&&window.matchMedia("(max-width:760px)").matches)$("detail").focus();
+  }else{
+    $("detail").innerHTML="";
+  }
+  try{history.replaceState(null,"","#"+new URLSearchParams(state).toString())}catch(e){}
+}
+function paint(){
+  const pack=D[state.phase];
+  summary=summarize(pack,state.model,state.rule);
+  const {columns,stats:s}=summary;
+  $("before").innerHTML=column("Returned graph facts",...columns[0],s.n);
+  $("after").innerHTML=column("After validity filtering",...columns[1],s.n);
+  $("changes").innerHTML=`<small>Scored questions</small><div class="num">${s.gain+s.loss} changed</div>
+    <p class="chartkey">${s.gain} gained · ${s.loss} lost · ${s.unknown} ungraded</p>`;
+  $("interpret").textContent=`Both questions passed in ${s.pair[0]} of ${s.n} situations before filtering and ${s.pair[1]} after. ${s.swaps} ${s.swaps===1?"situation lost":"situations lost"} the disagreement and gained the correction.`+
+    (s.n<pack.items.length?` ${pack.items.length-s.n} incomplete pairs are excluded from these counts.`:"");
+  $("ruleText").textContent=explanations[state.rule];
+  shown=summary.cells.filter(c=>c.include[state.filter]);
+  $("tiles").innerHTML=shown.map(c=>tile(c,state.item)).join("");
+  $("empty").hidden=shown.length>0;
+  $("count").textContent=shown.length+" of "+summary.cells.length+" shown";
+  select(state.item);
+}
+$("legend").innerHTML=Object.entries(words).map(([k,[sym,label]])=>`<span><b class="${k}">${sym}</b> ${label}</span>`).join("");
+$("phaseLabel").hidden=!D.wording;
+for(const k of ["phase","model","rule","filter"]){
+  $(k).value=state[k];
+  $(k).onchange=()=>{state[k]=$(k).value;paint()};
+}
+$("tiles").onclick=e=>{const t=e.target.closest("button[data-item]");if(t)select(t.dataset.item,true)};
+$("clear").onclick=()=>{$("filter").value=state.filter="all";paint()};
+paint();
+</script>
+</body>
+</html>

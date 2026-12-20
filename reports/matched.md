@@ -4,7 +4,7 @@
 
 This is a question about **what a given person reported**. Both people had permission to read both messages. Each original message remained in the benchmark log. The experiment changes only the presentation of a recorded search. No conclusion about erasure, permission enforcement or the true state of the event follows.
 
-[Two-reader outcomes and controls](#what-changed-for-two-readers) · [Study plan](../docs/attribution-study.md) · [Raw graph journal](study/graphiti.jsonl.gz) · [Complete analysis](study/analysis.json) · [Evidence paths](study/path.json) · [Failures](../docs/collection.md) · [Inspect the inputs](../integrations/attribution_cases.json)
+[Explore Figure 3](transitions.html) · [Two-reader outcomes and controls](#what-changed-for-two-readers) · [Study plan](../docs/attribution-study.md) · [Raw graph journal](study/graphiti.jsonl.gz) · [Complete analysis](study/analysis.json) · [Evidence paths](study/path.json) · [Failures](../docs/collection.md) · [Inspect the inputs](../integrations/attribution_cases.json)
 
 ## Verify the central result quickly
 

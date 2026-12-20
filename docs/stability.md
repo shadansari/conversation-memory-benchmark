@@ -2,7 +2,7 @@
 
 This check was chosen **after** seeing the two-reader primary results, action categories, grading sensitivity, and the unchanged Qwen writer subset. It was prompted by prior work during the alternative-writer run. There is no external preregistration. The primary evidence-loss outcome, the original reader results, and the other collection schedules stay fixed.
 
-[Yan et al.](https://arxiv.org/abs/2011.09161v3) study losses on formerly correct predictions. [RAGFlip, `3.2](https://arxiv.org/pdf/2610.07266v1#page=3) separates changes in retrieval support on the same queries. [Fang et al., Table 3 and Appendix F](https://arxiv.org/pdf/2611.39847v2#page=8) show why changes after a memory-system edit need a comparison to what changes without the edit. We apply that caution to the observed answers. Our intervention affects the view of a fixed search list. There is no training, memory evolution or retriever replacement in this comparison.
+[Yan et al.](https://arxiv.org/abs/2011.09161v3) study losses on formerly correct predictions. [RAGFlip, §3.2](https://arxiv.org/pdf/2610.07266v1#page=3) separates changes in retrieval support on the same queries. [Fang et al., Table 3 and Appendix F](https://arxiv.org/pdf/2611.39847v2#page=8) show why changes after a memory-system edit need a comparison to what changes without the edit. We apply that caution to the observed answers. Our intervention affects the view of a fixed search list. There is no training, memory evolution or retriever replacement in this comparison.
 
 ## Predefined scope
 

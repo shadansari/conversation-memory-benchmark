@@ -27,7 +27,7 @@ Use the unchanged Graphiti adapter, inference settings, extraction instructions 
 
 ## Separate read-policy experiment
 
-After the new stories and main comparisons were frozen in `b86bb6c`, a closer reading of [StaleBench, Table 20](https://arxiv.org/pdf/2611.19752) motivated a further test. This section was specified before running any of the new two-report examples. In those authors' study a valid-first ordering improves current fact retrieval. The benchmark here asks about a particular speaker as of a date. The backend, version, question and scoring differ. This is a related diagnostic.
+After the new stories and main comparisons were frozen in `64b243a`, a closer reading of [StaleBench, Table 20](https://arxiv.org/pdf/2611.19752) motivated a further test. This section was specified before running any of the new two-report examples. In those authors' study a valid-first ordering improves current fact retrieval. The benchmark here asks about a particular speaker as of a date. The backend, version, question and scoring differ. This is a related diagnostic.
 
 After closing the graph worker, reuse the recorded hits for the 32 searches. Issue **four fresh requests per search** on the same local reader. Rotate presentation order across stories within each condition and cutoff. There is no answer cache. Preserve original search order within a partition. Keep the question and decoding settings fixed.
 

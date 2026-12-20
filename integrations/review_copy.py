@@ -50,7 +50,7 @@ def review_content(name, payload, identifiers):
     if name.endswith(".md"):
         text = text.replace(" and [publication options](publishing.md)", "")
         text = text.replace("[prior work](roadmap.md), [trial results]", "[prior work](roadmap.md) and [trial results]")
-        text = re.sub(r"frozen in \x60(?:855d6791a3ee5f42037bc7b1e623a56978910002|b86bb6c)\x60",
+        text = re.sub(r"frozen in \x60(?:270811c6ffeebe77db80202fddaddc5e325a7f5b|64b243a)\x60",
                       "frozen in an earlier local revision", text)
     for marker in identifiers:
         if marker.casefold() in text.casefold() or marker.casefold() in name.casefold():

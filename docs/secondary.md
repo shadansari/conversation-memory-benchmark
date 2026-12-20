@@ -19,3 +19,16 @@ The original answers and source order can change when building fresh stores. Che
 Give each reader's paired successes on the late contrast, the five late branches, the five early branches and all ten queries. Show the results conditional on all five stores completing and on both critical stores completing. Missing searches and unresolved outputs both prevent a scheduled pass. Distinguish them from a scored failure. Recalculate with explicit speaker names required on top of the original grading rule as a sensitivity check. A single named-speaker question allows omission of the name by design. The stricter count probes formatting, with no claim that an omitted name on such a question amounts to incorrect attribution.
 
 When comparing wording or writing model, intersect the observed counterparts before reporting paired effects. Separately list missing cases and show all scheduled denominators. Compare changed first snapshots with the unmodified repeat as context. Do not assign the same weight to 48 authored situations as to independently sampled participants, or infer population uncertainty from the number of model calls.
+
+## Replay and interpretation
+
+```sh
+python3.11 -ISB integrations/evidence_path.py --experiment pilot --check
+python3.11 -ISB integrations/reader_matrix.py --experiment pilot --check
+```
+
+For a separate run substitute `study` or `wording` for either command. For the first command alone, `repeat` and `alternate` audit the two store-only controls. The second command accepts `compare` to compare the two sets of words. Use `--out` with a new filename instead of `--check` to derive a fresh summary from the underlying receipts. A different reports root can be supplied with `--reports`.
+
+The [pilot path summary](../reports/recheck/path.json) links the two snapshots and search outcomes. Of the four late peer disagreements, the three losses each removed the only required literal and every link to its source. All three left a nonempty list. For the four corrections, the target itself changes. An ended original edge can then coexist with continued support for the required new value.
+
+The [pilot answer table](../reports/readers-pilot/matrix.json) shows the effect of requiring an explicit repeated name. For the guarded policy, the original rule gives four cited pairs to each reader. Requiring both successful replies to repeat the name gives Qwen four and Ministral three. The four cases have no additional same-speaker incident. Every policy that produced the same early evidence in all four branches also produced the same graded answers within the comparison, as expected under exact input reuse. Equal replies alone could also be consistently wrong.

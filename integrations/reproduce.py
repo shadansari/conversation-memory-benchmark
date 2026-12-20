@@ -83,6 +83,10 @@ def main():
     check(set(readers) == {"qwen", "ministral"} and
           all(r["presentations"] == 2056 and r["distinct_calls"] == 471 for r in readers.values()),
           "Identical pilot evidence, reader receipts and paired unresolved outcomes")
+    for module in ("evidence_path", "reader_matrix"):
+        run("-IS", f"integrations/{module}.py", "--experiment", "pilot", "--check")
+    check(expected("recheck/path.json")["branches"]["disagree"]["late"]["strict_path"] == 3,
+          "Pilot evidence transitions, receipt boundaries and complete reader comparisons")
     with tempfile.TemporaryDirectory() as td:
         html = Path(td) / "review.html"
         run("-IS", "integrations/review.py", "--contrasts", "reports/contrasts", "--out", str(html))

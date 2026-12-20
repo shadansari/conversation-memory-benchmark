@@ -58,7 +58,7 @@ def safe_payload(data):
     return data.encode("utf-8")
 
 
-def bundle(folder, destination, report):
+def bundle(folder, destination, report, replay=analyze):
     require(not report["partial"], "Partial trials cannot be packaged as complete")
     destination.mkdir(mode=0o700, exist_ok=False, parents=True)
     manifest = {}
@@ -73,7 +73,7 @@ def bundle(folder, destination, report):
         filename = name + ".jsonl.gz"
         (destination / filename).write_bytes(packed)
         manifest[filename] = sha256(packed).hexdigest()
-    replayed, _, _ = analyze(destination)
+    replayed, _, _ = replay(destination)
     require(fingerprint(replayed) == fingerprint(report), "Compressed replay differs")
     analysis = safe_payload(canonical(report) + "\n")
     (destination / "analysis.json").write_bytes(analysis)

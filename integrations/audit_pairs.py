@@ -180,7 +180,7 @@ def feasibility(packets, stats):
         row = dict(story=e["name"], branch=e["variant"], id=q["id"],
                    correction_phrase_in_original=contains(b["text"], snippet),
                    correction_phrase_in_hits=any(contains(h["text"], snippet) for h in records[-1]["hits"]),
-                   old_and_new=all(contains(policy["returned"]["text"] or "", x) for x in (old,new)),
+                   old_and_new=old != new and all(contains(policy["returned"]["text"] or "", x) for x in (old,new)),
                    both_sources_in_search=({k for h in records[-1]["hits"] for k in h["sources"]} ==
                                            {a["id"], b["id"]}),
                    success={k: s["visible"] is True and s["citations"] is True for k,s in policy.items()})

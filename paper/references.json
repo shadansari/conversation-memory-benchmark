@@ -412,5 +412,25 @@
     "version": "v1",
     "arxiv": "2612.17422",
     "url": "https://arxiv.org/abs/2612.17422v1"
+  },
+  "collision": {
+    "authors": [
+      "Guangzhe Zhang"
+    ],
+    "year": "2026",
+    "title": "Correct Now, Insufficient Later: Auditing Update Sufficiency in Context Compression",
+    "version": "v1",
+    "arxiv": "2609.20045",
+    "url": "https://arxiv.org/abs/2609.20045v1"
+  },
+  "restore": {
+    "authors": [
+      "Chen Shen"
+    ],
+    "year": "2026",
+    "title": "What Eviction Destroys: A Restore-Counterfactual Audit of Forgetting in Agent Memory",
+    "version": "v1",
+    "arxiv": "2609.08279",
+    "url": "https://arxiv.org/abs/2609.08279v1"
   }
 }

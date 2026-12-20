@@ -29,7 +29,7 @@
   In the #g.paired pairs, strict closure occurred in both branches #q.both times, after correction alone #q.correction_only times and after disagreement alone #q.disagree_only times. Neither branch met the screen in #q.neither cases. Among the #g.complete complete situations, the four counts were 18, 19, 3 and 7. All #g.same_first had matching normalized first snapshots across their five graphs.
   #colbreak()
   == Why the event day matters
-  An unrelated report from a *peer* lost support for the original account four times. An unrelated report from the *same speaker* did so 24 times. The latter losses overlap with 13 of the 24 losses after disagreement. The two totals therefore conceal 11 losses unique to each side. This comparison was prompted by the equal counts.
+  An unrelated report from a *peer* lost support for the original account four times. An unrelated report from the *same speaker* did so 24 times. The latter losses overlap with 13 of the 24 losses after disagreement. The two totals therefore conceal 11 losses unique to each side. The equal counts prompted this comparison. Appendix G gives the four-way patterns and two cases where the reader could no longer distinguish the incidents.
 
   Only one correction lost its required new value. Arin changed an acorn to an anchor. The new fact's recorded validity began on the event day and ended at the first receipt. The acorn remained active. The reader had initially given the right corrected answer.
 

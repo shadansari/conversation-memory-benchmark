@@ -30,9 +30,18 @@ The [earlier feasibility check](reader-limits.md) called for testing exact input
 ## Reproduction
 
 ~~~sh
-python3.11 -ISB integrations/branch_patterns.py --experiment study --with-readers --check
+python3.11 -ISB integrations/branch_patterns.py --experiment study --check
 ~~~
 
-To compute the graph-only comparison before readers are available, omit `--with-readers` and replace `--check` with `--out` and a fresh local filename. For the alternate writing model substitute `alternate` for `study` and omit `--with-readers`. For the changed wording substitute `wording`. No step calls a model. The optional reader check reconstructs the exact request and scores for each colliding case from the portable journals. A reused request that would require a different scoring key is always run separately.
+To create a new analysis, replace `--check` with `--out` and a fresh local filename. Use `--with-readers` when the paired journals are available. For the alternate writing model substitute `alternate` for `study` and omit `--with-readers`. For the changed wording substitute `wording`. No step calls a model. The optional reader check reconstructs the exact request and scores for each colliding case from the portable journals. A reused request that would require a different scoring key is always run separately.
 
 The main graph comparison has 48 complete four-branch sets and 47 complete five-branch sets. Every four-branch set begins with the same normalized snapshot across its four graphs. An initially active edge with the required source and value exists for 46 sets. Two more lack the original speaker's name on that edge. The stricter transition occurs only after correction in nine of the 44 eligible sets. All 48 sets remain in the main comparison. Two cases lose incident information even in the ordinary presentation. The [wording notes](wording-quality.md) include an issue in one of them.
+
+## Where a date went missing
+
+Both unfiltered collisions distinguish a correction on August 4 from a new report by the same speaker about August 11. Their source texts contain different dates. Their actual model requests, including the question and both label headers, are identical within each pair. The two cases differ one step earlier.
+
+* For `heading`, the correction ends the Market relationship and starts the Parade one at the August 17 receipt. When the second account describes August 11, the same endpoints are August 11 instead. The ranked edges retain that difference. The ordinary reader receives neither the intervals nor incident dates in the retrieved text.
+* For `window`, both the normalized second snapshots and the ordered search hits already agree across the two versions. The first edge ends and the second begins at August 17 in both. Passing these intervals to the reader cannot recover the distinction.
+
+Normalization preserves fact text, relation type, source links, unmapped counts and validity intervals. It ignores generated unit IDs, database transaction timestamps and snapshot ordering. Search order is retained when comparing ranked hits. These checks concern the inspected edges and the information sent to the reader. Original records or another form of access can still distinguish both inputs.

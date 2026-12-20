@@ -237,6 +237,7 @@ def build():
     payload["study"] = paired.graph_tables(read, "study")
     payload["main"] = paired.main_observations(read, REPORTS)
     payload["ranking"] = paired.priorities(read, "study")
+    payload["patterns"] = paired.patterns(read, "study")
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

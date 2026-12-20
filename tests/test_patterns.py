@@ -38,6 +38,8 @@ class Patterns(unittest.TestCase):
         late = [c for c in self.main["collisions"] if c["policy"] == "returned"]
         self.assertEqual([c["story"] for c in late],["heading","window"])
         for c in late:
+            for flag in ("snapshots_differ","ranked_differ","selected_differ"):
+                self.assertEqual(c[flag], c["story"] == "heading")
             self.assertTrue(c["originals_distinct"])
             self.assertEqual(c["labels"],["R2","R1"])
             self.assertEqual(c["branches"],["correction","own_other"])

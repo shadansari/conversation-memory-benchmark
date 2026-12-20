@@ -4,6 +4,8 @@ This is an exploratory check motivated by the pilots and inspection of the reade
 
 The ordinary literal screen can miss a synonym. A different diagnostic needs no judgment about the words. In the [reader interface](../integrations/reader.py), the only legal way to name a source in an answer is to give its local report label. A label is assigned only to a displayed source. A guessed raw ID or any other unknown label becomes an unmapped citation. Each question in the two-message experiment has one correct source and requires it without extras.
 
+[Zhang, Observation 1](https://arxiv.org/pdf/2609.20045v1#page=4) gives the identical-input argument for paired histories and a shared future update. We use it on actual post-search requests, including headers and local source labels. The following criterion is specific to our single-value scoring contract. Its lookup construction uses privileged answers.
+
 ## Two constraints
 
 * **Missing label.** If the correct report has no label in the presentation, no answer can receive full citation credit. This holds regardless of the reader, even with the answer value supplied. The question might still be answered correctly without proof.

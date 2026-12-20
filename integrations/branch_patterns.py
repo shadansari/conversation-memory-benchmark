@@ -14,6 +14,7 @@ import evidence_path
 import reader_matrix
 import recheck
 import study
+from writer_check import normalized
 from attribution import BRANCHES, POLICIES
 from membench.fixtures import canonical, fingerprint
 from membench.runner import strict_json
@@ -48,8 +49,11 @@ def inspect(ep, records):
     def describe(args):
         payload, mapping = context(*args)
         label = next((k for k,v in mapping.items() if v == source),None)
-        return dict(request=crossread.request_hash(args,crossread.BASE), payload=payload, label=label)
+        intervals = [[h["valid_at"],h["invalid_at"]] for h in args[-1]]
+        return dict(request=crossread.request_hash(args,crossread.BASE), payload=payload, label=label,
+                    selected=normalized(args[-1],ranked=True), intervals=intervals)
     entry = dict(query=q["id"],value=norm(claim["value"]),first=change["first_state"],
+                 second=normalized(records[2]["snapshot"]),ranked=normalized(views["returned"][-1],ranked=True),
                  updated=updated,mapped=bool(change["mapped"]),ready=bool(change["initially_valid"]),
                  explicit=bool(change["explicit"]),broad=change["broad"],strict=change["strict"],
                  initial_literal=initial["direct"], initial_label=initial["link"],
@@ -122,6 +126,10 @@ def collisions(cases, presentations, readers):
                     values=[entries[k]["value"] for k in (a,b)],labels=[x[p]["label"],y[p]["label"]],
                     request=x[p]["request"],payload=x[p]["payload"],
                     originals_distinct=x["full"]["request"] != y["full"]["request"],
+                    snapshots_differ=entries[a]["second"] != entries[b]["second"],
+                    ranked_differ=entries[a]["ranked"] != entries[b]["ranked"],
+                    selected_differ=x[p]["selected"] != y[p]["selected"],
+                    selected_intervals=[x[p]["intervals"],y[p]["intervals"]],
                     second_texts=[z["full"]["payload"]["evidence"][1]["text"] for z in (x,y)],
                     readers={})
                 for name, data in readers.items():

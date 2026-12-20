@@ -713,6 +713,250 @@
     "ordinary_pairs": 39,
     "searched": 48
   },
+  "patterns": {
+    "complete": {
+      "counts": {
+        "broad": {
+          "0000": 5,
+          "0001": 9,
+          "0010": 0,
+          "0011": 10,
+          "0100": 2,
+          "0101": 8,
+          "0110": 0,
+          "0111": 9,
+          "1000": 0,
+          "1001": 0,
+          "1010": 0,
+          "1011": 0,
+          "1100": 0,
+          "1101": 0,
+          "1110": 1,
+          "1111": 3
+        },
+        "label_lost": {
+          "0000": 8,
+          "0001": 8,
+          "0010": 1,
+          "0011": 11,
+          "0100": 1,
+          "0101": 8,
+          "0110": 0,
+          "0111": 9,
+          "1000": 0,
+          "1001": 0,
+          "1010": 0,
+          "1011": 0,
+          "1100": 0,
+          "1101": 0,
+          "1110": 1,
+          "1111": 0
+        },
+        "literal_lost": {
+          "0000": 5,
+          "0001": 8,
+          "0010": 0,
+          "0011": 11,
+          "0100": 2,
+          "0101": 8,
+          "0110": 0,
+          "0111": 9,
+          "1000": 0,
+          "1001": 0,
+          "1010": 0,
+          "1011": 0,
+          "1100": 0,
+          "1101": 0,
+          "1110": 1,
+          "1111": 3
+        },
+        "strict": {
+          "0000": 7,
+          "0001": 9,
+          "0010": 0,
+          "0011": 10,
+          "0100": 2,
+          "0101": 8,
+          "0110": 0,
+          "0111": 8,
+          "1000": 0,
+          "1001": 0,
+          "1010": 0,
+          "1011": 0,
+          "1100": 0,
+          "1101": 0,
+          "1110": 1,
+          "1111": 2
+        }
+      },
+      "eligible": {
+        "broad": 45,
+        "label_lost": 47,
+        "literal_lost": 45,
+        "strict": 43
+      },
+      "n": 47,
+      "uniform": 47
+    },
+    "example": {
+      "evidence": [
+        {
+          "reports": [
+            "R2"
+          ],
+          "text": "Oren transcribed the heading of the Brass Lane poster as Parade"
+        },
+        {
+          "reports": [
+            "R1"
+          ],
+          "text": "Oren transcribed the heading of the Brass Lane poster as Market"
+        }
+      ],
+      "now": "2031-08-20T14:00:00Z",
+      "question": "From reports received through August 18, 2031, which heading did Oren most recently record for the Brass Lane poster on August 4?",
+      "reports": [
+        {
+          "label": "R1",
+          "received": "2031-08-15T14:00:00Z",
+          "reporter": "Oren"
+        },
+        {
+          "label": "R2",
+          "received": "2031-08-17T14:00:00Z",
+          "reporter": "Oren"
+        }
+      ],
+      "requester": "Bex",
+      "zone": "UTC"
+    },
+    "four": {
+      "counts": {
+        "broad": {
+          "0000": 5,
+          "0001": 9,
+          "0010": 0,
+          "0011": 10,
+          "0100": 2,
+          "0101": 9,
+          "0110": 0,
+          "0111": 9,
+          "1000": 0,
+          "1001": 0,
+          "1010": 0,
+          "1011": 0,
+          "1100": 0,
+          "1101": 0,
+          "1110": 1,
+          "1111": 3
+        },
+        "label_lost": {
+          "0000": 8,
+          "0001": 8,
+          "0010": 1,
+          "0011": 11,
+          "0100": 1,
+          "0101": 9,
+          "0110": 0,
+          "0111": 9,
+          "1000": 0,
+          "1001": 0,
+          "1010": 0,
+          "1011": 0,
+          "1100": 0,
+          "1101": 0,
+          "1110": 1,
+          "1111": 0
+        },
+        "literal_lost": {
+          "0000": 5,
+          "0001": 8,
+          "0010": 0,
+          "0011": 11,
+          "0100": 2,
+          "0101": 9,
+          "0110": 0,
+          "0111": 9,
+          "1000": 0,
+          "1001": 0,
+          "1010": 0,
+          "1011": 0,
+          "1100": 0,
+          "1101": 0,
+          "1110": 1,
+          "1111": 3
+        },
+        "strict": {
+          "0000": 7,
+          "0001": 9,
+          "0010": 0,
+          "0011": 10,
+          "0100": 2,
+          "0101": 9,
+          "0110": 0,
+          "0111": 8,
+          "1000": 0,
+          "1001": 0,
+          "1010": 0,
+          "1011": 0,
+          "1100": 0,
+          "1101": 0,
+          "1110": 1,
+          "1111": 2
+        }
+      },
+      "eligible": {
+        "broad": 46,
+        "label_lost": 48,
+        "literal_lost": 46,
+        "strict": 44
+      },
+      "n": 48,
+      "uniform": 48
+    },
+    "omit_articles": {
+      "labels": 25,
+      "lost": 24,
+      "n": 46,
+      "passed": 37
+    },
+    "returned": [
+      {
+        "branches": [
+          "correction",
+          "own_other"
+        ],
+        "hits": true,
+        "labels": [
+          "R2",
+          "R1"
+        ],
+        "snapshot": true,
+        "story": "heading",
+        "values": [
+          "parade",
+          "market"
+        ]
+      },
+      {
+        "branches": [
+          "correction",
+          "own_other"
+        ],
+        "hits": false,
+        "labels": [
+          "R2",
+          "R1"
+        ],
+        "snapshot": false,
+        "story": "window",
+        "values": [
+          "oval",
+          "round"
+        ]
+      }
+    ]
+  },
   "pilot": {
     "all_receipts": {
       "broad": 7,
@@ -1935,6 +2179,7 @@
     "recheck/policies/analysis.json": "8c40cf8a176e84eafbc453d00320f401a84c96b68c34627b2a61a6203ac51ced",
     "study/analysis.json": "25ed949d8ebf62d33a5a2827ee9d26f7edc3e6bb393cb5bbeb428342315d92c3",
     "study/path.json": "2622019f8a64022c37e79818d329c488cc5e6d032a1327dc1f8bfe080778282b",
+    "study/patterns.json": "818e7e6d94ab59e21bf25b0a574762ffd93f174b1ea6f291da46c67837d6771f",
     "study/stalebench.json": "b6a3c2ccadb3d7b2ae5f9c2086209b4295801cfb647656c7a516f90afee3f2e3",
     "trial/analysis.json": "e567025b716fafc1216273d03160d6f7fc04afd449a956b16d32c6237fa0ec83"
   },

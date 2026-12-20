@@ -36,7 +36,7 @@
 
   #colbreak()
   == Why require the pair?
-  Any deterministic system that sees identical input for the shaded rows has to return the same answer. Their required late values and proof sources differ. The system can pass at most one branch and can never pass the pair. Replacing the second speaker in the full-report presentation makes the inputs identical for all #d.contrasts.rules.sender_only pairs. The same argument applies to the correction and the original speaker's other incident if event day is erased from the second message.
+  Zhang’s collision argument #refwork("collision") applies directly. A deterministic reader given identical inputs for the shaded rows must give the same reply. Their required late values and proof sources differ. The system can pass at most one branch and can never pass the pair. Replacing the second speaker in the full-report presentation makes the inputs identical for all #d.contrasts.rules.sender_only pairs. The same argument applies to the correction and the original speaker's other incident if event day is erased from the second message.
 
   But joint success alone remains easy. Taking the first report always selects 192 of 240 correct late sources and solves no critical pair. Taking the latest from the named contributor also selects 192 and solves all 48 pairs. It selects the wrong incident in all 48 same-speaker, different-day controls. Requiring *both* a name and a matching month and day selects every correct source. We therefore report the paired outcome, performance on all five branches and the direct lookup baseline together.
 ]

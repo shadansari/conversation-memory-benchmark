@@ -25,4 +25,6 @@
 #pagebreak()
 #include "histories.typ"
 #pagebreak()
+#include "patterns.typ"
+#pagebreak()
 #include "sources.typ"

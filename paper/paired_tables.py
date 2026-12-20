@@ -295,3 +295,48 @@ def priorities(read, folder):
                 all(arm["same_presentation"] == arm["n"] == 96 for arm in d["matched"]["late"]["critical"].values()),
                 "Update the matched explanation")
     return dict(n=len(rows), coverage=counts, swaps=len(swap), agreement=d["matched"], revision=d["revision"])
+
+
+def patterns(read, folder):
+    data = read(folder + "/patterns.json")
+    source = read(folder + "/path.json")
+    index = {(r["story"],r["branch"]):r for r in source["rows"]}
+    rows = {r["story"]:r["branches"] for r in data["rows"]}
+    order = data["order"]
+    require(order == ["other_event","disagree","own_other","correction"], "Unexpected branch order")
+    result = {}
+    for k, scope in data["subsets"].items():
+        counts = {}
+        for field,bins in scope["patterns"].items():
+            cases = {s:"".join(str(int(rows[s][b][field])) for b in order) for s in scope["cases"]}
+            require(len(cases) == scope["n"] == sum(map(len,bins.values())) and
+                    len(bins) == 16 and all(s in bins[v] for s,v in cases.items()), "Inconsistent patterns")
+            counts[field] = {p:len(x) for p,x in bins.items()}
+        result[k] = dict(n=scope["n"],counts=counts,eligible={j:v["n"] for j,v in scope["eligible"].items()},
+                         uniform=len(scope["identical_first"]))
+    for s,group in rows.items():
+        for b,r in group.items():
+            truth = index[s,b]
+            require(r["strict"] == truth["strict"] and r["broad"] == truth["broad"],
+                    "Wrong closure screen")
+            if b != "correction":
+                require(r["literal_lost"] == truth["late"]["lost"],"Different original report screen")
+    conflicts = [c for c in data["collisions"] if c["policy"] == "returned"]
+    result["returned"] = [dict(story=c["story"], branches=c["branches"], labels=c["labels"], values=c["values"],
+                               snapshot=c["snapshots_differ"],hits=c["ranked_differ"]) for c in conflicts]
+    if folder == "study":
+        require([c["story"] for c in conflicts] == ["heading","window"] and
+                all(c["originals_distinct"] and c["labels"] == ["R2","R1"] for c in conflicts) and
+                all(c["ranked_differ"] == c["snapshots_differ"] == (c["story"] == "heading")
+                    for c in conflicts), "Inspect changed collisions")
+        poster, window = conflicts
+        require(poster["values"] == ["parade","market"] and window["values"] == ["oval","round"] and
+                [m[0][0][:10] for m in poster["selected_intervals"]] == ["2031-08-17","2031-08-11"] and
+                [m[0][1][:10] for m in window["selected_intervals"]] == ["2031-08-17"]*2,
+                "Changed event date example")
+        result["example"] = poster["payload"]
+        pool = set(rows)-{"window","tracks"}
+        result["omit_articles"] = dict(n=len(pool),lost=sum(index[s,"disagree"]["late"]["lost"] for s in pool),
+            passed=sum(all(index[s,b]["late"]["cited"] for b in CORE) for s in pool),
+            labels=sum(all(index[s,b]["late"]["after"]["link"] for b in CORE) for s in pool))
+    return result

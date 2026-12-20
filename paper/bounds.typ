@@ -8,7 +8,7 @@
 #columns(2)[
   A reader might recognize a synonym after a literal match disappears. It might even guess correctly in the absence of evidence. But if the only correct source has no local label, the reader cannot cite it. This test asks a narrower question than whether the evidence supports an inference.
 
-  ALCE compares reader correctness with retrieval coverage #refwork("alce"). Zhu et al. resolve local citation IDs to underlying records #refwork("provenance"). We inspect the resulting set of permitted answers after each evidence selection. Which pairs can still be passed at all?
+  ALCE compares answers to retrieval coverage #refwork("alce"). Zhu et al. resolve local labels to source records #refwork("provenance"). Zhang shows how two histories can lose the distinction needed for a later answer #refwork("collision"). We apply the same argument to actual reader requests, adding the requirement that the needed label is available and consistent.
   #colbreak()
   *Example.* The local label R1 means the first *displayed* report. Initially the recital reader sees Nela’s cello report as R1 and the harp report as R2. After filtering, R1 becomes the harp report in both branches.
 

@@ -111,6 +111,8 @@ def main():
         run("-IS", "integrations/check_stalebench.py", "--experiment", experiment, "--check", *source)
         check(True, experiment + " · StaleBench list selectors, evidence equality and both relevance keys" +
               (" (released source verified)" if source else " (local implementation)"))
+    run("-IS", "integrations/branch_patterns.py", "--experiment", "study", "--check")
+    check(True, "Matched sender and incident changes and incompatible reader requests")
     run("-IS", "integrations/pair_review.py", "--studies", "pilot", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     with tempfile.TemporaryDirectory() as td:

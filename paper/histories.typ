@@ -36,7 +36,7 @@
   A different comparison replaces validity with receipt filtering. The two rules each passed 22 of 40 distinct pairs. They passed together 14 times. Each won alone eight times and both missed ten. There is no uniformly better choice in these examples.
 
   == What was removed?
-  On two histories we selected 12 distinct presentations where a required report had an explicitly attributed, ended relationship. We used the answer key to locate that text. Holding item positions and reporter headers fixed, we compared
+  Shen tests restoration after eviction #refwork("restore"). We examine text still present in search. In 12 presentations from two histories a required report had a named, ended relationship. We used the answer key to locate that text. Holding item positions and reporter headers fixed, we compared
   #colbreak()
   its stored wording with a neutral sentence stating only that the contributor had submitted an account. The masked presentation passed 0 of 12. Restoring the text passed 8, all early. In the four late misses the answer recovered the witness but included a date for a different incident. This tests sensitivity to the specific text. The placeholder also changes length.
 

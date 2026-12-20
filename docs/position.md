@@ -27,6 +27,10 @@ Literature checked through 20 December 2026. This comparison covers selected clo
 
 [ALCE, Figure 4](https://aclanthology.org/2023.emnlp-main.398.pdf#page=8) compares reader correctness to the coverage available from retrieval. [Zhu et al., §3](https://arxiv.org/pdf/2612.17422v1#page=5) resolve submitted local labels into stable source records and distinguish provenance from correctness. Both ideas have precedent. In the [paired analysis](reader-limits.md), the source that must remain citable changes with the sender. We check which of the *same* situations permit a correct proof in both branches and how often losing a linked literal makes supplying the required label impossible.
 
+[Zhang, Observation 1](https://arxiv.org/pdf/2609.20045v1#page=4) uses paired histories to show that the same compressed memory and downstream information cannot deterministically produce two incompatible answers after a shared update. Our test is downstream of the update. We check equality of the actual serialized reader input, then add an independently testable requirement on local citation labels. Identical requests can coexist with a graph that still stores distinct source texts. [Zou et al.](https://arxiv.org/abs/2605.10870v1) also make decision-relevant distinctions central to evaluating memory. Neither the general principle nor the collision argument originates here.
+
+[Shen, §3](https://arxiv.org/pdf/2609.08279v1#page=3) already restores evidence at read time to separate eviction from retrieval failure. Our four-history check substitutes a neutral sentence in a fixed evidence slot, then puts back the retrieved language. The primary experiment instead asks whether source selection hides an accessible account. We do not estimate the irreversible loss caused by eviction.
+
 ## Counterevidence matters
 
 * A graph edge may express the world state. The log author can also be an incidental mention. A state flag requires independent interpretation before alleging a bad update.

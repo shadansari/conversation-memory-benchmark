@@ -255,10 +255,12 @@
       "Dong Yu"
     ],
     "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
-    "year": "2024",
+    "year": "2025",
     "version": "v2",
     "arxiv": "2410.10813",
-    "url": "https://arxiv.org/abs/2410.10813v2"
+    "url": "https://openreview.net/pdf?id=pZiyCaVuti",
+    "source": "ICLR 2025",
+    "booktitle": "International Conference on Learning Representations"
   },
   "locomo": {
     "authors": [
@@ -275,7 +277,9 @@
     "arxiv": "2402.17753",
     "url": "https://aclanthology.org/2024.acl-long.747/",
     "source": "ACL 2024, pp. 13851–13870",
-    "doi": "10.18653/v1/2024.acl-long.747"
+    "doi": "10.18653/v1/2024.acl-long.747",
+    "booktitle": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "pages": "13851--13870"
   },
   "clocks": {
     "authors": [
@@ -290,7 +294,32 @@
     "year": "1994",
     "title": "A Consensus Glossary of Temporal Database Concepts",
     "source": "SIGMOD Record 23(1), pp. 52–64",
-    "url": "https://www2.cs.arizona.edu/~rts/pubs/SIGMODRecordMarch94p52.pdf"
+    "url": "https://www2.cs.arizona.edu/~rts/pubs/SIGMODRecordMarch94p52.pdf",
+    "contributors": [
+      "Curtis Dyreson",
+      "Fabio Grandi",
+      "Wolfgang Käfer",
+      "Nick Kline",
+      "Nikos Lorentzos",
+      "Yannis Mitsopoulos",
+      "Angelo Montanari",
+      "Daniel Nonen",
+      "Elisa Peressi",
+      "Barbara Pernici",
+      "John F. Roddick",
+      "Nandlal L. Sarda",
+      "Maria R. Scalas",
+      "Richard T. Snodgrass",
+      "Mike D. Soo",
+      "Abdullah Tansel",
+      "Paolo Tiberio",
+      "Gio Wiederhold"
+    ],
+    "volume": "23",
+    "number": "1",
+    "journal": "ACM SIGMOD Record",
+    "pages": "52--64",
+    "doi": "10.1145/181550.181560"
   },
   "contrast": {
     "authors": [
@@ -325,7 +354,9 @@
     "title": "Evaluating Models’ Local Decision Boundaries via Contrast Sets",
     "source": "Findings of EMNLP 2020, pp. 1307–1323",
     "doi": "10.18653/v1/2020.findings-emnlp.117",
-    "url": "https://aclanthology.org/2020.findings-emnlp.117/"
+    "url": "https://aclanthology.org/2020.findings-emnlp.117/",
+    "booktitle": "Findings of the Association for Computational Linguistics: EMNLP 2020",
+    "pages": "1307--1323"
   },
   "checklist": {
     "authors": [
@@ -338,7 +369,9 @@
     "title": "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
     "source": "ACL 2020, pp. 4902–4912",
     "doi": "10.18653/v1/2020.acl-main.442",
-    "url": "https://aclanthology.org/2020.acl-main.442/"
+    "url": "https://aclanthology.org/2020.acl-main.442/",
+    "booktitle": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+    "pages": "4902--4912"
   },
   "attribution": {
     "authors": [
@@ -349,9 +382,11 @@
     ],
     "year": "2025",
     "title": "Correctness is not Faithfulness in Retrieval Augmented Generation Attributions",
-    "source": "ICTIR 2025",
+    "source": "ICTIR 2025, pp. 22–32",
     "doi": "10.1145/3731120.3744592",
-    "url": "https://doi.org/10.1145/3731120.3744592"
+    "url": "https://doi.org/10.1145/3731120.3744592",
+    "booktitle": "Proceedings of the 2025 International ACM SIGIR Conference on Innovative Concepts and Theories in Information Retrieval",
+    "pages": "22--32"
   },
   "timeline": {
     "authors": [
@@ -398,8 +433,11 @@
     ],
     "year": "2023",
     "title": "Enabling Large Language Models to Generate Text with Citations",
-    "source": "EMNLP 2023",
-    "url": "https://aclanthology.org/2023.emnlp-main.398/"
+    "source": "EMNLP 2023, pp. 6465–6488",
+    "url": "https://aclanthology.org/2023.emnlp-main.398/",
+    "booktitle": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+    "pages": "6465--6488",
+    "doi": "10.18653/v1/2023.emnlp-main.398"
   },
   "provenance": {
     "authors": [

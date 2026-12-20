@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
+import json
 from pathlib import Path
 import sys
 
@@ -45,8 +46,14 @@ def inspect_pdf(pypdf, data, pages, strict):
         raise ValueError("Unexpected content in paper")
     if strict and not all(word in whole for word in ("Qwen", "Ministral", "synthetic", "References")):
         raise ValueError("Missing content")
-    if strict and len(web) < 10:
-        raise ValueError("Missing sources")
+    if strict:
+        works = json.loads((ROOT / "references.json").read_text("utf-8"))
+        missing = [k for k,v in works.items() if v["url"] not in web]
+        if missing:
+            raise ValueError(f"Missing reference links {missing}")
+        data = json.loads((ROOT / "evidence.json").read_text("utf-8"))
+        if not any(data["ranking"]["revision"] in link for link in web):
+            raise ValueError("Missing pinned selection code")
     print(f"{len(web)} distinct public references")
     return text
 

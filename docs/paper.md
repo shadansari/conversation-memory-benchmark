@@ -1,8 +1,16 @@
 # Publication opportunity register
 
-**Status** · Pilot, no submission decision. The main trial design and scoring criteria were frozen in `270811c6ffeebe77db80202fddaddc5e325a7f5b`. This register was started after observing early development results. It is not a preregistration. See [prior work](roadmap.md), [trial results](../reports/README.md) and [publication options](publishing.md).
+**Status** · Working paper, no submission decision. The original four-history trial design and scoring criteria were frozen in `270811c6ffeebe77db80202fddaddc5e325a7f5b`. This register was started after observing early development results. It is not a preregistration. See [prior work](roadmap.md), [trial results](../reports/README.md) and [publication options](publishing.md).
 
-## Candidate question
+## Claim supported by the matched experiment
+
+In [48 synthetic disagreements](../reports/matched.md), applying a graph validity filter to the returned hits removed the only source-linked occurrence of a still-required value in 24 searches. Twenty lost the required source label altogether. The unfiltered Qwen reader answered and cited both the disagreement and the corresponding correction correctly in 39 situations. Only 27 pairs still offered both labels after filtering. This identifies a cost of using a particular evidence policy for a named account.
+
+The [closest prior experiment](https://arxiv.org/pdf/2611.19752v1#page=26) studied the retrieval of current facts. The [paper's author](https://arxiv.org/abs/2611.19752v1) reports acceptance to Findings of EACL 2027. The [released selector check](position.md) uses the same operations on our own data. The proposed contribution is to change the required source by changing only the reporter, trace source availability through the same evidence pipeline, and measure the downstream consequences for answers with citations. The [eight-report extension](crowded.md) also changes the search request and tests a limited evidence budget.
+
+Preserve the counterevidence. Simple source selection can solve the two-message templates. Both the fact that ended edges can be retrieved and the general obstruction from indistinguishable histories have clear precedents. The [authored wording errors](wording-quality.md), failed writes and successful alternatives belong in any account of the result. A claim about permanent erasure or a general advantage for one store would exceed this evidence.
+
+## Original candidate questions
 
 Can independent testimony be marked obsolete as a side effect of another person's report, yet remain retrievable enough to support an apparently correct answer? When does a subsequent change in reader access expose that distinction?
 
@@ -19,7 +27,7 @@ The central unit of analysis would be a **source transition**. Retain the before
 
 [StaleBench](https://arxiv.org/pdf/2611.19752), especially its Table 20, already documents a mismatch between Graphiti write-time invalidation and ordinary search. Its [released experiment](https://github.com/thenexuslab/stalebench-release) evaluates changing world facts. In its Graphiti 0.29.2 and FalkorDB configuration, prioritizing edges without invalidation improved retrieval of current facts. The finding that an ended edge can still be retrieved is prior work. This project uses a different version, backend, inference model and goal. No source records from that study enter the benchmark.
 
-One testable distinction is whether a policy that helps select the current value after a correction can also hide an independently reported value that still belongs in an answer. Distinguish a history of *who reported what* from the actual state of an object. Re-ordering a top ten and discarding entries are different interventions. A supplied cutoff is also different from a current-answer rule. See the [new two-report study](two-reports.md).
+One testable distinction is whether a policy that helps select the current value after a correction can also hide an independently reported value that still belongs in an answer. Distinguish a history of *who reported what* from the actual state of an object. Re-ordering a top ten and discarding entries are different interventions. A supplied cutoff is also different from a current-answer rule. See the [explicit-correction pilot](two-reports.md) and the [matched follow-up](attribution-study.md).
 
 [MemOps](https://arxiv.org/abs/2607.12893) already treats correct answers with questionable state as an evaluation problem. [MemShift](https://arxiv.org/abs/2611.02338) already separates noticing an update from producing the right replacement. A contribution here would require attributable evidence for a more specific mechanism or a useful test that changes a practical decision after those diagnostics. A negative result should narrow the scope of any paper.
 

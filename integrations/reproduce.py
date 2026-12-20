@@ -131,8 +131,9 @@ def main():
             check(len(inventory) == size, f"Blind {scope} forms for {task}")
     if (ROOT / "paper").is_dir():
         run("-IS", "paper/tables.py", "--check")
+        run("-IS", "paper/bibliography.py", "--check")
         check((ROOT / "paper/memory-benchmark.pdf").read_bytes().startswith(b"%PDF-"),
-              "Manuscript tables and PDF presence")
+              "Manuscript tables, citation coverage, bibliography and PDF presence")
     if args.gatemem:
         folder = str(args.gatemem.resolve(strict=True))
         for script, filename in [("check_gatemem", "gatemem"), ("compare_rules", "rules")]:

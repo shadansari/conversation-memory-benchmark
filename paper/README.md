@@ -10,7 +10,7 @@ The [four-history trial](../reports/README.md) and the separate [pilot with expl
 * [Paired runs](../docs/contrasts.md) and [local replication](../docs/runtime.md)
 * [Text-only shortcut and typed controls](../docs/paired-adapter.md), [reviewer forms](../docs/review.md) and [two readers](../docs/readers.md)
 * [When a direct citation is possible](../docs/reader-limits.md) and the [evidence path](../docs/secondary.md)
-* [Sources cited](references.json), [figures](figures.typ) and [local typesetting](render.py)
+* [Sources cited](references.json), [BibTeX](references.bib), [figures](figures.typ) and [local typesetting](render.py)
 
 This is an internal research draft. An AI assistant helped design the experiments, generate synthetic examples, write code, analyze results, select literature and prepare the text and diagrams. Human review and authorship are pending. No venue has been contacted. Follow the [publication notes](../docs/publishing.md) before using any of these materials for submission.
 
@@ -21,6 +21,7 @@ From the repository root, use the standard library to verify the original journa
 ```sh
 python3.11 -ISB integrations/reproduce.py
 python3.11 -ISB paper/tables.py --check
+python3.11 -ISB paper/bibliography.py --check
 ```
 
 The reader and graph libraries are unnecessary for typesetting. A separate Python environment with the two [pinned packages](requirements.txt) can rebuild and inspect the PDF. Installation of the packages needs a wheel source. The actual compilation uses embedded fonts and local files.
@@ -33,5 +34,7 @@ python3.11 -m venv .runs/typeset
 ```
 
 The proof directory must be new. It receives the PDF, text and a page image per sheet. Use `--output` with a new filename for a separate PDF. The compiler ignores system fonts and uses a fixed date. `--check` performs a byte comparison. The tables command compares the derived evidence file with a fresh summary of the records in this checkout. It checks numerical inputs, not the meaning of every sentence. Inspect the prose, limitations, source papers and examples before sharing.
+
+The [bibliography tool](bibliography.py) checks the manuscript's citation keys and derives the BibTeX entries in numbered order. The paper names the six editors of the 1994 glossary. The BibTeX entry also includes the contributing authors on its title page. The StaleBench reference identifies the [version containing Table 20](https://arxiv.org/pdf/2611.19752v1#page=26). A separate link in the paper identifies the exact source revision used for list selection.
 
 The [history of technical failures](../docs/collection.md) records how interrupted or unobserved cells enter the denominators. The benchmark uses exclusively synthetic conversation data. Bibliographic names describe cited works.

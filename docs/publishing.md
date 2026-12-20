@@ -1,12 +1,12 @@
 # Publication options for an independent researcher
 
-Checked 19 December 2026, US Pacific time. This is a planning note. Nothing has been posted, submitted or promised to a venue. Recheck the live calls before making a public release.
+Venue calls checked 19 December 2026, US Pacific time. Research positioning updated 20 December. This is a planning note. Nothing has been posted, submitted or promised to a venue. Recheck the live calls before making a public release.
 
 ## Which contribution is strongest?
 
-Start with one question. **How often does an answer that correctly reports two people's recollections also preserve the evidence for each account?** The smallest useful exhibit walks through a disagreement, an author-specific correction and a later reader change. Show the claim, the exact retrieved evidence, the source cited, the representation before and after the write, and a counterexample where the representation survives. Separate what was observed from the seeded cache failures. Use [the evidence register](paper.md) to drop claims that fail replication.
+**Whose account survives a temporal filter?** Begin with [StaleBench, Table 20](https://arxiv.org/pdf/2611.19752v1#page=26) on current-value retrieval. Its author [reports acceptance to Findings of EACL 2027](https://arxiv.org/abs/2611.19752v1). The [matched follow-up](../reports/matched.md) changes which source is required by changing only a sender. Show a case in which a correct, cited answer becomes impossible with the supplied labels. Give the joint scores on disagreement and correction, include the failures of the proposed guard, and explain why a direct source lookup can solve the simple examples.
 
-A four-story development study can illustrate a mechanism. For a claim about prevalence or improvements, add independent synthetic stories, an independently checked key, a second reader family and an adjudicated error audit. Keep source attribution, temporal selection and privacy as separate dimensions. The [trial](design.md) puts access enforcement outside the stores.
+A concise paper should lead with the 48-situation study. Keep the four-story development run and its planted cache violations separate. A claim about deployment prevalence needs independently authored scenarios, a separately adjudicated key and external replication. The [trial](design.md) implements access enforcement outside the stores. The [evidence register](paper.md) and [prior work](position.md) set out the claim boundaries.
 
 ## A practical first target
 

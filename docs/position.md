@@ -46,3 +46,14 @@ This comparison was specified **after** the main source-loss result, while the t
 * Report matched gains and losses, including ties, under both keys. Repeat the diagnostic under the alternate writer and the changed wording. Contrast the late result with the early deadline. Report the reader results only for evidence actually shown. Do not attribute differences on distinct data, versions, renderers, retrieval budgets or models to differences in task definition alone.
 
 The original study evaluated current facts. Its reader consumed five items and compared the returned and prioritized variants. It reported retrieval measures for the filtered variant. Our point of contact is the selection operation. A direct numerical comparison of headline dataset scores would conflate targets and architectures.
+
+### Reproducing the selector check
+
+The [comparison script](../integrations/check_stalebench.py) defaults to a local implementation of the three rules. The optional `--upstream` check verifies the full file's SHA-256 before loading only the two pure list functions `_is_valid` and `arms_of`. This requires just [one source file at the pinned revision](https://raw.githubusercontent.com/thenexuslab/stalebench-release/724fccc1ec4caec10b937d7e63159b4f8da7e6e5/stalebench/diag_graphiti.py). Obtain that file separately to repeat the upstream check. The release's dependencies, example data, model weights and services are unnecessary. The local check uses only this repository.
+
+~~~sh
+python3.11 -ISB integrations/check_stalebench.py --experiment study --check
+python3.11 -ISB integrations/check_stalebench.py --experiment study --check --upstream /path/to/diag_graphiti.py
+~~~
+
+Use `--experiment alternate` or `--experiment wording` for that schedule. Use `--out` and a fresh filename in place of `--check` to write a new analysis. The complete offline replay accepts the same file via `--stalebench`. The [original study record](../reports/study/stalebench.json) includes the revision and source hash. See the [matched outcomes](../reports/matched.md) for the empirical comparison and the [question change](objectives.md) for the subsequent controlled reader test.

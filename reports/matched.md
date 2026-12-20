@@ -66,3 +66,21 @@ Another loss of information affects all-five scoring. In `heading` and `window` 
 The second-reader and sensitivity phases have separate schedules. Their scores are excluded from these ordinary-call counts. The [exploratory sender and day comparison](../docs/branch-patterns.md) was motivated by the equal loss counts of 24. Those sets overlap on just 13 situations. Eleven losses occurred only on each side.
 
 The corpus is short, synthetic, English and publicly inspectable. It does not support prevalence estimates. These observations apply to this adapter, retrieval budget, engine version and authoring model. [Existing work](../docs/position.md) already demonstrates retrievable invalidated edges and evaluates source attribution. Here the changing correct source is observable under a matched sender change.
+
+## What changes when the task changes?
+
+[StaleBench, Table 20](https://arxiv.org/pdf/2611.19752v1#page=26) asks for current facts. Moving valid facts first helped retrieval and its five-fact reader. It also measures retrieval after dropping ended facts. That arm has no reported reader score in Table 20. We used the authors' [released selectors](https://github.com/thenexuslab/stalebench-release/blob/724fccc1ec4caec10b937d7e63159b4f8da7e6e5/stalebench/diag_graphiti.py#L43-L53) directly on our own synthetic searches, after seeing our primary loss count. See the [method and replay](../docs/position.md) and [recorded ranks](study/stalebench.json).
+
+Apply two relevance keys to each of the 48 late disagreement lists. Both require a single hit containing the literal and the corresponding report link. “Named” requires the first speaker's account. “Latest” requires the peer’s more recent submission. No one is assumed correct about the event. The search request was the named-speaker question in every case.
+
+| Policy | Named at 1 | Latest at 1 | Named within 5 | Latest within 5 |
+|---|---:|---:|---:|---:|
+| Returned | 41 | 4 | 46 | 48 |
+| Valid first | 19 | 25 | 46 | 48 |
+| Valid only | 19 | 25 | 22 | 48 |
+
+At rank one, prioritization caused 22 losses and no gains under the named key, and 21 gains and no losses under the latest key. **Twenty of these were direct swaps on the same situations.** In `bloom` and `stamp` a different fact displaced the named account without raising the newer value to first. In `case` the peer came first after reordering, but the initial value had been fourth. The hits remaining at five distinguish a shift in position from actual exclusion.
+
+The released rule treats an absent validity end as current. Our interval test also checks the start and evaluates both bounds relative to the deadline. At the late cutoff all three selectors yielded the same ordered lists on all 239 searches. On all 96 critical searches, capping the released output at five would give the exact evidence and label maps we supplied. At the early cutoff only 1 of 96 critical valid-only lists matched. A rule for the current state can exclude the very report requested in a retrospective question.
+
+These results neither reproduce scores on StaleBench data nor retest its original backend. They isolate the selection rule. The [additional reader test](../docs/objectives.md) asks different questions on the same evidence.

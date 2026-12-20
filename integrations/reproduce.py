@@ -41,6 +41,7 @@ def file_hash(path):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--gatemem", type=Path, help="also run the optional pinned upstream rule comparison")
+    cli.add_argument("--stalebench", type=Path, help="also check the released diag_graphiti.py at the pinned revision")
     args = cli.parse_args()
     if sys.version_info < (3, 11):
         cli.error("Python 3.11 or later required")
@@ -105,6 +106,11 @@ def main():
           simple["lost_ordinary_cited"] == 21 and simple["lost_no_label"] == 20 and
           simple["lost_cited_and_no_label"] == 17 and simple["both_labels_still_available"] == 27,
           "Standalone two-file recount matches the graded journals")
+    source = ["--upstream", str(args.stalebench.resolve(strict=True))] if args.stalebench else []
+    for experiment in ("study",):
+        run("-IS", "integrations/check_stalebench.py", "--experiment", experiment, "--check", *source)
+        check(True, experiment + " · StaleBench list selectors, evidence equality and both relevance keys" +
+              (" (released source verified)" if source else " (local implementation)"))
     run("-IS", "integrations/pair_review.py", "--studies", "pilot", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     with tempfile.TemporaryDirectory() as td:

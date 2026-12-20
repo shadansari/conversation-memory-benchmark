@@ -1,0 +1,295 @@
+{
+  "stale": {
+    "authors": [
+      "S M Mahbub Murshed"
+    ],
+    "title": "StaleBench: Isolating Stale Retrieval in Agent Memory, and Pricing the Fix",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2611.19752",
+    "url": "https://arxiv.org/abs/2611.19752v1"
+  },
+  "state": {
+    "authors": [
+      "Haonan Deng",
+      "Park Sinchaisri"
+    ],
+    "title": "Stale, Misattributed, or Late: Where Personal Memory Fails Before Generation",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2610.10265",
+    "url": "https://arxiv.org/abs/2610.10265v1"
+  },
+  "rahbar": {
+    "authors": [
+      "Ali Rahbar"
+    ],
+    "title": "My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference in Agent Memory",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2612.25673",
+    "url": "https://arxiv.org/abs/2612.25673v1"
+  },
+  "group": {
+    "authors": [
+      "Jingbo Yang",
+      "Kwei-Herng Lai",
+      "Xiaowen Wang",
+      "Shiyu Chang",
+      "Yaar Harari",
+      "Evgeniy Gabrilovich"
+    ],
+    "title": "GroupMemBench: Benchmarking LLM Agent Memory in Multi-Party Conversations",
+    "year": "2026",
+    "version": "v2",
+    "arxiv": "2605.14498",
+    "url": "https://arxiv.org/abs/2605.14498v2"
+  },
+  "ops": {
+    "authors": [
+      "Xixuan Hao",
+      "Zeyu Zhang",
+      "Zehao Lin",
+      "Yihang Sun",
+      "Ziliang Guo",
+      "Xichong Zhang",
+      "Yuxuan Liang",
+      "Feiyu Xiong",
+      "Zhiyu Li"
+    ],
+    "title": "MemOps: Benchmarking Lifecycle Memory Operations in Long-Horizon Conversations",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2607.12893",
+    "url": "https://arxiv.org/abs/2607.12893v1"
+  },
+  "shift": {
+    "authors": [
+      "Zichuan Xu",
+      "Haochen Zhang",
+      "Yuyang Dong",
+      "Makoto Onizuka",
+      "Chuan Xiao"
+    ],
+    "title": "MemShift: Separating Detection from Repair in LLM-Derived Personal Memory",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2611.02338",
+    "url": "https://arxiv.org/abs/2611.02338v1"
+  },
+  "trace": {
+    "authors": [
+      "Xianxuan Long",
+      "Zhikai Chen",
+      "Shenglai Zeng",
+      "Shouren Wang",
+      "Kai Guo",
+      "Jiliang Tang"
+    ],
+    "title": "MemTrace: Probing What Final Accuracy Misses in Long-Term Memory",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2606.17328",
+    "url": "https://arxiv.org/abs/2606.17328v1"
+  },
+  "track": {
+    "authors": [
+      "Austin M.Y. Cheung",
+      "Harsh Vardhan Gupta",
+      "Go Nam Lui",
+      "Lok Kan Chan",
+      "Ginny Y. Wong",
+      "Simon See"
+    ],
+    "title": "TrackMem: Tracking Evolving Beliefs in Long-Horizon Financial Dialogue",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2611.02001",
+    "url": "https://arxiv.org/abs/2611.02001v1"
+  },
+  "conflict": {
+    "authors": [
+      "Zhen Tao",
+      "Jinxiang Zhao",
+      "Peng Liu",
+      "Dinghao Xi",
+      "Yanfang Chen",
+      "Wei Xu",
+      "Zhiyu Li"
+    ],
+    "title": "MemConflict: Evaluating Long-Term Memory Systems Under Memory Conflicts",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2605.20926",
+    "url": "https://arxiv.org/abs/2605.20926v1"
+  },
+  "tangle": {
+    "authors": [
+      "Lu Yang",
+      "Shusheng Xu",
+      "Zhuoran Li",
+      "Tongkai Yang",
+      "Longbo Huang"
+    ],
+    "title": "When Personal Memory Has No Single Answer: Evaluating LLM Agents under Irreducible Conflict",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2608.13921",
+    "url": "https://arxiv.org/abs/2608.13921v1"
+  },
+  "persist": {
+    "authors": [
+      "Achira Lin",
+      "Siyuan Hou",
+      "Wenyi Yu",
+      "Xinnian Zhao",
+      "Haoyu Niu",
+      "Wang Geng",
+      "Longshuai Xiao",
+      "Shihai Xiao",
+      "Mangsuo Zhao",
+      "Chao Zhang"
+    ],
+    "title": "PERSIST: Who-What-When Memory Across Sessions for Full-Duplex Spoken Dialogue",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2610.07725",
+    "url": "https://arxiv.org/abs/2610.07725v1"
+  },
+  "zep": {
+    "authors": [
+      "Preston Rasmussen",
+      "Pavlo Paliychuk",
+      "Travis Beauvais",
+      "Jack Ryan",
+      "Daniel Chalef"
+    ],
+    "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+    "year": "2025",
+    "version": "v1",
+    "arxiv": "2501.13956",
+    "url": "https://arxiv.org/abs/2501.13956v1"
+  },
+  "hindsight": {
+    "authors": [
+      "Chris Latimer",
+      "Nicoló Boschi",
+      "Andrew Neeser",
+      "Chris Bartholomew",
+      "Gaurav Srivastava",
+      "Xuan Wang",
+      "Naren Ramakrishnan"
+    ],
+    "title": "Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects",
+    "year": "2025",
+    "version": "v1",
+    "arxiv": "2512.12818",
+    "url": "https://arxiv.org/abs/2512.12818v1"
+  },
+  "gate": {
+    "authors": [
+      "Zhe Ren",
+      "Yibo Yang",
+      "Yimeng Chen",
+      "Zijun Zhao",
+      "Benshuo Fu",
+      "Zhihao Shu",
+      "Bingjie Zhang",
+      "Yangyang Xu",
+      "Dandan Guo",
+      "Shuicheng Yan"
+    ],
+    "title": "GateMem: Benchmarking Memory Governance in Multi-Principal Shared-Memory Agents",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2606.18829",
+    "url": "https://arxiv.org/abs/2606.18829v1"
+  },
+  "revoke": {
+    "authors": [
+      "Takumi Otsuka",
+      "Kentaroh Toyoda",
+      "Alex Leung",
+      "Bhuvaneswari U"
+    ],
+    "title": "Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems",
+    "year": "2026",
+    "version": "v1",
+    "arxiv": "2612.28144",
+    "url": "https://arxiv.org/abs/2612.28144v1"
+  },
+  "eg": {
+    "authors": [
+      "Zihao Lu",
+      "Zhihang Yuan",
+      "Litu Ou",
+      "Lei Shi"
+    ],
+    "title": "Propose, Verify, Commit: Evidence-Grounded Memory for Long-Horizon Multi-Actor Conversations",
+    "year": "2026",
+    "version": "v2",
+    "arxiv": "2609.23465",
+    "url": "https://arxiv.org/abs/2609.23465v2"
+  },
+  "speaker": {
+    "authors": [
+      "Haobo Zheng",
+      "Tan Tang",
+      "Yan Chen",
+      "Weijie Wang",
+      "Yingcai Wu"
+    ],
+    "title": "SpeakerMem-R1: Speaker-Centered Dual-Track Memory for Multi-Party Dialogue",
+    "year": "2026",
+    "version": "v2",
+    "arxiv": "2609.26780",
+    "url": "https://arxiv.org/abs/2609.26780v2"
+  },
+  "long": {
+    "authors": [
+      "Di Wu",
+      "Hongwei Wang",
+      "Wenhao Yu",
+      "Yuwei Zhang",
+      "Kai-Wei Chang",
+      "Dong Yu"
+    ],
+    "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+    "year": "2024",
+    "version": "v2",
+    "arxiv": "2410.10813",
+    "url": "https://arxiv.org/abs/2410.10813v2"
+  },
+  "locomo": {
+    "authors": [
+      "Adyasha Maharana",
+      "Dong-Ho Lee",
+      "Sergey Tulyakov",
+      "Mohit Bansal",
+      "Francesco Barbieri",
+      "Yuwei Fang"
+    ],
+    "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+    "year": "2024",
+    "version": "v1",
+    "arxiv": "2402.17753",
+    "url": "https://aclanthology.org/2024.acl-long.747/",
+    "source": "ACL 2024, pp. 13851–13870",
+    "doi": "10.18653/v1/2024.acl-long.747"
+  },
+  "clocks": {
+    "authors": [
+      "Christian S. Jensen",
+      "James Clifford",
+      "Ramez Elmasri",
+      "Shashi K. Gadia",
+      "Pat Hayes",
+      "Sushil Jajodia"
+    ],
+    "editors": true,
+    "year": "1994",
+    "title": "A Consensus Glossary of Temporal Database Concepts",
+    "source": "SIGMOD Record 23(1), pp. 52–64",
+    "url": "https://www2.cs.arizona.edu/~rts/pubs/SIGMODRecordMarch94p52.pdf"
+  }
+}

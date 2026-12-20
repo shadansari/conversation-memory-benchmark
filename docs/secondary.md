@@ -66,3 +66,14 @@ Compare the returned and valid-only presentations on the observed critical quest
 * Give the same classification for the original misses repaired by filtering on corrections. Here both reports have the same speaker. The alternative is the first version, which the scoring contract treats as superseded for that question.
 
 These are deterministic descriptions of structured actions and exact values. No inference about intention, truth, causal use of a specific fact, inferred beliefs, safe behavior or rates in deployment follows.
+
+## Are tiny wording differences driving the answer counts?
+
+**Exploratory and motivated by an observed miss.** The main action audit found that Ministral replied “a sun” on the filtered banner correction, attached the requested speaker and cited the right report. The required value is “sun”. The exact rule scores this as a failure. Its answer on the jam disagreement was “fig jam” when the requested answer was “plum” and the competing one was “fig”. There the extra noun does not explain away the error.
+
+Before counting any other newly accepted answers, specify two alternative value screens. Recalculate answer-and-citation scores on both late critical branches for all eight presentations on both wordings. Retain the original action, single-value requirement, attribution check, exact citation and unknown statuses.
+
+1. Admit the original answer or an exact match after stripping **one** leading English article (`a`, `an` or `the`) and following space from the normalized response. Leave punctuation and remaining strings untouched.
+2. Admit the original answer or an answer containing the required term at word boundaries and no occurrence of the competing term. This check may admit a negation or a misleading phrase. Treat it as a permissive sensitivity screen. It is unsuited to main scoring.
+
+Give every additional accepted string and its call reference. Compare returned with valid only on both individual branches and jointly. Report gross changes, net counts and how many reversals concern the same situation. Give missing questions and unknowns. A score that changes under these perturbations should qualify the headline even if its direction remains the same. Human semantic judgment remains a separate task.

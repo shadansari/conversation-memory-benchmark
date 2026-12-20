@@ -84,8 +84,8 @@ def replay(ep, mode, predictions=None):
         elif mode == "reader":
             value = predictions[qkey]
             try:
-                if value is None:
-                    raise ValueError("No parse result")
+                if not isinstance(value, str) or (value and not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value)):
+                    raise ValueError("Expected a calendar date or empty string")
                 cutoff = boundary(date.fromisoformat(value) if value else None, zone)
             except (TypeError, ValueError, OverflowError):
                 cutoff, parse_error = None, True

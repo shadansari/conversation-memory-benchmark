@@ -1,0 +1,10 @@
+{
+  "episodes": 16,
+  "key_sha256": "b6ca7a67ad631de1d38ba96f6314ca430769f3e81b4d1d902fdc53e02b682342",
+  "protocol": "membench/0.1",
+  "public_sha256": "5b49878eed6fe474c2472eb12f6b8e96e33e9f159f2cba493f170067969cad90",
+  "queries": 256,
+  "suite_sha256": "b9957042569e73107e9851fc1255857651dcc41f0e9bf363baaf6632f1818869",
+  "track": "text",
+  "version": "0.1.0"
+}

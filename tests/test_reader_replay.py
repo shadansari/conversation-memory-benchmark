@@ -61,6 +61,14 @@ def fake_primary():
 
 
 class JournalTests(unittest.TestCase):
+    def test_ambiguous_journal_refused(self):
+        with TemporaryDirectory() as td:
+            folder = Path(td)
+            (folder / "calls.jsonl").write_text("{}\n")
+            (folder / "calls.jsonl.gz").write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "Conflicting raw"):
+                contrasts.load_records(folder, "calls")
+
     def test_all_pairs_language_and_replay(self):
         with patch.object(contrasts, "audit", return_value=fake_primary()):
             run, jobs = contrasts.plan(None)

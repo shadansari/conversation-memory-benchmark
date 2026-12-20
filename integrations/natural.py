@@ -107,6 +107,8 @@ def evaluate(directory, jobs, pairs, paired_calls):
         call, response = calls[index], row["result"]
         require(rid == row["id"] and response["call"] == call["id"] == index + 1, "Wrong response ID")
         require(call["phase"] == "ranked/" + rid, "Unpaired candidate answer")
+        require(("error" in response) != ("reply" in response), "Ambiguous ranked answer")
+        require("error" in response or call.get("finish") == "stop", "Incomplete ranked answer")
         verifier = Request()
         try:
             answer(verifier, *args)

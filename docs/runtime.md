@@ -69,3 +69,20 @@ python3.11 -ISB integrations/analyze.py .runs/combined --bundle .runs/portable
 The merger verifies a full schedule, identical worker and binary settings, and unique complete episodes. It renumbers local call links and keeps interrupted engine operations and unscored attempts separately. It rejects a partial episode containing scored questions to avoid silently replacing results.
 
 Treat the compressed synthetic bundle as the shareable input for later analysis. Keep operational files private. No external publishing operation is part of the launcher.
+
+## Verifying the bundled studies
+
+```sh
+python3.11 -ISB integrations/reproduce.py
+python3.11 -ISB integrations/review.py --contrasts reports/contrasts --out .runs/local-review.html
+```
+
+The first command runs the full offline verification. The second creates a standalone copy of the evidence explorer. Supply a new output path in an existing folder. [Paired diagnostics](contrasts.md) and [new two-report controls](two-reports.md) have their own inference commands and receipts. [Blind review](review.md) requires actual independent ratings before any claims about agreement.
+
+To include the optional [GateMem comparison](roadmap.md), supply the path to a trusted checkout at the exact revision given in the roadmap.
+
+```sh
+python3.11 -ISB integrations/reproduce.py --gatemem /path/to/GateMem
+```
+
+The base verifier skips these upstream calls. No automatic download occurs.

@@ -113,6 +113,7 @@ def build(directory, target, experiments=None):
     template = (HERE / "review-template.html").read_text("utf-8")
     require(template.count("%%JSON%%") == 1, "Broken report template")
     safe = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("x", encoding="utf-8") as f:
         f.write(template.replace("%%JSON%%", safe))
     print(len(data["episodes"]), "episodes,", data["n"], "reader responses")

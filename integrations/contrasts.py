@@ -143,6 +143,8 @@ def evaluate(primary, jobs, folder):
             call = calls[cursor - 1]
             require(receipt["call"] == cursor == call["id"], "Unpaired inference")
             require(call["phase"] == f"{kind}/{qid}/{arm}", "Unexpected arm")
+            require(("error" in receipt) != ("reply" in receipt), "Ambiguous reader answer")
+            require("error" in receipt or call.get("finish") == "stop", "Incomplete reader answer")
             h = request_hash(job, arm)
             hashes.append(h)
             require(call["input_sha256"] == h, "Prompt mismatch")

@@ -1,0 +1,89 @@
+"""One-command offline verification of all bundled synthetic experiments."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORTS = ROOT / "reports"
+
+
+def run(*args):
+    proc = subprocess.run([sys.executable, "-EB", *args], cwd=ROOT, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, encoding="utf-8")
+    if proc.returncode:
+        raise SystemExit(f"Failed command {args}\n{proc.stdout[-1200:]}\n{proc.stderr[-2400:]}")
+    return proc.stdout
+
+
+def check(test, label):
+    if not test:
+        raise SystemExit("Verification failed · " + label)
+    print("OK", label, flush=True)
+
+
+def expected(name):
+    return json.loads((REPORTS / name).read_text("utf-8"))
+
+
+def controls():
+    data = json.loads(run("-m", "membench", "run", "--control", "all", "--json"))
+    return {k: v["summary"] for k, v in data.items()}
+
+
+def file_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--gatemem", type=Path, help="also run the optional pinned upstream rule comparison")
+    args = cli.parse_args()
+    if sys.version_info < (3, 11):
+        cli.error("Python 3.11 or later required")
+    run("-W", "error::ResourceWarning", "-m", "unittest", "discover", "-s", "tests")
+    check(True, "Offline unit tests")
+    inputs = json.loads(run("-m", "membench", "validate"))
+    check(inputs == expected("inputs.json"), "Public, full and key digests")
+    check(controls() == expected("controls.json"), "Seven structured controls")
+    run("-m", "membench.lab", "--check", "reports/supplement.json")
+    check(True, "Deadline, access lifecycle and midnight controls")
+    print(run("-IS", "integrations/analyze.py", "--verify"), end="")
+    trial = expected("trial/analysis.json")
+    check(trial["reader_calls"] == 1280 and not trial["partial"] and
+          trial["inputs"]["episode_sha256"] == inputs["suite_sha256"] and
+          trial["inputs"]["engines"] == ["graphiti", "hindsight", "full"],
+          "Complete primary schedule and replay")
+    run("-IS", "integrations/precision.py", "--check", "reports/precision.json")
+    check(True, "Repeated prompts, answers, dates and citations")
+    run("-IS", "integrations/contrasts.py")
+    contrasts = expected("contrasts/analysis.json")
+    check(len(contrasts["rows"]) == 208 and len(contrasts["language"]["rows"]) == 80
+          and len(contrasts["clocks"]["rows"]) == 52, "Paired, question-only and evidence diagnostics")
+    run("-IS", "integrations/recheck.py", "--policies")
+    extra = expected("recheck/analysis.json")
+    check(extra["reader_calls"] == 64 and extra["inputs"]["runtime_sha256"] == trial["inputs"]["runtime_sha256"]
+          and expected("recheck/policies/analysis.json")["calls"] == 128, "New stories and four read policies")
+    with tempfile.TemporaryDirectory() as td:
+        html = Path(td) / "review.html"
+        run("-IS", "integrations/review.py", "--contrasts", "reports/contrasts", "--out", str(html))
+        check(file_hash(html) == file_hash(REPORTS / "review.html"), "Rebuilt evidence explorer")
+        folder = Path(td) / "reviewers"
+        run("-IS", "integrations/blind.py", "--out", str(folder))
+        mapping = json.loads((folder / "organizer.json").read_text("utf-8"))
+        check(sum(len(ids) for ids in mapping.values()) == 1280, "Blind forms cover the full primary trial")
+    if args.gatemem:
+        folder = str(args.gatemem.resolve(strict=True))
+        for script, filename in [("check_gatemem", "gatemem"), ("compare_rules", "rules")]:
+            result = json.loads(run("-IS", f"integrations/{script}.py", folder))
+            check(result == expected(filename + ".json"), "GateMem · " + filename)
+    else:
+        print("Optional GateMem upstream checks skipped. Supply --gatemem with the pinned source tree.")
+    print("Offline replay complete. New model inference and human adjudication are separate.")
+
+
+if __name__ == "__main__":
+    main()

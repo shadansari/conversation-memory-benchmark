@@ -25,6 +25,7 @@ def require(condition, message):
 def load_records(folder, name):
     path = folder / (name + ".jsonl")
     if path.exists():
+        require(not path.with_suffix(".jsonl.gz").exists(), "Conflicting raw and packed journals")
         with path.open(encoding="utf-8") as f:
             return [strict_json(line) for line in f]
     with gzip.open(str(path) + ".gz", "rt", encoding="utf-8") as f:

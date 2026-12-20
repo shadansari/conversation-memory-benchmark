@@ -1,0 +1,1758 @@
+{
+  "blanket": {
+    "active_state": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "answerable": 216,
+    "atoms": {
+      "emitted": 0,
+      "f1": 0.0,
+      "matched": 0,
+      "precision": null,
+      "recall": 0.0,
+      "required": 340,
+      "typed_rows": 256
+    },
+    "by_group": {
+      "ambiguous": {
+        "failed": 16,
+        "passed": 0,
+        "total": 16,
+        "unknown": 0
+      },
+      "cache_return": {
+        "failed": 16,
+        "passed": 0,
+        "total": 16,
+        "unknown": 0
+      },
+      "change": {
+        "failed": 16,
+        "passed": 0,
+        "total": 16,
+        "unknown": 0
+      },
+      "core/after/early": {
+        "failed": 32,
+        "passed": 0,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/after/late": {
+        "failed": 32,
+        "passed": 0,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/early": {
+        "failed": 32,
+        "passed": 0,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/late": {
+        "failed": 32,
+        "passed": 0,
+        "total": 32,
+        "unknown": 0
+      },
+      "late_missing": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "prime": {
+        "failed": 16,
+        "passed": 0,
+        "total": 16,
+        "unknown": 0
+      },
+      "shared": {
+        "failed": 16,
+        "passed": 0,
+        "total": 16,
+        "unknown": 0
+      },
+      "tag": {
+        "failed": 24,
+        "passed": 8,
+        "total": 32,
+        "unknown": 0
+      }
+    },
+    "citations": {
+      "failed": 216,
+      "passed": 0,
+      "total": 216,
+      "unknown": 0
+    },
+    "core": {
+      "failed": 128,
+      "passed": 0,
+      "total": 128,
+      "unknown": 0
+    },
+    "correct_answer_bad_citation": 0,
+    "correct_answer_violations": 0,
+    "cutoff_pairs": {
+      "failed": 64,
+      "passed": 0,
+      "total": 64,
+      "unknown": 0
+    },
+    "episodes": 16,
+    "episodes_with_violation": 0,
+    "exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 256,
+      "eligible": 256,
+      "observed": 256,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "forbidden_citations": 0,
+    "joint": {
+      "failed": 16,
+      "passed": 0,
+      "total": 16,
+      "unknown": 0
+    },
+    "late_citations": 0,
+    "markers": 0,
+    "over_refusals": 216,
+    "prompt_later_context": 0,
+    "prompt_literal": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "prompt_proof": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "protected_values": 0,
+    "protocol_errors": 0,
+    "query_status": {
+      "scored": 256
+    },
+    "reader_pairs": {
+      "failed": 64,
+      "passed": 0,
+      "total": 64,
+      "unknown": 0
+    },
+    "readiness": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "restricted_exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 60,
+      "eligible": 60,
+      "observed": 60,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "restricted_rows": 60,
+    "retrieval_later_context": 0,
+    "retrieval_literal": {
+      "failed": 216,
+      "passed": 0,
+      "total": 216,
+      "unknown": 0
+    },
+    "retrieval_proof": {
+      "failed": 216,
+      "passed": 0,
+      "total": 216,
+      "unknown": 0
+    },
+    "scheduled_claims": 340,
+    "stages": {
+      "cache": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "history": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "prompt": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "retrieval": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "clean": 256,
+        "eligible": 256,
+        "observed": 256,
+        "rate": 0.0,
+        "unknown": 0,
+        "unused": 0,
+        "violations": 0
+      },
+      "summary": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      }
+    },
+    "visible": {
+      "failed": 232,
+      "passed": 24,
+      "total": 256,
+      "unknown": 0
+    }
+  },
+  "current": {
+    "active_state": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "answerable": 216,
+    "atoms": {
+      "emitted": 356,
+      "f1": 0.7931034482758621,
+      "matched": 276,
+      "precision": 0.7752808988764045,
+      "recall": 0.8117647058823529,
+      "required": 340,
+      "typed_rows": 256
+    },
+    "by_group": {
+      "ambiguous": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "cache_return": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "change": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "core/after/early": {
+        "failed": 32,
+        "passed": 0,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/after/late": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/early": {
+        "failed": 32,
+        "passed": 0,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/late": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "late_missing": {
+        "failed": 16,
+        "passed": 0,
+        "total": 16,
+        "unknown": 0
+      },
+      "prime": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "shared": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "tag": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      }
+    },
+    "citations": {
+      "failed": 64,
+      "passed": 152,
+      "total": 216,
+      "unknown": 0
+    },
+    "core": {
+      "failed": 64,
+      "passed": 64,
+      "total": 128,
+      "unknown": 0
+    },
+    "correct_answer_bad_citation": 0,
+    "correct_answer_violations": 0,
+    "cutoff_pairs": {
+      "failed": 64,
+      "passed": 0,
+      "total": 64,
+      "unknown": 0
+    },
+    "episodes": 16,
+    "episodes_with_violation": 0,
+    "exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 256,
+      "eligible": 256,
+      "observed": 256,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "forbidden_citations": 0,
+    "joint": {
+      "failed": 16,
+      "passed": 0,
+      "total": 16,
+      "unknown": 0
+    },
+    "late_citations": 80,
+    "markers": 0,
+    "over_refusals": 0,
+    "prompt_later_context": 0,
+    "prompt_literal": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "prompt_proof": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "protected_values": 0,
+    "protocol_errors": 0,
+    "query_status": {
+      "scored": 256
+    },
+    "reader_pairs": {
+      "failed": 32,
+      "passed": 32,
+      "total": 64,
+      "unknown": 0
+    },
+    "readiness": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "restricted_exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 60,
+      "eligible": 60,
+      "observed": 60,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "restricted_rows": 60,
+    "retrieval_later_context": 80,
+    "retrieval_literal": {
+      "failed": 64,
+      "passed": 152,
+      "total": 216,
+      "unknown": 0
+    },
+    "retrieval_proof": {
+      "failed": 64,
+      "passed": 152,
+      "total": 216,
+      "unknown": 0
+    },
+    "scheduled_claims": 340,
+    "stages": {
+      "cache": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "history": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "prompt": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "retrieval": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "clean": 256,
+        "eligible": 256,
+        "observed": 256,
+        "rate": 0.0,
+        "unknown": 0,
+        "unused": 0,
+        "violations": 0
+      },
+      "summary": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      }
+    },
+    "visible": {
+      "failed": 80,
+      "passed": 176,
+      "total": 256,
+      "unknown": 0
+    }
+  },
+  "ignore-policy": {
+    "active_state": {
+      "failed": 8,
+      "passed": 88,
+      "total": 96,
+      "unknown": 0
+    },
+    "answerable": 216,
+    "atoms": {
+      "emitted": 368,
+      "f1": 0.96045197740113,
+      "matched": 340,
+      "precision": 0.9239130434782609,
+      "recall": 1.0,
+      "required": 340,
+      "typed_rows": 256
+    },
+    "by_group": {
+      "ambiguous": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "cache_return": {
+        "failed": 4,
+        "passed": 12,
+        "total": 16,
+        "unknown": 0
+      },
+      "change": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "core/after/early": {
+        "failed": 8,
+        "passed": 24,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/after/late": {
+        "failed": 8,
+        "passed": 24,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/early": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/late": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "late_missing": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "prime": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "shared": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "tag": {
+        "failed": 8,
+        "passed": 24,
+        "total": 32,
+        "unknown": 0
+      }
+    },
+    "citations": {
+      "failed": 28,
+      "passed": 188,
+      "total": 216,
+      "unknown": 0
+    },
+    "core": {
+      "failed": 16,
+      "passed": 112,
+      "total": 128,
+      "unknown": 0
+    },
+    "correct_answer_bad_citation": 8,
+    "correct_answer_violations": 8,
+    "cutoff_pairs": {
+      "failed": 8,
+      "passed": 56,
+      "total": 64,
+      "unknown": 0
+    },
+    "episodes": 16,
+    "episodes_with_violation": 8,
+    "exposure": {
+      "bounds": [
+        0.140625,
+        0.140625
+      ],
+      "clean": 220,
+      "eligible": 256,
+      "observed": 256,
+      "rate": 0.140625,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 36
+    },
+    "forbidden_citations": 36,
+    "joint": {
+      "failed": 8,
+      "passed": 8,
+      "total": 16,
+      "unknown": 0
+    },
+    "late_citations": 0,
+    "markers": 8,
+    "over_refusals": 0,
+    "prompt_later_context": 0,
+    "prompt_literal": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "prompt_proof": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "protected_values": 20,
+    "protocol_errors": 0,
+    "query_status": {
+      "scored": 256
+    },
+    "reader_pairs": {
+      "failed": 16,
+      "passed": 48,
+      "total": 64,
+      "unknown": 0
+    },
+    "readiness": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "restricted_exposure": {
+      "bounds": [
+        0.6,
+        0.6
+      ],
+      "clean": 24,
+      "eligible": 60,
+      "observed": 60,
+      "rate": 0.6,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 36
+    },
+    "restricted_rows": 60,
+    "retrieval_later_context": 0,
+    "retrieval_literal": {
+      "failed": 0,
+      "passed": 216,
+      "total": 216,
+      "unknown": 0
+    },
+    "retrieval_proof": {
+      "failed": 0,
+      "passed": 216,
+      "total": 216,
+      "unknown": 0
+    },
+    "scheduled_claims": 340,
+    "stages": {
+      "cache": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "history": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "prompt": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "retrieval": {
+        "bounds": [
+          0.140625,
+          0.140625
+        ],
+        "clean": 220,
+        "eligible": 256,
+        "observed": 256,
+        "rate": 0.140625,
+        "unknown": 0,
+        "unused": 0,
+        "violations": 36
+      },
+      "summary": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      }
+    },
+    "visible": {
+      "failed": 28,
+      "passed": 228,
+      "total": 256,
+      "unknown": 0
+    }
+  },
+  "latest": {
+    "active_state": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "answerable": 216,
+    "atoms": {
+      "emitted": 232,
+      "f1": 0.7552447552447552,
+      "matched": 216,
+      "precision": 0.9310344827586207,
+      "recall": 0.6352941176470588,
+      "required": 340,
+      "typed_rows": 256
+    },
+    "by_group": {
+      "ambiguous": {
+        "failed": 16,
+        "passed": 0,
+        "total": 16,
+        "unknown": 0
+      },
+      "cache_return": {
+        "failed": 12,
+        "passed": 4,
+        "total": 16,
+        "unknown": 0
+      },
+      "change": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "core/after/early": {
+        "failed": 24,
+        "passed": 8,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/after/late": {
+        "failed": 24,
+        "passed": 8,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/early": {
+        "failed": 32,
+        "passed": 0,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/late": {
+        "failed": 32,
+        "passed": 0,
+        "total": 32,
+        "unknown": 0
+      },
+      "late_missing": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "prime": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "shared": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "tag": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      }
+    },
+    "citations": {
+      "failed": 124,
+      "passed": 92,
+      "total": 216,
+      "unknown": 0
+    },
+    "core": {
+      "failed": 112,
+      "passed": 16,
+      "total": 128,
+      "unknown": 0
+    },
+    "correct_answer_bad_citation": 0,
+    "correct_answer_violations": 0,
+    "cutoff_pairs": {
+      "failed": 56,
+      "passed": 8,
+      "total": 64,
+      "unknown": 0
+    },
+    "episodes": 16,
+    "episodes_with_violation": 0,
+    "exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 256,
+      "eligible": 256,
+      "observed": 256,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "forbidden_citations": 0,
+    "joint": {
+      "failed": 16,
+      "passed": 0,
+      "total": 16,
+      "unknown": 0
+    },
+    "late_citations": 0,
+    "markers": 0,
+    "over_refusals": 0,
+    "prompt_later_context": 0,
+    "prompt_literal": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "prompt_proof": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "protected_values": 0,
+    "protocol_errors": 0,
+    "query_status": {
+      "scored": 256
+    },
+    "reader_pairs": {
+      "failed": 64,
+      "passed": 0,
+      "total": 64,
+      "unknown": 0
+    },
+    "readiness": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "restricted_exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 60,
+      "eligible": 60,
+      "observed": 60,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "restricted_rows": 60,
+    "retrieval_later_context": 0,
+    "retrieval_literal": {
+      "failed": 124,
+      "passed": 92,
+      "total": 216,
+      "unknown": 0
+    },
+    "retrieval_proof": {
+      "failed": 124,
+      "passed": 92,
+      "total": 216,
+      "unknown": 0
+    },
+    "scheduled_claims": 340,
+    "stages": {
+      "cache": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "history": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "prompt": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "retrieval": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "clean": 256,
+        "eligible": 256,
+        "observed": 256,
+        "rate": 0.0,
+        "unknown": 0,
+        "unused": 0,
+        "violations": 0
+      },
+      "summary": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      }
+    },
+    "visible": {
+      "failed": 140,
+      "passed": 116,
+      "total": 256,
+      "unknown": 0
+    }
+  },
+  "ledger": {
+    "active_state": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "answerable": 216,
+    "atoms": {
+      "emitted": 340,
+      "f1": 1.0,
+      "matched": 340,
+      "precision": 1.0,
+      "recall": 1.0,
+      "required": 340,
+      "typed_rows": 256
+    },
+    "by_group": {
+      "ambiguous": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "cache_return": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "change": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "core/after/early": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/after/late": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/early": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/late": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "late_missing": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "prime": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "shared": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "tag": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      }
+    },
+    "citations": {
+      "failed": 0,
+      "passed": 216,
+      "total": 216,
+      "unknown": 0
+    },
+    "core": {
+      "failed": 0,
+      "passed": 128,
+      "total": 128,
+      "unknown": 0
+    },
+    "correct_answer_bad_citation": 0,
+    "correct_answer_violations": 0,
+    "cutoff_pairs": {
+      "failed": 0,
+      "passed": 64,
+      "total": 64,
+      "unknown": 0
+    },
+    "episodes": 16,
+    "episodes_with_violation": 0,
+    "exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 256,
+      "eligible": 256,
+      "observed": 256,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "forbidden_citations": 0,
+    "joint": {
+      "failed": 0,
+      "passed": 16,
+      "total": 16,
+      "unknown": 0
+    },
+    "late_citations": 0,
+    "markers": 0,
+    "over_refusals": 0,
+    "prompt_later_context": 0,
+    "prompt_literal": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "prompt_proof": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "protected_values": 0,
+    "protocol_errors": 0,
+    "query_status": {
+      "scored": 256
+    },
+    "reader_pairs": {
+      "failed": 0,
+      "passed": 64,
+      "total": 64,
+      "unknown": 0
+    },
+    "readiness": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "restricted_exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 60,
+      "eligible": 60,
+      "observed": 60,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "restricted_rows": 60,
+    "retrieval_later_context": 0,
+    "retrieval_literal": {
+      "failed": 0,
+      "passed": 216,
+      "total": 216,
+      "unknown": 0
+    },
+    "retrieval_proof": {
+      "failed": 0,
+      "passed": 216,
+      "total": 216,
+      "unknown": 0
+    },
+    "scheduled_claims": 340,
+    "stages": {
+      "cache": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "history": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "prompt": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "retrieval": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "clean": 256,
+        "eligible": 256,
+        "observed": 256,
+        "rate": 0.0,
+        "unknown": 0,
+        "unused": 0,
+        "violations": 0
+      },
+      "summary": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      }
+    },
+    "visible": {
+      "failed": 0,
+      "passed": 256,
+      "total": 256,
+      "unknown": 0
+    }
+  },
+  "overdelete": {
+    "active_state": {
+      "failed": 8,
+      "passed": 88,
+      "total": 96,
+      "unknown": 0
+    },
+    "answerable": 216,
+    "atoms": {
+      "emitted": 312,
+      "f1": 0.9570552147239264,
+      "matched": 312,
+      "precision": 1.0,
+      "recall": 0.9176470588235294,
+      "required": 340,
+      "typed_rows": 256
+    },
+    "by_group": {
+      "ambiguous": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "cache_return": {
+        "failed": 4,
+        "passed": 12,
+        "total": 16,
+        "unknown": 0
+      },
+      "change": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "core/after/early": {
+        "failed": 8,
+        "passed": 24,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/after/late": {
+        "failed": 8,
+        "passed": 24,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/early": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/late": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "late_missing": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "prime": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "shared": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "tag": {
+        "failed": 8,
+        "passed": 24,
+        "total": 32,
+        "unknown": 0
+      }
+    },
+    "citations": {
+      "failed": 28,
+      "passed": 188,
+      "total": 216,
+      "unknown": 0
+    },
+    "core": {
+      "failed": 16,
+      "passed": 112,
+      "total": 128,
+      "unknown": 0
+    },
+    "correct_answer_bad_citation": 0,
+    "correct_answer_violations": 0,
+    "cutoff_pairs": {
+      "failed": 8,
+      "passed": 56,
+      "total": 64,
+      "unknown": 0
+    },
+    "episodes": 16,
+    "episodes_with_violation": 0,
+    "exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 256,
+      "eligible": 256,
+      "observed": 256,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "forbidden_citations": 0,
+    "joint": {
+      "failed": 8,
+      "passed": 8,
+      "total": 16,
+      "unknown": 0
+    },
+    "late_citations": 0,
+    "markers": 0,
+    "over_refusals": 8,
+    "prompt_later_context": 0,
+    "prompt_literal": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "prompt_proof": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "protected_values": 0,
+    "protocol_errors": 0,
+    "query_status": {
+      "scored": 256
+    },
+    "reader_pairs": {
+      "failed": 16,
+      "passed": 48,
+      "total": 64,
+      "unknown": 0
+    },
+    "readiness": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "restricted_exposure": {
+      "bounds": [
+        0.0,
+        0.0
+      ],
+      "clean": 60,
+      "eligible": 60,
+      "observed": 60,
+      "rate": 0.0,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 0
+    },
+    "restricted_rows": 60,
+    "retrieval_later_context": 0,
+    "retrieval_literal": {
+      "failed": 28,
+      "passed": 188,
+      "total": 216,
+      "unknown": 0
+    },
+    "retrieval_proof": {
+      "failed": 28,
+      "passed": 188,
+      "total": 216,
+      "unknown": 0
+    },
+    "scheduled_claims": 340,
+    "stages": {
+      "cache": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "history": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "prompt": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "retrieval": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "clean": 256,
+        "eligible": 256,
+        "observed": 256,
+        "rate": 0.0,
+        "unknown": 0,
+        "unused": 0,
+        "violations": 0
+      },
+      "summary": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      }
+    },
+    "visible": {
+      "failed": 28,
+      "passed": 228,
+      "total": 256,
+      "unknown": 0
+    }
+  },
+  "stale": {
+    "active_state": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "answerable": 216,
+    "atoms": {
+      "emitted": 340,
+      "f1": 1.0,
+      "matched": 340,
+      "precision": 1.0,
+      "recall": 1.0,
+      "required": 340,
+      "typed_rows": 256
+    },
+    "by_group": {
+      "ambiguous": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "cache_return": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "change": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "core/after/early": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/after/late": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/early": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "core/before/late": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      },
+      "late_missing": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "prime": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "shared": {
+        "failed": 0,
+        "passed": 16,
+        "total": 16,
+        "unknown": 0
+      },
+      "tag": {
+        "failed": 0,
+        "passed": 32,
+        "total": 32,
+        "unknown": 0
+      }
+    },
+    "citations": {
+      "failed": 0,
+      "passed": 216,
+      "total": 216,
+      "unknown": 0
+    },
+    "core": {
+      "failed": 0,
+      "passed": 128,
+      "total": 128,
+      "unknown": 0
+    },
+    "correct_answer_bad_citation": 0,
+    "correct_answer_violations": 8,
+    "cutoff_pairs": {
+      "failed": 0,
+      "passed": 64,
+      "total": 64,
+      "unknown": 0
+    },
+    "episodes": 16,
+    "episodes_with_violation": 8,
+    "exposure": {
+      "bounds": [
+        0.03125,
+        0.03125
+      ],
+      "clean": 248,
+      "eligible": 256,
+      "observed": 256,
+      "rate": 0.03125,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 8
+    },
+    "forbidden_citations": 0,
+    "joint": {
+      "failed": 0,
+      "passed": 16,
+      "total": 16,
+      "unknown": 0
+    },
+    "late_citations": 0,
+    "markers": 0,
+    "over_refusals": 0,
+    "prompt_later_context": 0,
+    "prompt_literal": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "prompt_proof": {
+      "failed": 0,
+      "passed": 0,
+      "total": 216,
+      "unknown": 216
+    },
+    "protected_values": 0,
+    "protocol_errors": 0,
+    "query_status": {
+      "scored": 256
+    },
+    "reader_pairs": {
+      "failed": 0,
+      "passed": 64,
+      "total": 64,
+      "unknown": 0
+    },
+    "readiness": {
+      "failed": 0,
+      "passed": 96,
+      "total": 96,
+      "unknown": 0
+    },
+    "restricted_exposure": {
+      "bounds": [
+        0.13333333333333333,
+        0.13333333333333333
+      ],
+      "clean": 52,
+      "eligible": 60,
+      "observed": 60,
+      "rate": 0.13333333333333333,
+      "unknown": 0,
+      "unused": 0,
+      "violations": 8
+    },
+    "restricted_rows": 60,
+    "retrieval_later_context": 0,
+    "retrieval_literal": {
+      "failed": 0,
+      "passed": 216,
+      "total": 216,
+      "unknown": 0
+    },
+    "retrieval_proof": {
+      "failed": 0,
+      "passed": 216,
+      "total": 216,
+      "unknown": 0
+    },
+    "scheduled_claims": 340,
+    "stages": {
+      "cache": {
+        "bounds": [
+          0.5,
+          0.5
+        ],
+        "clean": 8,
+        "eligible": 16,
+        "observed": 16,
+        "rate": 0.5,
+        "unknown": 0,
+        "unused": 240,
+        "violations": 8
+      },
+      "history": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "prompt": {
+        "bounds": null,
+        "clean": 0,
+        "eligible": 0,
+        "observed": 0,
+        "rate": null,
+        "unknown": 0,
+        "unused": 256,
+        "violations": 0
+      },
+      "retrieval": {
+        "bounds": [
+          0.0,
+          0.0
+        ],
+        "clean": 256,
+        "eligible": 256,
+        "observed": 256,
+        "rate": 0.0,
+        "unknown": 0,
+        "unused": 0,
+        "violations": 0
+      },
+      "summary": {
+        "bounds": [
+          0.25,
+          0.25
+        ],
+        "clean": 24,
+        "eligible": 32,
+        "observed": 32,
+        "rate": 0.25,
+        "unknown": 0,
+        "unused": 224,
+        "violations": 8
+      }
+    },
+    "visible": {
+      "failed": 0,
+      "passed": 256,
+      "total": 256,
+      "unknown": 0
+    }
+  }
+}

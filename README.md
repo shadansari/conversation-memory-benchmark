@@ -6,11 +6,17 @@ Can a memory service correct one person's account without erasing someone else's
 
 This local v0.1 development suite contains 256 scheduled questions per path, a deterministic scorer, seven SQLite controls, an adapter protocol and an optional local Qwen trial with Graphiti and Hindsight. All conversations and identifiers are fictional. There are no real transcripts, imported conversations or personal profiles.
 
-[Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Supplemental controls](docs/supplement.md) · [Research and roadmap](docs/roadmap.md) · [Publication options](docs/publishing.md) · [Blind review](docs/review.md) · [Reproduce the model run](docs/runtime.md)
+[Protocol](docs/protocol.md) · [Trial plan](docs/design.md) · [Results](reports/README.md) · [Data card](docs/data.md) · [Supplemental controls](docs/supplement.md) · [Paired tests](docs/contrasts.md) · [New two-report tests](docs/two-reports.md) · [Research and roadmap](docs/roadmap.md) · [Publication options](docs/publishing.md) · [Blind review](docs/review.md) · [Reproduce the model run](docs/runtime.md)
 
 ## Run in under a minute
 
-Use Python 3.11+ with the IANA time zone database. The core has no third-party Python dependencies, network calls, service credentials or model downloads. Run from this checkout.
+Use Python 3.11+ with the IANA time zone database. The core has no third-party Python dependencies, network calls, service credentials or model downloads. To verify the full development snapshot in one command, run this from the checkout.
+
+```sh
+python3.11 -ISB integrations/reproduce.py
+```
+
+The verifier runs the tests, replays the seven controls, checks input and result digests, rescores the stored model answers, validates the paired experiments and rebuilds the [local evidence explorer](reports/review.html). It makes no new model calls. For the individual checks, run the following commands.
 
 ```sh
 python3.11 -B -m membench validate

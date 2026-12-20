@@ -33,8 +33,9 @@ class DeadlineTests(unittest.TestCase):
             d = dt.recognized(item["question"], "phrases")
             natural[name] = d.isoformat() if d else ""
         self.assertEqual(dt.experiment("reader", natural)["overall"]["correct_pool"], 256)
-        natural[next(iter(natural))] = "not a date"
-        self.assertGreater(dt.experiment("reader", natural)["overall"]["malformed"], 0)
+        for bad in ("not a date", "20300101", "2030-W01-1", "2030-02-30", None, False):
+            natural[next(iter(natural))] = bad
+            self.assertGreater(dt.experiment("reader", natural)["overall"]["malformed"], 0)
         with self.assertRaises(ValueError):
             dt.experiment("reader", {})
 

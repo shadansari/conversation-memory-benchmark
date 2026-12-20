@@ -9,7 +9,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
 import crossread
-from attribution import BRANCHES, POLICIES, corpus
+from attribution import BRANCHES, POLICIES
 from membench.fixtures import canonical
 from membench.scoring import norm, typed
 from receipts import load_records, require
@@ -168,7 +168,7 @@ def summarize(stats, answers, expected):
 
 def build(root, phase):
     jobs, binary = crossread.plan(root, phase)
-    planned = corpus() if phase == "study" else None
+    planned = crossread.planned_episodes(phase)
     expected = {e["name"] for e in planned or []}
     result = {}
     for model, full in crossread.MODELS.items():
@@ -182,7 +182,7 @@ def build(root, phase):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports", type=Path, default=HERE.parent / "reports")
-    parser.add_argument("--experiment", choices=("pilot", "study"), required=True)
+    parser.add_argument("--experiment", choices=("pilot", *crossread.STUDIES), required=True)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--check", action="store_true")
     action.add_argument("--out", type=Path)

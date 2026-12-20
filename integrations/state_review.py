@@ -14,6 +14,7 @@ import blind
 import recheck
 import study
 import writer_check
+import wording
 from attribution import corpus
 from contrasts import as_of
 from diagnostics import active
@@ -30,7 +31,8 @@ LABELS = {
 }
 FIELDS = {"key": ["first_message", "second_message", "question", "asked_at", "zone"],
           "evidence": ["first_message", "statements"]}
-SOURCES = {"pilot": ("pilot",), "study": ("main",), "writers": ("main", "repeat", "alternate")}
+SOURCES = {"pilot": ("pilot",), "study": ("main",), "wording": ("wording",),
+           "writers": ("main", "repeat", "alternate")}
 
 
 def fields(task):
@@ -115,6 +117,8 @@ def verified_groups(root, scope):
             folder, verifier = root / "recheck", recheck.analyze
         elif source == "main":
             folder, verifier = root / "study", study.analyze
+        elif source == "wording":
+            folder, verifier = root / "wording", wording.analyze
         else:
             folder, verifier = root / "writers" / source, writer_check.analyze
         stats, packets, _ = verifier(folder)
@@ -125,7 +129,7 @@ def verified_groups(root, scope):
 def material(root, task, scope):
     if task == "key":
         require(scope != "writers", "All writers use the same questions. Use the study key.")
-        return question_items(cases() if scope == "pilot" else corpus())
+        return question_items({"pilot": cases, "study": corpus, "wording": wording.corpus}[scope]())
     return evidence_items(verified_groups(root, scope))
 
 

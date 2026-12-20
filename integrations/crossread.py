@@ -19,6 +19,7 @@ import host
 import policies
 import recheck
 import study
+import wording
 from attribution import POLICIES
 from reader import answer, context
 from receipts import Captured, PATHS, require, load_records
@@ -131,11 +132,18 @@ def pilot_bank(bank, root):
     return report["inputs"]["runtime_sha256"]
 
 
+STUDIES = {"study": study, "wording": wording}
+
+
+def planned_episodes(experiment):
+    return STUDIES[experiment].corpus() if experiment in STUDIES else None
+
+
 def plan(root, experiment):
     bank = Bank()
-    if experiment == "study":
-        report, packets, calls = study.analyze(root / "study")
-        trial.verify(root / "study", report)
+    if experiment in STUDIES:
+        report, packets, calls = STUDIES[experiment].analyze(root / experiment)
+        trial.verify(root / experiment, report)
         graph_bank(bank, packets, calls, "matched")
         executable = report["inputs"]["runtime_sha256"]
     else:
@@ -289,7 +297,7 @@ def main():
     parser.add_argument("--runtime", type=Path)
     parser.add_argument("--alt-dir", type=Path, help="folder containing the verified Ministral GGUF")
     parser.add_argument("--reports", type=Path, default=HERE.parent / "reports")
-    parser.add_argument("--experiment", required=True, choices=("study", "pilot"))
+    parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot"))
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--bundle", type=Path)
@@ -306,7 +314,7 @@ def main():
           "occurrences", flush=True)
     if args.plan:
         return
-    planned = study.corpus() if args.experiment == "study" else None
+    planned = planned_episodes(args.experiment)
     for name in args.models:
         model = MODELS[name]
         folder = (args.out or args.reports / ("readers-" + args.experiment)) / name

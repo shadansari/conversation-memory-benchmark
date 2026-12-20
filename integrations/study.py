@@ -174,8 +174,12 @@ def summarize_pairs(rows, episodes=None):
 
 def analyze(folder):
     ep = corpus()
+    return replay(folder, ep, design(ep))
+
+
+def replay(folder, ep, expected):
+    """Check each archive against the exact expected design selected by its caller."""
     spec = strict_json((folder / "run.json").read_text("utf-8"))
-    expected = design(ep)
     require(set(spec) - {"collection"} == set(expected) | {"runtime_sha256"}, "Unexpected study header")
     require(all(spec[k] == v for k, v in expected.items()), "Attribution design changed")
     calls = load_records(folder, "calls")

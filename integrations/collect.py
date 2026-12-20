@@ -16,12 +16,14 @@ import harness
 import host
 import study
 import writer_check as writer
+import wording
 from membench.fixtures import canonical, fingerprint
 from membench.runner import strict_json
 from receipts import load_records, require
 from stitch import write_jsonl
 
-PHASES = ("main", "repeat", "alternate")
+PHASES = ("main", "repeat", "alternate", "wording")
+WITH_ANSWERS = {"main": study, "wording": wording}
 
 
 def write(path, obj):
@@ -34,13 +36,13 @@ def read(path):
 
 
 def cases(phase):
-    return study.corpus() if phase == "main" else writer.schedule(phase)
+    return WITH_ANSWERS[phase].corpus() if phase in WITH_ANSWERS else writer.schedule(phase)
 
 
 def expected(phase, reference):
-    design = study.design(cases(phase)) if phase == "main" else writer.design(phase)
+    design = WITH_ANSWERS[phase].design(cases(phase)) if phase in WITH_ANSWERS else writer.design(phase)
     for key in ("layers", "worker_sha256", "engines"):
-        if key == "engines" and phase == "main":
+        if key == "engines" and phase in WITH_ANSWERS:
             continue
         if key == "worker_sha256":
             for item in ("host.py", "store.py", "harness.py", "reader.py"):
@@ -131,7 +133,7 @@ def collect(args, phase, root, spec, episodes, start, session):
             spec["runtime_sha256"], "Incompatible model runtime")
     logs = root / f"session-{session}"
     logs.mkdir(mode=0o700)
-    service = main_service(args.runtime, logs) if phase == "main" else (
+    service = main_service(args.runtime, logs) if phase in WITH_ANSWERS else (
         writer.launch(args.runtime, args.alt_dir, logs, spec["model"]))
     pos = start
     with service as (model, config):
@@ -150,19 +152,19 @@ def collect(args, phase, root, spec, episodes, start, session):
                         folder.mkdir(mode=0o700)
                         model.calls, model.out = [], folder
                         pending = True
-                        if phase == "main":
+                        if phase in WITH_ANSWERS:
                             harness.walk(argparse.Namespace(out=folder, smoke=False), "graphiti", ep, model, exchange)
                         else:
                             writer.collect(ep, exchange, model, folder)
                         pending = False
-                        record(ep, pos, folder, None, session, phase == "main")
+                        record(ep, pos, folder, None, session, phase in WITH_ANSWERS)
                         pos += 1
                         print(phase, pos, "of", len(episodes), ep["name"], ep["variant"], "complete", flush=True)
             except RuntimeError as exc:
                 m = re.match(r"Worker failed \((\w+)\)", str(exc))
                 if not (pending and m and m.group(1) in attempts.WRITES):
                     raise
-                record(ep, pos, folder, m.group(1), session, phase == "main")
+                record(ep, pos, folder, m.group(1), session, phase in WITH_ANSWERS)
                 pos += 1
                 print(phase, pos, "of", len(episodes), ep["name"], ep["variant"],
                       "failed write retained", m.group(1), flush=True)
@@ -178,11 +180,11 @@ def export(root, target, phase, episodes, spec, primary):
     write_jsonl(combined,"calls",calls)
     write_jsonl(combined,"graphiti",rows)
     (combined / "finished").write_text(str(len(calls)) + "\n", encoding="utf-8")
-    replay = study.analyze if phase == "main" else writer.analyze
+    replay = WITH_ANSWERS[phase].analyze if phase in WITH_ANSWERS else writer.analyze
     report, _, _ = replay(combined)
     journal.bundle(combined, target, report, replay=replay)
     journal.verify(target, report)
-    if phase != "main":
+    if phase not in WITH_ANSWERS:
         comparison = writer.compare(primary,report["rows"],episodes)
         write(target / "comparison.json", comparison)
     print(phase, "planned", len(episodes), "completed", ledger["completed"],
@@ -192,10 +194,10 @@ def export(root, target, phase, episodes, spec, primary):
 def execute(args, phase):
     root = args.out / phase
     base = args.reports
-    if phase == "main":
+    if phase in WITH_ANSWERS:
         reference = read(base / "trial/run.json")
         primary = None
-        destination = args.bundle / "study"
+        destination = args.bundle / ("study" if phase == "main" else "wording")
     else:
         report, packets, _ = study.analyze(base / "study")
         journal.verify(base / "study", report)

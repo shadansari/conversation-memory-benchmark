@@ -14,7 +14,8 @@ DOCS = {"crowded":"crowded","log":"log-search","depth":"list-length",
         "receipt-wording":"receipt-order",
         "pairs":"receipt-order",
         "single":"one-report",
-        "layout":"source-layout"}
+        "layout":"source-layout",
+        "cue-graphs":"version-cues"}
 VIEWS = {
     "crowded":{"returned":"Returned 5","valid_first":"Active first 5","valid_only":"Active only 5",
                "ten":"All notes","linked":"Linked messages","full":"All messages"},
@@ -304,7 +305,44 @@ def chime_choices(data):
     return rows
 
 
+OPENINGS = {"both":"Both","initial":"First only","final":"Second only","plain":"Neither"}
+BRANCH = {"disagree":"Disagreement","correction":"Correction"}
+
+
+def cue_evidence(data):
+    rows = [line("Opening","Story","Observed","Found","Left","Lost","With no label","End at second","Possible losses")]
+    for v,name in OPENINGS.items():
+        for b,branch in BRANCH.items():
+            d = data["versions"][v][b]
+            lo,hi = d["loss_bounds"]
+            rows.append(line(name,branch,d["observed"],*(len(d[k]) for k in
+                        ("before","after","lost","lost_label","end_at_second")),f"{lo}–{hi}"))
+    yield rows
+    rows = [line("Opening","Both observed","Word and link","Label","Disagreement labels","Correction labels")]
+    for v,name in OPENINGS.items():
+        d = data["versions"][v]
+        pair = d["paired"]
+        def shift(x,a,b):
+            return f"{len(x[a])} → {len(x[b])}"
+        rows.append(line(name,pair["observed"],shift(pair,"before","after"),
+                        *(shift(z,"label_before","label_after") for z in (pair,d["disagree"],d["correction"]))))
+    yield rows
+    for b,branch in BRANCH.items():
+        rows = [line(branch+" · openings","Paired","Lost in both","Only before","Only after","Neither",
+                     "First snapshot","Second snapshot","Returned set","Filtered set")]
+        for key in ("both_to_plain","both_to_initial","both_to_final","initial_to_plain","final_to_plain"):
+            a,z = key.split("_to_")
+            contrast = data["comparisons"][key][b]
+            rows.append(line(OPENINGS[a]+" → "+OPENINGS[z].lower(),contrast["n"],
+                         *(len(contrast["lost"][k]) for k in ("both","first_only","second_only","neither")),
+                         *(len(contrast["changed"][k]) for k in ("first","second","raw","filtered"))))
+        yield rows
+
+
 def tables(phase):
+    if phase=="cue-graphs":
+        yield from cue_evidence(json.loads((ROOT/"reports/cues/evidence.json").read_bytes()))
+        return
     if phase=="pairs":
         yield from positions(json.loads((ROOT/"reports/receipt-positions.json").read_bytes()))
         return

@@ -732,8 +732,17 @@ def openings(read):
                         x["lost"]["second_only"]==sorted((bv-av)&shared),"Different loss sets")
             summaries[b] = dict(flips,n=x["n"],changed={k:len(s) for k,s in x["changed"].items()})
         comparisons[label] = summaries
+    # Exploratory. Restrict to initially covered cases in *each* version of a branch.
+    common = {}
+    for b in CORE:
+        groups = {t:a[b] for t,a in data["versions"].items()}
+        overlap = {k:set.intersection(*(set(v[k]) for v in groups.values()))
+                   for k in ("before","lost","lost_label")}
+        require(overlap["lost_label"]<=overlap["lost"]<=overlap["before"],"Uncovered shared loss")
+        common[b] = dict(n=len(overlap["before"]),lost=len(overlap["lost"]),labels=len(overlap["lost_label"]),
+                         by_version={t:len(overlap["before"]&set(g["lost"])) for t,g in groups.items()})
     return dict(versions=versions,comparisons=comparisons,planned=data["planned"],observed=data["observed"],
-                first={k:dict(n=v["comparisons"],different=v["different"]) for k,v in data["same_first"].items()})
+                common=common,first={k:dict(n=v["comparisons"],different=v["different"]) for k,v in data["same_first"].items()})
 
 
 def opening_readers(read,graph):

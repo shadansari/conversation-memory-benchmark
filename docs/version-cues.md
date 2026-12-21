@@ -70,3 +70,71 @@ python3.11 -ISB integrations/verify_cue_read.py .runs/cue-displays .runs/cue-mes
 ~~~
 
 The [display recount](../integrations/verify_cue_read.py) recovers the expected word and label from the public operations, reconstructs every label and piece of evidence from the two searches, then grades the replies independently. To generate new replies on a separate run, follow the [reader procedure](readers.md) using `--experiment cues`. For a new comparison include the reference `readers-study` folder with the reference graphs and use `--out` with a fresh file path.
+
+## Results on the stored notes
+
+**The losses persisted without either opening.** With both sentences present, search found the required word linked to the first speaker’s message in 46 of 48 disagreements. Filtering hid the last such note in 24 of those 46. With both openings gone, search found the word and link in 48 of 48 and the filter hid the last match in **27 of 48**. There were 22 losses in common. The openings mattered for individual cases. Neither opening was necessary for this failure to occur.
+
+The 384 fresh histories all completed. There were 2,295 recorded model requests during graph creation, including retries. The [independent check](../integrations/verify_cues.py) agreed on seven indicators for every graph. Every result uses the question through August 18, after both messages had arrived. An observation is one history, with four texts and two sender assignments per situation. These are 48 situations.
+
+### Search before and after filtering
+
+Each row had 48 histories scheduled. **Found** counts histories with the required word and message link on one note. **Left** applies the same check after filtering. **Lost** counts transitions from present to absent. **With no label** counts those losses for which no remaining note links to the required message, so the supplied citation mechanism cannot refer to it. **End at second** counts losses with at least one matching note that ended at the second receipt. In every disagreement loss all matching notes ended then. Possible losses include missing histories at the upper end. There were none.
+
+| Opening | Story | Observed | Found | Left | Lost | With no label | End at second | Possible losses |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Both | Disagreement | 48 | 46 | 22 | 24 | 20 | 24 | 24–24 |
+| Both | Correction | 48 | 48 | 47 | 1 | 1 | 0 | 1–1 |
+| First only | Disagreement | 48 | 46 | 24 | 22 | 21 | 22 | 22–22 |
+| First only | Correction | 48 | 48 | 48 | 0 | 0 | 0 | 0–0 |
+| Second only | Disagreement | 48 | 48 | 20 | 28 | 25 | 28 | 28–28 |
+| Second only | Correction | 48 | 48 | 47 | 1 | 1 | 0 | 1–1 |
+| Neither | Disagreement | 48 | 48 | 21 | 27 | 23 | 27 | 27–27 |
+| Neither | Correction | 48 | 48 | 48 | 0 | 0 | 0 | 0–0 |
+
+**Both observed** counts situations with completed searches on both the disagreement and correction. Each arrow gives counts before and after filtering. **Word and link** requires the correct linked value in both histories. **Label** requires both citations to remain possible, even if the right word is absent. The two rightmost columns give label coverage separately.
+
+| Opening | Both observed | Word and link | Label | Disagreement labels | Correction labels |
+| --- | --- | --- | --- | --- | --- |
+| Both | 48 | 46 → 22 | 48 → 27 | 48 → 28 | 48 → 47 |
+| First only | 48 | 46 → 24 | 48 → 27 | 48 → 27 | 48 → 48 |
+| Second only | 48 | 48 → 19 | 48 → 22 | 48 → 23 | 48 → 47 |
+| Neither | 48 | 48 → 21 | 48 → 25 | 48 → 25 | 48 → 48 |
+
+### What changed in the same stories?
+
+For each change of openings, we matched all 48 situations. **Only before** and **Only after** refer to a filtering loss under just the first or just the second wording shown. **Neither** includes any history where search had no matching word and link to lose. The four rightmost columns count changes in normalized graph content after each write and in the returned and filtered sets of notes. We retain repeated notes in each set comparison. In every comparison the same returned lists differed with and without rank considered. There were no changes in rank alone.
+
+| Disagreement · openings | Paired | Lost in both | Only before | Only after | Neither | First snapshot | Second snapshot | Returned set | Filtered set |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Both → neither | 48 | 22 | 2 | 5 | 19 | 33 | 39 | 39 | 33 |
+| Both → first only | 48 | 20 | 4 | 2 | 22 | 0 | 21 | 21 | 21 |
+| Both → second only | 48 | 23 | 1 | 5 | 19 | 33 | 39 | 39 | 31 |
+| First only → neither | 48 | 21 | 1 | 6 | 20 | 33 | 41 | 41 | 31 |
+| Second only → neither | 48 | 25 | 3 | 2 | 18 | 0 | 30 | 30 | 30 |
+
+In the main comparison, *handle* and *loaf* lost the linked value only with the original openings. *Clock*, *float*, *loom*, *tea* and *vase* lost it only without them. All seven searches contained the required evidence under both wordings before filtering. Seventeen situations lost even the label with both texts. The loss of a label in either wording refers to a citation from the supplied list. The underlying message was still in the log.
+
+With the original first sentence present, *drive* and *fossil* started without the linked word in both versions of the second message. Dropping the first opening restored initial coverage in both. With neither opening, neither of these two histories lost the evidence. This gain in initial coverage cannot explain the increase from 24 to 27 losses.
+
+After seeing the results, we also checked the 46 situations with initial support under all four wordings. Of these, 24 lost the last matching note with both openings, 22 with just the first, 27 with just the second and 27 with neither. Nineteen lost the note under all four wordings. Sixteen of those nineteen lost the citation link under all four. The [evidence file](../reports/cues/evidence.json) gives the contributing situations under `versions` and the pairings under `comparisons`.
+
+| Correction · openings | Paired | Lost in both | Only before | Only after | Neither | First snapshot | Second snapshot | Returned set | Filtered set |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Both → neither | 48 | 0 | 1 | 0 | 47 | 33 | 37 | 37 | 34 |
+| Both → first only | 48 | 0 | 1 | 0 | 47 | 0 | 28 | 28 | 28 |
+| Both → second only | 48 | 1 | 0 | 0 | 47 | 33 | 36 | 36 | 26 |
+| First only → neither | 48 | 0 | 0 | 0 | 48 | 33 | 37 | 37 | 28 |
+| Second only → neither | 48 | 0 | 1 | 0 | 47 | 0 | 29 | 29 | 29 |
+
+In the corrections, all 48 searches began with the second message’s word and link. The one loss was *stamp*. With the second opening present, the note for Arin’s newer anchor report had an end time of August 15, the **first** receipt. It arrived on August 17. The acorn report remained. Without the second opening, the anchor note had no end time and the acorn note ended on August 17. This difference occurred with either opening on the first message. One correction cannot establish a general improvement.
+
+### The gate chime
+
+With any of the four openings, search returned both Ilia’s bronze note and the copper note. In every version the bronze note ended on August 17. Only the copper note survived. With Ravi as the second sender that removed the only way to cite Ilia. With Ilia as the second sender it kept Ilia’s latest answer. The order of the two notes in the correction search changed when we dropped the first opening. The bronze note went from second to first. A comparison between wordings can change the evidence and how a reader sees it.
+
+### Repeated graphs and assignment checks
+
+All 96 histories with the original openings matched their earlier counterparts after normalization, including both snapshots, returned notes, ranked order and filtered notes. For each first-message wording we compared all six pairs among the four histories starting with that message. None of the 288 comparisons per wording showed a difference in the first snapshot. Removing the first opening changed that snapshot in 33 of 48 situations. Removing only the second opening left the first snapshot unchanged.
+
+The reader plan contains all 48 situations in common. Its digest is `77a443c67f46ac2e927c646e15d21f002e9f837cb6a0a4541d00e33004880139`. All searches succeeded, so each model has 384 scheduled presentations. An identical request with an identical source mapping and key can serve two or more presentations within this run. That left 262 distinct calls per model. Neither the earlier graphs nor the earlier reader replies served as substitutes for fresh control calls.

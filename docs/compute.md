@@ -14,17 +14,17 @@
 <!-- archive -->
 | Journal | Attempts | Input tokens | Output tokens | Request seconds | Missing usage |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Completed journals | 33,689 | 26,210,132 | 2,514,906 | 68,411.2 | 0 |
+| Completed journals | 35,984 | 29,049,293 | 2,703,798 | 74,878.3 | 0 |
 | Failed graphs | 15 | 20,023 | 49,916 | 1,093.7 | 0 |
 | Interrupted prefix | 23 | 13,646 | 1,055 | 46.7 | 11 |
-| Total | 33,727 | 26,243,801 | 2,565,877 | 69,551.6 | 11 |
+| Total | 36,022 | 29,082,962 | 2,754,769 | 76,018.7 | 11 |
 
 | Model | Attempts | Input tokens | Output tokens | Request seconds |
 | --- | ---: | ---: | ---: | ---: |
-| Qwen3.5-9B-Q4_K_M | 21,429 | 18,012,112 | 1,698,399 | 47,645.4 |
+| Qwen3.5-9B-Q4_K_M | 23,724 | 20,851,273 | 1,887,291 | 54,112.4 |
 | Ministral-3-8B-Instruct-2512-Q4_K_M | 12,298 | 8,231,689 | 867,478 | 21,906.3 |
 
-The paired reader runs used 20,686 calls for 36,204 presentations. Within those runs, 15,518 presentations reused an answer. The two models have separate calls. The sum of request times across all journals is 19.32 hours.
+The paired reader runs used 20,686 calls for 36,204 presentations. Within those runs, 15,518 presentations reused an answer. The two models have separate calls. The sum of request times across all journals is 21.12 hours.
 
 The main comparison alone used 5,307 attempts, 3,661,107 reported input tokens and 339,078 output tokens. Its request times sum to 2.62 hours.
 
@@ -36,6 +36,7 @@ The main comparison alone used 5,307 attempts, 3,661,107 reported input tokens a
 | `contrasts/clocks` | qwen | 104 | 62,204 | 9,509 | 226.1 | — |
 | `contrasts/language` | qwen | 108 | 46,767 | 7,024 | 172.4 | — |
 | `crowded` | qwen | 2,049 | 2,694,629 | 152,435 | 5,429.9 | — |
+| `cues` | qwen | 2,295 | 2,839,161 | 188,892 | 6,467.0 | — |
 | `readers-crowded/ministral` | ministral | 607 | 520,191 | 29,423 | 867.3 | 768 |
 | `readers-crowded/qwen` | qwen | 607 | 517,015 | 44,672 | 1,232.4 | 768 |
 | `readers-depth/ministral` | ministral | 479 | 444,849 | 23,064 | 712.0 | 512 |

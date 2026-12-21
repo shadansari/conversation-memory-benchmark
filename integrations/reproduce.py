@@ -76,6 +76,35 @@ def verify_longer(result,phases):
           "All notes in returned order · Qwen listed the correct cited claim on all sixteen latest questions")
 
 
+def verify_cue_graphs():
+    run("-IS","integrations/version_cues.py")
+    run("-IS","integrations/cue_evidence.py","--check")
+    data = expected("cues/evidence.json")
+    fields = ("before","after","lost","label_before","label_after","lost_label","end_at_second")
+    with tempfile.TemporaryDirectory() as td:
+        rows = str(Path(td)/"messages.jsonl")
+        run("-IS","integrations/cue_evidence.py","--messages",rows)
+        recounted = json.loads(run("-IS","integrations/verify_cues.py",rows))
+    derived = [[s,v,b,{k:r[k] for k in fields}] for s,v,b,r in data["rows"]]
+    check(recounted==derived and len(derived)+len(data["failed"])==384,
+          "Both report openings · Seven evidence checks on every completed graph")
+
+
+def verify_cue_readers():
+    run("-IS","integrations/crossread.py","--experiment","cues")
+    run("-IS","integrations/cue_read.py","--check")
+    data = expected("readers-cues/comparison.json")
+    with tempfile.TemporaryDirectory() as td:
+        rows = str(Path(td)/"messages.jsonl")
+        folder = str(Path(td)/"rendered")
+        run("-IS","integrations/cue_evidence.py","--messages",rows)
+        run("-IS","integrations/export_displays.py","--experiment","cues","--out",folder)
+        scores = json.loads(run("-IS","integrations/verify_cue_read.py",folder,rows))
+    for m,r in data["readers"].items():
+        check(scores[m]==r["rows"] and len(scores[m])==data["plan"]["presentations"],
+              m+" · Every note, source and cited answer with both or neither opening")
+
+
 def verify_layout():
     run("-IS","integrations/crossread.py","--experiment","layout")
     run("-IS","integrations/layout_compare.py","--check")
@@ -449,6 +478,7 @@ def main():
     run("-IS","integrations/answer_choice.py","--check")
     verify_displays("single")
     verify_layout()
+    verify_cue_graphs()
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
     run("-IS", "integrations/stability.py", "--check")

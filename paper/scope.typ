@@ -7,7 +7,7 @@
 We tried to find out how much the results depended on the wording, the AI writing the notes and our definition of a correct answer. We used the same #g.cases stories throughout.
 
 == Change the words
-We kept the first report and the question. We rewrote the second report without changing its author or the intended answer. Here is one example, shortened.
+We kept the first report and question fixed. After “This is my final report” we rewrote the next sentence. We kept the sender and intended answer the same.
 
 #aside(tone:pale)[
   *Original*  “I noted that the gate chime at the Fernwick fair on August 4 was made of copper.”
@@ -20,7 +20,7 @@ We built fresh notes. This time filtering removed the first speaker’s word and
 Ministral once again did worse on disagreements and better on corrections. Across the same #v.disagree.n stories as on page 3, it lost #v.disagree.loss answers on disagreements and gained #v.correction.gain on corrections. Its total fell from #v.pooled.before to #v.pooled.after out of #v.pooled.n.
 
 == Change the AI that writes the notes
-We went back to the original wording. This time we let Ministral write the notes. The memory software and questions stayed the same.
+We went back to the original wording. Ministral wrote the notes. The software and questions stayed the same.
 
 #exhibit(
   ([When did the right note disappear?],[Qwen wrote],[Ministral wrote]),
@@ -33,7 +33,7 @@ We went back to the original wording. This time we let Ministral write the notes
 With Ministral writing, more of the notes we needed survived a disagreement. Many more went missing when someone described a different day. Changing the order no longer gave the latest report an overall advantage at the top of the list.
 
 == Change how we grade
-Our main check rejects “a sun” when the expected word is “sun”. We tried letting the AI add an article. The exact totals changed. Ministral still lost ground on disagreements and gained on corrections with both wordings.
+Our main check rejects “a sun” when the expected word is “sun”. We tried letting the AI add an article. The totals changed. With either wording, Ministral still lost ground on disagreements and gained on corrections.
 
 Two stories in the original test used the wrong article, as in “a otter”. We kept the errors. In both stories, the note with the answer survived filtering after a disagreement.
 

@@ -28,9 +28,9 @@ Ilia writes in a shared log that the gate chime at a fair was *bronze*. Two days
     [Ravi disagreed with Ilia. Ilia’s own account still says bronze.],ocean,mint),
   storycard([Ilia sent it],[Correction],[Copper],
     [Ilia revised the earlier report. The second message now answers the question.],rust,sand))
-#shortcap([Figure 1.],[The first situation in the study, shortened here. The second message has exactly the same words in both versions. We change who sent it.])
+#shortcap([Figure 1.],[The first story, shortened. Both versions of the second message start with “This is my final report.” Every word stays the same. We change who sent it.])
 
-We can check both answers without knowing the actual material. We need to know who said what, about which event, and when.
+We call Ilia’s update a correction because it changes Ilia’s account of the same event. We never have to decide which person got the material right.
 
 == Why this is a memory problem
 Think of a support ticket. The last update might come from a technician. A customer service agent who asks for *the customer’s* latest update needs a different message. If the software hides earlier updates before checking the author, even a perfect search can leave the agent looking at the wrong one.

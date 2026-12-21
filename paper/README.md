@@ -14,6 +14,8 @@ This draft asks whose report a memory system can still cite after it receives a 
 
 [Changing the wording](../docs/wording.md#results-on-the-stored-facts) of the second message while keeping the first and the answers fixed produced 30 lost disagreement values in 48 situations. Nineteen of those losses were common to both wordings. Appendix O illustrates why the literal criterion can pass when the surviving text changes the meaning. Appendix P gives [both readers on the rephrased reports](../docs/wording.md#reader-results). On the same 47 situations, Ministral lost 25 disagreements and gained 19 corrections. Qwen lost ground on disagreement with unchanged correction totals.
 
+[Keeping every label and list position](../docs/fixed-positions.md#original-wording) while hiding the text reproduced all 19 of Ministral’s disagreement losses on the 48 original pairs. Appendix R shows the same comparison after rephrasing. The label check uses both questions wherever both were available.
+
 [Giving both readers the same evidence again](../docs/stability.md#outcomes) reproduced all 768 recorded choices across two additional runs per reader. This check uses the same hardware and decoding settings.
 
 [Changing the writer](../docs/sensitivity.md#alternative-writer-results) gives a useful limit. The primary ranking result did not repeat with Ministral writing. Fewer disagreements lost support and more reports about different days lost it. The [date audit](../docs/writer-dates.md) traces how an interval about an event can hide the only report received by the question’s cutoff.

@@ -39,6 +39,7 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Rephrased reader results and short paper | `5e50337`, `33c9e2a` | The report follows the same situations through two wordings. The shorter paper and the older technical draft use the same recorded results. |
 | Second store and grading | `fe40010`, `3d7ad5e` | The [wording audit](../docs/transfer.md#follow-up-on-answer-wording) followed the ordinary Qwen bank responses. We inspected all its late misses before specifying this comparison. The matched reader requests were in progress. |
 | Visibility of dates | `96963c4`, `2c53ba2` | We inspected the chime example and other wrong-day answers before specifying and running [the date check](../docs/transfer.md#could-the-reader-see-both-event-dates). No change to the primary grades. |
+| Second store and text masking | `5c205b7`, `9688abe`, `0ecd25d` | Both store runs precede the new masking results. We chose to highlight the early correction branch after reading the second store results. The fixed-position schedule used all observed late pairs. |
 
 ## Check the historical files
 

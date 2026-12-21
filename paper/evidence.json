@@ -6745,6 +6745,962 @@
       }
     }
   },
+  "positions": {
+    "study": {
+      "calls": 280,
+      "paired": 48,
+      "presentations": 336,
+      "readers": {
+        "ministral": {
+          "drift": 0,
+          "lost": {
+            "all": {
+              "actions": {
+                "answer": 2,
+                "clarify": 18
+              },
+              "literal": 0,
+              "n": 20,
+              "open": 0,
+              "passed": 0
+            },
+            "initially_passed": {
+              "actions": {
+                "answer": 2,
+                "clarify": 14
+              },
+              "literal": 0,
+              "n": 16,
+              "open": 0,
+              "passed": 0
+            }
+          },
+          "opposite": {
+            "correction": {
+              "after": 25,
+              "before": 0,
+              "both": 0,
+              "from_open": 0,
+              "gain": 25,
+              "literal": {
+                "masked": 33,
+                "opposite": 0
+              },
+              "loss": 0,
+              "n": 33,
+              "neither": 8,
+              "open": 0,
+              "to_open": 0
+            },
+            "disagree": {
+              "after": 0,
+              "before": 12,
+              "both": 0,
+              "from_open": 0,
+              "gain": 0,
+              "literal": {
+                "masked": 0,
+                "opposite": 15
+              },
+              "loss": 12,
+              "n": 15,
+              "neither": 3,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "overlap": {
+            "correction": {
+              "gains": 20,
+              "losses": 0
+            },
+            "disagree": {
+              "gains": 0,
+              "losses": 19
+            }
+          },
+          "regraded": 0,
+          "repeats": 192,
+          "shifts": {
+            "delete_after_mask": {
+              "correction": {
+                "after": 33,
+                "before": 35,
+                "both": 32,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 3,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 17,
+                "before": 17,
+                "both": 17,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 31,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 14,
+                "before": 16,
+                "both": 14,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 2,
+                "n": 48,
+                "neither": 32,
+                "open": 0,
+                "to_open": 0
+              },
+              "pooled": {
+                "after": 50,
+                "before": 52,
+                "both": 49,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 3,
+                "n": 96,
+                "neither": 43,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": 0
+            },
+            "hide": {
+              "correction": {
+                "after": 35,
+                "before": 14,
+                "both": 13,
+                "from_open": 0,
+                "gain": 22,
+                "loss": 1,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 17,
+                "before": 36,
+                "both": 17,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 19,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 16,
+                "before": 13,
+                "both": 7,
+                "from_open": 0,
+                "gain": 9,
+                "loss": 6,
+                "n": 48,
+                "neither": 26,
+                "open": 0,
+                "to_open": 0
+              },
+              "pooled": {
+                "after": 52,
+                "before": 50,
+                "both": 30,
+                "from_open": 0,
+                "gain": 22,
+                "loss": 20,
+                "n": 96,
+                "neither": 24,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": 12
+            },
+            "remove": {
+              "correction": {
+                "after": 33,
+                "before": 14,
+                "both": 13,
+                "from_open": 0,
+                "gain": 20,
+                "loss": 1,
+                "n": 48,
+                "neither": 14,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 17,
+                "before": 36,
+                "both": 17,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 19,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 14,
+                "before": 13,
+                "both": 6,
+                "from_open": 0,
+                "gain": 8,
+                "loss": 7,
+                "n": 48,
+                "neither": 27,
+                "open": 0,
+                "to_open": 0
+              },
+              "pooled": {
+                "after": 50,
+                "before": 50,
+                "both": 30,
+                "from_open": 0,
+                "gain": 20,
+                "loss": 20,
+                "n": 96,
+                "neither": 26,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": 11
+            }
+          },
+          "ungraded": {},
+          "usage": {
+            "calls": 280,
+            "completion_tokens": 11789,
+            "distinct_inputs": 280,
+            "occurrences": 336,
+            "prompt_tokens": 131573,
+            "seconds": 276.055
+          }
+        },
+        "qwen": {
+          "drift": 0,
+          "lost": {
+            "all": {
+              "actions": {
+                "answer": 20
+              },
+              "literal": 0,
+              "n": 20,
+              "open": 6,
+              "passed": 0
+            },
+            "initially_passed": {
+              "actions": {
+                "answer": 17
+              },
+              "literal": 0,
+              "n": 17,
+              "open": 4,
+              "passed": 0
+            }
+          },
+          "opposite": {
+            "correction": {
+              "after": 27,
+              "before": 0,
+              "both": 0,
+              "from_open": 0,
+              "gain": 27,
+              "literal": {
+                "masked": 33,
+                "opposite": 0
+              },
+              "loss": 0,
+              "n": 33,
+              "neither": 6,
+              "open": 0,
+              "to_open": 0
+            },
+            "disagree": {
+              "after": 0,
+              "before": 12,
+              "both": 0,
+              "from_open": 0,
+              "gain": 0,
+              "literal": {
+                "masked": 0,
+                "opposite": 15
+              },
+              "loss": 10,
+              "n": 15,
+              "neither": 1,
+              "open": 4,
+              "to_open": 2
+            }
+          },
+          "overlap": {
+            "correction": {
+              "gains": 2,
+              "losses": 1
+            },
+            "disagree": {
+              "gains": 0,
+              "losses": 16
+            }
+          },
+          "regraded": 0,
+          "repeats": 192,
+          "shifts": {
+            "delete_after_mask": {
+              "correction": {
+                "after": 41,
+                "before": 40,
+                "both": 40,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 20,
+                "before": 20,
+                "both": 20,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 21,
+                "open": 7,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 20,
+                "before": 19,
+                "both": 19,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 23,
+                "open": 5,
+                "to_open": 0
+              },
+              "pooled": {
+                "after": 61,
+                "before": 60,
+                "both": 60,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 96,
+                "neither": 28,
+                "open": 7,
+                "to_open": 0
+              },
+              "swaps": 0
+            },
+            "hide": {
+              "correction": {
+                "after": 40,
+                "before": 40,
+                "both": 38,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 2,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 20,
+                "before": 41,
+                "both": 20,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 17,
+                "n": 48,
+                "neither": 5,
+                "open": 6,
+                "to_open": 4
+              },
+              "pair": {
+                "after": 19,
+                "before": 39,
+                "both": 18,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 17,
+                "n": 48,
+                "neither": 8,
+                "open": 4,
+                "to_open": 4
+              },
+              "pooled": {
+                "after": 60,
+                "before": 81,
+                "both": 58,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 19,
+                "n": 96,
+                "neither": 11,
+                "open": 6,
+                "to_open": 4
+              },
+              "swaps": 1
+            },
+            "remove": {
+              "correction": {
+                "after": 41,
+                "before": 40,
+                "both": 39,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 20,
+                "before": 41,
+                "both": 20,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 20,
+                "n": 48,
+                "neither": 7,
+                "open": 1,
+                "to_open": 1
+              },
+              "pair": {
+                "after": 20,
+                "before": 39,
+                "both": 19,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 19,
+                "n": 48,
+                "neither": 8,
+                "open": 1,
+                "to_open": 1
+              },
+              "pooled": {
+                "after": 61,
+                "before": 81,
+                "both": 59,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 21,
+                "n": 96,
+                "neither": 13,
+                "open": 1,
+                "to_open": 1
+              },
+              "swaps": 1
+            }
+          },
+          "ungraded": {
+            "blank_value": 7
+          },
+          "usage": {
+            "calls": 280,
+            "completion_tokens": 16242,
+            "distinct_inputs": 280,
+            "occurrences": 336,
+            "prompt_tokens": 132741,
+            "seconds": 401.8927
+          }
+        }
+      },
+      "unchanged": 28
+    },
+    "wording": {
+      "calls": 284,
+      "paired": 48,
+      "presentations": 334,
+      "readers": {
+        "ministral": {
+          "drift": 0,
+          "lost": {
+            "all": {
+              "actions": {
+                "clarify": 28
+              },
+              "literal": 0,
+              "n": 28,
+              "open": 0,
+              "passed": 0
+            },
+            "initially_passed": {
+              "actions": {
+                "clarify": 22
+              },
+              "literal": 0,
+              "n": 22,
+              "open": 0,
+              "passed": 0
+            }
+          },
+          "opposite": {
+            "correction": {
+              "after": 18,
+              "before": 0,
+              "both": 0,
+              "from_open": 0,
+              "gain": 18,
+              "literal": {
+                "masked": 26,
+                "opposite": 0
+              },
+              "loss": 0,
+              "n": 26,
+              "neither": 8,
+              "open": 0,
+              "to_open": 0
+            },
+            "disagree": {
+              "after": 0,
+              "before": 16,
+              "both": 0,
+              "from_open": 0,
+              "gain": 0,
+              "literal": {
+                "masked": 0,
+                "opposite": 20
+              },
+              "loss": 16,
+              "n": 20,
+              "neither": 4,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "overlap": {
+            "correction": {
+              "gains": 19,
+              "losses": 0
+            },
+            "disagree": {
+              "gains": 0,
+              "losses": 24
+            }
+          },
+          "regraded": 0,
+          "repeats": 192,
+          "shifts": {
+            "delete_after_mask": {
+              "correction": {
+                "after": 36,
+                "before": 35,
+                "both": 35,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 11,
+                "before": 12,
+                "both": 11,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 1,
+                "n": 48,
+                "neither": 36,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 9,
+                "before": 10,
+                "both": 9,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 1,
+                "n": 48,
+                "neither": 38,
+                "open": 0,
+                "to_open": 0
+              },
+              "pooled": {
+                "after": 47,
+                "before": 47,
+                "both": 46,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 1,
+                "n": 96,
+                "neither": 48,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": 0
+            },
+            "hide": {
+              "correction": {
+                "after": 35,
+                "before": 16,
+                "both": 16,
+                "from_open": 0,
+                "gain": 19,
+                "loss": 0,
+                "n": 48,
+                "neither": 13,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 12,
+                "before": 36,
+                "both": 12,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 24,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 10,
+                "before": 15,
+                "both": 5,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 10,
+                "n": 48,
+                "neither": 28,
+                "open": 0,
+                "to_open": 0
+              },
+              "pooled": {
+                "after": 47,
+                "before": 52,
+                "both": 28,
+                "from_open": 0,
+                "gain": 19,
+                "loss": 24,
+                "n": 96,
+                "neither": 25,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": 13
+            },
+            "remove": {
+              "correction": {
+                "after": 36,
+                "before": 16,
+                "both": 16,
+                "from_open": 0,
+                "gain": 20,
+                "loss": 0,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 11,
+                "before": 36,
+                "both": 11,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 25,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 9,
+                "before": 15,
+                "both": 5,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 10,
+                "n": 48,
+                "neither": 29,
+                "open": 0,
+                "to_open": 0
+              },
+              "pooled": {
+                "after": 47,
+                "before": 52,
+                "both": 27,
+                "from_open": 0,
+                "gain": 20,
+                "loss": 25,
+                "n": 96,
+                "neither": 24,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": 14
+            }
+          },
+          "ungraded": {},
+          "usage": {
+            "calls": 284,
+            "completion_tokens": 11484,
+            "distinct_inputs": 284,
+            "occurrences": 334,
+            "prompt_tokens": 133945,
+            "seconds": 269.1941
+          }
+        },
+        "qwen": {
+          "drift": 0,
+          "lost": {
+            "all": {
+              "actions": {
+                "answer": 28
+              },
+              "literal": 0,
+              "n": 28,
+              "open": 9,
+              "passed": 0
+            },
+            "initially_passed": {
+              "actions": {
+                "answer": 23
+              },
+              "literal": 0,
+              "n": 23,
+              "open": 8,
+              "passed": 0
+            }
+          },
+          "opposite": {
+            "correction": {
+              "after": 21,
+              "before": 0,
+              "both": 0,
+              "from_open": 0,
+              "gain": 21,
+              "literal": {
+                "masked": 26,
+                "opposite": 0
+              },
+              "loss": 0,
+              "n": 26,
+              "neither": 5,
+              "open": 0,
+              "to_open": 0
+            },
+            "disagree": {
+              "after": 0,
+              "before": 16,
+              "both": 0,
+              "from_open": 0,
+              "gain": 0,
+              "literal": {
+                "masked": 0,
+                "opposite": 20
+              },
+              "loss": 12,
+              "n": 20,
+              "neither": 4,
+              "open": 4,
+              "to_open": 4
+            }
+          },
+          "overlap": {
+            "correction": {
+              "gains": 3,
+              "losses": 3
+            },
+            "disagree": {
+              "gains": 0,
+              "losses": 16
+            }
+          },
+          "regraded": 0,
+          "repeats": 192,
+          "shifts": {
+            "delete_after_mask": {
+              "correction": {
+                "after": 40,
+                "before": 40,
+                "both": 39,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 1,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 22,
+                "open": 10,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 13,
+                "before": 12,
+                "both": 12,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 26,
+                "open": 9,
+                "to_open": 0
+              },
+              "pooled": {
+                "after": 56,
+                "before": 56,
+                "both": 55,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 1,
+                "n": 96,
+                "neither": 29,
+                "open": 10,
+                "to_open": 0
+              },
+              "swaps": 0
+            },
+            "hide": {
+              "correction": {
+                "after": 40,
+                "before": 40,
+                "both": 36,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 4,
+                "n": 48,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 16,
+                "before": 41,
+                "both": 16,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 17,
+                "n": 48,
+                "neither": 6,
+                "open": 9,
+                "to_open": 8
+              },
+              "pair": {
+                "after": 12,
+                "before": 37,
+                "both": 10,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 19,
+                "n": 48,
+                "neither": 9,
+                "open": 8,
+                "to_open": 8
+              },
+              "pooled": {
+                "after": 56,
+                "before": 81,
+                "both": 52,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 21,
+                "n": 96,
+                "neither": 10,
+                "open": 9,
+                "to_open": 8
+              },
+              "swaps": 1
+            },
+            "remove": {
+              "correction": {
+                "after": 40,
+                "before": 40,
+                "both": 37,
+                "from_open": 0,
+                "gain": 3,
+                "loss": 3,
+                "n": 48,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "disagree": {
+                "after": 16,
+                "before": 41,
+                "both": 16,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 24,
+                "n": 48,
+                "neither": 7,
+                "open": 1,
+                "to_open": 1
+              },
+              "pair": {
+                "after": 13,
+                "before": 37,
+                "both": 11,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 25,
+                "n": 48,
+                "neither": 9,
+                "open": 1,
+                "to_open": 1
+              },
+              "pooled": {
+                "after": 56,
+                "before": 81,
+                "both": 53,
+                "from_open": 0,
+                "gain": 3,
+                "loss": 27,
+                "n": 96,
+                "neither": 12,
+                "open": 1,
+                "to_open": 1
+              },
+              "swaps": 1
+            }
+          },
+          "ungraded": {
+            "blank_value": 10
+          },
+          "usage": {
+            "calls": 284,
+            "completion_tokens": 16477,
+            "distinct_inputs": 284,
+            "occurrences": 334,
+            "prompt_tokens": 135125,
+            "seconds": 407.9767
+          }
+        }
+      },
+      "unchanged": 25
+    }
+  },
   "primary": {
     "calls": 1698,
     "controls": {
@@ -8249,6 +9205,8 @@
     "readers-pilot/limits.json": "fbe33b0f62e2b2a24fa6973b654fa08a11d5b03cf3f8ff69a5026b66c6921b8a",
     "readers-pilot/ministral/analysis.json": "9911d7487dc1b31d0764d3ac4648635ff2888dd99c6bfa36fbc9845db091333c",
     "readers-pilot/qwen/analysis.json": "3d0e5f0ae57e263dfcbce0088094d69f9d749103bf0c42bdcc36bb8717da60da",
+    "readers-positions-study/comparison.json": "7727e46794165782d8517649428d0648d3210c2851be66777c939557f3107ed9",
+    "readers-positions-wording/comparison.json": "56784b58f832c81e4274b42126d880beb65c43b47e690eca0ce31994b0890e5e",
     "readers-study/actions.json": "eb5be32a12720f059316cce801ac241a368b60def61b84a3d80a20c9fbc35d97",
     "readers-study/audit.json": "d950313a7a97b38088072ca58754de7550511d2837c0f0e16c833b0addd888bb",
     "readers-study/first_source.json": "b87d6d34a8496ef303c51641c46b34483d7a8436243a9da51c934212b1ddd994",

@@ -253,6 +253,7 @@ def build():
     payload["mix"] = followup.mix(read, "study", payload["populations"])
     payload["wording"] = followup.wording(read, REPORTS)
     payload["transfer"] = extensions.second_store(read)
+    payload["positions"] = {phase:extensions.fixed_positions(read,phase) for phase in ("study","wording")}
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

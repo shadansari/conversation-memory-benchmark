@@ -49,6 +49,8 @@
 #pagebreak()
 #include "transfer.typ"
 #pagebreak()
+#include "positions.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

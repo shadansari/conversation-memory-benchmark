@@ -92,3 +92,47 @@ def second_store(read):
             dates[phase][b] = dict(overall=info["overall"],wrong={k:x["named"] for k,x in info["wrong_report"].items()})
     return dict(ordinary=partition(check["ordinary"]),coverage=bank["overall"],dates=dates,readers=readers,
                 completed=bank["completed"],calls=bank["calls"],resources=compare["resources"]["total"])
+
+
+def load_readers(read,task,phase):
+    folder = "readers-"+task+"-"+phase
+    source = read(folder+"/comparison.json")
+    plan,raw = source["plan"],source["readers"]
+    require(source["experiment"] == task+"-"+phase and set(raw) == set(MODELS) and
+            all(plan[k] == raw[m]["usage"][k] for k in ("occurrences","calls") for m in MODELS),
+            "Readers differ from the schedule")
+    return plan,raw
+
+
+def fixed_positions(read,phase):
+    plan,raw = load_readers(read,"positions",phase)
+    result = {}
+    for m,reader in raw.items():
+        control = reader["controls"]
+        require(control["n"] == 2*sum(len(x) for x in plan["observed"].values()) and
+                len(reader["rows"]) == plan["occurrences"], "Missing fixed-position presentation")
+        changes = {}
+        for key,x in reader["changes"].items():
+            shifts = {g:change(x[g]) for g in ("pair","pooled",*CORE)}
+            require(shifts["pooled"]["n"] == 2*shifts["pair"]["n"] == 2*len(plan["paired"]) and
+                    sorted(set(x["disagree"]["losses"]) & set(x["correction"]["gains"])) == x["swaps"],
+                    "Unpaired masking comparison")
+            changes[key] = dict(shifts, swaps=len(x["swaps"]))
+        masked,removed,next_step = [changes[k] for k in ("hide","remove","delete_after_mask")]
+        for g in ("pair","pooled",*CORE):
+            require(masked[g]["before"] == removed[g]["before"] and masked[g]["after"] == next_step[g]["before"]
+                    and removed[g]["after"] == next_step[g]["after"], "Inconsistent presentations")
+        subset = {}
+        for b in CORE:
+            opp = reader["opposite"][b]
+            require(sorted(opp["common"]) == sorted(plan["opposite"][b]), "Unmatched two-note subset")
+            subset[b] = dict(change(opp),literal=opp["literal"])
+        missing = reader["removed"]["disagree"]
+        left = {k:{field:value for field,value in v.items() if field != "cases"} for k,v in missing.items()}
+        invalid = Counter(row["status"] for row in reader["rows"] if row["cited"] is None)
+        result[m] = dict(shifts=changes,opposite=subset,lost=left,ungraded=dict(invalid),
+                         overlap={b:{k:len(v) for k,v in t.items()} for b,t in reader["overlap"].items()},
+                         repeats=control["n"],drift=len(control["replies"]),regraded=len(control["grades"]),
+                         usage=reader["usage"])
+    return dict(paired=len(plan["paired"]),unchanged=len(plan["identical"]),readers=result,
+                calls=plan["calls"],presentations=plan["occurrences"])

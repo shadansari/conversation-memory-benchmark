@@ -26,3 +26,19 @@ Collect **384 fresh graphs** with the original Graphiti and Qwen writer, the sam
 4. Use the same words, date rules, literal screen, required direct citation and exact answer conventions as in the main test. Recount from the public reports and search journal independently. Record any difference between the two checks. The primary paper result stays fixed. If the loss shrinks or disappears, report that prominently. If it persists, limit the conclusion to these templates. Deleting sentences changes more than their meaning, including input length. Count results per situation. No test of population significance or pooling of the repeated examples.
 
 The original two-message question, the controls changing the source layout and the longer single-answer study are separate. Their reader outputs do not choose these inputs or conditions.
+
+## Schedule and replay
+
+The [input construction](../integrations/version_cues.py) restores the deleted sentences and checks that the result is byte-for-byte identical under canonical serialization. It verifies every key and balances order within stories. We build all 384 stores before asking either reader to answer. The original store workers, model binary, extraction weights and scoring code are unchanged. The [collector](../integrations/collect.py) reuses the [writer-only method](sensitivity.md) and keeps each receipt separately. The digest of the 384 synthetic histories including their internal labels and assignment order is `e5477e139defe3efb9754f2b6eee40fdba9732a521b0e6b870f33376995b0d03`.
+
+~~~sh
+python3.11 -ISB integrations/version_cues.py --plan
+python3.11 -ISB integrations/version_cues.py
+~~~
+
+A new local collection requires the [isolated runtime](runtime.md) and an existing checked primary study. Use a new folder for both the individual receipts and the portable data. The accepted run is in `cues` inside the new reports folder. The command is separate from the offline checks.
+
+~~~sh
+python3.11 -IB integrations/collect.py --phases cues --runtime .runtime \
+  --out .runs/opening-collection --bundle .runs/opening-reports
+~~~

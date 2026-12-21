@@ -19,13 +19,16 @@ import transfer
 import crowded
 import writer_check as writer
 import wording
+import version_cues
 from membench.fixtures import canonical, fingerprint
 from membench.runner import strict_json
 from receipts import load_records, require
 from stitch import write_jsonl
 
-PHASES = ("main", "repeat", "alternate", "wording", "transfer", "crowded")
+PHASES = ("main", "repeat", "alternate", "wording", "transfer", "crowded", "cues")
 WITH_ANSWERS = {"main": study, "wording": wording, "transfer": transfer, "crowded": crowded}
+# The opening-sentence control uses the writer-only collector with its own interleaved schedule.
+SCHEDULES = {**WITH_ANSWERS, "cues": version_cues}
 
 
 def write(path, obj):
@@ -38,11 +41,11 @@ def read(path):
 
 
 def cases(phase):
-    return WITH_ANSWERS[phase].corpus() if phase in WITH_ANSWERS else writer.schedule(phase)
+    return SCHEDULES[phase].corpus() if phase in SCHEDULES else writer.schedule(phase)
 
 
 def expected(phase, reference):
-    design = WITH_ANSWERS[phase].design(cases(phase)) if phase in WITH_ANSWERS else writer.design(phase)
+    design = SCHEDULES[phase].design(cases(phase)) if phase in SCHEDULES else writer.design(phase)
     for key in ("layers", "worker_sha256", "engines"):
         if key == "engines" and phase in WITH_ANSWERS:
             continue
@@ -194,11 +197,11 @@ def export(root, target, phase, episodes, spec, primary):
         write_jsonl(combined,"calls",calls)
         write_jsonl(combined,engine,rows)
         (combined/"finished").write_text(str(len(calls))+"\n",encoding="utf-8")
-    replay = WITH_ANSWERS[phase].analyze if phase in WITH_ANSWERS else writer.analyze
+    replay = SCHEDULES.get(phase,writer).analyze
     report, _, _ = replay(combined)
     journal.bundle(combined, target, report, replay=replay)
     journal.verify(target, report)
-    if phase not in WITH_ANSWERS:
+    if phase not in SCHEDULES:
         comparison = writer.compare(primary,report["rows"],episodes)
         write(target / "comparison.json", comparison)
     print(phase, "planned", len(episodes), "completed", ledger["completed"],
@@ -216,8 +219,12 @@ def execute(args, phase):
         report, packets, _ = study.analyze(base / "study")
         journal.verify(base / "study", report)
         reference = report["inputs"]
-        primary = [writer.diagnostics(e,r) for e,r in packets]
-        destination = args.bundle / "writers" / phase
+        if phase=="cues":
+            primary = None
+            destination = args.bundle / phase
+        else:
+            primary = [writer.diagnostics(e,r) for e,r in packets]
+            destination = args.bundle / "writers" / phase
     require(not destination.exists(), "Use a fresh bundle location")
     spec = expected(phase,reference)
     episodes = cases(phase)

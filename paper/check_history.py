@@ -48,7 +48,7 @@ def main():
         same(historical[name]==active[name],name)
     files = {"906d094":("wording.py","wording_cases.json"),
              "8044216":("crowded_cases.py","crowded_cases.json"),
-             "00776e7":("crowded.py",),
+             "2a6d26b":("crowded.py",),
              "ffd323e":("log_search.py",),
              "4bbaaf4":("log_read.py","crowded_compare.py"),
              "3af84dd":("receipt_order.py",)}
@@ -56,6 +56,10 @@ def main():
         for name in names:
             path = "integrations/"+name
             same(at(ref,path)==(ROOT/path).read_bytes(),path)
+    ranks = "integrations/crowded.py"
+    before = functions(at("00776e7",ranks))
+    after = functions(at("2a6d26b",ranks))
+    same(before.keys()==after.keys() and {n for n in before if before[n]!=after[n]}=={"transitions"},ranks)
     analysis = "integrations/crowded_compare.py"
     earlier = functions(at("00776e7",analysis))
     current = functions((ROOT/analysis).read_bytes())

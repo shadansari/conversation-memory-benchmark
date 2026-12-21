@@ -63,6 +63,24 @@ class DepthTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"prefix"):
                 crowded.transitions(rows,"named","valid_only",1,field)
 
+    def test_export_after_completed_collection_checks_original_journal(self):
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            root = Path(tmp)
+            simulate(root,set())
+            raw = root/"collected"
+            spec = dict(crowded.design(crowded.corpus()),runtime_sha256="stub")
+            def export(path):
+                collect.export(raw,root/path,"crowded",crowded.corpus(),spec,None)
+            export("copy")
+            for entry in (root/"crowded").iterdir():
+                self.assertEqual(entry.read_bytes(),(root/"copy"/entry.name).read_bytes())
+            data = raw/"accepted"/"calls.jsonl"
+            data.write_bytes(data.read_bytes()+b'{}\n')
+            with self.assertRaisesRegex(ValueError,"differs"):
+                export("unused")
+            self.assertFalse((root/"unused").exists())
+            self.assertTrue(data.read_bytes().endswith(b'{}\n'))
+
     def test_untruncated_and_displaced(self):
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
             root = Path(tmp)

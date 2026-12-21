@@ -179,11 +179,21 @@ def export(root, target, phase, episodes, spec, primary):
     items = [retrieve(ep,i,unit(root,i),engine) for i,ep in enumerate(episodes)]
     rows, calls, ledger = attempts.consolidate(episodes,items,engine)
     combined = root / "accepted"
-    combined.mkdir(mode=0o700)
-    write(combined / "run.json",dict(spec,collection=ledger))
-    write_jsonl(combined,"calls",calls)
-    write_jsonl(combined,engine,rows)
-    (combined / "finished").write_text(str(len(calls)) + "\n", encoding="utf-8")
+    header = dict(spec,collection=ledger)
+    if combined.exists():
+        # A complete collection can outlive a failed report computation. Never replace it.
+        require((combined/"finished").is_file() and
+                (combined/"finished").read_text("utf-8")==str(len(calls))+"\n" and
+                canonical(read(combined/"run.json"))==canonical(header) and
+                canonical(load_records(combined,"calls"))==canonical(calls) and
+                canonical(load_records(combined,engine))==canonical(rows),
+                "Saved collection differs from the individual receipts")
+    else:
+        combined.mkdir(mode=0o700)
+        write(combined/"run.json",header)
+        write_jsonl(combined,"calls",calls)
+        write_jsonl(combined,engine,rows)
+        (combined/"finished").write_text(str(len(calls))+"\n",encoding="utf-8")
     replay = WITH_ANSWERS[phase].analyze if phase in WITH_ANSWERS else writer.analyze
     report, _, _ = replay(combined)
     journal.bundle(combined, target, report, replay=replay)

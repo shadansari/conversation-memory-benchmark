@@ -42,3 +42,16 @@ python3.11 -IB integrations/collect.py --phases main --resume \
 The import checks the worker configuration, data digest, episode order, call phases, contiguous call sequence and missing operation. It reconstructs and compares the complete prefix, then checks the worker error category. The portable run header records the attempted schedule, session index, completed subset digest and each failed prefix with all its calls. The uncompressed first run remains a local operational record. The compact call journal covers completed cases. Recover original session-local order by traversing the schedule, inserting failed calls at the listed zero-based indices and counting within each session. The completed marker authenticates no individual and provides no record of unobserved model deliberation.
 
 The offline analyses verify that completed and failed cases are disjoint and cover the original schedule exactly once. The result field `partial` describes coverage of attempts. Always inspect `planned`, `completed` and `failed` when reporting technical success. A complete schedule of attempts may contain unavailable searches.
+
+## When the collection finishes before the analysis stops
+
+The [eight-message analysis](crowded.md#analysis-amendment-after-collection) stopped at a rank assertion after completing every graph. We verified every original call and result against the 64 separate receipts and exported the original collection without starting another service. To reproduce this recovery, the collector now accepts an existing completed `accepted` folder only when its header, finish marker, engine journal and call journal match a fresh consolidation of the individual receipts. It will leave the original files intact and stop on an incomplete or changed record. Point the command at the original run root and a **fresh** bundle directory. When all attempts are accounted for, omit `--runtime` so the command cannot launch a model.
+
+~~~sh
+python3.11 -ISB integrations/collect.py --phases crowded --out .runs/collection \
+  --bundle .runs/replay --resume
+python3.11 -ISB integrations/evidence_budget.py --experiment crowded --reports .runs/replay \
+  --out .runs/replay/crowded/budget.json
+~~~
+
+We tested these commands on the completed run. The reconstructed portable files and separate budget summary matched the archived copies byte for byte. A regression test alters the call journal on a simulated collection and checks rejection before any report is written.

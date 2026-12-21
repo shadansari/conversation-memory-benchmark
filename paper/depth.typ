@@ -35,9 +35,13 @@
 #columns(2)[
   == What returned when the limit rose
   In three disagreements, increasing the display limit from five to seven brought back the named person’s linked word. Five more first appeared at eight and the last two at nine. The latest submission from anyone was available at five on all 16 corresponding searches.
+
+  We chose to compare five with the complete list after seeing those ranks. No additional search was run. Increasing depth changed the meaning of at least one citation number in #x.plan.relabeled of #x.plan.queries searches.
   #colbreak()
-  == Two comparisons
-  We chose to test five and the complete list after seeing those ranks. Increasing depth changed at least one citation label’s meaning in #x.plan.relabeled of #x.plan.queries searches. Comparing the two full orders instead holds notes, headers and label meanings fixed. No additional search was run.
+  == What the answer requires
+  Poikarayil et al. held four statements in view and replaced a distractor with an obsolete version. This hurt answers about current facts #refwork("obsolete"). In the relay, the earlier report itself answers the question about Otis.
+
+  We also compared two orders of the complete list. That holds all notes, headers and citation numbers fixed. A different order can still change the response.
 ]
 #v(4pt)
 #exhibit(

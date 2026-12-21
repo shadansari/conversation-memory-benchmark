@@ -729,5 +729,36 @@
     "arxiv": "2612.25252",
     "version": "v1",
     "url": "https://arxiv.org/abs/2612.25252v1"
+  },
+  "obsolete": {
+    "authors": [
+      "Oleeviya Babu Poikarayil",
+      "Tony Basil Babu",
+      "Abdulrahman Nahhas",
+      "Het Darshan Mehta",
+      "Jawid Ahmad Baktash",
+      "Ernesto William De Luca",
+      "Klaus Turowski"
+    ],
+    "year": "2026",
+    "title": "When Retrieval Is Not Enough: Obsolete Facts in Agent Memory",
+    "arxiv": "2610.36308",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2610.36308v1"
+  },
+  "cicm": {
+    "authors": [
+      "Junyu Guo",
+      "Yuchen Fang",
+      "Shangding Gu",
+      "Costas Spanos",
+      "James Demmel",
+      "Javad Lavaei"
+    ],
+    "year": "2026",
+    "title": "When Context Changes: Understanding Update Failures in LLMs",
+    "arxiv": "2609.38866",
+    "version": "v2",
+    "url": "https://arxiv.org/abs/2609.38866v2"
   }
 }

@@ -1,6 +1,6 @@
 #import "theme.typ": *
 #let e = json("evidence.json")
-#let papers = ("stale", "zep", "goyal", "receipt", "social", "groupassist", "twist", "jiang", "ragflip", "contrast")
+#let papers = ("stale", "zep", "goyal", "receipt", "obsolete", "social", "groupassist", "twist", "jiang", "ragflip", "contrast")
 #let citework(key) = {
   let n = papers.position(k => k == key)
   assert(n != none, message: "Missing short-paper reference")

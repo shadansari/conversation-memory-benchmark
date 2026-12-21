@@ -16,12 +16,14 @@ Taking the last report that matched both the person and the event date found the
 
 In the longer test on page 4, several things happened on the same day. The same lookup found the right source in only #z.name_day of #z.graphs histories. Otis’s last message about the relay said the loudspeaker went silent. The question still asked which lane won.
 
-We also tried a keyword search. Its top five original messages included the right one on *all #k.all_labels questions* in the longer test. Qwen gave the right answer with the right source #k.qwen.total.passed times. Ministral did so #k.ministral.total.passed times.
+Keyword search found the right message in the top five on *all #k.all_labels questions*. Qwen answered and cited it correctly #k.qwen.total.passed times, Ministral #k.ministral.total.passed.
+
+Poikarayil and colleagues showed that an older statement can distract an AI from a newer one #citework("obsolete"). In the relay, the older statement is exactly what we need when we ask for Otis’s account.
 
 == What earlier work taught us
-SocialMemBench tests whether AI can track who said what in a group #citework("social"). GroupAssistBench includes disputes that the group eventually resolves #citework("groupassist"). TWIST distinguishes a correction from two statements that can both hold #citework("twist"). Our question can have a clear answer while a dispute is still open. The sender change tells us when an assistant must keep the first account available.
+SocialMemBench tests who said what #citework("social"). GroupAssistBench includes disputes a group resolves #citework("groupassist"). TWIST separates corrections from statements that can both hold #citework("twist"). Our question has a clear answer even while the dispute stays open.
 
-Earlier work showed that the way an AI sees its notes can change its answer #citework("jiang"). So we kept each note’s position, name, date and citation number. We replaced just the text the filter would hide with “The reporter submitted an account.” Ministral still lost the same disagreement answers on the original stories. Keeping a reference to a missing detail was little help.
+Presentation can change an AI’s answer #citework("jiang"). We kept each note’s position, name, date and citation number. We replaced only the text the filter would hide with “The reporter submitted an account.” Ministral still lost the same disagreement answers.
 
 == A practical check before a release
 Keep a way back to the original messages a user is allowed to see. Check the sender, event and date before discarding a note. Test corrections and disagreements separately. Track which answers changed #citework("ragflip") and how often the assistant got both versions right.

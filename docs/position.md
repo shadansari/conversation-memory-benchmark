@@ -75,6 +75,16 @@ In RAGFlip's terminology the main late disagreement screen has 22 retained, 24 l
 
 We consulted this line of work after seeing the first reader results. It prompted a [fresh repeat of both presentations](stability.md). Interpret the exact score equality with the [word matching sensitivity check](../reports/matched.md#how-strict-is-the-answer-rule). Changes at a fixed seed and on the same hardware are a limited measure of run variability.
 
+## When an earlier statement can be a distractor or an answer
+
+[Poikarayil et al., §§3.1–3.2 and Table 1](https://arxiv.org/pdf/2610.36308v1#page=3) compare different amounts of evidence in MemoryAgentBench. In their 6K-history comparison, the latest statement appears in all 100 retrieved sets at every tested budget. Qwen2.5-7B still falls from 45 correct at 64 tokens to 32 at 512. In a separate controlled comparison on 74 conflict questions they hold the reader, prompt, latest statement and number of statements fixed. Replacing one unrelated statement with an older version reduces accuracy for two readers. This is a particularly close precedent for our [full-list](list-length.md) and [message search](log-search.md) checks. Their fixed-size substitution also gives stronger control over evidence composition than expanding our lists.
+
+[Guo et al., §§2–3](https://arxiv.org/pdf/2609.38866v2#page=4) identify answers that reuse a variable’s prior value when an explicit assignment determines its current value. They distinguish these errors from other failures. Their [answer-format comparison](https://arxiv.org/pdf/2609.38866v2#page=3) also shows that a similar accuracy can coexist with different error composition. Alternate output formats and questions about a current state have their own precedents.
+
+These precedents sharpen the question we ask. **When is the competing statement itself the required evidence?** In the [relay](list-length.md#reader-results), showing the whole list makes Otis’s report available again. Citing it is correct for his account and incorrect for the last submission, which came from Jori. Neither sender replaced the other’s testimony. Our [answer audit](../reports/matched.md#different-ways-to-fail) distinguishes a wrong value from another speaker, an explicit attribution error, a stale answer from the same speaker and a request for clarification.
+
+We read these papers after observing the results of the two list lengths and freezing the report-opening check. We had not examined the single-answer replies or run the new source layouts or report-opening comparisons. The earlier authors’ data are outside the benchmark.
+
 ## What changing the dates can show
 
 [Oh et al., §3](https://arxiv.org/pdf/2610.32191v1#page=3) swap the collection dates of two revisions while keeping the text and revision dates fixed and counterbalancing order. A later acquisition does not make an older version correct. Their work also includes fictional values. [Kurfali and Östling, pp. 34366–34367](https://aclanthology.org/2025.emnlp-main.1742.pdf#page=6) find that the influence of position varies across models and layouts when passages disagree. Neither position sensitivity nor swapping dates is new.

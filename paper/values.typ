@@ -7,7 +7,7 @@
 #let m = d.ministral.levels
 #chapter([Appendix I   /   Answer audit], [What counts as a wrong answer?])
 #columns(2)[
-  A missed question can mean a clarification, a different value, or a defensible answer in words the grader did not expect. Both checks here are exploratory. We examined the gate chime and then classified changed replies. The banner result in that audit prompted a second check on word matching.
+  Guo et al. separate returns of an old value from other errors under explicit updates #refwork("cicm"). Here we also distinguish another person’s value, clarification and alternative wording. We classified changed replies after examining the chime. The banner example prompted a second check. Both checks are exploratory.
   #colbreak()
   == Inspecting the failing side
   For a disagreement that passed before filtering and then failed, inspect the filtered reply. For a correction that failed before filtering and then passed, inspect the original reply. On disagreements the competing value belongs to a peer. On corrections it belongs to the same person’s earlier report.

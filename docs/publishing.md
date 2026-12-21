@@ -12,6 +12,8 @@ There is also a concrete example of an independent researcher publishing a relat
 
 A concise paper should lead with the 48-situation study. Keep the four-story development run and its planted cache violations separate. A claim about deployment prevalence needs independently authored scenarios, a separately adjudicated key and external replication. The [trial](design.md) implements access enforcement outside the stores. The [evidence register](paper.md) and [prior work](position.md) set out the claim boundaries.
 
+The authors of [When Retrieval Is Not Enough](https://arxiv.org/abs/2610.36308v1) report acceptance to the [2026 PALM workshop at NeurIPS](https://palm-neurips-2026.github.io/). Their [controlled comparison](https://arxiv.org/pdf/2610.36308v1#page=3) is a useful model for a focused workshop study. They keep the evidence size fixed and replace just one competing statement. In our paper, the single change to lead with is the identity of the second sender. PALM’s 2026 call was non-archival. This is a publication precedent, with no assumption of a later edition.
+
 ## A practical first target
 
 The [Agents in the Wild workshop at ICLR 2027](https://agentwild-workshop.github.io/iclr2027/) explicitly invites focused early results on evaluation, factuality and privacy, including submissions by practitioners. Its short track allows four pages of main content. It is peer reviewed and non-archival. Accepted papers are public on OpenReview and presented as posters. A workshop acceptance should be described as such.

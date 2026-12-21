@@ -1,0 +1,28 @@
+# Does calling a report “final” make the first one disappear?
+
+## Reason for a direct check
+
+Both messages in the [two-message study](attribution-study.md) begin by declaring a version. The first starts with “This is my initial report.” The second starts with “This is my final report.” A model might read the second opening as replacing the first message, even across speakers. The [rephrasing check](wording.md) kept both openings. The [eight-message test](crowded.md) omitted them but changed many other things.
+
+We chose this experiment while checking the description of a correction in the short paper. We had seen 24 disagreement losses and one correction loss in the original 48 paired situations. With the second sentence rephrased, 30 disagreements lost the linked value. With another writer on the original text, seven did. We also knew the original and rephrased reader outcomes, eight-message results and earlier order checks. The changed receipt-date prompts for the rephrased stories were running. This is an exploratory check on constructed material, with no new stories or model tuning.
+
+## Freeze the input
+
+Use all 48 original disagreements and all 48 original corrections. For each history make a separate store under each of four conditions. Keep both openings, keep only the first, keep only the second, or remove both. Removing an opening removes exactly that sentence and its following space. Every other character, sender, time, public ID, permission, query, incident and scoring key must match the earlier schedule. Without either opening the chime messages are the following.
+
+> I noted that the gate chime at the Fernwick fair on August 4 was made of bronze.
+>
+> I noted that the gate chime at the Fernwick fair on August 4 was made of copper.
+
+The question still asks for Ilia’s latest account of the August 4 event. Ilia wrote the first message. Only the second sender changes between disagreement and correction. The later account from the same person is the requested answer even if they never say “I was mistaken”. This tests what someone most recently said. It cannot establish whether a real speaker intended to retract a statement.
+
+Collect **384 fresh graphs** with the original Graphiti and Qwen writer, the same public operations, snapshots after each write and both top-ten searches. Interleave the eight conditions within each story. Rotate the order across 48 stories so that each condition occurs six times in every position and follows each other condition six times within stories. Use an internal suffix on the story name to keep the journals separate. It never enters a public operation or model prompt. Use the [existing failure procedure](collection.md), including internal retries and incomplete prefixes. Count every attempted write and missing graph. Never replace a failed trial.
+
+## Comparisons fixed before collection
+
+1. The focal result is the number of **late disagreements** where the search finds the required word and link together and the validity filter removes the last matching note. Compare the new run with both openings against the new run without either. Give all 48 scheduled, observed and initially covered denominators. Give losses seen under both, only the original openings, only the plain messages and neither. Show how often the required label disappears entirely. Give the same evidence counts for corrections, which require the new message.
+2. For each of the four conditions count the remaining linked values, remaining labels and observed pairs retaining the right evidence in both histories. Show the two single changes with the other opening fixed. Distinguish initially absent evidence, changed candidate lists and changes in the filtered subset. Check which losses coincide with a stored end time at the second receipt. Identify one disagreement by following *chime* through all conditions regardless of the result. Give the failure bounds and identities of unmatched stories. Compare normalized snapshots and ordered search results in the unchanged condition to the original 96 histories. Compare first snapshots whenever the first text is held fixed.
+3. After the writes, take only the conditions with both or neither opening. Use the late search for each history and compare the original list with the validity filter, under the main study’s top-ten search budget with no refilling and its original reader question. For each of Qwen and Ministral, report exact cited answers separately on disagreements and corrections and on both in the same situation. Give paired gains, losses and unresolved replies. Use all 48 scheduled and give the common observed set across both senders and both conditions. Compare unchanged input hashes, answers and grades to the original reader trial. Reuse only byte-identical prompts with the same mapping and key within this new run. Withhold both displays for a failed search.
+4. Use the same words, date rules, literal screen, required direct citation and exact answer conventions as in the main test. Recount from the public reports and search journal independently. Record any difference between the two checks. The primary paper result stays fixed. If the loss shrinks or disappears, report that prominently. If it persists, limit the conclusion to these templates. Deleting sentences changes more than their meaning, including input length. Count results per situation. No test of population significance or pooling of the repeated examples.
+
+The original two-message question, the controls changing the source layout and the longer single-answer study are separate. Their reader outputs do not choose these inputs or conditions.

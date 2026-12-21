@@ -43,3 +43,34 @@ python3.11 -ISB integrations/fixed_positions.py --experiment study --check
 ~~~
 
 On the rephrased graphs, 20 disagreement and 26 correction searches allow the opposite mask. Twenty-five of the 96 questions have identical returned and masked requests. In total 334 presentations give 284 calls per reader. The plan digest from those lists is `d40571da10b16ad4495fa8688654f464becbe33b07058c2c452093e04345e4d6`.
+
+## Original wording
+
+The [recorded comparison](../reports/readers-positions-study/comparison.json) covers all 48 pairs. Each model repeated 192 original control presentations with no observed changes in the responses or grades. The identical 28 requests when there was nothing to mask use shared calls within this experiment. In a masked slot the only text is “The reporter submitted an account.”
+
+| Reader and condition | Disagreement | Correction | Total out of 96 | Both out of 48 | Same story loses disagreement and gains correction | Ungraded questions |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen · returned | 41 | 40 | 81 | 39 | — | 0 |
+| Qwen · masked | 20 | 40 | 60 | 19 | 1 | 6 |
+| Qwen · removed | 20 | 41 | 61 | 20 | 1 | 1 |
+| Ministral · returned | 36 | 14 | 50 | 13 | — | 0 |
+| Ministral · masked | 17 | 35 | 52 | 16 | 12 | 0 |
+| Ministral · removed | 17 | 33 | 50 | 14 | 11 | 0 |
+
+Masking and removal cost Ministral the same 19 disagreements. Masking gained 22 corrections and lost one relative to returned. All 20 corrections gained through removal also improved under masking. Going from masked to removed gained one and lost three corrections, with no change of disagreement grades. These are the same 48 pairs as in the exploratory all-pairs analysis. The main answer analysis uses 47 complete situations.
+
+Qwen had six blank values after masking and one after removal. With masking, 17 definite disagreement losses and four previously correct answers going ungraded account for the decline from 41 to 20. Sixteen scored losses were shared with removal. For corrections, masking gained two and lost two. Removal gained the same two and lost one.
+
+On 20 disagreements deletion removed the required label and its linked word. Masking kept all 20 labels. None of the displayed note texts in those cases still had the word. Neither model earned a pass there. Qwen returned 14 scorable answers and six blank values. Ministral asked for clarification in 18 and attempted answers in two. Before hiding the text, 17 of those Qwen replies and 16 of the Ministral replies had passed.
+
+### Which one of two texts was left visible?
+
+Both inputs had the same two source positions, the same headers and one placeholder. In the opposite mask only the text from the ended note remained. In the regular mask only the retained note's text remained. These are separate subsets of 15 disagreements and 33 corrections.
+
+| Reader | Disagreement, ended → retained | Correction, ended → retained |
+|---|---:|---:|
+| Linked word present | 15 → 0 | 0 → 33 |
+| Qwen | 12 → 0 | 0 → 27 |
+| Ministral | 12 → 0 | 0 → 25 |
+
+Four Qwen disagreement outputs with just the retained text were ungraded. Ten definite losses and two passes going ungraded explain the drop of 12. All other changes in this table were scorable. Showing the same number of positions and preserving the labels did not preserve performance. Visible words, their location and their token lengths all vary in this comparison.

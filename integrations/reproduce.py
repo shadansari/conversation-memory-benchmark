@@ -76,6 +76,33 @@ def verify_longer(result,phases):
           "All notes in returned order · Qwen listed the correct cited claim on all sixteen latest questions")
 
 
+def verify_displays(experiment):
+    """Use request exports as an independent route from raw message words to the credited sets."""
+    single = experiment == "single"
+    comparison = expected("readers-"+experiment+"/comparison.json")
+    with tempfile.TemporaryDirectory() as td:
+        def export(phase):
+            folder = str(Path(td)/phase)
+            run("-IS","integrations/export_displays.py","--experiment",phase,"--out",folder)
+            return folder
+        folder = export(experiment)
+        source = [] if single else ["--originals",export(experiment.replace("receipt-","goal-"))]
+        result = json.loads(run("-IS","integrations/verify_displays.py",folder,*source))
+    for model in ("qwen","ministral"):
+        data = comparison["readers"][model]
+        if single:
+            values = {p:v["counts"] for p,v in data["views"].items()}
+        else:
+            values = {}
+            for metric in ("citation","exact"):
+                values[metric] = {}
+                for group,item in data[metric].items():
+                    by_date = {t:{p:d["passed"] for p,d in record["orders"].items()}
+                               for t,record in item["by_dates"].items()}
+                    values[metric][group] = dict(by_date=by_date, four=item["four"]["passed"])
+        check(result[model] == values, experiment+" · "+model+" · Complete sets from exported inputs and replies")
+
+
 def verify_objectives(phase):
     run("-IS", "integrations/crossread.py","--experiment","goal-"+phase)
     for script in ("objectives","goal_rank","goal_values"):

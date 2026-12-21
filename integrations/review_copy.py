@@ -60,6 +60,13 @@ def review_content(name, payload, identifiers):
                       "frozen in an earlier local revision", text)
         text = text.replace("Design revision `e8aca4c`", "The recorded design")
         text = text.replace("specified in revision `7ee0de0`", "specified in the separate reader plan")
+        # Keep the selection chronology explicit even in the copy without repository history.
+        text = text.replace("in local revision `5a6c7f6`", "in a local design note")
+        text = text.replace("uses revision `537b007`", "uses the planned supplementary screens")
+        text = text.replace("Revision `ab908c1` records", "A prior local revision records")
+        text = text.replace("The design is in revision `0a628d8`.", "The design was recorded locally.")
+        text = text.replace("The first plan in revision `f315eec` used", "The first plan used")
+        text = text.replace("are in revisions `f315eec` and `b635aae`", "were recorded in separate local revisions")
     for marker in identifiers:
         if marker.casefold() in text.casefold() or marker.casefold() in name.casefold():
             raise ValueError("Inspect identifying information in " + name)

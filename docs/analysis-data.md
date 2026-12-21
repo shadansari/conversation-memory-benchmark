@@ -94,3 +94,20 @@ Replace `--example` and its four arguments with `--out` and a fresh directory to
 * `manifest.json` gives the request template and table hashes. Reconstruct a request by setting the template’s `model` to the chosen reader’s model and `messages[1].content` to `json.dumps(record["display"], ensure_ascii=False)`. Preserve field order, then encode the whole request the same way in UTF-8. The test compares this to the model-specific input SHA-256. A digest match shows which request the client recorded. It says nothing about how the model made its decision.
 
 The export describes matched reader calls. It omits questions that never produced a reader input. Use the [scheduled tables](#observational-units) and failure records to count missing searches. For example, the original agreement in *weather* has no study presentation. The absence is checked separately from any wrong reply.
+
+## Recount the date and instruction comparisons
+
+The [standalone display check](../integrations/verify_displays.py) takes the request export above. It uses the full original messages, the two competing candidate words per situation, receipt times, the question, the label map and the replies. It ignores the exported answer key and the grades in the CSV. It checks the exact wording or date manipulation, reconstructs both client inputs and lists every situation that passes each test. A correct value in one claim and a correct source in another get no joint credit.
+
+For the date comparison use the earlier full-message view to recover the original values, then select a source using the displayed dates. With `receipt-wording` use `goal-wording` for the originals. For the instruction comparison the full-message controls are part of the same export. These commands require the corresponding saved reader run. Use fresh output directories.
+
+~~~sh
+python3.11 -ISB integrations/export_displays.py --experiment goal-study --out .runs/original-displays
+python3.11 -ISB integrations/export_displays.py --experiment receipt-study --out .runs/changed-dates
+python3.11 -ISB integrations/verify_displays.py .runs/changed-dates --originals .runs/original-displays
+
+python3.11 -ISB integrations/export_displays.py --experiment single --out .runs/changed-question
+python3.11 -ISB integrations/verify_displays.py .runs/changed-question
+~~~
+
+This calculation shares the same exports, fictional cases and assumptions about the two values. It checks joins, date comparisons, individual grades and grouping. The templates make event matching unusually easy. The check cannot establish that a shorter note preserves the meaning of the original message.

@@ -291,6 +291,8 @@ def main():
     check(True, "Eight-message original log search by time, name and BM25")
     eight = recount_crowded("depth")
     verify_longer(eight,("crowded","log","depth"))
+    run("-IS","integrations/reader_tables.py","--check")
+    check(True,"Supplementary reader tables match the recorded answers and paired changes")
     depth = expected("readers-depth/comparison.json")["readers"]
     for name,after,recovered,restored in (("qwen",12,8,7),("ministral",15,9,8)):
         r = depth[name]

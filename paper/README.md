@@ -1,6 +1,6 @@
 # When the same message is a correction
 
-[Try the chime example](../reports/chime.html) · [Read the working paper](memory-benchmark.pdf) · [Typesetting source](main.typ) · [Numerical tables](evidence.json)
+[One-page explanation for non-specialists](explained.pdf) · [Try the chime example](../reports/chime.html) · [Read the working paper](memory-benchmark.pdf) · [Typesetting source](main.typ) · [Numerical tables](evidence.json)
 
 This draft asks whose report a memory system can still cite after it receives a conflicting claim. It starts from [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26) and checks the author’s [published selection rules](../integrations/check_stalebench.py) on our own searches. The central evidence comes from [48 matched synthetic situations](../reports/matched.md). One agreement failed. All disagreement and correction pairs are observed. The [planned reader comparison](../reports/matched.md#which-situations-count) uses the 47 situations with all five histories. On these, one net gain conceals 39 changed answers for Ministral. [Interactive Figure 3](../reports/transitions.html) switches between this comparison and the 48 observed pairs. Its [weighting control](../docs/mix.md) shows how the direction of the aggregate result can change with the relative weight of the questions. [Inspect a pair locally](../reports/paired.html).
 
@@ -39,6 +39,7 @@ The reader and graph libraries are unnecessary for typesetting. A separate Pytho
 python3.11 -m venv .runs/typeset
 .runs/typeset/bin/python -m pip install -r paper/requirements.txt
 .runs/typeset/bin/python -IB paper/render.py --check paper/memory-benchmark.pdf
+.runs/typeset/bin/python -IB paper/render.py --source paper/explained.typ --check paper/explained.pdf
 .runs/typeset/bin/python -IB paper/render.py --proofs .runs/page-proofs
 ```
 

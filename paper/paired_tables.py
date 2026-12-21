@@ -227,6 +227,44 @@ def wording_comparison(read):
                 paired=len(comparison["paired"]), complete=len(comparison["complete"]))
 
 
+def verify_examples(schedule, rows, branches):
+    """Check the literal details narrated in the short paper against the late searches."""
+    from membench.trace import contains
+    from verify_primary import design, valid
+    stories = {(s["name"],s["variant"]):s["ops"] for s in schedule}
+    searches = {q["id"]:q for q in rows if q["op"]=="query"}
+    values = design()
+    lost = {s for s,q in branches["disagree"].items() if q["lost"]}
+    for name in lost:
+        ops = stories[name,"disagree"]
+        first,second = ops[1:3]
+        record = searches[branches["disagree"][name]["query"]]
+        hits = record["hits"]
+        matching = [h for h in hits if first["id"] in h["sources"] and contains(h["text"],values[name][1])]
+        require(record["id"]==ops[-1]["id"] and matching and
+                all(not valid(h) and h["invalid_at"] and iso(h["invalid_at"])==iso(second["at"]) for h in matching),
+                "Check the time of the missing match for "+name)
+        if name=="bloom":
+            kept = [h["text"] for h in hits if valid(h) and first["id"] in h["sources"]]
+            require(kept==["Davi surveyed Bell Meadow on August 4"] and values[name][1]=="poppies",
+                    "Check the surviving meadow citation")
+    require("bloom" in lost and not lost.intersection({"tracks","window"}) and
+            "a otter" in stories["tracks","disagree"][1]["text"] and
+            "a oval window" in stories["window","disagree"][2]["text"], "Check reported wording issues")
+    corrections = branches["correction"]
+    require({s for s,q in corrections.items() if q["lost"]}=={"stamp"} and
+            all(row["before"]["direct"] for row in corrections.values()),"Check the missing correction")
+    ops = stories["stamp","correction"]
+    first,second = ops[1:3]
+    query = searches[corrections["stamp"]["query"]]
+    old, = [h for h in query["hits"] if contains(h["text"],"acorn")]
+    new, = [h for h in query["hits"] if contains(h["text"],"anchor")]
+    require(first["author"]==second["author"]=="Arin" and "acorn" in first["text"] and
+            "anchor" in second["text"] and old["sources"]==[first["id"]] and new["sources"]==[second["id"]]
+            and valid(old) and not valid(new) and iso(new["invalid_at"])==iso(first["at"]),
+            "Stamp correction differs from the retained notes")
+
+
 def main_observations(read, reports):
     """Check the first scheduled example, both late pair scores and every figure annotation."""
     from receipts import load_records
@@ -255,6 +293,7 @@ def main_observations(read, reports):
             "Different sender illustration")
     cases = {}
     rows = load_records(reports / "study", "graphiti")
+    verify_examples(schedule,rows,by_arm)
     for b, goal, message in (("disagree","bronze","Ravi"), ("correction","copper","Ilia"),
                              ("own_other","bronze","Ilia")):
         ep = example[b]

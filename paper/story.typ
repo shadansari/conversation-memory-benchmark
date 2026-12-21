@@ -12,7 +12,7 @@
 #text(size:15.5pt,fill:muted)[A test of how AI remembers who said what]
 
 #v(5pt)
-*Abstract.* An assistant that remembers conversations has to decide when a new message replaces an earlier one. We tested that decision by changing just the sender of a message. In #e.main.before of #cases fictional disagreements, a memory system found a note linking the right person to the answer. A rule that hid notes marked out of date then removed the last such note in #e.main.lost cases. On the #e.populations.complete.n complete stories, one AI’s score rose from #scores.pooled.before to #scores.pooled.after out of #scores.pooled.n. That small gain hid #(scores.disagree.before - scores.disagree.after) fewer correct answers about disagreements.
+*Abstract.* The same words can correct a report or disagree with it. We tested Graphiti, an AI memory system, by changing only who sent the second message. In #e.main.before of #cases fictional disagreements, search found the answer word linked to the right person’s message. Our filter hid notes marked out of date. In #e.main.lost cases it removed the last such match. In #e.main.lost_no_label of those, the AI could no longer cite that message. Across #e.populations.complete.n complete stories, the AI model Ministral gave #(scores.disagree.before - scores.disagree.after) fewer correct, cited answers after disagreements and #(scores.correction.after - scores.correction.before) more after corrections. Its total rose from #scores.pooled.before to #scores.pooled.after out of #scores.pooled.n. How often the filter hid a needed note depended on which AI wrote the notes.
 
 #v(6pt)
 #rule()

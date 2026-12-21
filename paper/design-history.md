@@ -60,6 +60,7 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Replay and wording of the paper | `0eeb09f`, `c2749ea` | We checked actual replies against both list lengths, added the [stamp counterexample](../reports/matched.md) to the short paper and checked the arrival times of all 24 original losses. |
 | Human review aids | `b635074`, `6aeba35` | We preserved the lock on a judgment when a reviewer pauses after seeing the sources and prepared [a blank writing exercise](../docs/fresh-stories.md). Only software fixtures were used. |
 | Position of the requested note | `8584fe2` | We had seen the original date results including Qwen’s 47 to 23 change and the roof replies, including both additional current-first displays per reader. We specified a [breakdown by displayed position](../docs/receipt-order.md#reading-the-displays-by-where-the-required-note-appears) before counting that breakdown or examining the new rephrased replies. |
+| Date results and two notes | `5c01439`, `3b99289` | After the original results we matched the latest question to the question about the same person by name and counted the two positions of each source. We checked the [chime example](../docs/receipt-order.md#put-the-later-report-first-or-last) while investigating these changes. |
 
 ## Check the historical files
 

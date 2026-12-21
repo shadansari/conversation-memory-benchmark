@@ -74,3 +74,30 @@ Both inputs had the same two source positions, the same headers and one placehol
 | Ministral | 12 → 0 | 0 → 25 |
 
 Four Qwen disagreement outputs with just the retained text were ungraded. Ten definite losses and two passes going ungraded explain the drop of 12. All other changes in this table were scorable. Showing the same number of positions and preserving the labels did not preserve performance. Visible words, their location and their token lengths all vary in this comparison.
+
+## Rephrased reports
+
+On the [second wording](../reports/readers-positions-wording/comparison.json), all 192 repeated controls per reader again matched the saved replies and grades. Across the two wordings each reader had 280 + 284 fresh calls. A repeated presentation can share one of those calls.
+
+| Reader and condition | Disagreement | Correction | Total out of 96 | Both out of 48 | Same story loses disagreement and gains correction | Ungraded questions |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen · returned | 41 | 40 | 81 | 37 | — | 0 |
+| Qwen · masked | 16 | 40 | 56 | 12 | 1 | 9 |
+| Qwen · removed | 16 | 40 | 56 | 13 | 1 | 1 |
+| Ministral · returned | 36 | 16 | 52 | 15 | — | 0 |
+| Ministral · masked | 12 | 35 | 47 | 10 | 13 | 0 |
+| Ministral · removed | 11 | 36 | 47 | 9 | 14 | 0 |
+
+Ministral lost 24 disagreements and gained 19 corrections with the text hidden. All of those changes recurred when the notes were removed. Deletion also cost the *tune* disagreement and gained the *tracks* correction. Those two further changes cancel in the total. The *tune* history also stopped passing both questions.
+
+Qwen's disagreement count fell by 25 with either intervention. In the masked condition 17 were definite losses, 8 previously passing answers became ungraded and one more answer was ungraded. Sixteen of the definite losses also appeared on deletion. On corrections, masking gained four and lost four. Deletion gained three and lost three. Each of those three wins and each of those three losses also occurred under masking.
+
+Masking retained the 28 labels lost alongside the linked word under removal. No note text in those 28 cases retained the requested literal. Neither reader earned a pass there. Ministral requested clarification on all 28. Qwen attempted to answer, including nine blank values. Before masking the notes, 22 of those cases had passed for Ministral and 23 for Qwen.
+
+| Reader | Disagreement, ended → retained | Correction, ended → retained |
+|---|---:|---:|
+| Linked word present | 20 → 0 | 0 → 26 |
+| Qwen | 16 → 0 | 0 → 21 |
+| Ministral | 16 → 0 | 0 → 18 |
+
+Twelve Qwen disagreements became definite misses and four became ungraded. No other comparison in this two-note subset involved an ungraded result. Keeping headers and positions fixed does not rescue the old answer when the words describing it are gone. A placeholder changes how the request reads, including its token count. This comparison cannot isolate the effect of a particular name or token.

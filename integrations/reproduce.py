@@ -40,6 +40,26 @@ def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_positions(phase):
+    run("-IS", "integrations/crossread.py", "--experiment", "positions-"+phase)
+    run("-IS", "integrations/fixed_positions.py", "--experiment", phase, "--check")
+    data = expected("readers-positions-"+phase+"/comparison.json")
+    readers = data["readers"]
+    revised = phase == "wording"
+    check((data["plan"]["calls"],data["plan"]["occurrences"]) == ((284,334) if revised else (280,336))
+          and len(data["plan"]["paired"]) == 48 and
+          all(v["controls"] == dict(n=192, grades=[], replies=[]) for v in readers.values()),
+          phase+" · Matched-position repeat responses and grades")
+    m = readers["ministral"]
+    shifts = m["changes"]["hide"]
+    lost = [r["removed"]["disagree"]["all"] for r in readers.values()]
+    check(all(v["n"] == (28 if revised else 20) and v["passed"] == v["literal"] == 0 for v in lost) and
+          (len(shifts["disagree"]["losses"]),len(shifts["correction"]["gains"]),len(shifts["swaps"])) ==
+          ((24,19,13) if revised else (19,22,12)) and
+          sorted(shifts["disagree"]["losses"]) == m["overlap"]["disagree"]["losses"],
+          phase+" · Missing text with all citation labels and evidence positions kept")
+
+
 def verify_transfer():
     run("-IS", "integrations/transfer.py")
     run("-IS", "integrations/crossread.py", "--experiment", "transfer")
@@ -246,6 +266,8 @@ def main():
           "Same-situation reader changes in the two wordings")
     verify_repeat()
     verify_transfer()
+    for phase in ("study","wording"):
+        verify_positions(phase)
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
     run("-IS", "integrations/stability.py", "--check")

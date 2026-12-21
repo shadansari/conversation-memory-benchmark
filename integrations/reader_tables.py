@@ -15,7 +15,8 @@ DOCS = {"crowded":"crowded","log":"log-search","depth":"list-length",
         "pairs":"receipt-order",
         "single":"one-report",
         "layout":"source-layout",
-        "cue-graphs":"version-cues"}
+        "cue-graphs":"version-cues",
+        "cue-answers":"version-cues"}
 VIEWS = {
     "crowded":{"returned":"Returned 5","valid_first":"Active first 5","valid_only":"Active only 5",
                "ten":"All notes","linked":"Linked messages","full":"All messages"},
@@ -339,7 +340,43 @@ def cue_evidence(data):
         yield rows
 
 
+def cue_read(data):
+    for population,title in (("scheduled","All"),("common","Common")):
+        rows = [line("Reader",title+" · openings","History","Observed","Correct before → after","Gains / losses / open",
+                     "Ungraded before / after","Right twice","Wrong twice")]
+        for m,model in MODELS.items():
+            for v in ("both","plain"):
+                r = data["readers"][m][population][v]
+                for k,kind in (BRANCH | {"paired":"Both"}).items():
+                    t = r[k]["change"]
+                    rows.append(line(model,OPENINGS[v],kind,t["n"],movement(t),changes(t),
+                                     tally(t["before_unresolved"],t["after_unresolved"]),
+                                     t["matrix"]["pass"]["pass"],t["matrix"]["miss"]["miss"]))
+        yield rows
+
+
+def cue_sensitivity(data):
+    rows = [line("Reader","Openings","Answer rule","Disagreement","Correction","Total",
+                 "Gains / losses / open","Opposite in one story","Both right")]
+    for m,model in MODELS.items():
+        for v in ("both","plain"):
+            for level in ("exact","article","term"):
+                rates = data["readers"][m]["criteria"][level][v]
+                a,b = [rates[k]["change"] for k in ("disagree","correction")]
+                total = {key:a[key]+b[key] for key in ("before","after")}
+                flow = tally(*(len(a[k])+len(b[k]) for k in ("gains","losses")),
+                             a["n"]+b["n"]-a["scoreable"]-b["scoreable"])
+                rows.append(line(model,OPENINGS[v],level.capitalize(),movement(a),movement(b),movement(total),
+                                 flow,len(set(a["losses"])&set(b["gains"])),movement(rates["paired"]["change"])))
+    return rows
+
+
 def tables(phase):
+    if phase=="cue-answers":
+        data = json.loads((ROOT/"reports/readers-cues/comparison.json").read_bytes())
+        yield from cue_read(data)
+        yield cue_sensitivity(json.loads((ROOT/"reports/readers-cues/values.json").read_bytes()))
+        return
     if phase=="cue-graphs":
         yield from cue_evidence(json.loads((ROOT/"reports/cues/evidence.json").read_bytes()))
         return

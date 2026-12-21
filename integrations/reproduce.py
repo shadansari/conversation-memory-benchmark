@@ -93,6 +93,7 @@ def verify_cue_graphs():
 def verify_cue_readers():
     run("-IS","integrations/crossread.py","--experiment","cues")
     run("-IS","integrations/cue_read.py","--check")
+    run("-IS","integrations/cue_values.py","--check")
     data = expected("readers-cues/comparison.json")
     with tempfile.TemporaryDirectory() as td:
         rows = str(Path(td)/"messages.jsonl")
@@ -479,6 +480,7 @@ def main():
     verify_displays("single")
     verify_layout()
     verify_cue_graphs()
+    verify_cue_readers()
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
     run("-IS", "integrations/stability.py", "--check")

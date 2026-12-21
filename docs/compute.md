@@ -14,17 +14,17 @@
 <!-- archive -->
 | Journal | Attempts | Input tokens | Output tokens | Request seconds | Missing usage |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Completed journals | 35,984 | 29,049,293 | 2,703,798 | 74,878.3 | 0 |
+| Completed journals | 36,508 | 29,296,460 | 2,730,146 | 75,511.7 | 0 |
 | Failed graphs | 15 | 20,023 | 49,916 | 1,093.7 | 0 |
 | Interrupted prefix | 23 | 13,646 | 1,055 | 46.7 | 11 |
-| Total | 36,022 | 29,082,962 | 2,754,769 | 76,018.7 | 11 |
+| Total | 36,546 | 29,330,129 | 2,781,117 | 76,652.1 | 11 |
 
 | Model | Attempts | Input tokens | Output tokens | Request seconds |
 | --- | ---: | ---: | ---: | ---: |
-| Qwen3.5-9B-Q4_K_M | 23,724 | 20,851,273 | 1,887,291 | 54,112.4 |
-| Ministral-3-8B-Instruct-2512-Q4_K_M | 12,298 | 8,231,689 | 867,478 | 21,906.3 |
+| Qwen3.5-9B-Q4_K_M | 23,986 | 20,975,417 | 1,902,591 | 54,491.4 |
+| Ministral-3-8B-Instruct-2512-Q4_K_M | 12,560 | 8,354,712 | 878,526 | 22,160.7 |
 
-The paired reader runs used 20,686 calls for 36,204 presentations. Within those runs, 15,518 presentations reused an answer. The two models have separate calls. The sum of request times across all journals is 21.12 hours.
+The paired reader runs used 21,210 calls for 36,972 presentations. Within those runs, 15,762 presentations reused an answer. The two models have separate calls. The sum of request times across all journals is 21.29 hours.
 
 The main comparison alone used 5,307 attempts, 3,661,107 reported input tokens and 339,078 output tokens. Its request times sum to 2.62 hours.
 
@@ -39,6 +39,8 @@ The main comparison alone used 5,307 attempts, 3,661,107 reported input tokens a
 | `cues` | qwen | 2,295 | 2,839,161 | 188,892 | 6,467.0 | — |
 | `readers-crowded/ministral` | ministral | 607 | 520,191 | 29,423 | 867.3 | 768 |
 | `readers-crowded/qwen` | qwen | 607 | 517,015 | 44,672 | 1,232.4 | 768 |
+| `readers-cues/ministral` | ministral | 262 | 123,023 | 11,048 | 254.4 | 384 |
+| `readers-cues/qwen` | qwen | 262 | 124,144 | 15,300 | 379.1 | 384 |
 | `readers-depth/ministral` | ministral | 479 | 444,849 | 23,064 | 712.0 | 512 |
 | `readers-depth/qwen` | qwen | 479 | 441,422 | 33,875 | 972.6 | 512 |
 | `readers-goal-study/ministral` | ministral | 429 | 218,587 | 20,890 | 482.8 | 576 |

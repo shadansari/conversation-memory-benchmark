@@ -94,6 +94,8 @@ Replace `--example` and its four arguments with `--out` and a fresh directory to
 | `crowded`, `log`, `depth` | Situation | History | Named speaker or any | Evidence selection and length |
 | `receipt-study`, `receipt-wording` | Situation | Requested contributor | Recorded or exchanged dates | Note order |
 | `single` | Situation | Named speaker or any | Original or explicit single answer | Evidence selection |
+| `layout` | Two-note situation | Latest or later speaker named | Recorded or exchanged dates | Later report’s note position, source list position and number |
+| `cues` | Situation | Disagreement or correction | Both openings or neither | Returned or filtered |
 
 * `presentations.csv` has one row per observed presentation per reader. `cited` checks the answer with its citation. `citation_only` checks for exactly one claim with exactly the required source, regardless of the answer word. Both are empty for an ungraded response. `label` is empty if the necessary source was unavailable. `first_link` gives the first displayed evidence entry with the source and `first_linked_word` the first with the word and that link. Both count from one. `chosen` identifies the labels of a single answer claim with `?` for unmapped citations. A blank can reflect an unknown, multiple claims or no source. See the structured record to distinguish these.
 * `calls.jsonl` has one record per scheduled call **index**, each with the same input content for two separately executed readers. A record can have multiple uses. Match using the experiment and call number, then select the reader. Do not treat multiple uses as independent observations. Model costs should be summed over calls per reader.
@@ -118,9 +120,22 @@ python3.11 -ISB integrations/verify_displays.py .runs/changed-question
 
 This calculation shares the same exports, fictional cases and assumptions about the two values. It checks joins, date comparisons, individual grades and grouping. The templates make event matching unusually easy. The check cannot establish that a shorter note preserves the meaning of the original message.
 
+The [layout study](source-layout.md) makes a separate change to which source is R1, which source comes first in the list of dates, and which note appears first. Use the original displays exported above. The [opening comparison](version-cues.md) has its own public messages and source map. The graph check includes all four sets of openings. The reader check covers only the original and fully shortened messages. All these commands operate on saved journals.
+
+~~~sh
+python3.11 -ISB integrations/export_displays.py --experiment layout --out .runs/layout-displays
+python3.11 -ISB integrations/verify_layout.py .runs/layout-displays --originals .runs/original-displays
+
+python3.11 -ISB integrations/cue_evidence.py --messages .runs/cue-messages.jsonl
+python3.11 -ISB integrations/verify_cues.py .runs/cue-messages.jsonl
+python3.11 -ISB integrations/export_displays.py --experiment cues --out .runs/cue-displays
+python3.11 -ISB integrations/verify_cue_read.py .runs/cue-displays .runs/cue-messages.jsonl
+python3.11 -ISB integrations/cue_values.py --check
+~~~
+
 ## Check the reader tables
 
-The [Markdown table generator](../integrations/reader_tables.py) rebuilds counts and paired changes from the saved comparisons. It checks the rows, question names, column order and headings. For the eight-report analyses it covers the original six displays, the message search, the change in list length and the [single-answer comparison](one-report.md#results). The [additional diagnostic](../integrations/answer_choice.py) tests every Latest reply against the earlier author’s separate answer key. It checks the complete claim using each report’s permanent identifier. For the receipt comparisons it covers the two wordings, the position of each note, which questions the reader could answer consistently and all four-choice patterns. Six [additional tables](source-layout.md#what-changed-when-we-moved-the-notes) vary the header and label too. The chime table reads values and labels from the archived answer records. It can print one set of tables for inspection.
+The [Markdown table generator](../integrations/reader_tables.py) rebuilds counts and paired changes from the saved comparisons. It checks the rows, question names, column order and headings. For the eight-report analyses it covers the original six displays, the message search, the change in list length and the [single-answer comparison](one-report.md#results). The [additional diagnostic](../integrations/answer_choice.py) tests every Latest reply against the earlier author’s separate answer key. It checks the complete claim using each report’s permanent identifier. For the receipt comparisons it covers the two wordings, the position of each note, which questions the reader could answer consistently and all four-choice patterns. Seven [additional tables](source-layout.md#what-changed-when-we-moved-the-notes) vary the header and label too. The chime table reads values and labels from the archived answer records. The last layout table pairs requests with fixed note positions across receipt dates. The opening tables cover evidence availability, wording comparisons, both readers and both populations. To inspect just one set of tables, use the corresponding print command.
 
 ~~~sh
 python3.11 -ISB integrations/reader_tables.py --check
@@ -128,6 +143,8 @@ python3.11 -ISB integrations/reader_tables.py --print depth
 python3.11 -ISB integrations/reader_tables.py --print pairs
 python3.11 -ISB integrations/reader_tables.py --print single
 python3.11 -ISB integrations/reader_tables.py --print layout
+python3.11 -ISB integrations/reader_tables.py --print cue-graphs
+python3.11 -ISB integrations/reader_tables.py --print cue-answers
 ~~~
 
 This is a check of transcription from the archived comparisons. Use the independent recounts above to check the analysis behind the counts. The Markdown comparison cannot establish that the surrounding prose interprets the effect correctly.

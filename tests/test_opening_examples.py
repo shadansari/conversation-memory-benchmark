@@ -61,3 +61,53 @@ class OpeningExampleTests(unittest.TestCase):
                 expected = {"acorn":None,"anchor":15} if v in ("both","final") else {"acorn":17,"anchor":None}
                 end = hit["invalid_at"]
                 self.assertEqual(datetime.fromisoformat(end).day if end else None,expected[word])
+
+    def test_plain_replies_with_different_wording_rules(self):
+        from export_displays import capture
+        from verify_displays import grade,norm
+        from re import sub
+
+        calls,rows = capture(FOLDER.parent,"cues")
+        messages = list(cue_evidence.public_messages())
+        public = verify_cues.messages(messages)
+        facts = {s for s,v,b,r in verify_cues.recount(FOLDER,messages)
+                 if v=="plain" and b=="disagree" and r["after"]}
+        accepted = {}
+        extra = []
+        for row in rows:
+            s,b,v = row["story"],row["branch"],row["cutoff"]
+            if v!="plain":
+                continue
+            speaker = next(r["first"]["author"] for r in messages if r["story"]==s)
+            source,word = public[s,v,b][3:5]
+            other = public[s,v,"correction" if b=="disagree" else "disagree"][4]
+            index = row["reader"],b,row["policy"]
+            item = calls[row["call"]]["readers"][row["reader"]]["result"]
+            scores = grade(item,(source,word,speaker))
+            self.assertNotIn("ungraded",scores)
+            self.assertEqual(row["cited"],"cited" in scores)
+            if len(item["reply"]["claims"])!=1:
+                continue
+            claim, = item["reply"]["claims"]
+            if "citation_only" not in scores or norm(claim["speaker"]) not in ("",norm(speaker)):
+                continue
+            value = norm(claim["value"])
+            exact = value==norm(word)
+            article = exact or sub("^(a|an|the) ","",value,count=1)==norm(word)
+            term = exact or (verify_cues.contains(value,word) and not verify_cues.contains(value,other))
+            for criterion,success in (("exact",exact),("article",article),("term",term)):
+                if success:
+                    accepted.setdefault((*index,criterion),set()).add(s)
+            if index==("qwen","disagree","returned") and not exact and term:
+                extra.append(claim["value"])
+        self.assertCountEqual(extra,["plain flag","belt drive","North terminal","plum jam",
+                                     "Arabic numerals","valley route"])
+        self.assertEqual(accepted["qwen","disagree","valid_only","term"],facts)
+        self.assertEqual(len(accepted["qwen","disagree","returned","term"]),48)
+        for criterion,counts,lost in (("exact",(37,16,13,31),{"banner","fossil","loom"}),
+                                      ("article",(39,17,14,34),{"loom"}),
+                                      ("term",(44,19,15,41),{"loom"})):
+            left,right,old,new = [accepted["ministral",b,p,criterion] for b in ("disagree","correction")
+                                  for p in ("returned","valid_only")]
+            self.assertEqual(tuple(map(len,(left,right,old,new))),counts)
+            self.assertEqual(old-new,lost)

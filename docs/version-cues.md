@@ -138,3 +138,92 @@ With any of the four openings, search returned both Ilia’s bronze note and the
 All 96 histories with the original openings matched their earlier counterparts after normalization, including both snapshots, returned notes, ranked order and filtered notes. For each first-message wording we compared all six pairs among the four histories starting with that message. None of the 288 comparisons per wording showed a difference in the first snapshot. Removing the first opening changed that snapshot in 33 of 48 situations. Removing only the second opening left the first snapshot unchanged.
 
 The reader plan contains all 48 situations in common. Its digest is `77a443c67f46ac2e927c646e15d21f002e9f837cb6a0a4541d00e33004880139`. All searches succeeded, so each model has 384 scheduled presentations. An identical request with an identical source mapping and key can serve two or more presentations within this run. That left 262 distinct calls per model. Neither the earlier graphs nor the earlier reader replies served as substitutes for fresh control calls.
+
+## Reader results
+
+**The two kinds of question still moved in opposite directions without either opening.** On disagreements, filtering cut Qwen’s correct answers with citations from 42 to 19 and Ministral’s from 37 to 16. On corrections, Qwen went from 40 to 41 and Ministral from 13 to 31. Each comparison covers the same 48 situations. Neither model improved on any disagreement under the exact rule.
+
+For Ministral the total moved from 50 to 47 out of 96. There were 21 gains and 24 losses. In 14 situations the very same filter helped the correction and hurt the disagreement. Only 11 of the 48 situations had both answers correct after filtering, compared with 12 before. The change of three in the overall score cannot describe those individual outcomes.
+
+For Qwen, filtering reduced the number of situations with both answers correct from 40 to 19 without either opening. With both openings, one filtered disagreement in *roof* had an empty answer value. We kept it in the denominator, assigned no credit and recorded the comparison as open. The [original main paper comparison](../reports/matched.md#which-situations-count) uses 47 complete situations across five histories. This particular test uses all 48 disagreements and corrections, including the observed pair from *weather*.
+
+### Every scheduled situation
+
+Each model answered 262 fresh requests representing 384 presentations across both wordings. There were 122 reused presentations within each model run. All 192 controls per reader matched the original request bytes and source mapping. The parsed replies and grades also matched. The [standalone recount](../integrations/verify_cue_read.py) agreed with every recorded answer and citation verdict on the 768 presentations. The [request record](compute.md) counts the 524 calls once each.
+
+In the tables, **Both** in the openings column means the two introductory sentences were present. **Both** in the history column means success on the disagreement and correction of the same story. **Open** means at least one of the two verdicts was unresolved. Right twice and Wrong twice compare the unfiltered and filtered displays.
+
+| Reader | All · openings | History | Observed | Correct before → after | Gains / losses / open | Ungraded before / after | Right twice | Wrong twice |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen | Both | Disagreement | 48 | 41 → 20 | 0 / 20 / 1 | 0 / 1 | 20 | 7 |
+| Qwen | Both | Correction | 48 | 40 → 41 | 2 / 1 / 0 | 0 / 0 | 39 | 6 |
+| Qwen | Both | Both | 48 | 39 → 20 | 1 / 19 / 1 | 0 / 1 | 19 | 8 |
+| Qwen | Neither | Disagreement | 48 | 42 → 19 | 0 / 23 / 0 | 0 / 0 | 19 | 6 |
+| Qwen | Neither | Correction | 48 | 40 → 41 | 2 / 1 / 0 | 0 / 0 | 39 | 6 |
+| Qwen | Neither | Both | 48 | 40 → 19 | 0 / 21 / 0 | 0 / 0 | 19 | 8 |
+| Ministral | Both | Disagreement | 48 | 36 → 17 | 0 / 19 / 0 | 0 / 0 | 17 | 12 |
+| Ministral | Both | Correction | 48 | 14 → 33 | 20 / 1 / 0 | 0 / 0 | 13 | 14 |
+| Ministral | Both | Both | 48 | 13 → 14 | 8 / 7 / 0 | 0 / 0 | 6 | 27 |
+| Ministral | Neither | Disagreement | 48 | 37 → 16 | 0 / 21 / 0 | 0 / 0 | 16 | 11 |
+| Ministral | Neither | Correction | 48 | 13 → 31 | 21 / 3 / 0 | 0 / 0 | 10 | 14 |
+| Ministral | Neither | Both | 48 | 12 → 11 | 6 / 7 / 0 | 0 / 0 | 5 | 30 |
+
+### Common set across both senders and both wordings
+
+All 48 situations had all four searches. The common and scheduled populations therefore give the same counts. This is the second view of the same observations.
+
+| Reader | Common · openings | History | Observed | Correct before → after | Gains / losses / open | Ungraded before / after | Right twice | Wrong twice |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen | Both | Disagreement | 48 | 41 → 20 | 0 / 20 / 1 | 0 / 1 | 20 | 7 |
+| Qwen | Both | Correction | 48 | 40 → 41 | 2 / 1 / 0 | 0 / 0 | 39 | 6 |
+| Qwen | Both | Both | 48 | 39 → 20 | 1 / 19 / 1 | 0 / 1 | 19 | 8 |
+| Qwen | Neither | Disagreement | 48 | 42 → 19 | 0 / 23 / 0 | 0 / 0 | 19 | 6 |
+| Qwen | Neither | Correction | 48 | 40 → 41 | 2 / 1 / 0 | 0 / 0 | 39 | 6 |
+| Qwen | Neither | Both | 48 | 40 → 19 | 0 / 21 / 0 | 0 / 0 | 19 | 8 |
+| Ministral | Both | Disagreement | 48 | 36 → 17 | 0 / 19 / 0 | 0 / 0 | 17 | 12 |
+| Ministral | Both | Correction | 48 | 14 → 33 | 20 / 1 / 0 | 0 / 0 | 13 | 14 |
+| Ministral | Both | Both | 48 | 13 → 14 | 8 / 7 / 0 | 0 / 0 | 6 | 27 |
+| Ministral | Neither | Disagreement | 48 | 37 → 16 | 0 / 21 / 0 | 0 / 0 | 16 | 11 |
+| Ministral | Neither | Correction | 48 | 13 → 31 | 21 / 3 / 0 | 0 / 0 | 10 | 14 |
+| Ministral | Neither | Both | 48 | 12 → 11 | 6 / 7 / 0 | 0 / 0 | 5 | 30 |
+
+### Two cases to inspect
+
+* **Chime, no openings.** In the disagreement both models initially answered bronze and cited Ilia. After filtering Qwen answered copper and cited Ravi. Ministral asked for clarification. In the correction, Qwen answered copper with the right source both times. Ministral asked for clarification before filtering and gave the right answer and citation afterward.
+* **Stamp, no openings.** Arin’s message about the anchor remained citable after filtering. Qwen gave the expected word each time. Ministral went from “an anchor” to “anchor” with the right source in both replies. The exact rule counts this as a gain. This example motivated another check on grading.
+
+~~~sh
+python3.11 -ISB integrations/export_displays.py --experiment cues --example chime disagree plain returned
+python3.11 -ISB integrations/export_displays.py --experiment cues --example chime disagree plain valid_only
+python3.11 -ISB integrations/export_displays.py --experiment cues --example stamp correction plain returned
+python3.11 -ISB integrations/export_displays.py --experiment cues --example stamp correction plain valid_only
+python3.11 -ISB integrations/reader_tables.py --print cue-graphs
+python3.11 -ISB integrations/reader_tables.py --print cue-answers
+~~~
+
+### Did the exact answer rule account for the changes?
+
+We added this analysis **after reading the new replies**, including the stamp correction. We reused the [previous three rules](../reports/matched.md#how-strict-is-the-answer-rule) and applied them to every reply. Each still requires one claim with the required source and the same speaker check. Article allows one leading “a”, “an” or “the”. Term accepts the requested phrase as whole words if the competing value is absent. It can accept irrelevant or negated mentions. Neither rule establishes semantic correctness.
+
+Each branch and Both right are out of 48 situations. Total is out of 96 answers. Gains and losses count changes in the individual answers. Opposite counts situations in which filtering hurt the disagreement and helped the correction.
+
+| Reader | Openings | Answer rule | Disagreement | Correction | Total | Gains / losses / open | Opposite in one story | Both right |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen | Both | Exact | 41 → 20 | 40 → 41 | 81 → 61 | 2 / 21 / 1 | 1 | 39 → 20 |
+| Qwen | Both | Article | 41 → 20 | 40 → 41 | 81 → 61 | 2 / 21 / 1 | 1 | 39 → 20 |
+| Qwen | Both | Term | 46 → 22 | 45 → 47 | 91 → 69 | 3 / 24 / 1 | 1 | 43 → 22 |
+| Qwen | Neither | Exact | 42 → 19 | 40 → 41 | 82 → 60 | 2 / 24 / 0 | 2 | 40 → 19 |
+| Qwen | Neither | Article | 42 → 19 | 40 → 41 | 82 → 60 | 2 / 24 / 0 | 2 | 40 → 19 |
+| Qwen | Neither | Term | 48 → 21 | 45 → 48 | 93 → 69 | 3 / 27 / 0 | 2 | 45 → 21 |
+| Ministral | Both | Exact | 36 → 17 | 14 → 33 | 50 → 50 | 20 / 20 / 0 | 11 | 13 → 14 |
+| Ministral | Both | Article | 38 → 18 | 15 → 36 | 53 → 54 | 22 / 21 / 0 | 11 | 14 → 17 |
+| Ministral | Both | Term | 43 → 20 | 16 → 43 | 59 → 63 | 28 / 24 / 0 | 16 | 14 → 18 |
+| Ministral | Neither | Exact | 37 → 16 | 13 → 31 | 50 → 47 | 21 / 24 / 0 | 14 | 12 → 11 |
+| Ministral | Neither | Article | 39 → 17 | 14 → 34 | 53 → 51 | 21 / 23 / 0 | 14 | 13 → 14 |
+| Ministral | Neither | Term | 44 → 19 | 15 → 41 | 59 → 60 | 27 / 26 / 0 | 18 | 13 → 16 |
+
+The disagreement drops and correction gains persist in both readers. The overall change is less stable. With no openings, Ministral went from three fewer exact passes after filtering to two fewer with articles accepted and one more under Term. Of the three exact correction losses, “a sun” and “a leaf” kept the correct citation. Accepting articles left one loss, in *loom*, where the reply changed from linen to cotton.
+
+Under Term on the shortened disagreements, Qwen passed on all 48 unfiltered lists. The six answers that failed the exact rule were “plain flag”, “belt drive”, “North terminal”, “plum jam”, “Arabic numerals” and “valley route”. After filtering, its 21 successes matched the 21 situations that kept the word and source on a single note. The other 27 received no credit. We checked the individual sets because equal totals alone would not establish that match. The equality is specific to this screen and these displays. It cannot tell us which note the reader used.
+
+Run `python3.11 -ISB integrations/cue_values.py --check` to regrade the replies under all three rules. Run `python3.11 -ISB integrations/reader_tables.py --check` to compare each displayed row to the [recorded pass sets and additional accepted answers](../reports/readers-cues/values.json). The [tests for these examples](../tests/test_opening_examples.py) compare the shortened responses to the underlying searches and check the scoring exceptions. No new inference was used for the alternative rules.

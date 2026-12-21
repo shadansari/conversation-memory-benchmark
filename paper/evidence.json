@@ -19569,6 +19569,1072 @@
       }
     }
   },
+  "note_positions": {
+    "common": 29,
+    "study": {
+      "n": 34,
+      "readers": {
+        "ministral": {
+          "citation": {
+            "R1": {
+              "latest": {
+                "after": 34,
+                "before": 32,
+                "both": 32,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 34,
+                "before": 32,
+                "both": 32,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 34,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 34,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "R2": {
+              "latest": {
+                "after": 34,
+                "before": 28,
+                "both": 28,
+                "from_open": 0,
+                "gain": 6,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 34,
+                "before": 28,
+                "both": 28,
+                "from_open": 0,
+                "gain": 6,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 34,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 34,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "four": {
+              "after": 33,
+              "before": 44,
+              "both": 31,
+              "from_open": 0,
+              "gain": 2,
+              "loss": 13,
+              "n": 48,
+              "neither": 1,
+              "open": 1,
+              "to_open": 0
+            },
+            "two": {
+              "after": 27,
+              "before": 32,
+              "both": 25,
+              "from_open": 0,
+              "gain": 2,
+              "loss": 7,
+              "n": 34,
+              "neither": 0,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "exact": {
+            "R1": {
+              "latest": {
+                "after": 30,
+                "before": 28,
+                "both": 28,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 0,
+                "n": 34,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 29,
+                "before": 28,
+                "both": 28,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 34,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 30,
+                "before": 30,
+                "both": 30,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 30,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 34,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "R2": {
+              "latest": {
+                "after": 27,
+                "before": 23,
+                "both": 22,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 1,
+                "n": 34,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 27,
+                "before": 23,
+                "both": 22,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 1,
+                "n": 34,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 28,
+                "before": 27,
+                "both": 27,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 34,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 28,
+                "before": 27,
+                "both": 27,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 34,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "four": {
+              "after": 27,
+              "before": 35,
+              "both": 25,
+              "from_open": 0,
+              "gain": 2,
+              "loss": 10,
+              "n": 48,
+              "neither": 11,
+              "open": 0,
+              "to_open": 0
+            },
+            "two": {
+              "after": 22,
+              "before": 25,
+              "both": 20,
+              "from_open": 0,
+              "gain": 2,
+              "loss": 5,
+              "n": 34,
+              "neither": 7,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "patterns": {
+            "1111": 1,
+            "2111": 6,
+            "2112": 1,
+            "2121": 33,
+            "2122": 2,
+            "2211": 1,
+            "2221": 1,
+            "2222": 2,
+            "2?22": 1
+          }
+        },
+        "qwen": {
+          "citation": {
+            "R1": {
+              "latest": {
+                "after": 34,
+                "before": 14,
+                "both": 14,
+                "from_open": 0,
+                "gain": 20,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 34,
+                "before": 14,
+                "both": 14,
+                "from_open": 0,
+                "gain": 20,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 34,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 34,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "R2": {
+              "latest": {
+                "after": 34,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 34,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 34,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 34,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "four": {
+              "after": 15,
+              "before": 47,
+              "both": 15,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 32,
+              "n": 48,
+              "neither": 1,
+              "open": 0,
+              "to_open": 0
+            },
+            "two": {
+              "after": 12,
+              "before": 34,
+              "both": 12,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 22,
+              "n": 34,
+              "neither": 0,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "exact": {
+            "R1": {
+              "latest": {
+                "after": 29,
+                "before": 12,
+                "both": 12,
+                "from_open": 0,
+                "gain": 17,
+                "loss": 0,
+                "n": 34,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 29,
+                "before": 12,
+                "both": 12,
+                "from_open": 0,
+                "gain": 17,
+                "loss": 0,
+                "n": 34,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "R2": {
+              "latest": {
+                "after": 29,
+                "before": 24,
+                "both": 24,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 0,
+                "n": 34,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 29,
+                "before": 24,
+                "both": 24,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 0,
+                "n": 34,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 34,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "four": {
+              "after": 13,
+              "before": 40,
+              "both": 13,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 27,
+              "n": 48,
+              "neither": 8,
+              "open": 0,
+              "to_open": 0
+            },
+            "two": {
+              "after": 10,
+              "before": 29,
+              "both": 10,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 19,
+              "n": 34,
+              "neither": 5,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "patterns": {
+            "1122": 1,
+            "2111": 4,
+            "2121": 15,
+            "2122": 3,
+            "2211": 4,
+            "2221": 21
+          }
+        }
+      }
+    },
+    "wording": {
+      "n": 29,
+      "readers": {
+        "ministral": {
+          "citation": {
+            "R1": {
+              "latest": {
+                "after": 29,
+                "before": 28,
+                "both": 28,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 29,
+                "before": 28,
+                "both": 28,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "R2": {
+              "latest": {
+                "after": 29,
+                "before": 21,
+                "both": 21,
+                "from_open": 0,
+                "gain": 8,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 29,
+                "before": 21,
+                "both": 21,
+                "from_open": 0,
+                "gain": 8,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "four": {
+              "after": 24,
+              "before": 40,
+              "both": 23,
+              "from_open": 0,
+              "gain": 1,
+              "loss": 17,
+              "n": 48,
+              "neither": 5,
+              "open": 2,
+              "to_open": 0
+            },
+            "two": {
+              "after": 20,
+              "before": 29,
+              "both": 20,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 9,
+              "n": 29,
+              "neither": 0,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "exact": {
+            "R1": {
+              "latest": {
+                "after": 25,
+                "before": 24,
+                "both": 24,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 29,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 23,
+                "before": 24,
+                "both": 23,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 1,
+                "n": 29,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 25,
+                "before": 25,
+                "both": 25,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 25,
+                "before": 23,
+                "both": 23,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 0,
+                "n": 29,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "R2": {
+              "latest": {
+                "after": 24,
+                "before": 15,
+                "both": 14,
+                "from_open": 0,
+                "gain": 10,
+                "loss": 1,
+                "n": 29,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 22,
+                "before": 15,
+                "both": 14,
+                "from_open": 0,
+                "gain": 8,
+                "loss": 1,
+                "n": 29,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 24,
+                "before": 24,
+                "both": 24,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 24,
+                "before": 22,
+                "both": 22,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 0,
+                "n": 29,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "four": {
+              "after": 16,
+              "before": 30,
+              "both": 15,
+              "from_open": 0,
+              "gain": 1,
+              "loss": 15,
+              "n": 48,
+              "neither": 17,
+              "open": 0,
+              "to_open": 0
+            },
+            "two": {
+              "after": 14,
+              "before": 21,
+              "both": 13,
+              "from_open": 0,
+              "gain": 1,
+              "loss": 8,
+              "n": 29,
+              "neither": 7,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "patterns": {
+            "1111": 4,
+            "1121": 1,
+            "2111": 9,
+            "2121": 24,
+            "2122": 3,
+            "2211": 1,
+            "2221": 3,
+            "2222": 3
+          }
+        },
+        "qwen": {
+          "citation": {
+            "R1": {
+              "latest": {
+                "after": 29,
+                "before": 11,
+                "both": 11,
+                "from_open": 0,
+                "gain": 18,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 29,
+                "before": 11,
+                "both": 11,
+                "from_open": 0,
+                "gain": 18,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "R2": {
+              "latest": {
+                "after": 29,
+                "before": 25,
+                "both": 25,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 29,
+                "before": 25,
+                "both": 25,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 29,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "four": {
+              "after": 13,
+              "before": 48,
+              "both": 13,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 35,
+              "n": 48,
+              "neither": 0,
+              "open": 0,
+              "to_open": 0
+            },
+            "two": {
+              "after": 9,
+              "before": 29,
+              "both": 9,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 20,
+              "n": 29,
+              "neither": 0,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "exact": {
+            "R1": {
+              "latest": {
+                "after": 26,
+                "before": 10,
+                "both": 10,
+                "from_open": 0,
+                "gain": 16,
+                "loss": 0,
+                "n": 29,
+                "neither": 3,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 25,
+                "before": 10,
+                "both": 10,
+                "from_open": 0,
+                "gain": 15,
+                "loss": 0,
+                "n": 29,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 26,
+                "before": 26,
+                "both": 26,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 3,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 26,
+                "before": 25,
+                "both": 25,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 29,
+                "neither": 3,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "R2": {
+              "latest": {
+                "after": 25,
+                "before": 21,
+                "both": 21,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 0,
+                "n": 29,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_1": {
+                "after": 24,
+                "before": 21,
+                "both": 21,
+                "from_open": 0,
+                "gain": 3,
+                "loss": 0,
+                "n": 29,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "latest_to_named_2": {
+                "after": 25,
+                "before": 25,
+                "both": 25,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 29,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "named": {
+                "after": 25,
+                "before": 24,
+                "both": 24,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 29,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "four": {
+              "after": 10,
+              "before": 37,
+              "both": 10,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 27,
+              "n": 48,
+              "neither": 11,
+              "open": 0,
+              "to_open": 0
+            },
+            "two": {
+              "after": 6,
+              "before": 22,
+              "both": 6,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 16,
+              "n": 29,
+              "neither": 7,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "patterns": {
+            "2111": 5,
+            "2121": 13,
+            "2122": 3,
+            "2211": 4,
+            "2221": 20,
+            "2222": 3
+          }
+        }
+      }
+    }
+  },
   "omissions": {
     "common": {
       "label": {
@@ -24089,6 +25155,5110 @@
       }
     }
   },
+  "receipt": {
+    "study": {
+      "calls": 624,
+      "n": 48,
+      "presentations": 864,
+      "readers": {
+        "ministral": {
+          "citation": {
+            "all": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 33
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 38
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 46
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 37
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 37,
+                      "before": 46,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 1,
+                      "open": 2,
+                      "to_open": 1
+                    },
+                    "valid_first": {
+                      "after": 40,
+                      "before": 46,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 6,
+                      "n": 48,
+                      "neither": 2,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 42
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 44
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 41,
+                      "before": 42,
+                      "both": 38,
+                      "from_open": 0,
+                      "gain": 3,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 2,
+                      "open": 1,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 44,
+                      "before": 42,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 3,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 2,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 31,
+              "open": 0,
+              "two": 25
+            },
+            "any": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 1,
+                  "passed": 42
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 34
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 1,
+                  "passed": 38
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 39,
+                      "before": 47,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 1,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 41,
+                      "before": 47,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 6,
+                      "n": 48,
+                      "neither": 1,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 43
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 45
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 42,
+                      "before": 43,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 2,
+                      "open": 1,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 45,
+                      "before": 43,
+                      "both": 43,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 2,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 33,
+              "open": 0,
+              "two": 27
+            },
+            "first": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 47
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 2,
+                  "passed": 46
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 47
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 46
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 46,
+                      "before": 47,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 2,
+                      "to_open": 1
+                    },
+                    "valid_first": {
+                      "after": 47,
+                      "before": 47,
+                      "both": 47,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 1,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 46,
+              "open": 1,
+              "two": 34
+            },
+            "names": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 46
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 2,
+                  "passed": 45
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 46
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 46
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 46,
+                      "before": 47,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 2,
+                      "to_open": 1
+                    },
+                    "valid_first": {
+                      "after": 47,
+                      "before": 47,
+                      "both": 47,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 1,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 47,
+                      "before": 47,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 47,
+                      "before": 47,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 44,
+              "open": 1,
+              "two": 32
+            },
+            "peer": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 47
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 47
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 47
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 47,
+                      "before": 47,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 47,
+                      "before": 47,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 46,
+              "open": 0,
+              "two": 32
+            }
+          },
+          "exact": {
+            "all": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 32
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 26
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 31
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 30
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 32
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 30,
+                      "before": 36,
+                      "both": 30,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 6,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 32,
+                      "before": 36,
+                      "both": 32,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 33
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 32
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 32,
+                      "before": 33,
+                      "both": 30,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 13,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 36,
+                      "before": 33,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 3,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 25,
+              "open": 0,
+              "two": 20
+            },
+            "any": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 33
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 28
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 31
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 31
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 32
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 31,
+                      "before": 36,
+                      "both": 30,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 6,
+                      "n": 48,
+                      "neither": 11,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 32,
+                      "before": 36,
+                      "both": 32,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 36
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 38
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 36,
+                      "before": 36,
+                      "both": 34,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 9,
+                      "open": 1,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 38,
+                      "before": 36,
+                      "both": 36,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 9,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 27,
+              "open": 0,
+              "two": 22
+            },
+            "first": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 37
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 40
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 38
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 37
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 40
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 38
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 40,
+                      "before": 37,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 3,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 2,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 38,
+                      "before": 37,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 10,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 40,
+                      "before": 39,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 39,
+                      "before": 39,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 9,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 37,
+              "open": 0,
+              "two": 27
+            },
+            "names": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 36
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 36
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 37
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 37
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 37
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 37
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 37,
+                      "before": 37,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 10,
+                      "open": 1,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 37,
+                      "before": 37,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 11,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 37
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 36,
+                      "before": 36,
+                      "both": 35,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 11,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 37,
+                      "before": 36,
+                      "both": 36,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 11,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 35,
+              "open": 0,
+              "two": 25
+            },
+            "peer": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 39
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 38
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 39
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 39,
+                      "before": 40,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 40,
+                      "before": 40,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 38
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 38,
+                      "before": 39,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 39,
+                      "before": 39,
+                      "both": 38,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 37,
+              "open": 0,
+              "two": 25
+            }
+          },
+          "pairs": {
+            "earlier": 0,
+            "first_displayed": 0,
+            "last_displayed": 1,
+            "later": 27,
+            "other": 6
+          },
+          "patterns": {
+            "always_R1": 1,
+            "always_R2": 2,
+            "earlier": 0,
+            "incomplete": 1,
+            "later": 33,
+            "order_only": 1,
+            "other": 10
+          },
+          "repeats": {
+            "answer": [],
+            "distinct": 213,
+            "grade": [],
+            "n": 288
+          },
+          "usage": {
+            "calls": 624,
+            "completion_tokens": 31145,
+            "format": {
+              "blank_value": 3,
+              "scored": 621
+            },
+            "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+            "occurrences": 864,
+            "prompt_tokens": 325720,
+            "runtime_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6",
+            "seconds": 726.5108,
+            "sha256": "5dbc3647eb563b9f8d3c70ec3d906cce84b86bb35c5e0b8a36e7df3937ab7174"
+          }
+        },
+        "qwen": {
+          "citation": {
+            "all": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 22
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 35
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 31
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 43
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 39,
+                      "before": 47,
+                      "both": 38,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 9,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 43,
+                      "before": 47,
+                      "both": 43,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 1,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 23
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 43
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 43,
+                      "before": 23,
+                      "both": 19,
+                      "from_open": 0,
+                      "gain": 24,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 1,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 36,
+                      "before": 23,
+                      "both": 23,
+                      "from_open": 0,
+                      "gain": 13,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 15,
+              "open": 0,
+              "two": 12
+            },
+            "any": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 22
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 36
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 31
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 43
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 40,
+                      "before": 47,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 43,
+                      "before": 47,
+                      "both": 43,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 1,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 23
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 44
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 44,
+                      "before": 23,
+                      "both": 19,
+                      "from_open": 0,
+                      "gain": 25,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 36,
+                      "before": 23,
+                      "both": 23,
+                      "from_open": 0,
+                      "gain": 13,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 15,
+              "open": 0,
+              "two": 12
+            },
+            "first": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 47
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 47,
+                      "before": 48,
+                      "both": 47,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 47,
+                      "before": 48,
+                      "both": 47,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 47,
+              "open": 0,
+              "two": 34
+            },
+            "names": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 47
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 47,
+                      "before": 48,
+                      "both": 47,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 47
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 47,
+                      "before": 48,
+                      "both": 47,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 47,
+              "open": 0,
+              "two": 34
+            },
+            "peer": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 48,
+              "open": 0,
+              "two": 34
+            }
+          },
+          "exact": {
+            "all": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 19
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 30
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 26
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 33
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 33,
+                      "before": 39,
+                      "both": 31,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 36,
+                      "before": 39,
+                      "both": 35,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 20
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 38
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 31
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 38,
+                      "before": 20,
+                      "both": 17,
+                      "from_open": 0,
+                      "gain": 21,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 31,
+                      "before": 20,
+                      "both": 20,
+                      "from_open": 0,
+                      "gain": 11,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 17,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 13,
+              "open": 0,
+              "two": 10
+            },
+            "any": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 19
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 30
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 26
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 34
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 37
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 34,
+                      "before": 41,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 37,
+                      "before": 41,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 20
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 38
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 31
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 38,
+                      "before": 20,
+                      "both": 17,
+                      "from_open": 0,
+                      "gain": 21,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 31,
+                      "before": 20,
+                      "both": 20,
+                      "from_open": 0,
+                      "gain": 11,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 17,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 13,
+              "open": 0,
+              "two": 10
+            },
+            "first": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 41,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 41,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 41,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 41,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 41,
+              "open": 0,
+              "two": 29
+            },
+            "names": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 40
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 41,
+                      "before": 40,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 41,
+                      "before": 40,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 41,
+                      "before": 40,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 41,
+                      "before": 40,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 40,
+              "open": 0,
+              "two": 29
+            },
+            "peer": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 42
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 42
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 41,
+              "open": 0,
+              "two": 29
+            }
+          },
+          "pairs": {
+            "earlier": 0,
+            "first_displayed": 0,
+            "last_displayed": 3,
+            "later": 12,
+            "other": 19
+          },
+          "patterns": {
+            "always_R1": 0,
+            "always_R2": 0,
+            "earlier": 0,
+            "incomplete": 0,
+            "later": 15,
+            "order_only": 5,
+            "other": 28
+          },
+          "repeats": {
+            "answer": [],
+            "distinct": 213,
+            "grade": [],
+            "n": 288
+          },
+          "usage": {
+            "calls": 624,
+            "completion_tokens": 37073,
+            "format": {
+              "scored": 624
+            },
+            "model": "Qwen3.5-9B-Q4_K_M",
+            "occurrences": 864,
+            "prompt_tokens": 327914,
+            "runtime_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6",
+            "seconds": 952.166,
+            "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+          }
+        }
+      },
+      "two": 34
+    },
+    "wording": {
+      "calls": 636,
+      "n": 48,
+      "presentations": 864,
+      "readers": {
+        "ministral": {
+          "citation": {
+            "all": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 36
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 27
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 34
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 42
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 32
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 39
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 32,
+                      "before": 42,
+                      "both": 31,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 10,
+                      "n": 48,
+                      "neither": 4,
+                      "open": 2,
+                      "to_open": 1
+                    },
+                    "valid_first": {
+                      "after": 39,
+                      "before": 42,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 5,
+                      "n": 48,
+                      "neither": 3,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 36,
+                      "before": 41,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 3,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 4,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 40,
+                      "before": 41,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 23,
+              "open": 0,
+              "two": 20
+            },
+            "any": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 36
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 28
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 34
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 43
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 34
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 34,
+                      "before": 43,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 10,
+                      "n": 48,
+                      "neither": 4,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 40,
+                      "before": 43,
+                      "both": 38,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 5,
+                      "n": 48,
+                      "neither": 3,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 38,
+                      "from_open": 0,
+                      "gain": 4,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 3,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 5,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 24,
+              "open": 0,
+              "two": 20
+            },
+            "first": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 1,
+                  "passed": 47
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 2,
+                  "passed": 46
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 1,
+                  "passed": 47
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 46
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 47
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 46,
+                      "before": 47,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 2,
+                      "to_open": 1
+                    },
+                    "valid_first": {
+                      "after": 47,
+                      "before": 47,
+                      "both": 47,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 46
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 47
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 46,
+                      "before": 47,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 2,
+                      "to_open": 1
+                    },
+                    "valid_first": {
+                      "after": 47,
+                      "before": 47,
+                      "both": 47,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 46,
+              "open": 2,
+              "two": 29
+            },
+            "names": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 1,
+                  "passed": 47
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 2,
+                  "passed": 40
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 1,
+                  "passed": 45
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 43
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 45
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 43,
+                      "before": 47,
+                      "both": 43,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 2,
+                      "to_open": 1
+                    },
+                    "valid_first": {
+                      "after": 45,
+                      "before": 47,
+                      "both": 45,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 47
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 40
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 45
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 40,
+                      "before": 47,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 6,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 2,
+                      "to_open": 1
+                    },
+                    "valid_first": {
+                      "after": 45,
+                      "before": 47,
+                      "both": 45,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 40,
+              "open": 2,
+              "two": 29
+            },
+            "peer": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 42
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 46
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 45
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 46
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 45,
+                      "before": 48,
+                      "both": 45,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 46,
+                      "before": 48,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 46
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 42,
+                      "before": 48,
+                      "both": 42,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 6,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 46,
+                      "before": 48,
+                      "both": 46,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 42,
+              "open": 0,
+              "two": 29
+            }
+          },
+          "exact": {
+            "all": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 27
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 19
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 26
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 32
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 23
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 29
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 23,
+                      "before": 32,
+                      "both": 21,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 11,
+                      "n": 48,
+                      "neither": 14,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 29,
+                      "before": 32,
+                      "both": 26,
+                      "from_open": 0,
+                      "gain": 3,
+                      "loss": 6,
+                      "n": 48,
+                      "neither": 13,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 31
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 27
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 31
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 27,
+                      "before": 31,
+                      "both": 24,
+                      "from_open": 0,
+                      "gain": 3,
+                      "loss": 7,
+                      "n": 48,
+                      "neither": 14,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 31,
+                      "before": 31,
+                      "both": 29,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 15,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 15,
+              "open": 0,
+              "two": 13
+            },
+            "any": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 28
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 20
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 26
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 34
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 24
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 29
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 24,
+                      "before": 34,
+                      "both": 22,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 12,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 29,
+                      "before": 34,
+                      "both": 27,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 7,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 33
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 35
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 35
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 35,
+                      "before": 33,
+                      "both": 31,
+                      "from_open": 0,
+                      "gain": 4,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 11,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 35,
+                      "before": 33,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 13,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 16,
+              "open": 0,
+              "two": 14
+            },
+            "first": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 1,
+                  "passed": 37
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 2,
+                  "passed": 39
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 1,
+                  "passed": 38
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 37
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 39
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 38
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 39,
+                      "before": 37,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 2,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 38,
+                      "before": 37,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 9,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 37
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 2,
+                      "passed": 39
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 1,
+                      "passed": 38
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 39,
+                      "before": 37,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 2,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 38,
+                      "before": 37,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 9,
+                      "open": 1,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 37,
+              "open": 1,
+              "two": 23
+            },
+            "names": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 36
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 31
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 34
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 33
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 34
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 33,
+                      "before": 36,
+                      "both": 32,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 11,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 34,
+                      "before": 36,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 11,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 31
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 34
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 31,
+                      "before": 36,
+                      "both": 30,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 6,
+                      "n": 48,
+                      "neither": 11,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 34,
+                      "before": 36,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 11,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 30,
+              "open": 0,
+              "two": 21
+            },
+            "peer": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 38
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 31
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 34
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 38
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 33
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 34
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 33,
+                      "before": 38,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 5,
+                      "n": 48,
+                      "neither": 10,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 34,
+                      "before": 38,
+                      "both": 34,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 10,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 31
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 31,
+                      "before": 40,
+                      "both": 31,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 9,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 36,
+                      "before": 40,
+                      "both": 36,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 31,
+              "open": 0,
+              "two": 22
+            }
+          },
+          "pairs": {
+            "earlier": 0,
+            "first_displayed": 0,
+            "last_displayed": 0,
+            "later": 20,
+            "other": 9
+          },
+          "patterns": {
+            "always_R1": 4,
+            "always_R2": 3,
+            "earlier": 0,
+            "incomplete": 0,
+            "later": 24,
+            "order_only": 1,
+            "other": 16
+          },
+          "repeats": {
+            "answer": [],
+            "distinct": 234,
+            "grade": [],
+            "n": 288
+          },
+          "usage": {
+            "calls": 636,
+            "completion_tokens": 31501,
+            "format": {
+              "blank_value": 6,
+              "scored": 630
+            },
+            "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+            "occurrences": 864,
+            "prompt_tokens": 334136,
+            "runtime_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6",
+            "seconds": 733.6355,
+            "sha256": "5dbc3647eb563b9f8d3c70ec3d906cce84b86bb35c5e0b8a36e7df3937ab7174"
+          }
+        },
+        "qwen": {
+          "citation": {
+            "all": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 21
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 33
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 27
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 39,
+                      "before": 48,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 9,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 39,
+                      "before": 48,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 9,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 21
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 42,
+                      "before": 21,
+                      "both": 18,
+                      "from_open": 0,
+                      "gain": 24,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 3,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 36,
+                      "before": 21,
+                      "both": 21,
+                      "from_open": 0,
+                      "gain": 15,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 13,
+              "open": 0,
+              "two": 9
+            },
+            "any": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 21
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 33
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 27
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 39,
+                      "before": 48,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 9,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 39,
+                      "before": 48,
+                      "both": 39,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 9,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 21
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 42,
+                      "before": 21,
+                      "both": 18,
+                      "from_open": 0,
+                      "gain": 24,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 3,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 36,
+                      "before": 21,
+                      "both": 21,
+                      "from_open": 0,
+                      "gain": 15,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 13,
+              "open": 0,
+              "two": 9
+            },
+            "first": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 48,
+              "open": 0,
+              "two": 29
+            },
+            "names": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 48,
+              "open": 0,
+              "two": 29
+            },
+            "peer": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 48
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 48
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 48,
+                      "before": 48,
+                      "both": 48,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 0,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 48,
+              "open": 0,
+              "two": 29
+            }
+          },
+          "exact": {
+            "all": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 17
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 25
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 22
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 38
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 31
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 32
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 31,
+                      "before": 38,
+                      "both": 30,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 9,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 32,
+                      "before": 38,
+                      "both": 30,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 18
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 32
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 29
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 32,
+                      "before": 18,
+                      "both": 14,
+                      "from_open": 0,
+                      "gain": 18,
+                      "loss": 4,
+                      "n": 48,
+                      "neither": 12,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 29,
+                      "before": 18,
+                      "both": 17,
+                      "from_open": 0,
+                      "gain": 12,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 18,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 10,
+              "open": 0,
+              "two": 6
+            },
+            "any": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 17
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 25
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 22
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 33
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 34
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 33,
+                      "before": 41,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 34,
+                      "before": 41,
+                      "both": 33,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 8,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 19
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 36
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 32
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 36,
+                      "before": 19,
+                      "both": 16,
+                      "from_open": 0,
+                      "gain": 20,
+                      "loss": 3,
+                      "n": 48,
+                      "neither": 9,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 32,
+                      "before": 19,
+                      "both": 19,
+                      "from_open": 0,
+                      "gain": 13,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 16,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 10,
+              "open": 0,
+              "two": 6
+            },
+            "first": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 42
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 42
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 42,
+                      "before": 41,
+                      "both": 41,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 0,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 41,
+              "open": 0,
+              "two": 25
+            },
+            "names": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 38
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 38
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 39
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 38
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 38
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 38,
+                      "before": 38,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 9,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 39,
+                      "before": 38,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 38
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 39
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 38,
+                      "before": 39,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 8,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 39,
+                      "before": 39,
+                      "both": 37,
+                      "from_open": 0,
+                      "gain": 2,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 37,
+              "open": 0,
+              "two": 22
+            },
+            "peer": {
+              "both": {
+                "returned": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                },
+                "reverse": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 40
+                },
+                "valid_first": {
+                  "missing": 0,
+                  "n": 48,
+                  "open": 0,
+                  "passed": 41
+                }
+              },
+              "dates": {
+                "recorded": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 40,
+                      "before": 41,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 7,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 41,
+                      "before": 41,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 1,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                },
+                "swapped": {
+                  "orders": {
+                    "returned": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 42
+                    },
+                    "reverse": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 40
+                    },
+                    "valid_first": {
+                      "missing": 0,
+                      "n": 48,
+                      "open": 0,
+                      "passed": 41
+                    }
+                  },
+                  "shifts": {
+                    "reverse": {
+                      "after": 40,
+                      "before": 42,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 0,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 6,
+                      "open": 0,
+                      "to_open": 0
+                    },
+                    "valid_first": {
+                      "after": 41,
+                      "before": 42,
+                      "both": 40,
+                      "from_open": 0,
+                      "gain": 1,
+                      "loss": 2,
+                      "n": 48,
+                      "neither": 5,
+                      "open": 0,
+                      "to_open": 0
+                    }
+                  }
+                }
+              },
+              "four": 40,
+              "open": 0,
+              "two": 24
+            }
+          },
+          "pairs": {
+            "earlier": 0,
+            "first_displayed": 0,
+            "last_displayed": 2,
+            "later": 9,
+            "other": 18
+          },
+          "patterns": {
+            "always_R1": 0,
+            "always_R2": 3,
+            "earlier": 0,
+            "incomplete": 0,
+            "later": 13,
+            "order_only": 4,
+            "other": 28
+          },
+          "repeats": {
+            "answer": [],
+            "distinct": 234,
+            "grade": [],
+            "n": 288
+          },
+          "usage": {
+            "calls": 636,
+            "completion_tokens": 37839,
+            "format": {
+              "scored": 636
+            },
+            "model": "Qwen3.5-9B-Q4_K_M",
+            "occurrences": 864,
+            "prompt_tokens": 336286,
+            "runtime_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6",
+            "seconds": 975.7486,
+            "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+          }
+        }
+      },
+      "two": 29
+    }
+  },
   "sensitivity": {
     "ministral": {
       "correction": {
@@ -24622,6 +30792,8 @@
     "readers-pilot/qwen/analysis.json": "3d0e5f0ae57e263dfcbce0088094d69f9d749103bf0c42bdcc36bb8717da60da",
     "readers-positions-study/comparison.json": "7727e46794165782d8517649428d0648d3210c2851be66777c939557f3107ed9",
     "readers-positions-wording/comparison.json": "56784b58f832c81e4274b42126d880beb65c43b47e690eca0ce31994b0890e5e",
+    "readers-receipt-study/comparison.json": "3083abed05dd4cf645c3765da13969b831da3faf0984abd1be41525d147f388a",
+    "readers-receipt-wording/comparison.json": "62ea0420659413a1c885138404c568f276d13dc947ee699640502fe7a6b5e3fc",
     "readers-study/actions.json": "eb5be32a12720f059316cce801ac241a368b60def61b84a3d80a20c9fbc35d97",
     "readers-study/audit.json": "d950313a7a97b38088072ca58754de7550511d2837c0f0e16c833b0addd888bb",
     "readers-study/first_source.json": "b87d6d34a8496ef303c51641c46b34483d7a8436243a9da51c934212b1ddd994",
@@ -24647,6 +30819,7 @@
     "readers-wording/proofs.json": "487b55f92fcd675b3a2a03cafa81d62388f427a6fd7ddc63068a78bee20235cb",
     "readers-wording/qwen/analysis.json": "27dd330adcd5d73affb3f001347c6b0e1154201fda27350d555db2eceb8afa5d",
     "readers-wording/values.json": "c4f90255360dc9132a8bbb23a166b3c6ac33a78a7aef1c36755ff27d7bd7cd7c",
+    "receipt-positions.json": "ccdd13d3286699fa3fb980ea4b232858ca6a33699fc50ba1c250ae0df08248bb",
     "recheck/analysis.json": "d1ed33700e8db505c11b7829d43bdded59634ef569f14ca329c85a43b9282683",
     "recheck/policies/analysis.json": "8c40cf8a176e84eafbc453d00320f401a84c96b68c34627b2a61a6203ac51ced",
     "study/analysis.json": "25ed949d8ebf62d33a5a2827ee9d26f7edc3e6bb393cb5bbeb428342315d92c3",

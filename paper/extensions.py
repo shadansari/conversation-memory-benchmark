@@ -583,3 +583,90 @@ def instruction(read,claims,graph):
                      for version,tests in r["reordered"].items()}
         readers[name]=dict(views=views,reordered=reordered,repeats=r["repeats"],usage=r["usage"],formats=r["formats"])
     return dict(base=base,readers=readers,calls=plan["calls"],presentations=plan["occurrences"])
+
+def note_positions(read,dates):
+    data = read("receipt-positions.json")
+    out = {}
+    for phase in ("study","wording"):
+        doc = data[phase]
+        target = dates[phase]
+        n = len(doc["two_notes"])
+        require(n==target["two"], "Unexpected position sample")
+        rows = {}
+        for model in MODELS:
+            r = doc["readers"][model]
+            base = target["readers"][model]
+            require(sum(r["patterns"].values())==48 and
+                    r["patterns"].get("2121",0)==base["citation"]["any"]["four"],
+                    "Different citation patterns")
+            result = {}
+            for test in ("citation","exact"):
+                entries = r[test]
+                effects = {}
+                for label,group in entries["positions"].items():
+                    cells = {k:change(x) for k,x in group.items()}
+                    for i,side in enumerate(("before","after"),1):
+                        contrast = cells["latest_to_named_"+str(i)]
+                        require(contrast["before"]==cells["latest"][side] and
+                                contrast["after"]==cells["named"][side] and
+                                all(pair["n"]==n for pair in cells.values()),
+                                "Different paired question totals")
+                    effects[label] = cells
+                for k,subset in (("names_to_latest","two"),("all_names_to_latest","four")):
+                    comp = change(entries[k])
+                    require(comp["before"]==base[test]["names"][subset] and
+                            comp["after"]==base[test]["any"][subset], "Different all-display scores")
+                    effects[subset] = comp
+                result[test] = effects
+            rows[model] = dict(result,patterns=r["patterns"])
+        out[phase] = dict(n=n,readers=rows)
+    common = set(data["study"]["two_notes"])&set(data["wording"]["two_notes"])
+    require(sorted(common)==data["across"]["common_two_notes"],"Different notes in common")
+    out["common"] = len(common)
+    for model,row in data["across"]["readers"].items():
+        for metric,results in row.items():
+            for goal,entry in results.items():
+                effect = change(entry)
+                require(effect["n"]==48 and [effect["before"],effect["after"]]==[
+                    dates[phase]["readers"][model][metric][goal]["four"] for phase in ("study","wording")],
+                        "Different wording comparisons")
+    return out
+
+
+def layout_results(read):
+    data = read("readers-layout/comparison.json")
+    plan = data["plan"]
+    cases = set(plan["stories"])
+    require(cases==set(read("receipt-positions.json")["study"]["two_notes"]) and
+            plan["calls"]==32*len(cases) and plan["controls"]==8*len(cases),"Different layout controls")
+    readers = {}
+    for model,r in data["readers"].items():
+        require(r["usage"]["calls"]==sum(r["formats"].values())==plan["calls"] and
+                r["controls"]["n"]==plan["controls"],"Missing layout call")
+        out = {}
+        for metric in ("citation","exact"):
+            tests = {}
+            for goal,factors in r[metric]["tests"].items():
+                summary = {}
+                for factor,record in factors.items():
+                    a = record["summary"]
+                    d = {k:len(ids) for k,ids in record["directions"].items()}
+                    pairs = {k:change(p) for k,p in record["pairs"].items()}
+                    require(len(pairs)==8 and all(p["n"]==len(cases) for p in pairs.values()) and
+                            all(a[x]==sum(p[y] for p in pairs.values()) for x,y in
+                                (("before","before"),("after","after"),("gains","gain"),
+                                 ("losses","loss"),("ungraded","open"))) and
+                            sum(d.values())==len(cases) and
+                            {s for ids in record["directions"].values() for s in ids}==cases,
+                            "Inconsistent paired layout changes")
+                    summary[factor] = dict(a,directions=d,changed=len(record["affected"]["changed"]),pairs=pairs)
+                tests[goal] = summary
+            all_cases = r[metric]["all"]
+            require(set(all_cases["both"]["passed"])==
+                    set(all_cases["any"]["passed"])&set(all_cases["named"]["passed"]),
+                    "Wrong joint layout pass set")
+            tests["all"] = count_items(all_cases,len(cases))
+            out[metric] = tests
+        readers[model] = dict(out,controls=r["controls"],formats=r["formats"],usage=r["usage"])
+    require(set(readers)==set(MODELS), "Missing layout reader")
+    return dict(n=len(cases),calls=plan["calls"],controls=plan["controls"],readers=readers)

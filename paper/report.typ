@@ -59,6 +59,10 @@
 #pagebreak()
 #include "depth.typ"
 #pagebreak()
+#include "receipt.typ"
+#pagebreak()
+#include "note_positions.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

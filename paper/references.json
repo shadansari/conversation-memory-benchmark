@@ -680,5 +680,54 @@
     "pages": "1--174",
     "doi": "10.1561/1500000019",
     "url": "https://doi.org/10.1561/1500000019"
+  },
+  "receipt": {
+    "authors": [
+      "Minsu Oh",
+      "Seunghui Jwa",
+      "Soo Kyun Kim",
+      "Yeo-Chan Yoon"
+    ],
+    "year": "2026",
+    "title": "Collection-Date Assignment Redirects Answers in Temporal QA",
+    "arxiv": "2610.32191",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2610.32191v1"
+  },
+  "needles": {
+    "authors": [
+      "Murathan Kurfali",
+      "Robert Östling"
+    ],
+    "year": "2025",
+    "title": "Conflicting Needles in a Haystack: How LLMs behave when faced with contradictory information",
+    "source": "EMNLP 2025",
+    "booktitle": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing",
+    "pages": "34361--34376",
+    "doi": "10.18653/v1/2025.emnlp-main.1742",
+    "url": "https://aclanthology.org/2025.emnlp-main.1742/"
+  },
+  "trust": {
+    "authors": [
+      "Jundong Hu",
+      "Shekar Ramachandran"
+    ],
+    "year": "2026",
+    "title": "The Memory Trust Gap: Reliance on Stale Evidence Across Model Scales in LLM Agents",
+    "arxiv": "2609.01852",
+    "version": "v2",
+    "url": "https://arxiv.org/abs/2609.01852v2"
+  },
+  "served": {
+    "authors": [
+      "Minji Park",
+      "Seunghyun Yoon",
+      "Hyuk Lim"
+    ],
+    "year": "2026",
+    "title": "We Told It Not to Trust Itself, and It Did Anyway: Models Follow What Is Served Over What Is Written",
+    "arxiv": "2612.25252",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.25252v1"
   }
 }

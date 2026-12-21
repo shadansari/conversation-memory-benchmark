@@ -264,6 +264,8 @@ def build():
     payload["claims"]["log"] = extensions.claim_sets(read,"log",payload["logs"])
     payload["depth"] = extensions.depth_readers(read,search)
     payload["claims"]["depth"] = extensions.claim_sets(read,"depth",payload["depth"])
+    payload["receipt"] = {phase:extensions.receipt_order(read,phase) for phase in ("study","wording")}
+    payload["note_positions"] = extensions.note_positions(read,payload["receipt"])
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

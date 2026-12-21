@@ -19,7 +19,7 @@
     let w = works.at(k)
     let names = if w.authors.len() > 2 {w.authors.first() + " et al."} else {w.authors.join(" and ")}
     grid(columns:(20pt,1fr),text(fill:ocean,weight:"bold",str(i+1)+"."),
-         [#names (#w.year). #link(w.url)[#w.title.]])
+         [#names (#w.year). #link(w.url)[#w.title#stop-after(w.title)]])
     v(4pt)
   }
 ]

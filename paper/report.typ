@@ -63,6 +63,8 @@
 #pagebreak()
 #include "note_positions.typ"
 #pagebreak()
+#include "instruction.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

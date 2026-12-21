@@ -58,7 +58,7 @@
   Gus reported amber glaze. Four days later Milo reported green for the same test cup. With the first five notes as returned, both readers gave amber for Gus. On the latest report, Qwen listed both. Ministral asked for clarification. With active notes first, both readers gave green for both questions. Green answers only the second question.
   #colbreak()
   == What the list can tell us
-  Under both orders, a note with the latest word and link was available on every latest search. Yet Qwen sometimes listed several reports. Given the complete returned list it did so in #c.qwen.views.ten.any.multiple of #z.n replies. Each included a correct, cited claim. None selected just that report. This prompted a separate test of the instruction to give a single answer.
+  Under both orders, a note with the latest word and link was available on every latest search. Yet Qwen sometimes listed several reports. Given the complete returned list it did so in #c.qwen.views.ten.any.multiple of #z.n replies. Each included a correct, cited claim. None selected just that report. Appendix Y tests an explicit request for one answer.
 ]
 #v(4pt)
 #note(pad:8pt)[

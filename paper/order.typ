@@ -40,7 +40,7 @@ We adapted a test by Oh and colleagues #citework("receipt"). Swapping arrival da
 We wrote #z.n new stories with eight messages each and ran a separate search for each question. Current notes could fill all five slots in every search.
 
 #aside[
-  *Otis says lane two won the relay. Jori later says lane four.* Reordering moved Otis’s note from first to seventh. With five slots, neither AI could cite Otis. With all the notes, both AIs cited him correctly. They also cited him when we asked for the latest report. That one came from Jori.
+  *Otis says lane two won the relay. Jori later says lane four.* Reordering moved Otis’s note from first to seventh. With five slots, neither AI could cite Otis. When we showed the whole reordered list, both AIs cited him correctly. Both still chose Otis when asked for the latest report. That one came from Jori.
 ]
 
 The named person’s word and link stayed in the first five in *#named.literal.after of #z.n* searches, down from *#named.literal.before*. In #named.label.loss of the #named.literal.loss losses even the link disappeared. All #other.literal.after latest reports stayed in view.
@@ -51,4 +51,4 @@ The named person’s word and link stayed in the first five in *#named.literal.a
    ([What was the last report from anyone?], moving(cq.any), moving(cm.any))),
   (2.4fr,.8fr,.86fr),size:11.65pt,pad:4.3pt,
 )
-#shortcap([Table 2.],[First five notes before → after reordering, out of #z.n. Credit requires one answer. In #cq.from_lists of Qwen’s #cq.any.gain gains, the right answer was already in its earlier reply, alongside another answer. We chose these follow-ups after seeing the first results.])
+#shortcap([Table 2.],[First five notes before → after reordering, out of #z.n. In #cq.from_lists of Qwen’s #cq.any.gain gains, it had already listed the right answer alongside another. Even when we added “Give a single answer and cite a single report,” reordering still helped on the latest report and hurt on the named person (technical report, Appendix Y).])

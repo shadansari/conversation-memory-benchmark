@@ -67,6 +67,7 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Date comparisons in the paper | `366cffe` | We added the four displays to page 4 and the technical report. The order and receipt-date controls are separate from the original source-loss outcome. |
 | Short answers after changing report openings | `c4d1d79` | We implemented the planned two-reader test before collecting the new graph snapshots. We then found Poikarayil et al. and Guo et al. The [prior work](../docs/position.md#when-an-earlier-statement-can-be-a-distractor-or-an-answer) narrows what we can claim about longer lists and answer substitutions. We had not examined the replies to the single-answer intervention. |
 | Earlier results on prompt length and stale answers | `dab3dc6` | We added both comparisons to the related work. We also checked the later input and analysis files against the historical versions listed here. |
+| One-answer comparison | `25d7670` | After all 512 presentations we checked every latest reply against the earlier speaker’s key. This [additional analysis](../docs/one-report.md#which-answer-did-the-reader-choose) and our choice of the mural as an illustration followed inspection of the replies. The question, lists, grading rule and principal comparison were already fixed. |
 
 ## Check the historical files
 

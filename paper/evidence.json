@@ -13718,6 +13718,1974 @@
       "shared_losses": []
     }
   },
+  "instruction": {
+    "base": {
+      "ministral": {
+        "full": {
+          "any": {
+            "added": 4,
+            "citation_only": 5,
+            "cited": 3,
+            "in_list": 7,
+            "multiple": 5,
+            "ungraded": 0,
+            "visible": 3
+          },
+          "both": 3,
+          "named": {
+            "added": 0,
+            "citation_only": 12,
+            "cited": 12,
+            "in_list": 12,
+            "multiple": 0,
+            "ungraded": 0,
+            "visible": 13
+          }
+        },
+        "returned": {
+          "any": {
+            "added": 0,
+            "citation_only": 10,
+            "cited": 8,
+            "in_list": 8,
+            "multiple": 0,
+            "ungraded": 0,
+            "visible": 8
+          },
+          "both": 5,
+          "named": {
+            "added": 0,
+            "citation_only": 12,
+            "cited": 12,
+            "in_list": 12,
+            "multiple": 0,
+            "ungraded": 0,
+            "visible": 13
+          }
+        },
+        "ten": {
+          "any": {
+            "added": 0,
+            "citation_only": 12,
+            "cited": 11,
+            "in_list": 11,
+            "multiple": 0,
+            "ungraded": 0,
+            "visible": 11
+          },
+          "both": 11,
+          "named": {
+            "added": 1,
+            "citation_only": 13,
+            "cited": 13,
+            "in_list": 14,
+            "multiple": 1,
+            "ungraded": 0,
+            "visible": 14
+          }
+        },
+        "valid_first": {
+          "any": {
+            "added": 0,
+            "citation_only": 14,
+            "cited": 13,
+            "in_list": 13,
+            "multiple": 0,
+            "ungraded": 0,
+            "visible": 13
+          },
+          "both": 5,
+          "named": {
+            "added": 0,
+            "citation_only": 6,
+            "cited": 6,
+            "in_list": 6,
+            "multiple": 0,
+            "ungraded": 0,
+            "visible": 6
+          }
+        }
+      },
+      "qwen": {
+        "full": {
+          "any": {
+            "added": 12,
+            "citation_only": 2,
+            "cited": 1,
+            "in_list": 13,
+            "multiple": 13,
+            "ungraded": 0,
+            "visible": 1
+          },
+          "both": 1,
+          "named": {
+            "added": 3,
+            "citation_only": 13,
+            "cited": 12,
+            "in_list": 15,
+            "multiple": 3,
+            "ungraded": 0,
+            "visible": 12
+          }
+        },
+        "returned": {
+          "any": {
+            "added": 11,
+            "citation_only": 4,
+            "cited": 4,
+            "in_list": 15,
+            "multiple": 11,
+            "ungraded": 0,
+            "visible": 4
+          },
+          "both": 2,
+          "named": {
+            "added": 1,
+            "citation_only": 14,
+            "cited": 13,
+            "in_list": 14,
+            "multiple": 1,
+            "ungraded": 0,
+            "visible": 14
+          }
+        },
+        "ten": {
+          "any": {
+            "added": 16,
+            "citation_only": 0,
+            "cited": 0,
+            "in_list": 16,
+            "multiple": 16,
+            "ungraded": 0,
+            "visible": 0
+          },
+          "both": 0,
+          "named": {
+            "added": 1,
+            "citation_only": 13,
+            "cited": 13,
+            "in_list": 14,
+            "multiple": 1,
+            "ungraded": 0,
+            "visible": 15
+          }
+        },
+        "valid_first": {
+          "any": {
+            "added": 7,
+            "citation_only": 8,
+            "cited": 8,
+            "in_list": 15,
+            "multiple": 8,
+            "ungraded": 0,
+            "visible": 8
+          },
+          "both": 1,
+          "named": {
+            "added": 0,
+            "citation_only": 5,
+            "cited": 5,
+            "in_list": 5,
+            "multiple": 0,
+            "ungraded": 0,
+            "visible": 5
+          }
+        }
+      }
+    },
+    "calls": 242,
+    "presentations": 256,
+    "readers": {
+      "ministral": {
+        "formats": {
+          "scored": 256
+        },
+        "reordered": {
+          "original": {
+            "any": {
+              "after": 13,
+              "before": 8,
+              "both": 8,
+              "from_open": 0,
+              "gain": 5,
+              "loss": 0,
+              "n": 16,
+              "neither": 3,
+              "open": 0,
+              "to_open": 0
+            },
+            "both": {
+              "after": 5,
+              "before": 5,
+              "both": 2,
+              "from_open": 0,
+              "gain": 3,
+              "loss": 3,
+              "n": 16,
+              "neither": 8,
+              "open": 0,
+              "to_open": 0
+            },
+            "named": {
+              "after": 6,
+              "before": 12,
+              "both": 5,
+              "from_open": 0,
+              "gain": 1,
+              "loss": 7,
+              "n": 16,
+              "neither": 3,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "single": {
+            "any": {
+              "after": 10,
+              "before": 6,
+              "both": 6,
+              "from_open": 0,
+              "gain": 4,
+              "loss": 0,
+              "n": 16,
+              "neither": 6,
+              "open": 0,
+              "to_open": 0
+            },
+            "both": {
+              "after": 2,
+              "before": 4,
+              "both": 2,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 2,
+              "n": 16,
+              "neither": 12,
+              "open": 0,
+              "to_open": 0
+            },
+            "named": {
+              "after": 6,
+              "before": 13,
+              "both": 5,
+              "from_open": 0,
+              "gain": 1,
+              "loss": 8,
+              "n": 16,
+              "neither": 2,
+              "open": 0,
+              "to_open": 0
+            }
+          }
+        },
+        "repeats": {
+          "grade": [],
+          "n": 128,
+          "response": []
+        },
+        "usage": {
+          "calls": 242,
+          "completion_tokens": 11885,
+          "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+          "occurrences": 256,
+          "prompt_tokens": 217182,
+          "seconds": 357.6998
+        },
+        "views": {
+          "full": {
+            "changes": {
+              "citation_only": {
+                "any": {
+                  "after": 9,
+                  "before": 5,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 4,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 3,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 12,
+                  "before": 12,
+                  "both": 11,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 3,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "cited": {
+                "any": {
+                  "after": 9,
+                  "before": 3,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 6,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 3,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 12,
+                  "before": 12,
+                  "both": 11,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 3,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "in_list": {
+                "any": {
+                  "after": 9,
+                  "before": 7,
+                  "both": 4,
+                  "from_open": 0,
+                  "gain": 5,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 5,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 8,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 12,
+                  "before": 12,
+                  "both": 11,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 3,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "visible": {
+                "any": {
+                  "after": 9,
+                  "before": 3,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 6,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 3,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 12,
+                  "before": 13,
+                  "both": 12,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 3,
+                  "open": 0,
+                  "to_open": 0
+                }
+              }
+            },
+            "counts": {
+              "original": {
+                "any": {
+                  "citation_only": 5,
+                  "cited": 3,
+                  "earlier": 5,
+                  "in_list": 7,
+                  "multiple": 5,
+                  "ungraded": 0,
+                  "visible": 3
+                },
+                "both": 3,
+                "named": {
+                  "citation_only": 12,
+                  "cited": 12,
+                  "in_list": 12,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 13
+                }
+              },
+              "single": {
+                "any": {
+                  "citation_only": 9,
+                  "cited": 9,
+                  "earlier": 7,
+                  "in_list": 9,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 9
+                },
+                "both": 5,
+                "named": {
+                  "citation_only": 12,
+                  "cited": 12,
+                  "in_list": 12,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 12
+                }
+              }
+            },
+            "losses_to_earlier": 0
+          },
+          "returned": {
+            "changes": {
+              "citation_only": {
+                "any": {
+                  "after": 7,
+                  "before": 10,
+                  "both": 6,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 4,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 6,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 4,
+                  "n": 16,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 13,
+                  "before": 12,
+                  "both": 11,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "cited": {
+                "any": {
+                  "after": 6,
+                  "before": 8,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 4,
+                  "before": 5,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 13,
+                  "before": 12,
+                  "both": 11,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "in_list": {
+                "any": {
+                  "after": 6,
+                  "before": 8,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 4,
+                  "before": 5,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 13,
+                  "before": 12,
+                  "both": 11,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "visible": {
+                "any": {
+                  "after": 6,
+                  "before": 8,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 4,
+                  "before": 5,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 13,
+                  "before": 13,
+                  "both": 12,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                }
+              }
+            },
+            "counts": {
+              "original": {
+                "any": {
+                  "citation_only": 10,
+                  "cited": 8,
+                  "earlier": 5,
+                  "in_list": 8,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 8
+                },
+                "both": 5,
+                "named": {
+                  "citation_only": 12,
+                  "cited": 12,
+                  "in_list": 12,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 13
+                }
+              },
+              "single": {
+                "any": {
+                  "citation_only": 7,
+                  "cited": 6,
+                  "earlier": 9,
+                  "in_list": 6,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 6
+                },
+                "both": 4,
+                "named": {
+                  "citation_only": 13,
+                  "cited": 13,
+                  "in_list": 13,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 13
+                }
+              }
+            },
+            "losses_to_earlier": 3
+          },
+          "ten": {
+            "changes": {
+              "citation_only": {
+                "any": {
+                  "after": 6,
+                  "before": 12,
+                  "both": 6,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 6,
+                  "n": 16,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 6,
+                  "before": 11,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 6,
+                  "n": 16,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 13,
+                  "both": 13,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "cited": {
+                "any": {
+                  "after": 5,
+                  "before": 11,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 6,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 11,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 6,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 13,
+                  "both": 13,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "in_list": {
+                "any": {
+                  "after": 5,
+                  "before": 11,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 6,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 11,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 6,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 14,
+                  "both": 13,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "visible": {
+                "any": {
+                  "after": 5,
+                  "before": 11,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 6,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 11,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 6,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 15,
+                  "before": 14,
+                  "both": 14,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                }
+              }
+            },
+            "counts": {
+              "original": {
+                "any": {
+                  "citation_only": 12,
+                  "cited": 11,
+                  "earlier": 4,
+                  "in_list": 11,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 11
+                },
+                "both": 11,
+                "named": {
+                  "citation_only": 13,
+                  "cited": 13,
+                  "in_list": 14,
+                  "multiple": 1,
+                  "ungraded": 0,
+                  "visible": 14
+                }
+              },
+              "single": {
+                "any": {
+                  "citation_only": 6,
+                  "cited": 5,
+                  "earlier": 9,
+                  "in_list": 5,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 5
+                },
+                "both": 5,
+                "named": {
+                  "citation_only": 14,
+                  "cited": 14,
+                  "in_list": 14,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 15
+                }
+              }
+            },
+            "losses_to_earlier": 6
+          },
+          "valid_first": {
+            "changes": {
+              "citation_only": {
+                "any": {
+                  "after": 11,
+                  "before": 14,
+                  "both": 10,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 4,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 2,
+                  "before": 5,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 6,
+                  "before": 6,
+                  "both": 6,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "cited": {
+                "any": {
+                  "after": 10,
+                  "before": 13,
+                  "both": 9,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 4,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 2,
+                  "before": 5,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 6,
+                  "before": 6,
+                  "both": 6,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "in_list": {
+                "any": {
+                  "after": 10,
+                  "before": 13,
+                  "both": 9,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 4,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 2,
+                  "before": 5,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 6,
+                  "before": 6,
+                  "both": 6,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "visible": {
+                "any": {
+                  "after": 10,
+                  "before": 13,
+                  "both": 9,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 4,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 2,
+                  "before": 5,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 6,
+                  "before": 6,
+                  "both": 6,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                }
+              }
+            },
+            "counts": {
+              "original": {
+                "any": {
+                  "citation_only": 14,
+                  "cited": 13,
+                  "earlier": 1,
+                  "in_list": 13,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 13
+                },
+                "both": 5,
+                "named": {
+                  "citation_only": 6,
+                  "cited": 6,
+                  "in_list": 6,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 6
+                }
+              },
+              "single": {
+                "any": {
+                  "citation_only": 11,
+                  "cited": 10,
+                  "earlier": 4,
+                  "in_list": 10,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 10
+                },
+                "both": 2,
+                "named": {
+                  "citation_only": 6,
+                  "cited": 6,
+                  "in_list": 6,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 6
+                }
+              }
+            },
+            "losses_to_earlier": 3
+          }
+        }
+      },
+      "qwen": {
+        "formats": {
+          "scored": 256
+        },
+        "reordered": {
+          "original": {
+            "any": {
+              "after": 8,
+              "before": 4,
+              "both": 4,
+              "from_open": 0,
+              "gain": 4,
+              "loss": 0,
+              "n": 16,
+              "neither": 8,
+              "open": 0,
+              "to_open": 0
+            },
+            "both": {
+              "after": 1,
+              "before": 2,
+              "both": 1,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 1,
+              "n": 16,
+              "neither": 14,
+              "open": 0,
+              "to_open": 0
+            },
+            "named": {
+              "after": 5,
+              "before": 13,
+              "both": 5,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 8,
+              "n": 16,
+              "neither": 3,
+              "open": 0,
+              "to_open": 0
+            }
+          },
+          "single": {
+            "any": {
+              "after": 11,
+              "before": 7,
+              "both": 6,
+              "from_open": 0,
+              "gain": 5,
+              "loss": 1,
+              "n": 16,
+              "neither": 4,
+              "open": 0,
+              "to_open": 0
+            },
+            "both": {
+              "after": 1,
+              "before": 5,
+              "both": 1,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 4,
+              "n": 16,
+              "neither": 11,
+              "open": 0,
+              "to_open": 0
+            },
+            "named": {
+              "after": 5,
+              "before": 14,
+              "both": 5,
+              "from_open": 0,
+              "gain": 0,
+              "loss": 9,
+              "n": 16,
+              "neither": 2,
+              "open": 0,
+              "to_open": 0
+            }
+          }
+        },
+        "repeats": {
+          "grade": [],
+          "n": 128,
+          "response": []
+        },
+        "usage": {
+          "calls": 242,
+          "completion_tokens": 16708,
+          "model": "Qwen3.5-9B-Q4_K_M",
+          "occurrences": 256,
+          "prompt_tokens": 215658,
+          "seconds": 477.0949
+        },
+        "views": {
+          "full": {
+            "changes": {
+              "citation_only": {
+                "any": {
+                  "after": 7,
+                  "before": 2,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 6,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 8,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 1,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 5,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 13,
+                  "both": 12,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "cited": {
+                "any": {
+                  "after": 7,
+                  "before": 1,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 7,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 8,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 1,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 5,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 12,
+                  "both": 11,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "in_list": {
+                "any": {
+                  "after": 7,
+                  "before": 13,
+                  "both": 6,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 7,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 13,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 8,
+                  "n": 16,
+                  "neither": 3,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 15,
+                  "both": 13,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 2,
+                  "n": 16,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "visible": {
+                "any": {
+                  "after": 7,
+                  "before": 1,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 7,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 8,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 1,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 5,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 12,
+                  "both": 11,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                }
+              }
+            },
+            "counts": {
+              "original": {
+                "any": {
+                  "citation_only": 2,
+                  "cited": 1,
+                  "earlier": 1,
+                  "in_list": 13,
+                  "multiple": 13,
+                  "ungraded": 0,
+                  "visible": 1
+                },
+                "both": 1,
+                "named": {
+                  "citation_only": 13,
+                  "cited": 12,
+                  "in_list": 15,
+                  "multiple": 3,
+                  "ungraded": 0,
+                  "visible": 12
+                }
+              },
+              "single": {
+                "any": {
+                  "citation_only": 7,
+                  "cited": 7,
+                  "earlier": 8,
+                  "in_list": 7,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 7
+                },
+                "both": 5,
+                "named": {
+                  "citation_only": 14,
+                  "cited": 14,
+                  "in_list": 14,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 14
+                }
+              }
+            },
+            "losses_to_earlier": 1
+          },
+          "returned": {
+            "changes": {
+              "citation_only": {
+                "any": {
+                  "after": 7,
+                  "before": 4,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 4,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 8,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 3,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 14,
+                  "both": 13,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "cited": {
+                "any": {
+                  "after": 7,
+                  "before": 4,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 4,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 8,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 2,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 4,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 13,
+                  "both": 12,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "in_list": {
+                "any": {
+                  "after": 7,
+                  "before": 15,
+                  "both": 7,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 8,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 5,
+                  "before": 13,
+                  "both": 4,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 9,
+                  "n": 16,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 14,
+                  "before": 14,
+                  "both": 13,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "visible": {
+                "any": {
+                  "after": 7,
+                  "before": 4,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 4,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 8,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 7,
+                  "before": 3,
+                  "both": 2,
+                  "from_open": 0,
+                  "gain": 5,
+                  "loss": 1,
+                  "n": 16,
+                  "neither": 8,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 16,
+                  "before": 14,
+                  "both": 14,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              }
+            },
+            "counts": {
+              "original": {
+                "any": {
+                  "citation_only": 4,
+                  "cited": 4,
+                  "earlier": 1,
+                  "in_list": 15,
+                  "multiple": 11,
+                  "ungraded": 0,
+                  "visible": 4
+                },
+                "both": 2,
+                "named": {
+                  "citation_only": 14,
+                  "cited": 13,
+                  "in_list": 14,
+                  "multiple": 1,
+                  "ungraded": 0,
+                  "visible": 14
+                }
+              },
+              "single": {
+                "any": {
+                  "citation_only": 7,
+                  "cited": 7,
+                  "earlier": 8,
+                  "in_list": 7,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 7
+                },
+                "both": 5,
+                "named": {
+                  "citation_only": 14,
+                  "cited": 14,
+                  "in_list": 14,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 16
+                }
+              }
+            },
+            "losses_to_earlier": 1
+          },
+          "ten": {
+            "changes": {
+              "citation_only": {
+                "any": {
+                  "after": 7,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 7,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 7,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 7,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 16,
+                  "before": 13,
+                  "both": 13,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "cited": {
+                "any": {
+                  "after": 7,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 7,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 7,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 7,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 16,
+                  "before": 13,
+                  "both": 13,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "in_list": {
+                "any": {
+                  "after": 7,
+                  "before": 16,
+                  "both": 7,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 9,
+                  "n": 16,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 7,
+                  "before": 14,
+                  "both": 6,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 8,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 16,
+                  "before": 14,
+                  "both": 14,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "visible": {
+                "any": {
+                  "after": 7,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 7,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 7,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 7,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 16,
+                  "before": 15,
+                  "both": 15,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              }
+            },
+            "counts": {
+              "original": {
+                "any": {
+                  "citation_only": 0,
+                  "cited": 0,
+                  "earlier": 0,
+                  "in_list": 16,
+                  "multiple": 16,
+                  "ungraded": 0,
+                  "visible": 0
+                },
+                "both": 0,
+                "named": {
+                  "citation_only": 13,
+                  "cited": 13,
+                  "in_list": 14,
+                  "multiple": 1,
+                  "ungraded": 0,
+                  "visible": 15
+                }
+              },
+              "single": {
+                "any": {
+                  "citation_only": 7,
+                  "cited": 7,
+                  "earlier": 9,
+                  "in_list": 7,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 7
+                },
+                "both": 7,
+                "named": {
+                  "citation_only": 16,
+                  "cited": 16,
+                  "in_list": 16,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 16
+                }
+              }
+            },
+            "losses_to_earlier": 0
+          },
+          "valid_first": {
+            "changes": {
+              "citation_only": {
+                "any": {
+                  "after": 11,
+                  "before": 8,
+                  "both": 8,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 1,
+                  "before": 1,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 15,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 5,
+                  "before": 5,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "cited": {
+                "any": {
+                  "after": 11,
+                  "before": 8,
+                  "both": 8,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 1,
+                  "before": 1,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 15,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 5,
+                  "before": 5,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "in_list": {
+                "any": {
+                  "after": 11,
+                  "before": 15,
+                  "both": 11,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 4,
+                  "n": 16,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 1,
+                  "before": 4,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 3,
+                  "n": 16,
+                  "neither": 12,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 5,
+                  "before": 5,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "visible": {
+                "any": {
+                  "after": 11,
+                  "before": 8,
+                  "both": 8,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "both": {
+                  "after": 1,
+                  "before": 1,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 15,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "named": {
+                  "after": 5,
+                  "before": 5,
+                  "both": 5,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 16,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                }
+              }
+            },
+            "counts": {
+              "original": {
+                "any": {
+                  "citation_only": 8,
+                  "cited": 8,
+                  "earlier": 0,
+                  "in_list": 15,
+                  "multiple": 8,
+                  "ungraded": 0,
+                  "visible": 8
+                },
+                "both": 1,
+                "named": {
+                  "citation_only": 5,
+                  "cited": 5,
+                  "in_list": 5,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 5
+                }
+              },
+              "single": {
+                "any": {
+                  "citation_only": 11,
+                  "cited": 11,
+                  "earlier": 3,
+                  "in_list": 11,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 11
+                },
+                "both": 1,
+                "named": {
+                  "citation_only": 5,
+                  "cited": 5,
+                  "in_list": 5,
+                  "multiple": 0,
+                  "ungraded": 0,
+                  "visible": 5
+                }
+              }
+            },
+            "losses_to_earlier": 0
+          }
+        }
+      }
+    }
+  },
   "logs": {
     "ranking": {
       "bm25": {
@@ -30794,6 +32762,8 @@
     "readers-positions-wording/comparison.json": "56784b58f832c81e4274b42126d880beb65c43b47e690eca0ce31994b0890e5e",
     "readers-receipt-study/comparison.json": "3083abed05dd4cf645c3765da13969b831da3faf0984abd1be41525d147f388a",
     "readers-receipt-wording/comparison.json": "62ea0420659413a1c885138404c568f276d13dc947ee699640502fe7a6b5e3fc",
+    "readers-single/choices.json": "bc02f5f16faae169d06f2005bc2ca081378b075aa439ba7167b7f29d16606c8d",
+    "readers-single/comparison.json": "40063018ca5f907aed298b25742e9222d766df6114a415a9ad21a5dea683ad23",
     "readers-study/actions.json": "eb5be32a12720f059316cce801ac241a368b60def61b84a3d80a20c9fbc35d97",
     "readers-study/audit.json": "d950313a7a97b38088072ca58754de7550511d2837c0f0e16c833b0addd888bb",
     "readers-study/first_source.json": "b87d6d34a8496ef303c51641c46b34483d7a8436243a9da51c934212b1ddd994",

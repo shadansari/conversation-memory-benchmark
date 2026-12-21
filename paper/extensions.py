@@ -540,6 +540,7 @@ def claim_sets(read,phase,summary):
 
 def instruction(read,claims,graph):
     data = read("readers-single/comparison.json")
+    choices = read("readers-single/choices.json")
     base,readers = {},{}
     plan = data["plan"]
     require(len(plan["stories"])==16 and plan["occurrences"]==256 and
@@ -557,6 +558,12 @@ def instruction(read,claims,graph):
             for t,by_goal in v["counts"].items():
                 counts[t] = {g:{k:len(a) for k,a in groups.items()} for g,groups in by_goal.items()}
                 counts[t]["both"] = len(set(by_goal["named"]["cited"]) & set(by_goal["any"]["cited"]))
+                which = choices[name][p][t]
+                require(sorted(s for a in which.values() for s in a)==plan["stories"] and
+                        all(which[u]==by_goal["any"][k] for u,k in
+                            (("latest","cited"),("multiple","multiple"),("ungraded","ungraded"))),
+                        "Different choice partition")
+                counts[t]["any"]["earlier"] = len(which["earlier"])
             changes = {}
             for test,record in v["changes"].items():
                 changes[test] = {}
@@ -572,7 +579,9 @@ def instruction(read,claims,graph):
                 require(all(counts["original"][g][k]==original[g][k]
                             for g in ("named","any") for k in ("multiple","cited","visible","citation_only","in_list")),
                         "Earlier claims and repeat control differ")
-            views[p] = dict(counts=counts,changes=changes)
+            former = set(choices[name][p]["single"]["earlier"])
+            lost = set(v["changes"]["cited"]["any"]["losses"])
+            views[p] = dict(counts=counts,changes=changes,losses_to_earlier=len(former & lost))
             base[name][p] = dict(original)
         tr = earlier["changes"]["returned_to_valid_first"]["cited"]["both"]
         base[name]["returned"]["both"]=tr["before"]

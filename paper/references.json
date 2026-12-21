@@ -614,5 +614,29 @@
     "arxiv": "2607.16019",
     "version": "v1",
     "url": "https://arxiv.org/abs/2607.16019v1"
+  },
+  "twist": {
+    "authors": [
+      "Subrat Panda"
+    ],
+    "year": "2026",
+    "title": "TWIST: A Proposed Benchmark for Intervention Quality in Conversational Memory, with a Human-Validated Draft-Alignment Track",
+    "arxiv": "2609.28575",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2609.28575v1"
+  },
+  "mix": {
+    "authors": [
+      "Minji Jung",
+      "Minjae Lee",
+      "Yejin Kim",
+      "Sarang Choi",
+      "Minsuk Kahng"
+    ],
+    "year": "2026",
+    "title": "Who Defines “Best”? Towards Interactive, User-Defined Evaluation of LLM Leaderboards",
+    "arxiv": "2604.21769",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2604.21769v1"
   }
 }

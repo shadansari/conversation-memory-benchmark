@@ -43,6 +43,8 @@
 #pagebreak()
 #include "stability.typ"
 #pagebreak()
+#include "wording.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

@@ -7,7 +7,7 @@
   Two people can disagree without either retracting a statement. Updating a single description of the object may be reasonable. A service reconstructing one person’s testimony needs a different view. Our evidence alone cannot establish an error in the storage library.
 
   == Closest empirical comparisons
-  StaleBench’s ordering addresses the retrieval of current values #refwork("stale"). Niksarli and Baheti already report lower temporal recall after filtering a candidate pool in a different system #refwork("timeline"). We test when a speaker change alters the required answer and locate the loss of its last citable source. The ranking advantage for the newest submission disappears when Ministral writes the graph (Appendix L).
+  StaleBench’s ordering addresses the retrieval of current values #refwork("stale"). Niksarli and Baheti already report lower temporal recall after filtering a candidate pool in a different system #refwork("timeline"). We test when a speaker change alters the required answer and locate the loss of its last citable source. The ranking shift recurs with rephrasing, but disappears with a second writer (Appendices L and O).
 
   Jiang et al. show that retaining ended facts helps retrieve the value in force before an update #refwork("jiang"). Here an ended fact can still supply the *latest* report by the requested speaker. Its loss from the reader’s input can occur even after successful storage and retrieval.
 
@@ -17,7 +17,7 @@
   GroupMemBench and TrackMem examine speaker beliefs and revisions #refwork("group","track"). SocialMemBench tests attribution and dissent using human-verified synthetic groups #refwork("social"). GroupAssistBench requires evidence of resolution for a dispute between members to enter its M3 category (Appendix A.4) #refwork("groupassist"). MemConflict and TANGLE address contextual and unresolved claims #refwork("conflict","tangle"). Attribution itself is well studied. Our two branches ask when the second message can replace the first as a source.
   #colbreak()
   == What a source audit adds
-  A-TMA separates storage, retrieval and response failures #refwork("atma"). MemoryLACE distinguishes supersession from unresolved contradiction #refwork("lace"). We check the last citable source on each side of a sender change. This test can also apply when an engine has no explicit contradiction relation.
+  A-TMA separates maintenance, retrieval and response failures #refwork("atma"). MemoryLACE distinguishes supersession from unresolved contradiction #refwork("lace"). TWIST proposes testing current and past beliefs against apparent updates where both facts can hold #refwork("twist"). We trace which source a reader can still cite on each side of a sender change.
 
   LongMemEval and LoCoMo emphasize longer histories #refwork("long","locomo"). Operation traces, repair and grouped questions appear in MemOps, MemShift and MemTrace #refwork("ops","shift","trace"). RECON and DISCERN examine invalidations and alternative versions #refwork("recon","discern"). SpeakerMem-R1, multi-actor memory and PERSIST address speaker tracking #refwork("speaker","eg","persist"). Here identity is supplied.
 
@@ -31,7 +31,7 @@
 
   A value in a hit can be quoted, paraphrased, misattributed or tied to an object. A surviving node summary or lower-ranked hit can provide context that this edge audit misses. Co-occurrence with an answer cannot establish what the model used. We make no claim that the guard infers causes or that every loss is a deletion.
 
-  Independent authors should next test concealed scenarios with indirect corrections, same-day incidents, ambiguous references and distractors. Two reviewers should separately judge whether the disputed edges actually assert what a person reported.
+  Independent authors should test unseen cases with indirect corrections and ambiguous references. Two reviewers should separately judge whether the disputed edges actually assert what a person reported.
 ]
 
 #v(9pt)

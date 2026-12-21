@@ -249,6 +249,8 @@ def build():
     payload["writers"] = {phase: followup.writer(read, phase) for phase in paired.WRITERS}
     payload["writer_dates"] = followup.timeline(read, "writers/alternate")
     payload["stability"] = followup.stability(read)
+    payload["mix"] = followup.mix(read, "study", payload["populations"])
+    payload["wording"] = followup.wording_graph(read, REPORTS)
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

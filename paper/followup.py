@@ -2,9 +2,13 @@
 from __future__ import annotations
 
 from collections import Counter
+from fractions import Fraction
+from hashlib import sha256
+
+import paired_tables as paired
 
 from paired_tables import graph_comparison, graph_tables, patterns, priorities, transitions
-from receipts import require
+from receipts import require, load_records
 
 STATES = ("absent", "lost", "kept")
 REPEATS = ("stability-a", "stability-b")
@@ -109,3 +113,134 @@ def timeline(read, folder):
                 require(all(edge["start"].startswith("2031-08-04") and edge["end"].startswith("2031-08-11")
                             for edge in case["edges"]), "Chime dates changed")
     return result
+
+
+def mix(read, phase, scores):
+    """Check the slider's weights from counts with a separate exact calculation."""
+    data = read("readers-" + phase + "/mix.json")
+    output = {}
+    for group, table in data["groups"].items():
+        cases = set(table["cases"])
+        n = len(cases)
+        require(n + len(table["excluded"]) == 48 and data["phase"] == phase, "Wrong slider population")
+        summary = {}
+        for model, rules in table["readers"].items():
+            summary[model] = {}
+            for k, record in rules.items():
+                (a, b), (x, y) = record["passed"]
+                d, c = record["delta"]
+                require((x-a, y-b) == (d, c) and n == record["n"], "Wrong weighted count")
+                if group in ("observed", "complete"):
+                    raw = scores[group]["readers"][model][k]
+                    require(all(raw[t][v] == record["passed"][i][j]
+                                for i, v in enumerate(("before", "after"))
+                                for j, t in enumerate(("disagree", "correction"))),
+                            "Weighted rates not derived from cited answers")
+                tie = record["tie"]
+                if tie == "none":
+                    require(d*c > 0, "A tie is possible")
+                elif tie == "all":
+                    require(d == c == 0, "Different rates")
+                else:
+                    t = Fraction(tie)
+                    require(d != c and 0 <= t <= 1 and t*d + (1-t)*c == 0, "Incorrect tie")
+                offsets = {}
+                for w, v in record["points"].items():
+                    p = Fraction(int(w),100)
+                    after = (p*x+(1-p)*y)/n
+                    before = (p*a+(1-p)*b)/n
+                    diff = after-before
+                    low, high = map(Fraction, v["bounds"])
+                    require(low <= diff <= high and diff == Fraction(v["change"]) and
+                            before == Fraction(v["before"]) and after == Fraction(v["after"]),
+                            "Weighted scores inconsistent")
+                    offsets[w] = dict(change=round(float(diff*100), 1), low=round(float(low*100), 1),
+                                      high=round(float(high*100),1))
+                summary[model][k] = dict(n=n, disagree=d, correction=c, tie=tie, changes=offsets)
+        output[group] = summary
+    return output
+
+
+def wording_graph(read, root):
+    graph = graph_tables(read, "wording")
+    check = read("wording/first-write.json")
+    initial = {k:v for k,v in check.items() if k != "rows"}
+    first = {(row["story"],row["branch"]):row["first"] for row in read("study/path.json")["rows"]}
+    other = {(row["story"],row["branch"]):row["first"] for row in read("wording/path.json")["rows"]}
+    shared = first.keys() & other.keys()
+    unequal = {k for k in shared if first[k] != other[k]}
+    require(len(shared) == len(check["rows"]) == initial["n"] == initial["same_inputs"] and
+            len(unequal) == initial["states_changed"] and sorted({s for s,_ in unequal}) == initial["affected"] and
+            unequal == {(r["story"], r["branch"]) for r in check["rows"] if not r["same_state"]} and
+            sum(r["calls"][0] for r in check["rows"]) == initial["calls_compared"] and
+            sum(len(r["different_choices"]) for r in check["rows"]) == initial["outputs_changed"] and
+            initial["input_check"]["episode_sha256"] == graph["input"], "First-write control mismatch")
+    history = {}
+    for phase in ("study","wording"):
+        history[phase] = {r["story"]:r["late"] for r in read(phase+"/path.json")["rows"]
+                          if r["branch"]=="disagree"}
+    before, after = history.values()
+    require(before.keys()==after.keys() and all(v["before"]["direct"]==after[s]["before"]["direct"]
+            for s,v in before.items()), "Disagreement coverage comparison changed")
+    overlap = Counter((v["lost"],after[s]["lost"]) for s,v in before.items() if v["before"]["direct"])
+    late = dict(both=overlap[True,True], first=overlap[True,False], second=overlap[False,True],
+                neither=overlap[False,False], absent=len(before)-sum(overlap.values()),
+                no_label=sum(r["lost"] and r["cited"] and not r["after"]["link"] for r in after.values()))
+    require(late["both"]+late["second"]==graph["cells"]["disagree"]["late"]["lost"] and
+            before["tune"]["lost"] and not after["tune"]["lost"] and
+            all(rows["roof"]["lost"] and rows["roof"]["after"]["link"] for rows in history.values()),
+            "Disagreement example changed")
+    for phase in ("study","wording"):
+        folder = root / phase
+        raw = load_records(folder,"graphiti")
+        for story, quote in (("tune","Lian wrote the tune Wanderer"),
+                             ("roof","Arin visited Thatch Point on August 4")):
+            rows = [r for r in raw if r["story"]==story and r["variant"]=="disagree"]
+            source = rows[1]["id"]
+            active = [h["text"] for h in rows[-1]["hits"] if source in h["sources"] and not h["invalid_at"]]
+            require(active == ([] if story=="tune" and phase=="study" else [quote]),"Check quoted graph fact")
+        checks = read(phase + "/checksums.json")
+        require(sha256((folder/"graphiti.jsonl.gz").read_bytes()).hexdigest() == checks["graphiti.jsonl.gz"],
+                "Changed graph file digest")
+    return dict(graph=graph, ranking=priorities(read, "wording"), first=initial, repeated=late,
+                dates=timeline(read, "wording"))
+
+
+def wording(read, root):
+    graph = wording_graph(read, root)
+    data = graph["graph"]
+    readers = paired.reader_tables(read, "wording", data)
+    sensitivity = paired.sensitivities(read, "wording", readers)
+    exchanges = paired.exchanges(read, "wording")
+    answers = paired.answer_checks(read, "wording", sensitivity, exchanges)
+    comp = paired.wording_comparison(read)
+    matched = paired.populations(read, "wording", data, readers)
+    out = {}
+    for model, table in read("wording/exchanges.json").items():
+        versions = table["versions"]
+        counts = {}
+        gaps = {p:{k:len(v) for k,v in row["visible_differences"].items()} for p,row in versions.items()}
+        for tag, overlap in table["overlap"].items():
+            n = overlap["n"]
+            cells = ("both","original_only","revised_only","neither","incomplete")
+            require(len(set.union(*(set(overlap[k]) for k in cells))) == n ==
+                    sum(len(overlap[k]) for k in cells), "Incomplete wording comparison")
+            change = {}
+            for phase, row in versions.items():
+                v = row[tag]
+                require(n == v["n"] == v["pooled"]["n"]/2, "Paired comparison uses different cases")
+                change[phase] = dict(swaps=len(v["exchange"]), blocked=len(v["blocked"]),
+                                     pooled=transitions(v["pooled"]),
+                                     **{k:transitions(r) for k,r in v["branches"].items()})
+            counts[tag] = dict(n=n,versions=change,**{k:len(v) for k,v in overlap.items() if k!="n"})
+        current = counts["paired"]["versions"]["wording"]
+        require(current["swaps"] == exchanges[model]["exchanges"] and
+                current["blocked"] == exchanges[model]["blocked"] and
+                comp["complete"] == counts["complete"]["n"] and comp["paired"] == counts["paired"]["n"],
+                "Changed number of exchanges")
+        out[model] = dict(gaps=gaps, groups=counts)
+    return dict(**graph,comparison=comp,overlap=graph_overlap(read,"wording",comp["graph"]),
+                matched=readers, populations=matched, checks=answers, cross=out,
+                patterns=patterns(read,"wording"),sensitivity=sensitivity,
+                first_source=paired.first_source(read, "wording", readers, exchanges),
+                mix=mix(read,"wording",matched))

@@ -1,5 +1,6 @@
 #import "theme.typ": *
 #let d = json("evidence.json").populations
+#let w = json("evidence.json").mix.complete.ministral.exact
 #let p = d.complete
 #let q = p.readers.qwen
 #let m = p.readers.ministral
@@ -41,5 +42,5 @@
 )
 #caption([Table K2], [*Only the 47 complete situations.* Total, Gain, Loss and Open use 94 questions. The remaining columns use 47 situations. Swap counts a lost disagreement and a gained correction in the same situation.])
 #note[
-  *Recount.* Use #raw("verify_readers.py --complete --brief") in #raw("integrations/") to count the four main views from the source records. Omit #raw("--complete") to count every observed pair. The full replay additionally checks each cell in the topic and sensitivity tables, including the response left ungraded.
+  *Weight the two questions differently.* Following Jung et al. #refwork("mix"), our offline figure varies the weight on disagreement. Write $p$ for its share. With the same 47 situations, the change in Ministral’s cited pass rate is $(19(1-p) - 18p)/47$. The two policies tie at $p = 19/37$. Giving disagreement one quarter of the weight yields a gain of #w.changes.at("25").change percentage points. Giving it three quarters costs #calc.abs(w.changes.at("75").change) points. These are hypothetical weights chosen after seeing the results. No grade changes.
 ]

@@ -289,8 +289,8 @@ def main():
           "Four-branch text protocol with branch-invariant query IDs")
     run("-IS", "integrations/log_search.py", "--check")
     check(True, "Eight-message original log search by time, name and BM25")
-    eight = recount_crowded("crowded")
-    verify_longer(eight,("crowded",))
+    eight = recount_crowded("log")
+    verify_longer(eight,("crowded","log"))
     scores = expected("crowded/analysis.json")
     rows = [row for row in scores["rows"] if row["branch"]=="disagree"]
     primary = eight["primary"]

@@ -85,3 +85,79 @@ python3.11 -ISB integrations/log_read.py --check
 ~~~
 
 Use a new output path when regenerating a comparison that already exists. The check runs against the repository path above.
+
+## Reader results
+
+*Can a better selection of five messages help the same AI answer both questions in a disagreement?* Out of 16 situations, Qwen got both right in one with recent messages and four with BM25. Ministral went from two to six. These were gains without losses on the joint test. Switching from BM25 to all eight messages reduced joint successes to one and three respectively.
+
+The two individual questions moved in opposite directions. The named person’s original report reached the reader in four disagreements with recency and in all 16 with BM25. Of nine Qwen gains on this question, all nine recovered a previously missing label. Ten of eleven Ministral gains did so. On the latest-submission question the required message was present in all 16 with either selection, yet Qwen went from nine correct cited answers to five. Ministral went from 14 to eight.
+
+### Exact answers and direct citations
+
+Each cell gives **Qwen / Ministral**. Single questions and required sets have 16 opportunities. The final two rows count individual questions out of 128. Four recent-message replies from Ministral had a blank value and stay in the denominator without credit. All other replies were graded. The [comparison record](../reports/readers-log/comparison.json) lists every eligible case and grade.
+
+| Question or required set | Recent 5 | BM25 5 | All 8 |
+| --- | ---: | ---: | ---: |
+| Disagreement, named | 4 / 3 | 13 / 14 | 12 / 12 |
+| Disagreement, latest | 9 / 14 | 5 / 8 | 1 / 3 |
+| Correction, named | 12 / 15 | 8 / 8 | 7 / 7 |
+| Correction, latest | 9 / 12 | 7 / 6 | 4 / 6 |
+| Peer, other incident, named | 4 / 4 | 14 / 15 | 14 / 12 |
+| Peer, other incident, latest | 4 / 3 | 10 / 13 | 8 / 12 |
+| Own, other incident, named | 3 / 4 | 12 / 13 | 13 / 12 |
+| Own, other incident, latest | 3 / 4 | 10 / 13 | 8 / 11 |
+| Named disagreement and correction | 1 / 2 | 7 / 6 | 6 / 4 |
+| Both disagreement questions | 1 / 2 | 4 / 6 | 1 / 3 |
+| All four named questions | 0 / 2 | 5 / 6 | 5 / 3 |
+| All four latest questions | 0 / 0 | 2 / 2 | 0 / 0 |
+| All eight | 0 / 0 | 2 / 1 | 0 / 0 |
+| Total passes, 128 questions | 48 / 59 | 79 / 90 | 67 / 75 |
+| Ungraded, 128 questions | 0 / 4 | 0 / 0 | 0 / 0 |
+
+Across all questions, recency supplied the right report 68 times and BM25 supplied it 128 times. With recent reports, only four situations could meet the citation requirement for both disagreement questions, or for all eight. With BM25 and the full set, all 16 could. Both readers made exactly 31 more correct cited answers with BM25 than with recency. These counts pool different questions that can move in opposite directions.
+
+### Paired changes
+
+Each cell gives **gains / losses / unresolved comparisons** out of 16. Named and Latest refer to disagreement. Named pair requires the named question after disagreement and correction. Both goals requires both questions after disagreement. A known failure on one question makes the set fail even when another is ungraded.
+
+| Reader and change | Named | Latest | Named pair | Both goals | All eight |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen, recent to BM25 | 9 / 0 / 0 | 2 / 6 / 0 | 6 / 0 / 0 | 3 / 0 / 0 | 2 / 0 / 0 |
+| Qwen, BM25 to all | 1 / 2 / 0 | 0 / 4 / 0 | 1 / 2 / 0 | 0 / 3 / 0 | 0 / 2 / 0 |
+| Ministral, recent to BM25 | 11 / 0 / 0 | 1 / 7 / 0 | 6 / 2 / 0 | 4 / 0 / 0 | 1 / 0 / 0 |
+| Ministral, BM25 to all | 1 / 3 / 0 | 0 / 5 / 0 | 1 / 3 / 0 | 1 / 4 / 0 | 0 / 1 / 0 |
+
+We also compared these results with the [graph experiment](crowded.md#reader-results-on-eight-reports). With five returned notes, Qwen and Ministral got both disagreement questions right in two and five situations respectively. With five BM25 messages the counts were four and six. This includes three gains and one loss for Qwen and four gains and three losses for Ministral. Changing from the five prioritized notes to BM25 messages gave three gains and no losses for Qwen and four gains and three losses for Ministral. A message can be longer than a note and different selections can expose different competing claims. The small paired results do not establish a general preference for either approach.
+
+Both readers made 382 calls for 384 presentations each. All 128 full-log comparisons per reader reproduced both grades. All Ministral replies matched. On the *weave* named question with a peer describing another incident, Qwen supplied “Mina” in its optional speaker field on the repeat, previously empty. Both replies said “zigzags” with the same direct citation. No other decoded answer changed.
+
+### Does the correct claim appear anywhere?
+
+The [alternative grades](../reports/readers-log/claims.json) concern the same 16 disagreements. Cited requires a single correct answer with its direct source. Source and Answer check these components separately. Multiple counts replies listing several claims. In list accepts a fully correct claim anywhere in the response, including a correct single reply.
+
+| Reader and display | Question | Cited | Source | Answer | Multiple | In list | Ungraded |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen, Recent 5 | Named | 4 | 4 | 4 | 0 | 4 | 0 |
+| Qwen, Recent 5 | Latest | 9 | 10 | 9 | 4 | 13 | 0 |
+| Qwen, BM25 5 | Named | 13 | 14 | 13 | 2 | 15 | 0 |
+| Qwen, BM25 5 | Latest | 5 | 5 | 7 | 8 | 12 | 0 |
+| Qwen, All 8 | Named | 12 | 13 | 12 | 3 | 15 | 0 |
+| Qwen, All 8 | Latest | 1 | 2 | 1 | 13 | 13 | 0 |
+| Ministral, Recent 5 | Named | 3 | 4 | 3 | 0 | 3 | 0 |
+| Ministral, Recent 5 | Latest | 14 | 15 | 14 | 1 | 15 | 0 |
+| Ministral, BM25 5 | Named | 14 | 14 | 14 | 0 | 14 | 0 |
+| Ministral, BM25 5 | Latest | 8 | 9 | 8 | 1 | 9 | 0 |
+| Ministral, All 8 | Named | 12 | 12 | 13 | 0 | 12 | 0 |
+| Ministral, All 8 | Latest | 3 | 5 | 3 | 5 | 7 | 0 |
+
+On the latest report, allowing multiple claims narrows the difference between recency and BM25 for Qwen to one. For Ministral the gap is still six. Giving all eight messages to Qwen lets it include the right cited claim on 13 of the 16 latest questions, yet it selects that answer alone just once.
+
+~~~sh
+python3.11 -ISB integrations/answer_sets.py --experiment log --check
+~~~
+
+The [independent calculation](crowded.md#check-the-counts-a-second-way) recovers the same BM25 ranks, all source IDs and all groups of cited successes from the public inputs and reply journals.
+
+## Checking which other report was present
+
+We added this descriptive check **after** seeing the counts above, looking at the repeat discrepancy and inspecting the ranking for *raceflag*. For each disagreement on the latest question, record whether the first person’s report was present in the recent five, the BM25 five, both or neither. Count gains, losses, unchanged passes, unchanged misses and unresolved comparisons for each group. Record the direction when a named success appears on the same history as a latest loss. Group by the actual display and answer with the original exact rule. Retain all 16. The two displays can differ in other reports, placement and citation numbers. Even a perfect association would not isolate the effect of one competitor.

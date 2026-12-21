@@ -62,3 +62,42 @@ The rephrased schedule also contains 144 questions and 576 presentations. It yie
 We chose this check after reading the first [goal comparison](../reports/readers-goal-study/comparison.json), including the names of the four any-contributor losses per reader. We had seen both graph ranking tables. The reworded reader calls were in progress, with no inspection of those new responses. The preceding plan and all primary scores stay fixed.
 
 For each policy compare the first result’s linked word and source with the final cited answer on the **same** search. Compare valid first and valid only to returned. Include first author, any contributor and peer, both readers, both wordings, and all observed disagreements. Give a table of rank transitions at depth one crossed with pass transitions. Count absent → present, present → absent and both kinds of ties. Preserve ungraded cases. Check the exact rank against the [selector comparison](position.md). Also record whether the five-hit presentation actually changed, whether it retains the same multiset of text and sources, and whether the word or citation is still available. Inspect the reply type and source used on any lost answer. Keep conflicting, malformed and longer replies as produced. Treat neither a correct answer on a lower rank nor a simple change of position as evidence of what a model attended to. Compare the two readers’ and wordings’ affected stories without pooling their counts.
+
+Use `--out` once to create a file in a fresh run and `--check` to inspect a saved file. The script verifies the question and ranking records and replays the reader jobs. It decodes actual note positions and source maps at the displayed depth. The published ranking code is checked separately in the [full replay](../README.md#verify-the-full-checkout-offline).
+
+~~~sh
+python3.11 -ISB integrations/goal_rank.py --experiment study --out reports/readers-goal-study/ranks.json
+python3.11 -ISB integrations/goal_rank.py --experiment study --check
+~~~
+
+### Original wording
+
+All 48 disagreements were available. The first question specifies the original reporter. Any asks for the latest submission. Peer specifies the second author. Any and peer require the same value and message. Pair requires first and any. All requires the three together. Each entry counts situations with the exact value and the required citation.
+
+| Reader and evidence | First | Any | Peer | Pair | All |
+|---|---:|---:|---:|---:|---:|
+| Qwen · returned | 41 | 41 | 41 | 40 | 39 |
+| Qwen · valid first | 41 | 37 | 42 | 36 | 36 |
+| Qwen · valid only | 20 | 41 | 41 | 20 | 20 |
+| Qwen · originals | 41 | 42 | 42 | 41 | 41 |
+| Ministral · returned | 37 | 36 | 40 | 36 | 36 |
+| Ministral · valid first | 38 | 32 | 40 | 32 | 32 |
+| Ministral · valid only | 18 | 35 | 38 | 18 | 18 |
+| Ministral · originals | 38 | 41 | 38 | 38 | 35 |
+
+Removing ended notes lost 21 first-author answers for Qwen, 17 of them without the required label. The any-contributor question gained one and lost one. Just one story, *loaf*, lost first and gained any. Ministral lost 18 first-author answers, 16 without the label. One initially correct answer, *bloom*, was ungraded after removal because the value was blank. The any-contributor question gained one and lost two. Just *plinth* lost first and gained any. Neither reader gained any first-author passes with removal. The remaining inputs all had scorable responses. Both citations were still possible for 28 situations after removal, compared with all 48 before removal.
+
+### Does first place help answer the latest-report question?
+
+The [rank and answer check](../reports/readers-goal-study/ranks.json) found that valid first changed only the note order on 23 searches and left 25 inputs identical. None changed note content or headers. The later message's word and source moved into first place in 21 situations and never moved out. The first speaker's word and source moved out of first place in 22 situations and never moved in.
+
+| Where the latest word and source ranked | Cases | Qwen before → after | Ministral before → after |
+|---|---:|---:|---:|
+| Reached first | 21 | 18 → 15 | 16 → 12 |
+| Stayed first | 4 | 2 → 2 | 3 → 3 |
+| Below first or absent in both | 23 | 21 → 20 | 17 → 17 |
+| All | 48 | 41 → 37 | 36 → 32 |
+
+Neither reader gained a single latest-report answer from reordering. The four losses for Qwen were *cargo*, *plinth*, *roof* and *stamp*. For Ministral they were *paving*, *ribbon*, *roof* and *weather*. All but *stamp* moved the latest report's word and source from second to first. For *stamp* the rank went from third to second. In each loss the reply cited the earlier message. The same model still answered the peer question correctly in both orders in each affected case. Restricting the question to the original author gave unchanged answers by pass status for Qwen and one gain for Ministral.
+
+For example, Arin reported slate for the shed roof and Ada later reported tile. The four notes initially described slate, tile, Arin's visit and Ada's visit, in that order. The ranking change moved the slate note to the end. Both models switched from tile with Ada’s message to slate with Arin’s when asked for the last submission. Both still answered tile for Ada and slate for Arin by name. This example was chosen after examining both sets of losses. We cannot identify an attention mechanism or explain why one ordering was easier. All comparisons reuse a list retrieved with the original author question. A fresh search for the latest submission could rank a different pool.

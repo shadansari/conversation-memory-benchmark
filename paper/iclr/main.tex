@@ -1,0 +1,332 @@
+% Local format study. The official ICLR files are supplied unchanged by build.py.
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,etoolbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\input{results.tex}
+
+% The conference style asserts submission in two places. This paper has not
+% been submitted. Change just those status strings, keeping anonymous layout.
+\makeatletter
+\patchcmd{\@maketitle}{Under review as a conference paper at ICLR 2027}%
+  {Working draft \enspace\textperiodcentered\enspace ICLR 2027 format}%
+  {}{\GenericError{}{Unexpected template header}{}{}}
+\patchcmd{\@maketitle}{Paper under double-blind review}%
+  {Draft for discussion}{}{\GenericError{}{Unexpected review status}{}{}}
+\makeatother
+
+\title{When Is a New Message a Correction?\\
+Tracing Sources in Conversational Memory}
+\author{}
+\hypersetup{pdftitle={When Is a New Message a Correction? Tracing Sources in Conversational Memory},
+  pdfauthor={},pdfsubject={Working draft. Synthetic memory evaluation.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A new message can revise one person's account or record another person's
+disagreement. Can a memory system still cite the right message in both cases?
+We vary only the sender of the second message in \Stories{} fictional
+situations. In \Found{} disagreements, a search of a Graphiti memory graph returns
+the requested detail linked to the first speaker's report. Filtering out
+notes marked out of date removes the last such match in \Lost{} cases.
+In \NoLabel{} of these, the reader has no remaining label with which to
+cite that report. The same filter removes the match for just one
+self-correction. Across \Complete{} complete situations, Ministral
+gets one more answer right overall, yet \Changed{} answers gain or lose credit.
+Checking which sources remain visible isolates a failure before the
+reader generates an answer.
+\end{abstract}
+
+\section{Introduction}
+
+Ilia reports that the gate chime at a fair was bronze. Two days later a
+message says it was copper. A user asks, \emph{What did Ilia most recently
+say the chime was made of?} If Ravi sent the second message, the answer is
+still bronze. If Ilia sent it, the answer is copper. The user can get a
+definite answer even if nobody knows what the chime was made of. The
+object of the question is Ilia's account of the event.
+
+Consider a support ticket. The latest update might come from a technician,
+yet an agent preparing to call the customer needs to know what the
+\emph{customer} last reported. Which update should the software show?
+
+StaleBench shows that moving facts marked as current to the
+front of a search can improve answers about the present
+\citep[Table~20]{stale}. An application can take a further step and hide
+facts whose validity has ended. For a question about a particular speaker,
+that step can remove the only way to cite an account that the speaker
+never revised.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(394,88)
+  \put(197,82){\makebox(0,0){15 August\quad Ilia reports that the chime was \textbf{bronze}.}}
+  \put(197,68){\makebox(0,0){17 August\quad A second message says it was \textbf{copper}.}}
+  \put(197,60){\line(0,-1){6}}
+  \put(97,54){\line(1,0){200}}
+  \put(97,54){\vector(0,-1){11}}
+  \put(297,54){\vector(0,-1){11}}
+  \put(97,34){\makebox(0,0){\textbf{Ravi disagrees}}}
+  \put(297,34){\makebox(0,0){\textbf{Ilia revises the first report}}}
+  \put(97,20){\makebox(0,0){Ilia's answer is still \emph{bronze}.}}
+  \put(297,20){\makebox(0,0){Ilia's answer changes to \emph{copper}.}}
+  \put(97,6){\makebox(0,0){Only Ravi's report remains visible.}}
+  \put(297,6){\makebox(0,0){Ilia's revision remains visible.}}
+\end{picture}
+\caption{The first story, shortened. In both histories search returned both notes and the filter hid
+the bronze note. Only the correction retained a way to cite Ilia.}
+\label{fig:chime}
+\end{figure}
+
+Our test follows the required message through storage, search, filtering
+and a reader's reply. Within each history we reuse the same search results.
+Across the two histories a single change in sender reverses which message
+the reader must cite (Figure~\ref{fig:chime}). We count where that citation
+becomes impossible, then ask whether a reader answers \emph{both} versions
+correctly. A reader that always follows the newest message can succeed
+on every correction and fail every disagreement.
+
+\section{Related work}
+
+Temporal graphs can retain a fact after marking the end of its validity
+\citep{zep}. We apply the three selection rules studied by \citet{stale}
+to our own searches. We change the question from the current value of a
+fact to the latest report by a named speaker. Our models, graph build and
+data also differ, so the two sets of scores are not directly comparable.
+
+SocialMemBench tests attribution and dissent in groups \citep{social}.
+TWIST proposes separate checks for revisions and coexisting accounts
+\citep{twist}. MemoryLACE represents contradictions and superseding
+updates with different links \citep{lace}.
+\citet{rahbar} uses wording controls to investigate cases where a system
+merges different speakers' references to different people. Here the
+speakers describe the \emph{same} object. CoMMA uses the question to
+resolve conflicts among claims with known sources \citep{comma}. We ask
+whether the necessary source is still available when that choice is made.
+
+\citet{goyal} shows how answer gains can offset losses after introducing
+false links between speakers. Our test supplies accurate sender identities.
+We change who actually sent a message and track the effect of a separate
+decision about which retrieved notes to show.
+
+\section{Experimental design}
+\label{sec:design}
+
+\paragraph{Histories.}
+We wrote \Stories{} synthetic English situations across \Themes{} topics.
+Each has five versions. A second speaker disagrees, agrees or describes a
+different incident. Alternatively, the first speaker revises the original
+report or describes the other incident. In the two critical versions the
+second message has exactly the same words and receipt time. Only its sender
+changes. All messages are readable by the requester. No real conversations
+or examples from other benchmarks enter the test.
+
+Each fresh graph receives the first report on 15 August 2031 and the
+second on 17 August. The incidents occurred on 4 or 11 August. We ask what
+the first speaker most recently reported about the original incident,
+using reports received through 16 August and again through 18 August.
+Both questions run after both writes. The later deadline is primary.
+The earlier one tests whether a later correction can be set aside.
+
+\paragraph{From a report to a note.}
+We use Graphiti 1.0.1 with Relate 1.0.1. Qwen3.5-9B extracts graph facts
+from messages with explicit sender and receipt metadata. We call each
+returned fact a \emph{note}. We record the graph after each write and
+retrieve up to ten notes per question with multilingual E5 small embeddings
+and Graphiti's reciprocal rank fusion. Each note has its own text, validity
+interval and links to source messages. A reader sees the selected texts
+and local citation labels with the linked senders and receipt times.
+
+\paragraph{What the filter removes.}
+We supply the deadline to the filter. Let $b$ be midnight immediately
+after the last permitted day. A note with start $s$ and end $t$ is valid
+just before $b$ if $s<b$ and $b\leq t$, with missing bounds open.
+\emph{Valid first} moves qualifying notes ahead of the others and preserves
+order within each group. \emph{Valid only} drops the others without
+refilling the list. Our application applies both rules to saved results.
+Neither operation changes the graph.
+
+\paragraph{Primary outcome.}
+A match requires one note that both contains the expected answer and
+links to the required message. We use whole words after Unicode, case and
+whitespace normalization. For each disagreement we count a loss if the
+returned list contains a match and the filtered list contains none.
+Separately, we check whether any remaining note still links to the required
+message. Without such a link, the reader cannot give the required direct
+citation through the displayed labels, even if it can infer the answer.
+
+\paragraph{Reader outcome.}
+Qwen3.5-9B and Ministral 3 8B Instruct 2512 read the same presentations.
+Both run locally at Q4\_K\_M, temperature zero and seed 42, with a
+384-token reply limit. Each distinct request, source map and scoring key
+gets one call per reader. The reader never sees the key. A pass requires
+the expected short answer, no incorrect speaker and exactly the required
+source. We count a situation as a joint success only if the reader passes
+both the disagreement and the correction. Ungradable replies earn no
+credit and are reported separately.
+
+\section{Results}
+
+\paragraph{Which stories count?}
+We fixed the primary test before building the graphs. We completed
+\Observed{} of \Plans{} histories. In one agreement the second write failed
+after retries. The evidence comparison includes all \Stories{} disagreements
+and corrections. The planned reader analysis uses the \Complete{} stories
+with all five histories. Each story counts once per comparison.
+
+\begin{table}[ht]
+\caption{Evidence for the named speaker after both messages. \emph{Before}
+and \emph{After} count searches with a note containing the answer and its
+source, before and after filtering. \emph{No label} counts the losses where
+the required message also disappeared from the citation options.}
+\label{tab:evidence}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Second message & Searches & Before & After & Lost & No label \\
+\midrule
+\EvidenceRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Where the source disappears.}
+In \InitiallyAbsent{} of \Stories{} disagreements the original search
+already lacked a match. Filtering removed the last match in \Lost{} of the
+remaining \Found{}, leaving \Kept{} (Table~\ref{tab:evidence}). In every
+loss the excluded note had an end time equal to the arrival of the second
+report. The original message remained in the log.
+
+In \NoLabel{} of the \Lost{} losses the first speaker's message disappeared
+from the citation options. Before filtering, Qwen had answered and cited
+it correctly in \PreviouslyCited{} of those \NoLabel{}. In the other
+\OtherNote{} losses, a label survived on a different note. For example,
+one note said that Arin visited a site. It omitted what Arin had said
+about the roof material. Counting labels alone would miss this distinction.
+
+In the one lost correction, Arin first said a stamp showed an acorn and
+later said it showed an anchor. Only the acorn remained. A second report from the same
+speaker about another day caused as many losses as a disagreement.
+A speaker's identity alone cannot establish which report was revised.
+
+\begin{table}[ht]
+\caption{Correct answers with a direct citation in \Complete{} complete
+situations. \emph{Both} requires success on the
+two versions of the same story. The last three rows use original messages.
+All other rows use the same search results.}
+\label{tab:readers}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Qwen} & \multicolumn{3}{c}{Ministral} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Evidence shown & Disagree & Correction & Both & Disagree & Correction & Both \\
+\midrule
+\ReaderRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What changed for the readers.}
+For Ministral, filtering cost 18 correct answers on disagreements and
+added 19 on corrections (Table~\ref{tab:readers}). The total moved from
+\RespBefore{} to \RespAfter{} of \Responses{}, with \Gain{} gains and
+\Loss{} losses. In \Swaps{} stories the reader gained credit on the correction
+and lost it on the disagreement. For example, Ministral first answered
+\emph{bronze} in both chime histories. After filtering it asked for
+clarification when Ravi disagreed and answered \emph{copper} when Ilia
+corrected the report.
+
+Qwen's joint successes fell from 38 to 20. One filtered disagreement
+was ungradable. Across all \Stories{} observed pairs, joint successes went
+from 39 to 20 for Qwen and 13 to 14 for Ministral. On that set, Ministral
+scored 50 of 96 both ways.
+
+\section{Discussion}
+
+\paragraph{Which question should the first note answer?}
+In an exploratory check we scored the first hit of each disagreement
+search twice. One key required the named speaker's account. The other
+required the latest submission by anyone. Moving valid notes first
+increased matches to the latest submission from \LatestStart{} to
+\LatestEnd{} of \Stories{} and reduced matches to the named account from
+\NamedStart{} to \NamedEnd{}. These are two scores on the same searches
+for a named speaker. We ran no new search for the second question.
+All three selection rules agreed with the released StaleBench list
+operations on our \Observed{} late searches. The agreement need not hold
+at earlier deadlines.
+
+\paragraph{What can an application preserve?}
+Selecting by receipt keeps notes linked exclusively to authorized
+messages received by the deadline. Both messages qualify at the later
+deadline. Our exploratory guard starts from valid notes and restores
+an ended note with one earlier source if its end coincides with another
+speaker's report and the source author sent nothing later. Relative to
+filtering alone, this raised joint successes to 39 for Qwen and 31 for
+Ministral. The guard misses cases where the same speaker describes
+another incident. Qwen answered all five late questions correctly with
+citations in 29 stories before applying the guard and in 16 afterward.
+
+A simpler baseline selects the latest original message from the named
+speaker. Preferring a matching day when available leaves the two critical
+scores unchanged, but helps distinguish incidents on different days.
+These examples make the lookup easy by giving explicit names and dates.
+
+\paragraph{Alternative explanations.}
+Following \citet{jiang}, we checked whether changes to the display could
+explain the reader results. In a follow-up on all \Stories{} pairs we kept
+every source label, header and position, replacing only the excluded text
+with a neutral sentence. Ministral's disagreement score fell from
+\Unmasked{} to \Masked{}. It lost exactly the same cases as under removal.
+The replacement still changes the wording and length of the input.
+
+The original messages began with ``This is my initial report'' and
+``This is my final report.'' Removing both sentences and rebuilding the
+graphs still gave \WithoutCue{} losses in \Stories{} disagreements,
+\WithoutCueLabel{} with no label left. When Ministral wrote the graph notes for the original
+messages in place of Qwen, the filter lost \AltLoss{} of \AltFound{} initial matches in \Stories{}
+disagreements. Losses when a different person described a different day
+rose from 4 to \AltOther{}.
+
+\section{Limitations}
+
+All stories share a template and one authoring process. Multiple versions
+of a story are dependent observations. A rule that
+compares the words in both messages and copies the changed word from
+the correct speaker and day can solve all \Stories{} late pairs. These
+counts describe a particular failure mode in a controlled test. They
+cannot estimate how often it occurs in everyday conversations.
+
+A literal match can be negated or quoted. A strict answer key can reject
+a valid paraphrase. Independent judgments of question clarity, evidence
+and answers are pending. We held access constant, so the study cannot
+establish whether the system enforces privacy. We observed the near cancellation of gains and losses after
+scoring. We recorded the design locally, with no public preregistration.
+
+\section{Conclusion}
+
+A report can cease to describe the current state of an object and still
+be the latest account of a particular speaker. A useful regression test
+changes who sent the second message, checks which sources the assistant
+can still cite and scores the two answers together. This separates a
+missing source from a reader choosing the wrong source when both remain.
+
+\clearpage
+\subsection*{AI use statement}
+
+An AI assistant helped identify and interpret prior work, design the
+comparisons, generate fictional inputs, implement and run the experiments,
+analyze outputs, and draft the text and figures. Qwen and Ministral also
+served as the models under test. Deterministic software scored the answers.
+The recorded outputs support offline checks of the counts. This working
+draft includes AI-generated prose. Human verification of the analysis,
+sources and manuscript remains pending.
+
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+\end{document}

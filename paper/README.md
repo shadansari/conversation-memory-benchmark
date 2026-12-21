@@ -1,8 +1,8 @@
 # When is a new message a correction?
 
-[One-page explanation for non-specialists](explained.pdf) · [Try the chime example](../reports/chime.html) · [Change the deadline](../reports/when.html) · [Read the working paper](memory-benchmark.pdf) · [Technical report](technical-report.pdf) · [Numerical tables](evidence.json)
+[ICLR-format draft](iclr-draft.pdf) · [LaTeX and build instructions](iclr/README.md) · [One-page explanation for non-specialists](explained.pdf) · [Try the chime example](../reports/chime.html) · [Change the deadline](../reports/when.html) · [Illustrated paper](memory-benchmark.pdf) · [Technical report](technical-report.pdf) · [Numerical tables](evidence.json)
 
-The [seven-page paper](memory-benchmark.pdf) follows one story from the first message to the AI’s reply. Page 2 shows where the useful note goes missing. Page 3 explains how the overall score can improve while answers about one person get worse. The [technical report](technical-report.pdf) gives the full protocol, earlier experiments, evidence checks and additional results. Appendices and tables in the research notes refer to that report. Open the PDF’s bookmark panel to jump to any experiment.
+The [academic draft](iclr-draft.pdf) is a four-page account of the sender experiment with the disclosure and references on page 5. It uses the ICLR 2027 template and line numbers for feedback. The [seven-page paper](memory-benchmark.pdf) follows one story from the first message to the AI’s reply. Page 2 shows where the useful note goes missing. Page 3 explains how the overall score can improve while answers about one person get worse. The [technical report](technical-report.pdf) gives the full protocol, earlier experiments, evidence checks and additional results. Appendices and tables in the research notes refer to that report. Open the PDF’s bookmark panel to jump to any experiment.
 
 **For the organizer** · See the [plan for independent review, publication and the next experiment](next-steps.md). Give each volunteer only their assigned worksheet. This page reveals results.
 

@@ -65,6 +65,7 @@ footer{margin-top:20px;font-size:13px;color:var(--dim)}
     <p id="rubric"></p>
     <p>Judge each item independently. Record concerns or another plausible reading in your notes. Use only fictional details shown here. All times are UTC.</p>
     <p><b>Save before closing.</b> This page works offline. Your ratings stay in this tab until you download a CSV. To continue later, load that file in this same worksheet. Keep private details out of notes.</p>
+    <p id="pause" hidden>Your first choice locks when you reveal a source. Saving halfway through an item keeps that lock. If you need to clear the item after seeing its sources, record that in your notes.</p>
   </details>
   <nav class="row" aria-label="Item navigation">
     <div class="actions"><button id="prev">← Back</button><select id="jump" aria-label="Go to item"></select><button id="next">Next →</button></div>
@@ -91,6 +92,7 @@ const $=id=>document.getElementById(id);
 // The serialized object keys are sorted. Only the step list preserves the judgment order.
 const historyTask=D.task==="messages", supportTask=D.task==="support";
 const keys=D.steps, keyTask=D.task==="key"||historyTask, replyTask=D.task==="reply";
+$("pause").hidden=keyTask;
 if(keys.length!==2||new Set(keys).size!==2||keys.some(k=>!Array.isArray(D.labels[k])))
   throw Error("Invalid worksheet sequence.");
 const labelText={
@@ -221,8 +223,13 @@ function go(i){
 function noteSafe(text){return /^\s*[=+\-@]/.test(text)?"'"+text:text}
 function csv(rows){
   const quote=value=>'"'+String(value).replace(/"/g,'""')+'"';
-  const values=rows.map(r=>D.fields.map(k=>k==="notes"?noteSafe(r[k]):r[k]));
-  return "\ufeff"+[D.fields,...values].map(line=>line.map(quote).join(",")).join("\r\n")+"\r\n";
+  // The final assignment format stays unchanged. A partial form needs to
+  // distinguish a first choice made in private from one locked by a reveal.
+  const partial=!keyTask && rows.some(row=>row[keys[0]]&&!row[keys[1]]);
+  const fields=partial?[...D.fields,"links_shown"]:D.fields;
+  const values=rows.map((r,i)=>fields.map(k=>k==="links_shown"?(revealed.has(i)?"yes":"no"):
+    k==="notes"?noteSafe(r[k]):r[k]));
+  return "\ufeff"+[fields,...values].map(line=>line.map(quote).join(",")).join("\r\n")+"\r\n";
 }
 function parseCSV(raw){
   const lines=[];let line=[], value="", quoted=false, end=false;
@@ -243,16 +250,29 @@ function parseCSV(raw){
   }
   if(quoted)throw Error("Truncated CSV.");
   if(value||end||line.length)lines.push([...line,value]);
-  if(lines.length!==D.rows.length+1||JSON.stringify(lines.shift())!==JSON.stringify(D.fields))
+  const fields=lines.shift()||[], hasFlags=!keyTask&&fields.at(-1)==="links_shown", shown=new Set();
+  const expected=hasFlags?[...D.fields,"links_shown"]:D.fields;
+  if(lines.length!==D.rows.length||JSON.stringify(fields)!==JSON.stringify(expected))
     throw Error("This file does not match the assignment.");
-  return lines.map((values,i)=>{
-    if(values.length!==D.fields.length)throw Error("Different CSV columns.");
+  const rows=lines.map((values,i)=>{
+    if(values.length!==fields.length)throw Error("Different CSV columns.");
     const row=Object.fromEntries(D.fields.map((k,j)=>[k,values[j]]));
     if(Object.keys(D.rows[i]).some(k=>row[k]!==D.rows[i][k]))throw Error("Item text or order changed. Use this worksheet’s CSV.");
     for(const k of keys)if(row[k]&&!D.labels[k].includes(row[k]))throw Error("Unrecognized rating.");
-    if(!keyTask&&row[keys[1]]&&!row[keys[0]])throw Error("Missing first judgment.");
+    if(!keyTask){
+      const flag=hasFlags?values.at(-1):row[keys[1]]?"yes":"no";
+      if(!["yes","no"].includes(flag)||(flag==="yes"&&!row[keys[0]])||
+         (flag==="no"&&row[keys[1]]))throw Error("Inconsistent source display or rating order.");
+      if(flag==="yes")shown.add(i);
+    }
     return row;
   });
+  return {rows,shown};
+}
+function resume(raw){
+  const {rows,shown}=parseCSV(raw);
+  ratings=rows;revealed=shown;
+  dirty=false;go(Math.max(0,nextOpen(-1)));message("Loaded saved ratings.");
 }
 function save(){
   const url=URL.createObjectURL(new Blob([csv(ratings)],{type:"text/csv;charset=utf-8"}));
@@ -275,7 +295,7 @@ $("rubric").textContent=historyTask?
 if(replyTask)$("reveal").textContent="Show citations";
 $("prev").onclick=()=>go(index-1);$("next").onclick=()=>go(index+1);
 $("jump").onchange=e=>go(Number(e.target.value));$("unfinished").onclick=()=>go(nextOpen(index));
-$("reveal").onclick=()=>{if(ratings[index][keys[0]]){revealed.add(index);show()}};
+$("reveal").onclick=()=>{if(!keyTask&&ratings[index][keys[0]]){revealed.add(index);show();change()}};
 $("advance").onclick=()=>{if(ratings.every(done))save();else go(index===ratings.length-1?nextOpen(index):index+1)};
 $("clear").onclick=()=>{
   ratings[index]={...D.rows[index],[keys[0]]:"",[keys[1]]:"",notes:""};revealed.delete(index);show();change();
@@ -293,9 +313,7 @@ $("file").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
   try{
     if(f.size>2000000)throw Error("Please use a CSV saved from this assignment.");
-    const incoming=parseCSV(await f.text());
-    ratings=incoming;revealed=new Set(ratings.map((r,i)=>r[keys[1]]?i:-1).filter(i=>i>=0));
-    dirty=false;go(Math.max(0,nextOpen(-1)));message("Loaded saved ratings.");
+    resume(await f.text());
   }catch(err){message(err.message,true)}
 };
 $("save").onclick=save;

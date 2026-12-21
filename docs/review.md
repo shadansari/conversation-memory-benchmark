@@ -98,6 +98,8 @@ python3.11 -ISB integrations/state_review.py --scope focus --task evidence \
 
 An early blank worksheet sorted the judgment names alphabetically and asked about source links too soon. No ratings were collected. Current forms encode an explicit order for the two judgments. In the evidence task the first question concerns the text, then the reviewer reveals the links and answers the second question. The data are embedded for offline use. A reviewer can inspect the file or reset a choice. The sequence is an aid to judgment, without enforced blinding.
 
+We also found that reopening an older partial CSV could unlock a text judgment if the reviewer revealed links and paused before answering the second question. The old file had no way to distinguish the two states. No human ratings were affected. The current worksheets include a `links_shown` column when saving this kind of partial assignment. Loading the CSV preserves each lock without exposing links on unseen items. Completed CSVs retain the original format. An older partial file cannot establish whether the links had already been shown.
+
 The optional `node tests/worksheet_ui.js .runs/blank` simulates navigation, the order of questions, delayed links, choice locking and CSV export and import on the regenerated worksheets. It writes no ratings. The Python checks verify the source assignments and the embedded step sequence separately.
 
 ## Optional reply review after the primary results

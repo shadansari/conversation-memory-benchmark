@@ -11,7 +11,7 @@ function exerciseWorksheet(page) {
   nodes.dataset.textContent=data;
   const document={getElementById(id){return nodes[id]}};
   const state=Function("document","window",code+
-    "\nreturn {go,csv,parseCSV,get rows(){return ratings}}")(document,{addEventListener(){}});
+    "\nreturn {go,csv,parseCSV,resume,get rows(){return ratings}}")(document,{addEventListener(){}});
   const labels={key:["required_source","wording"],evidence:["meaning","first_source"],reply:["meaning_grade","source_grade"],
     messages:["required_source","wording"],support:["meaning","first_source"]};
   const [a,b]=labels[doc.task];
@@ -38,7 +38,20 @@ function exerciseWorksheet(page) {
     choose("first",a,0);
     if(delayed){
       check(!nodes.reveal.disabled&&!nodes.reveal.hidden,"Reveal disabled");
-      nodes.reveal.onclick();
+      if(i===0){
+        const hidden=state.csv(state.rows);
+        check(hidden.includes('"links_shown"'),"Missing pause status");
+        state.resume(hidden);
+        check(!nodes.second.innerHTML&&!nodes.reveal.disabled,"Resume disclosed links prematurely");
+        nodes.reveal.onclick();
+        const shown=state.csv(state.rows);
+        check(hidden!==shown,"Link reveal was lost on save");
+        state.resume(shown);
+        check(state.csv(state.rows)===shown,"Changed pending judgment after resume");
+        let bad=false;
+        try{state.resume(shown.replace('"yes"\r\n','"maybe"\r\n'))}catch(e){bad=true}
+        check(bad&&state.csv(state.rows)===shown,"Unexpected partial status on import");
+      }else nodes.reveal.onclick();
       check(nodes.reveal.hidden&&nodes.first.innerHTML.includes("disabled"),"Unsealed choice");
       if(doc.task==="reply")check(nodes.context.innerHTML.includes("Citations ·"),"Citations missing");
       choose("first",a,1);
@@ -50,7 +63,9 @@ function exerciseWorksheet(page) {
   }
   check(nodes.unfinished.disabled,"Incomplete ratings");
   const saved=state.csv(state.rows);
-  const restored=state.parseCSV(saved);
+  check(!saved.includes('"links_shown"'),"Changed organizer CSV format");
+  const {rows:restored,shown}=state.parseCSV(saved);
+  check(shown.size===(delayed?doc.rows.length:0),"Wrong completed source state");
   check(restored.length===doc.rows.length&&restored.every((v,i)=>v.item===doc.rows[i].item&&
     v[a]===doc.labels[a][0]&&v[b]===doc.labels[b][0]),"CSV round trip failed");
   let rejected=false;

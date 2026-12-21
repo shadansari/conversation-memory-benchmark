@@ -21,7 +21,7 @@ The eight-message study is a separate assignment. Give each reviewer one Message
 Open your assigned file locally. Read the rubric at the top. Record both judgments for each item. Use the notes to explain uncertainty. All examples are fictional. Do not enter identifying information.
 
 * **Save CSV** downloads a copy of your ratings. Save before closing the tab. Check the file is present. There is no server, login or automatic backup.
-* **Resume from CSV** loads a saved copy into the same worksheet. Keep the rows and source columns unchanged. **Next incomplete** jumps to work you have left.
+* **Resume from CSV** loads a saved copy into the same worksheet. A partial file can include a `links_shown` column to preserve which sources you already saw. The column disappears on completion. Keep the rows and source columns unchanged. **Next incomplete** jumps to work you have left.
 * In the evidence and reply tasks, judge the text before revealing links or citations. The first answer locks when links are shown. If a recording mistake requires a reset, note that you saw the links. The worksheet helps with order and has no way to prove that judgments were independent.
 
 Return each complete CSV to the organizer by the agreed private channel. Completed forms and identifying information do not belong in the public benchmark repository.

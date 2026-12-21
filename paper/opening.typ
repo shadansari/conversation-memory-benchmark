@@ -7,15 +7,15 @@
 #let q = matched.qwen.policies
 #let x = matched.ministral.exact.pooled
 #let change = json("evidence.json").ranking.coverage.valid_first
-#smallcap([Research draft    /    Conversational memory], color: ocean) #h(1fr) #folio([20 DECEMBER 2026])
+#smallcap([Technical report    /    Conversational memory], color: ocean) #h(1fr) #folio([20 DECEMBER 2026])
 #v(3pt)
 #rule(color: ocean, weight: 1pt)
 #v(4pt)
 #block[
   #set par(justify: false, leading: 4pt)
-  #text(size: 26.5pt, weight: "bold", fill: dark, hyphenate: false)[When the same message is a correction]
+  #text(size: 26.5pt, weight: "bold", fill: dark, hyphenate: false)[When is a new message a correction?]
   #v(3pt)
-  #text(size: 15pt, fill: muted)[Speaker identity, report time and the evidence a reader can still cite]
+  #text(size: 15pt, fill: muted)[Experimental design, results and supporting analyses]
 ]
 #v(3pt)
 #block(inset: (left: 10pt, right: 7pt, top: 1pt, bottom: 2pt), stroke: (left: ocean + 1.6pt))[

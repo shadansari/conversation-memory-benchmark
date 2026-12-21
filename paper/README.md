@@ -1,6 +1,10 @@
-# When the same message is a correction
+# When is a new message a correction?
 
-[One-page explanation for non-specialists](explained.pdf) · [Try the chime example](../reports/chime.html) · [Read the working paper](memory-benchmark.pdf) · [Typesetting source](main.typ) · [Numerical tables](evidence.json)
+[One-page explanation for non-specialists](explained.pdf) · [Try the chime example](../reports/chime.html) · [Read the working paper](memory-benchmark.pdf) · [Technical report](technical-report.pdf) · [Numerical tables](evidence.json)
+
+The [seven-page paper](memory-benchmark.pdf) follows one story from the first message to the AI’s reply. Page 2 shows where the useful note goes missing. Page 3 explains how the overall score can improve while answers about one person get worse. The [technical report](technical-report.pdf) gives the full protocol, earlier experiments, evidence checks and additional results. Numbered appendices and tables in the research notes refer to that report.
+
+## Research record
 
 This draft asks whose report a memory system can still cite after it receives a conflicting claim. It starts from [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26) and checks the author’s [published selection rules](../integrations/check_stalebench.py) on our own searches. The central evidence comes from [48 matched synthetic situations](../reports/matched.md). One agreement failed. All disagreement and correction pairs are observed. The [planned reader comparison](../reports/matched.md#which-situations-count) uses the 47 situations with all five histories. On these, one net gain conceals 39 changed answers for Ministral. [Interactive Figure 3](../reports/transitions.html) switches between this comparison and the 48 observed pairs. Its [weighting control](../docs/mix.md) shows how the direction of the aggregate result can change with the relative weight of the questions. [Inspect a pair locally](../reports/paired.html).
 
@@ -19,6 +23,7 @@ The [four-history trial](../reports/README.md) and the separate [pilot with expl
 * [Text-only shortcut and typed controls](../docs/paired-adapter.md), [reviewer forms](../docs/review.md) and [two readers](../docs/readers.md)
 * [When a direct citation is possible](../docs/reader-limits.md) and the [evidence path](../docs/secondary.md)
 * [Blank independent reviewer worksheets](../rating/README.md) and [organizer instructions](../docs/review.md#focused-audit-for-the-paper), including an [optional reply audit](../docs/review.md#optional-reply-review-after-the-primary-results)
+* [Main paper source](main.typ), [technical report source](report.typ) and [one-page guide source](explained.typ)
 * [Sources cited](references.json), [BibTeX](references.bib), [figures](figures.typ) and [local typesetting](render.py)
 
 This is an internal research draft. An AI assistant helped design the experiments, generate synthetic examples, write code, analyze results, select literature and prepare the text and diagrams. Human review and authorship are pending. No venue has been contacted. Follow the [publication notes](../docs/publishing.md) before using any of these materials for submission.
@@ -39,12 +44,13 @@ The reader and graph libraries are unnecessary for typesetting. A separate Pytho
 python3.11 -m venv .runs/typeset
 .runs/typeset/bin/python -m pip install -r paper/requirements.txt
 .runs/typeset/bin/python -IB paper/render.py --check paper/memory-benchmark.pdf
+.runs/typeset/bin/python -IB paper/render.py --source paper/report.typ --check paper/technical-report.pdf
 .runs/typeset/bin/python -IB paper/render.py --source paper/explained.typ --check paper/explained.pdf
 .runs/typeset/bin/python -IB paper/render.py --proofs .runs/page-proofs
 ```
 
 The proof directory must be new. It receives the PDF, text and a page image per sheet. Use `--output` with a new filename for a separate PDF. The compiler ignores system fonts and uses a fixed date. `--check` performs a byte comparison. The tables command compares the derived evidence file with a fresh summary of the records in this checkout. It checks numerical inputs, not the meaning of every sentence. Inspect the prose, limitations, source papers and examples before sharing.
 
-The [bibliography tool](bibliography.py) checks the manuscript's citation keys and derives the BibTeX entries in numbered order. The paper names the six editors of the 1994 glossary. The BibTeX entry also includes the contributing authors on its title page. The StaleBench reference identifies the [version containing Table 20](https://arxiv.org/pdf/2611.19752v1#page=26). A separate link in the paper identifies the exact source revision used for list selection.
+The [bibliography tool](bibliography.py) checks the short paper’s reading list in order of first citation and all the references in the technical report. The full BibTeX file follows the report’s numbering. The report names the six editors of the 1994 glossary. The BibTeX entry also includes the contributing authors on its title page. The StaleBench reference identifies the [version containing Table 20](https://arxiv.org/pdf/2611.19752v1#page=26). A separate link in the paper identifies the exact source revision used for list selection.
 
 The [history of technical failures](../docs/collection.md) records how interrupted or unobserved cells enter the denominators. The benchmark uses exclusively synthetic conversation data. Bibliographic names describe cited works.

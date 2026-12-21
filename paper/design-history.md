@@ -13,6 +13,8 @@ This is an internal record of decisions, amendments and the main analysis. It is
 
 The published selector comparison and the pooled change in reader scores are **exploratory**. The plan specified the underlying validity policies, question contrast and pair scoring. It did not predict a tie, prescribe the two alternative relevance keys on fixed searches, or predict that the same situation would lose one answer while gaining another. The exact tie holds on the 48 observed pairs only under a particular grading rule. It disappears on the 47 complete situations. That distinction is important to the abstract.
 
+The table and appendix numbers above refer to the [technical report](technical-report.pdf). The shorter [paper](memory-benchmark.pdf) tells the same story with its own figure and reference numbering.
+
 ## Local development sequence
 
 These are short identifiers for this checkout. The first author metadata was corrected locally after the early designs were saved. That changed the commit identifiers of earlier versions. The trees and timestamps were preserved. Use the versions below in a full local checkout. The anonymous export omits Git history. Do not use these identifiers as a timestamp certification or a substitute for an external registration.

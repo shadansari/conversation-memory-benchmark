@@ -1,6 +1,6 @@
 # Decisions for a human author
 
-This is an internal research aid. It records what evidence is available and what a researcher still needs to decide. The [working draft](memory-benchmark.pdf) includes AI-generated text and figures. It has not been submitted. Keep this document separate from blinded review materials.
+This is an internal research aid. It records what evidence is available and what a researcher still needs to decide. The [working paper](memory-benchmark.pdf), [one-page explanation](explained.pdf) and [technical report](technical-report.pdf) include AI-generated text and figures. It has not been submitted. Keep this document separate from blinded review materials.
 
 ## The narrowest useful question
 

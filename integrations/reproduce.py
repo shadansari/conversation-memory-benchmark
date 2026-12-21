@@ -251,7 +251,7 @@ def main():
         run("-IS", "paper/tables.py", "--check")
         run("-IS", "paper/bibliography.py", "--check")
         check(all((ROOT / "paper" / f).read_bytes().startswith(b"%PDF-")
-                  for f in ("memory-benchmark.pdf", "explained.pdf")),
+                  for f in ("memory-benchmark.pdf", "technical-report.pdf", "explained.pdf")),
               "Manuscript tables, citation coverage, bibliography and PDF presence")
     if args.gatemem:
         folder = str(args.gatemem.resolve(strict=True))

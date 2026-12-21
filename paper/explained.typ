@@ -65,5 +65,5 @@ We wrote 48 fictional situations. Filtering hid the last search result linking t
 #rule()
 #v(3pt)
 #text(size:10pt,fill:muted)[
-  *How far this goes.* When Ministral wrote the notes, the filter hid the last matching note in #e.writers.alternate.graph.cells.disagree.late.lost of 48 disagreements. These counts describe our tests. #link("https://arxiv.org/pdf/2611.19752v1#page=26")[StaleBench] studied how prioritizing current information helps with current facts. Our experiment asks whose account should still be available. See *When the same message is a correction*, Figure 1 and Tables 6–7. AI-assisted draft. Independent review is pending.
+  *How far this goes.* When Ministral wrote the notes, the filter hid the last matching note in #e.writers.alternate.graph.cells.disagree.late.lost of 48 disagreements. These counts describe our tests. #link("https://arxiv.org/pdf/2611.19752v1#page=26")[StaleBench] studied how prioritizing current information helps with current facts. Our experiment asks whose account should still be available. See *When is a new message a correction?*, Figures 1–3. AI-assisted draft. Independent review is pending.
 ]

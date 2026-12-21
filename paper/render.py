@@ -20,7 +20,7 @@ def compile_file(typst, source, fmt, ppi):
     return result
 
 
-def inspect_pdf(pypdf, data, pages, strict, guide=False):
+def inspect_pdf(pypdf, data, pages, strict, source):
     doc = pypdf.PdfReader(io.BytesIO(data), strict=True)
     text, web = [], set()
     for i, page in enumerate(doc.pages):
@@ -44,7 +44,7 @@ def inspect_pdf(pypdf, data, pages, strict, guide=False):
     whole = "\n".join(text)
     if any(word in whole.lower() for word in ("todo", "fixme", "/users/", "/private/", "@gmail.", "�")):
         raise ValueError("Unexpected content in paper")
-    if strict and guide:
+    if strict and source == ROOT/"explained.typ":
         required = ("Qwen", "Ministral", "Ilia", "Ravi", "Disagreement", "Correction", "fictional")
         expected = {"https://arxiv.org/pdf/2611.19752v1#page=26"}
         if len(doc.pages) != 1 or not all(word in whole for word in required) or web != expected:
@@ -55,6 +55,10 @@ def inspect_pdf(pypdf, data, pages, strict, guide=False):
         raise ValueError("Missing content")
     if strict:
         works = json.loads((ROOT / "references.json").read_text("utf-8"))
+        if source == ROOT/"main.typ":
+            sys.path.insert(0, str(ROOT))
+            from bibliography import article_keys
+            works = {k:works[k] for k in article_keys()}
         missing = [k for k,v in works.items() if v["url"] not in web]
         if missing:
             raise ValueError(f"Missing reference links {missing}")
@@ -90,7 +94,7 @@ def main():
         data = compile_file(typst, source, "pdf", args.ppi)
     except typst.TypstError as exc:
         raise SystemExit(exc.diagnostic)
-    texts = inspect_pdf(pypdf, data, args.pages, not args.draft, source == ROOT / "explained.typ")
+    texts = inspect_pdf(pypdf, data, args.pages, not args.draft, source)
     if args.check and args.check.read_bytes() != data:
         raise ValueError("Published PDF and new build differ")
     if args.proofs:

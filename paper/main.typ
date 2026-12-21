@@ -1,52 +1,16 @@
-#import "theme.typ": *
-#let title = "When the same message is a correction"
-#show: setup.with(title,"Speaker identity and report time")
-#include "opening.typ"
+#import "reading.typ": *
+#let title = "When is a new message a correction?"
+#show: article.with(title)
+#include "story.typ"
 #pagebreak()
-#include "protocol.typ"
+#include "selection.typ"
 #pagebreak()
-#include "methods.typ"
+#include "answers.typ"
 #pagebreak()
-#include "evidence.typ"
+#include "order.typ"
 #pagebreak()
-#include "ranking.typ"
+#include "scope.typ"
 #pagebreak()
-#include "readout.typ"
+#include "conclusion.typ"
 #pagebreak()
-#include "discussion.typ"
-#pagebreak()
-#include "supplement.typ"
-#pagebreak()
-#include "repeat.typ"
-#pagebreak()
-#include "shortcut.typ"
-#pagebreak()
-#include "bounds.typ"
-#pagebreak()
-#include "pilot.typ"
-#pagebreak()
-#include "histories.typ"
-#pagebreak()
-#include "patterns.typ"
-#pagebreak()
-#include "scoring.typ"
-#pagebreak()
-#include "values.typ"
-#pagebreak()
-#include "first.typ"
-#pagebreak()
-#include "populations.typ"
-#pagebreak()
-#include "writers.typ"
-#pagebreak()
-#include "intervals.typ"
-#pagebreak()
-#include "stability.typ"
-#pagebreak()
-#include "wording.typ"
-#pagebreak()
-#include "rephrased.typ"
-#pagebreak()
-#include "record.typ"
-#pagebreak()
-#include "sources.typ"
+#include "readinglist.typ"

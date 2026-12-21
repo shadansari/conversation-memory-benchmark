@@ -11,9 +11,26 @@ import re
 HERE = Path(__file__).resolve().parent
 
 
+def article_keys():
+    layout = (HERE/"reading.typ").read_text("utf-8")
+    parts = layout.split("#let papers = (", 1)[1].split(")", 1)[0]
+    keys = re.findall(r'"([a-z]+)"', parts)
+    source = (HERE/"main.typ").read_text("utf-8")
+    pages = re.findall(r'^#include "([a-z_]+\.typ)"', source, re.MULTILINE)
+    if not pages or pages[-1] != "readinglist.typ" or len(pages) != len(set(pages)):
+        raise ValueError("Missing main paper references or repeated section")
+    body = "\n".join((HERE/name).read_text("utf-8") for name in pages)
+    cited = re.findall(r'#citework\("([a-z]+)"\)', body)
+    if list(dict.fromkeys(cited)) != keys:
+        raise ValueError(f"Check the reading list against citation order {cited}")
+    return keys
+
+
 def verify(references):
     theme = (HERE/"theme.typ").read_text("utf-8")
-    contents = (HERE/"main.typ").read_text("utf-8")
+    contents = (HERE/"report.typ").read_text("utf-8")
+    if set(article_keys()) - references.keys():
+        raise ValueError("Unknown article reference")
     modules = re.findall(r'^#include "([a-z_]+\.typ)"',contents,re.MULTILINE)
     if not modules or len(modules) != len(set(modules)) or "sources.typ" not in modules:
         raise ValueError("Missing or inconsistent paper structure")

@@ -34,7 +34,7 @@ def verify(references):
     modules = re.findall(r'^#include "([a-z_]+\.typ)"',contents,re.MULTILINE)
     if not modules or len(modules) != len(set(modules)) or "sources.typ" not in modules:
         raise ValueError("Missing or inconsistent paper structure")
-    manuscript = "\n".join((HERE/name).read_text("utf-8") for name in modules)
+    manuscript = "\n".join((HERE/name).read_text("utf-8") for name in modules if name!="sources.typ")
     used = [key for expression in re.findall(r"#refwork\(([^)]+)\)",manuscript)
             for key in re.findall(r'"([a-z]+)"',expression)]
     order = re.findall(r'"([a-z]+)"',theme.split("#let ids = (")[1].split(")",1)[0])
@@ -55,9 +55,9 @@ def verify(references):
 
 
 def escape(value):
-    if re.search(r"[{}#%$&_\\]",value):
+    if re.search(r"[{}#%$_\\]",value):
         raise ValueError("Check BibTeX escaping in "+value)
-    return value.replace("’","'").replace("ä",r'{\"a}').replace("ó",r"{\'o}")
+    return value.replace("Ö",r'{\"O}').replace("&",r"\&").replace("’","'").replace("ä",r'{\"a}').replace("ó",r"{\'o}")
 
 
 def entry(key,source):

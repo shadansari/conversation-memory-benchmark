@@ -638,5 +638,32 @@
     "arxiv": "2604.21769",
     "version": "v1",
     "url": "https://arxiv.org/abs/2604.21769v1"
+  },
+  "goyal": {
+    "authors": [
+      "Dev D. Goyal"
+    ],
+    "year": "2026",
+    "title": "Tracing False Speaker Links Through Retrieval and Answering",
+    "source": "NORA 2026, 109–130",
+    "booktitle": "Proceedings of the 3rd Workshop on KNOwledge GRaphs & Agentic Systems Interplay (NORA 2026)",
+    "pages": "109--130",
+    "doi": "10.18653/2026.nora-1.10",
+    "url": "https://aclanthology.org/2026.nora-1.10/"
+  },
+  "comma": {
+    "authors": [
+      "Zixiao Wang",
+      "Xingbo Du",
+      "Duzhen Zhang",
+      "Le Song"
+    ],
+    "year": "2026",
+    "title": "CoMMA: Conflict-Aware Read-Time Control for Conversational Memory QA",
+    "source": "IJCNLP–AACL 2026, 1925–1944",
+    "booktitle": "Proceedings of the 15th International Joint Conference on Natural Language Processing and the 5th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "pages": "1925--1944",
+    "doi": "10.18653/2026.aacl-long.88",
+    "url": "https://aclanthology.org/2026.aacl-long.88/"
   }
 }

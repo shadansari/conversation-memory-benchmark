@@ -226,18 +226,19 @@ def goals(read,phase):
     return report
 
 
-def count_items(records, scheduled):
+def count_items(records, scheduled, subsets=None):
     totals = {}
     for key,x in records.items():
+        size = (subsets or {}).get(key,scheduled)
         passed,missing,unresolved = (set(x[k]) for k in ("passed","missing","unresolved"))
-        require(x["n"]==scheduled==x["observed"]+len(missing) and
+        require(x["n"]==size==x["observed"]+len(missing) and
                 sum(len(x[k]) for k in ("passed","missing","unresolved"))==
-                len(passed|missing|unresolved)<=scheduled, "Incomplete or overlapping answer sets")
+                len(passed|missing|unresolved)<=size, "Incomplete or overlapping answer sets")
         totals[key] = dict(n=x["observed"],passed=len(passed),missing=len(missing),open=len(unresolved))
     return totals
 
 
-def eight_scores(data,from_log=False):
+def eight_scores(data,by_group=False,subsets=None):
     """Compare the same named, latest, pair and joint tests in the two experiments."""
     out = {}
     individual = [b+"_"+g for b in ("disagree","correction","own_other","other_event") for g in ("named","any")]
@@ -245,8 +246,9 @@ def eight_scores(data,from_log=False):
         out[p] = {}
         for name in MODELS:
             views = data["readers"][name]["views"]
-            source = {g:v[p] for g,v in views.items()} if from_log else views[p]
-            tests = count_items(source,16)
+            source = {g:v[p] for g,v in views.items()} if by_group else views[p]
+            tests = count_items(source,16,subsets)
+            require(tests.keys()==limits.keys(),"Different question groups")
             for g,limit in limits.items():
                 require(tests[g]["passed"]==limit["readers"][name]["passed"] and
                         tests[g]["n"]==limit["observed"] and
@@ -331,7 +333,7 @@ def crowded_readers(read,search):
 def log_readers(read,graph):
     search = read("log-search.json")
     data = read("readers-log/comparison.json")
-    scores = eight_scores(data,from_log=True)
+    scores = eight_scores(data,by_group=True)
     rank,observed = {},{}
     require(len(search["rows"])==64 and data["presentations"]==384,"Different original log schedule")
     for p,v in search["results"].items():
@@ -428,3 +430,64 @@ def cutoff_curve(read,search):
     require(ranks==dict(returned=1,valid_first=7,valid_only=None) and
             not row["curve"]["5"]["valid_first"]["label"], "Inspect the swimming example")
     return dict(lanes=ranks,**studies)
+
+
+def depth_readers(read,search):
+    data = read("readers-depth/comparison.json")
+    plan = data["plan"]
+    subsets = {key:len(plan[key]) for key in ("displaced","missing_label")}
+    views = eight_scores(data,by_group=True,subsets=subsets)
+    named = search["named"]["ranks"]["valid_first"]["5"]
+    require(subsets["displaced"]==named["literal"]["displaced"] and
+            subsets["missing_label"]==named["label"]["loss"] and
+            plan["queries"]==search["queries"]==128 and plan["occurrences"]==4*plan["queries"] and
+            set(plan["missing_label"])<=set(plan["displaced"]) and
+            data["limits"]["five"]["disagree_named"]["no_label"]==plan["missing_label"] and
+            views["five"]["all_labels"]==search["coverage"]["valid_first"]["label"] and
+            views["returned"]["all_labels"]==views["all_first"]["all_labels"]==
+            search["coverage"]["ten"]["label"],"Different depth or source display")
+    out = {}
+    for model,r in data["readers"].items():
+        usage,controls = r["usage"],r["controls"]
+        require(usage["occurrences"]==plan["occurrences"] and usage["calls"]==plan["calls"] and
+                set(controls)=={"five","returned"} and
+                all(t["n"]==plan["queries"] and set(t["grade"])<=set(t["response"])
+                    for t in controls.values()),"Different depth controls")
+        changes = {}
+        for g,tests in r["changes"].items():
+            changes[g] = {}
+            for contrast,item in tests.items():
+                a,b = contrast.split("_to_")
+                v = change(item)
+                require(v["before"]==views[a][model]["tests"][g]["passed"] and
+                        v["after"]==views[b][model]["tests"][g]["passed"] and
+                        v["open"]==len(item["open"]) and v["n"]==subsets.get(g,16) and
+                        (g not in subsets or item["common"]==plan[g]),"Incomplete list comparison")
+                changes[g][contrast] = dict(v,same=len(item["unchanged_inputs"]))
+        out[model] = dict(controls=controls,usage=usage,changes=changes)
+    return dict(plan=plan,views=views,readers=out)
+
+
+def topic_ranges(read,populations):
+    source = read("topic-check.json")
+    out = {}
+    for tag,group in (("common","complete"),("observed","observed")):
+        item = source["study"][tag]
+        baseline = populations[group]
+        require(len(item["stories"])==baseline["n"] and
+                item["all"]["word"]["loss"]==baseline["lost"] and
+                set(item["topic"])==set(item["excluding"])==set(populations["topics"]),
+                "Different topic membership or coverage")
+        for m in MODELS:
+            table = baseline["readers"][m]["exact"]
+            require(all(table[b][k]==item["all"][m][b][k]
+                        for b in (*CORE,"pooled","pair")
+                        for k in ("n","before","after","gain","loss","open")),"Topic outcomes changed")
+            for b in (*CORE,"pooled","pair"):
+                measurements = [v[m][b]["after"]-v[m][b]["before"] for v in item["excluding"].values()]
+                bounded = item["ranges"][m][b]
+                require((min(measurements),max(measurements))==(bounded["low"],bounded["high"]) and
+                        bounded["positive"]+bounded["negative"]+bounded["zero"]==len(measurements)==12,
+                        "Different topic range")
+        out[tag]=item["ranges"]
+    return out

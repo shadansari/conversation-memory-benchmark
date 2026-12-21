@@ -22,9 +22,9 @@
   LongMemEval and LoCoMo emphasize longer histories #refwork("long","locomo"). Operation traces, repair and grouped questions appear in MemOps, MemShift and MemTrace #refwork("ops","shift","trace"). RECON and DISCERN examine invalidations and alternative versions #refwork("recon","discern"). SpeakerMem-R1, multi-actor memory and PERSIST address speaker tracking #refwork("speaker","eg","persist"). Here identity is supplied.
 
   == Implications for maintainers
-  Start with the question that the application promises to answer. For an account attributed to one person, retain a path back to authorized messages, the sender, time of receipt and incident. Compare a policy change on *both* corrections and independent accounts. Check for an alternate source before concluding that an ended relationship made an answer impossible.
+  CoMMA uses the question to choose among conflicting claims at read time #refwork("comma"). A selection rule applied first could hide the source this step needs. Preserve access to authorized messages, senders, receipt times and incidents. Look for another source before concluding that a citation is impossible.
 
-  Where the user requests a single current state, a different contract may be appropriate. Even a joint pass count can conceal the difference. Ministral gained eight pairs and lost seven after filtering. Report the two branches and the joint transitions. Appendix C shows how a word comparison passes every critical pair.
+  Goyal showed that gains can offset losses when an index links different speakers #refwork("goyal"). We change the actual sender. This lets us ask whether one filter helps with correction while hurting attribution in the *same* situation. Report both branches. Even a joint count hides eight gains and seven losses for Ministral.
 
   == Limits of the evidence
   These English situations share a template, calendar, source convention and authoring process. They are deliberately small, with explicit report dates and unusually accessible speaker names. The source lookup exploits those features. Neither the item count nor the number of model requests supports extrapolation to production traffic. We report observed counts without population confidence intervals or significance claims.

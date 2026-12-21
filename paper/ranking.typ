@@ -21,7 +21,7 @@
 }
 #columns(2)[
   = What should come first?
-  StaleBench #refwork("stale") asks for current values. In the anchored setting of its Table 20, moving invalidated hits to the back raised coverage of the current value at rank one from 0.347 to 0.833. Its reader, given the first five hits, improved from 0.593 to 0.893. The table includes retrieval for the stricter policy of dropping those hits. The authors did not run that reader condition.
+  StaleBench #refwork("stale") asks for current values. In the anchored setting of its Table 20, moving invalidated hits to the back raised coverage of the current value at rank one from 0.347 to 0.833. Its reader, given the first five hits, improved from 0.593 to 0.893. The table includes retrieval for the stricter policy of dropping those hits. That condition has no reported reader score.
 
   Our extension asks how the same three operations behave when a reader needs to distinguish two witnesses. For each disagreement we freeze the hits returned by a query for the first person’s report. We then change which source and value count as relevant.
   #colbreak()

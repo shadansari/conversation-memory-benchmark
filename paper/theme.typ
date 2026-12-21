@@ -15,7 +15,7 @@
             "ops", "shift", "trace", "conflict", "tangle", "speaker", "eg", "persist",
             "hindsight", "gate", "revoke", "contrast", "checklist", "attribution", "timeline",
             "discern", "recon", "alce", "provenance", "collision", "restore", "flips", "ragflip", "fang",
-            "groupassist", "social", "atma", "lace", "subtopic", "typed", "jiang", "twist", "mix")
+            "groupassist", "social", "atma", "lace", "subtopic", "typed", "jiang", "twist", "mix", "goyal", "comma")
 #let refwork(..keys) = {
   let parts = keys.pos().map(k => {
     let n = ids.position(id => id == k)
@@ -110,12 +110,12 @@
 }
 #let bibliography(names: ids) = {
   set par(justify: false, leading: 0.4em, spacing: 0.42em)
-  set text(size: 9.05pt)
+  set text(size: 10.3pt)
   for k in names {
     let i = ids.position(id => k == id)
     let w = works.at(k)
     let venue = if "source" in w { w.source } else { "arXiv:" + w.arxiv + w.version }
-    block(breakable: false, below: 3.35pt)[
+    block(breakable: false, below: 5pt)[
       #grid(columns: (17pt, 1fr),
         text(fill: ocean, weight: "bold")[#(i + 1).],
         [#if w.authors.len() > 6 {

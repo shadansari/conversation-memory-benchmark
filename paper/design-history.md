@@ -46,6 +46,8 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Swapping receipt dates | `0a628d8`, `3af84dd` | After both latest-submission results, we read Oh et al. and Kurfali and Östling. We fixed the [date and order test](../docs/receipt-order.md) on all the existing disagreements before any of the new replies. We had checked the notes for mentions of dates and the word “final”. |
 | End of graph collection | `2a6d26b`, `ab908c1` | After the 64 graphs had run, an assertion in the ranking summary stopped the analysis. The [amendment](../docs/crowded.md#analysis-amendment-after-collection) accounts for a second occurrence still below the limit after filtering. It affected four depth-one checks and no depth-five comparison. After observing the rankings we specified the [list length check](../docs/list-length.md). The eight-message reader calls were in progress. |
 | Five versus the full list | `ed1320c`, `6a4821b`, `0e34f76` | We implemented the additional comparison before collecting its replies. We selected the swimming example from the graph rankings and added it to the short paper before examining the eight-message reader results. |
+| Human review and display inspection | `c5a93aa`, `94d1ed0` | We prepared the eight-message worksheets after the search results and the display exporter after completing the earlier reader comparisons. These are audit aids. No human ratings are included. |
+| Topic sensitivity | `5a6c7f6`, `11a7827` | After the two wordings and the main topic table, we read Goyal and CoMMA. Goyal’s analysis of speaker links prompted a [check omitting each topic](../docs/concentration.md). We saved its design before computing those omissions. |
 
 ## Check the historical files
 

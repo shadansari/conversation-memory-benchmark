@@ -8175,6 +8175,204 @@
       }
     }
   },
+  "omissions": {
+    "common": {
+      "label": {
+        "kept": {
+          "high": 18,
+          "low": 16,
+          "negative": 0,
+          "positive": 12,
+          "zero": 0
+        },
+        "maximum": 3,
+        "topics": 12
+      },
+      "ministral": {
+        "correction": {
+          "high": 19,
+          "low": 17,
+          "negative": 0,
+          "positive": 12,
+          "zero": 0
+        },
+        "disagree": {
+          "high": -16,
+          "low": -17,
+          "negative": 12,
+          "positive": 0,
+          "zero": 0
+        },
+        "pair": {
+          "high": 2,
+          "low": 0,
+          "negative": 0,
+          "positive": 7,
+          "zero": 5
+        },
+        "pooled": {
+          "high": 2,
+          "low": 0,
+          "negative": 0,
+          "positive": 8,
+          "zero": 4
+        },
+        "swaps": {
+          "high": 11,
+          "low": 9,
+          "negative": 0,
+          "positive": 12,
+          "zero": 0
+        }
+      },
+      "qwen": {
+        "correction": {
+          "high": 2,
+          "low": 0,
+          "negative": 0,
+          "positive": 10,
+          "zero": 2
+        },
+        "disagree": {
+          "high": -17,
+          "low": -19,
+          "negative": 12,
+          "positive": 0,
+          "zero": 0
+        },
+        "pair": {
+          "high": -15,
+          "low": -18,
+          "negative": 12,
+          "positive": 0,
+          "zero": 0
+        },
+        "pooled": {
+          "high": -15,
+          "low": -19,
+          "negative": 12,
+          "positive": 0,
+          "zero": 0
+        },
+        "swaps": {
+          "high": 1,
+          "low": 0,
+          "negative": 0,
+          "positive": 11,
+          "zero": 1
+        }
+      },
+      "word": {
+        "kept": {
+          "high": 22,
+          "low": 20,
+          "negative": 0,
+          "positive": 12,
+          "zero": 0
+        },
+        "maximum": 3,
+        "topics": 12
+      }
+    },
+    "observed": {
+      "label": {
+        "kept": {
+          "high": 19,
+          "low": 17,
+          "negative": 0,
+          "positive": 12,
+          "zero": 0
+        },
+        "maximum": 3,
+        "topics": 12
+      },
+      "ministral": {
+        "correction": {
+          "high": 19,
+          "low": 17,
+          "negative": 0,
+          "positive": 12,
+          "zero": 0
+        },
+        "disagree": {
+          "high": -17,
+          "low": -18,
+          "negative": 12,
+          "positive": 0,
+          "zero": 0
+        },
+        "pair": {
+          "high": 2,
+          "low": 0,
+          "negative": 0,
+          "positive": 7,
+          "zero": 5
+        },
+        "pooled": {
+          "high": 2,
+          "low": -1,
+          "negative": 4,
+          "positive": 3,
+          "zero": 5
+        },
+        "swaps": {
+          "high": 11,
+          "low": 9,
+          "negative": 0,
+          "positive": 12,
+          "zero": 0
+        }
+      },
+      "qwen": {
+        "correction": {
+          "high": 2,
+          "low": 0,
+          "negative": 0,
+          "positive": 10,
+          "zero": 2
+        },
+        "disagree": {
+          "high": -18,
+          "low": -20,
+          "negative": 12,
+          "positive": 0,
+          "zero": 0
+        },
+        "pair": {
+          "high": -16,
+          "low": -19,
+          "negative": 12,
+          "positive": 0,
+          "zero": 0
+        },
+        "pooled": {
+          "high": -16,
+          "low": -20,
+          "negative": 12,
+          "positive": 0,
+          "zero": 0
+        },
+        "swaps": {
+          "high": 1,
+          "low": 0,
+          "negative": 0,
+          "positive": 11,
+          "zero": 1
+        }
+      },
+      "word": {
+        "kept": {
+          "high": 23,
+          "low": 21,
+          "negative": 0,
+          "positive": 12,
+          "zero": 0
+        },
+        "maximum": 3,
+        "topics": 12
+      }
+    }
+  },
   "patterns": {
     "complete": {
       "counts": {
@@ -13056,6 +13254,7 @@
     "study/path.json": "2622019f8a64022c37e79818d329c488cc5e6d032a1327dc1f8bfe080778282b",
     "study/patterns.json": "29d8e6a834853762342062c4f72ce2181b6031e0b39c584271b45e845fdc6c0a",
     "study/stalebench.json": "b6a3c2ccadb3d7b2ae5f9c2086209b4295801cfb647656c7a516f90afee3f2e3",
+    "topic-check.json": "89e67c64819842e4b848112589451bf23a5a311ba44ad06efbd3fc8911b53dbd",
     "transfer/analysis.json": "10429ab80b904bded625b115e8094564e3ae078846ed9bd2230e5965467cb216",
     "trial/analysis.json": "e567025b716fafc1216273d03160d6f7fc04afd449a956b16d32c6237fa0ec83",
     "wording/analysis.json": "074591c096a4185c30bceb681383fc3326b454d0f2b4199c568604900d0a008b",

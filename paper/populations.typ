@@ -1,6 +1,8 @@
 #import "theme.typ": *
 #let d = json("evidence.json").populations
 #let w = json("evidence.json").mix.complete.ministral.exact
+#let o = json("evidence.json").omissions
+#let f = o.common.ministral
 #let p = d.complete
 #let q = p.readers.qwen
 #let m = p.readers.ministral
@@ -24,7 +26,7 @@
 #caption([Table K1], [*Each topic has four scheduled situations.* For a disagreement the first three fractions give losses / initially retrieved. Linked requires a literal and its report link, Named also requires the name, and Either requires the literal and at least one of link or name. Strict counts the earlier edge ending at the second receipt under the strict screen. Pair gives joint cited passes before → after filtering among complete situations only.])
 #columns(2)[
   == Sensitivity to topic
-  Qwen’s pair total fell in eleven topic groups and stayed unchanged for the parade. Ministral’s increased in five groups, fell in four and was unchanged in three. Even a four-item topic can hide offsetting gains and losses. All topics share the same construction procedure.
+  After reading Goyal’s concentration analysis #refwork("goyal") we dropped each topic in turn. Across these 12 omissions Ministral lost #calc.abs(f.disagree.high)–#calc.abs(f.disagree.low) disagreement passes and gained #f.correction.low–#f.correction.high corrections on net. The total changed by #f.pooled.low–#f.pooled.high. At least #f.swaps.low paired reversals remained. These subsets overlap.
   #colbreak()
   == Sensitivity to the grader
   Appendix I describes the two additional value rules. Table K2 keeps the citation and attribution checks. Removing the incomplete situation shifts the exact tie for Ministral to a one-answer gain. For either set of cases and across all three rules, filtering helps its corrections and harms its disagreements.

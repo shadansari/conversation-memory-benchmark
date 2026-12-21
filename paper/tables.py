@@ -250,6 +250,7 @@ def build():
     payload["writers"] = {phase: followup.writer(read, phase) for phase in paired.WRITERS}
     payload["writer_dates"] = followup.timeline(read, "writers/alternate")
     payload["stability"] = followup.stability(read)
+    payload["omissions"] = extensions.topic_ranges(read,payload["populations"])
     payload["mix"] = followup.mix(read, "study", payload["populations"])
     payload["wording"] = followup.wording(read, REPORTS)
     payload["transfer"] = extensions.second_store(read)

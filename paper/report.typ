@@ -65,6 +65,8 @@
 #pagebreak()
 #include "instruction.typ"
 #pagebreak()
+#include "layout.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

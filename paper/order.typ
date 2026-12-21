@@ -7,6 +7,7 @@
 #let dates = e.receipt.study.readers
 #let dated = dates.qwen.citation
 #let second = dates.ministral.citation
+#let layout = e.layout
 #let z = e.crowded.search
 #let fresh = e.claims.crowded
 #let cq = fresh.qwen.changes.returned_to_valid_first.cited
@@ -16,7 +17,7 @@
 #let source = "https://github.com/thenexuslab/stalebench-release/blob/" + r.revision + "/stalebench/diag_graphiti.py#L43-L53"
 = What if we just change the order?
 
-In *StaleBench*, putting current notes first helped an AI answer questions about current facts #citework("stale"). We applied Murshed’s #link(source)[code] to our results.
+We ran Murshed’s #link(source)[StaleBench code] #citework("stale") to put notes still marked current first.
 
 == Who gets the first spot?
 We searched for the first speaker’s account. Whose word and source came first?
@@ -30,20 +31,22 @@ We searched for the first speaker’s account. Whose word and source came first?
 #shortcap([Table 1.],[First results out of #r.n searches. In #r.swaps stories the last submission took the first spot from the other person’s account. A later report can still be mistaken.])
 
 == Did a better rank help the AI?
-We asked for the last report from anyone. We showed up to five notes from the same searches. Both words and sources were visible in #f.named5.before of #r.n stories in either order.
+We asked for the latest report from anyone. In #f.named5.before of #r.n stories, both words and sources appeared in the first five notes either way.
 
 *Both AIs gave fewer correct, cited answers.* Qwen went from #q.before to #q.after and Ministral from #m.before to #m.after out of #q.n. Arin reported slate for a roof. Ada later reported tile. Both AIs said *tile* until Ada’s note moved to the top. Then both said *slate*.
 
-We adapted a test by Oh and colleagues #citework("receipt"). Swapping arrival dates should change who reported last. Reversing the notes shouldn’t. We tried each change and both together. Qwen cited the last sender in all four displays in #dated.any.four of #r.n stories, Ministral in #second.any.four. Asked for each person by name, they found the right source every time in #dated.names.four and #second.names.four stories.
+We adapted a test by Oh and colleagues #citework("receipt"). We swapped the arrival dates, reversed the notes and tried both changes together. Only the dates should matter. Qwen cited the latest report in all four displays in #dated.any.four of #r.n stories, Ministral in #second.any.four. Asked for each person by name, the AIs found the right sources in all four displays in #dated.names.four and #second.names.four stories.
+
+In #layout.n stories with two notes each, we made eight comparisons per story changing just the labels R1 and R2. That changed whether the AI cited the latest report at least once in #layout.readers.qwen.citation.any.label.changed stories for Qwen and #layout.readers.ministral.citation.any.label.changed for Ministral (technical report, Appendix Z).
 
 == What if more than five notes turn up?
-We wrote #z.n new stories with eight messages each and ran a separate search for each question. Current notes could fill all five slots in every search.
+We searched separately for each question in #z.n new stories with eight messages each.
 
 #aside[
   *Otis says lane two won the relay. Jori later says lane four.* Reordering moved Otis’s note from first to seventh. With five slots, neither AI could cite Otis. When we showed the whole reordered list, both AIs cited him correctly. Both still chose Otis when asked for the latest report. That one came from Jori.
 ]
 
-The named person’s word and link stayed in the first five in *#named.literal.after of #z.n* searches, down from *#named.literal.before*. In #named.label.loss of the #named.literal.loss losses even the link disappeared. All #other.literal.after latest reports stayed in view.
+The first five notes kept the named speaker’s word and link in *#named.literal.after of #z.n* searches, down from *#named.literal.before*. In #named.label.loss losses even the link disappeared. All #other.literal.after latest reports stayed in view.
 
 #exhibit(
   ([Correct answers with a citation],[Qwen],[Ministral]),
@@ -51,4 +54,4 @@ The named person’s word and link stayed in the first five in *#named.literal.a
    ([What was the last report from anyone?], moving(cq.any), moving(cm.any))),
   (2.4fr,.8fr,.86fr),size:11.65pt,pad:4.3pt,
 )
-#shortcap([Table 2.],[First five notes before → after reordering, out of #z.n. In #cq.from_lists of Qwen’s #cq.any.gain gains, it had already listed the right answer alongside another. Even when we added “Give a single answer and cite a single report,” reordering still helped on the latest report and hurt on the named person (technical report, Appendix Y).])
+#shortcap([Table 2.],[First five notes before → after reordering, out of #z.n. In #cq.from_lists of Qwen’s #cq.any.gain gains, it had already listed the right answer alongside another. Both trends held when we asked for a single answer (Appendix Y).])

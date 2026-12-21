@@ -15686,6 +15686,2889 @@
       }
     }
   },
+  "layout": {
+    "calls": 1088,
+    "controls": 272,
+    "n": 34,
+    "readers": {
+      "ministral": {
+        "citation": {
+          "all": {
+            "any": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 0
+            },
+            "both": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 0
+            },
+            "named": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 33
+            }
+          },
+          "any": {
+            "header": {
+              "after": 198,
+              "before": 267,
+              "changed": 34,
+              "directions": {
+                "gain": 0,
+                "loss": 34,
+                "open": 0,
+                "tie": 0
+              },
+              "gains": 0,
+              "losses": 69,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 9,
+                  "before": 32,
+                  "both": 9,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 23,
+                  "n": 34,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 28,
+                  "before": 34,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 6,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 3,
+                  "before": 32,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 29,
+                  "n": 34,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 24,
+                  "before": 33,
+                  "both": 24,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 9,
+                  "n": 34,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 32,
+                  "before": 34,
+                  "both": 32,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 2,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "label": {
+              "after": 255,
+              "before": 210,
+              "changed": 29,
+              "directions": {
+                "gain": 29,
+                "loss": 0,
+                "open": 0,
+                "tie": 5
+              },
+              "gains": 45,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 34,
+                  "before": 32,
+                  "both": 32,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 28,
+                  "before": 9,
+                  "both": 9,
+                  "from_open": 0,
+                  "gain": 19,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header2-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 33,
+                  "before": 32,
+                  "both": 32,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 24,
+                  "before": 3,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 21,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header2-R1": {
+                  "after": 34,
+                  "before": 32,
+                  "both": 32,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "note": {
+              "after": 270,
+              "before": 195,
+              "changed": 32,
+              "directions": {
+                "gain": 32,
+                "loss": 0,
+                "open": 0,
+                "tie": 2
+              },
+              "gains": 75,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 34,
+                  "before": 32,
+                  "both": 32,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 34,
+                  "before": 9,
+                  "both": 9,
+                  "from_open": 0,
+                  "gain": 25,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R2": {
+                  "after": 34,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 6,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 34,
+                  "before": 32,
+                  "both": 32,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 32,
+                  "before": 3,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 29,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 2,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R2": {
+                  "after": 34,
+                  "before": 24,
+                  "both": 24,
+                  "from_open": 0,
+                  "gain": 10,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            }
+          },
+          "named": {
+            "header": {
+              "after": 271,
+              "before": 271,
+              "changed": 1,
+              "directions": {
+                "gain": 0,
+                "loss": 0,
+                "open": 0,
+                "tie": 34
+              },
+              "gains": 1,
+              "losses": 1,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 33,
+                  "before": 34,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "label": {
+              "after": 271,
+              "before": 271,
+              "changed": 1,
+              "directions": {
+                "gain": 0,
+                "loss": 0,
+                "open": 0,
+                "tie": 34
+              },
+              "gains": 1,
+              "losses": 1,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 33,
+                  "before": 34,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header2-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header2-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "note": {
+              "after": 272,
+              "before": 270,
+              "changed": 1,
+              "directions": {
+                "gain": 1,
+                "loss": 0,
+                "open": 0,
+                "tie": 33
+              },
+              "gains": 2,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            }
+          }
+        },
+        "controls": {
+          "grade": [],
+          "n": 272,
+          "reply": []
+        },
+        "exact": {
+          "all": {
+            "any": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 0
+            },
+            "both": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 0
+            },
+            "named": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 25
+            }
+          },
+          "any": {
+            "header": {
+              "after": 166,
+              "before": 225,
+              "changed": 30,
+              "directions": {
+                "gain": 0,
+                "loss": 30,
+                "open": 0,
+                "tie": 4
+              },
+              "gains": 1,
+              "losses": 60,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 8,
+                  "before": 25,
+                  "both": 8,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 17,
+                  "n": 34,
+                  "neither": 9,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 23,
+                  "before": 27,
+                  "both": 22,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 5,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 27,
+                  "before": 28,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R2": {
+                  "after": 27,
+                  "before": 28,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 3,
+                  "before": 28,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 25,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 22,
+                  "before": 29,
+                  "both": 22,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 7,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 27,
+                  "before": 30,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 3,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R2": {
+                  "after": 29,
+                  "before": 30,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "label": {
+              "after": 215,
+              "before": 176,
+              "changed": 26,
+              "directions": {
+                "gain": 26,
+                "loss": 0,
+                "open": 0,
+                "tie": 8
+              },
+              "gains": 39,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 27,
+                  "before": 25,
+                  "both": 25,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 23,
+                  "before": 8,
+                  "both": 8,
+                  "from_open": 0,
+                  "gain": 15,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 28,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header2-R1": {
+                  "after": 27,
+                  "before": 27,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 29,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 22,
+                  "before": 3,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 19,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 12,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 30,
+                  "before": 30,
+                  "both": 30,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header2-R1": {
+                  "after": 29,
+                  "before": 27,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "note": {
+              "after": 226,
+              "before": 165,
+              "changed": 28,
+              "directions": {
+                "gain": 28,
+                "loss": 0,
+                "open": 0,
+                "tie": 6
+              },
+              "gains": 62,
+              "losses": 1,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 28,
+                  "before": 25,
+                  "both": 25,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 28,
+                  "before": 27,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 27,
+                  "before": 8,
+                  "both": 8,
+                  "from_open": 0,
+                  "gain": 19,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R2": {
+                  "after": 27,
+                  "before": 23,
+                  "both": 22,
+                  "from_open": 0,
+                  "gain": 5,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 30,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 30,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 27,
+                  "before": 3,
+                  "both": 3,
+                  "from_open": 0,
+                  "gain": 24,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R2": {
+                  "after": 29,
+                  "before": 22,
+                  "both": 22,
+                  "from_open": 0,
+                  "gain": 7,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            }
+          },
+          "named": {
+            "header": {
+              "after": 226,
+              "before": 225,
+              "changed": 5,
+              "directions": {
+                "gain": 1,
+                "loss": 1,
+                "open": 0,
+                "tie": 32
+              },
+              "gains": 5,
+              "losses": 4,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 25,
+                  "before": 27,
+                  "both": 25,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 2,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 27,
+                  "before": 26,
+                  "both": 26,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 28,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R2": {
+                  "after": 28,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 28,
+                  "before": 29,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 2,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 30,
+                  "before": 27,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 30,
+                  "before": 30,
+                  "both": 30,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R2": {
+                  "after": 30,
+                  "before": 30,
+                  "both": 30,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "label": {
+              "after": 226,
+              "before": 225,
+              "changed": 4,
+              "directions": {
+                "gain": 1,
+                "loss": 0,
+                "open": 0,
+                "tie": 33
+              },
+              "gains": 4,
+              "losses": 3,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 26,
+                  "before": 27,
+                  "both": 26,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 27,
+                  "before": 25,
+                  "both": 25,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 28,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header2-R1": {
+                  "after": 28,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 27,
+                  "before": 29,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 2,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 30,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 30,
+                  "before": 30,
+                  "both": 30,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header2-R1": {
+                  "after": 30,
+                  "before": 30,
+                  "both": 30,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "note": {
+              "after": 232,
+              "before": 219,
+              "changed": 5,
+              "directions": {
+                "gain": 5,
+                "loss": 0,
+                "open": 0,
+                "tie": 29
+              },
+              "gains": 13,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 28,
+                  "before": 27,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 28,
+                  "before": 26,
+                  "both": 26,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 28,
+                  "before": 25,
+                  "both": 25,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R2": {
+                  "after": 28,
+                  "before": 27,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 30,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 30,
+                  "before": 27,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 30,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R2": {
+                  "after": 30,
+                  "before": 30,
+                  "both": 30,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 4,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            }
+          }
+        },
+        "formats": {
+          "scored": 1088
+        },
+        "usage": {
+          "calls": 1088,
+          "completion_tokens": 54764,
+          "distinct_inputs": 1088,
+          "occurrences": 1088,
+          "prompt_tokens": 551720,
+          "seconds": 1265.234
+        }
+      },
+      "qwen": {
+        "citation": {
+          "all": {
+            "any": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 0
+            },
+            "both": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 0
+            },
+            "named": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 32
+            }
+          },
+          "any": {
+            "header": {
+              "after": 191,
+              "before": 234,
+              "changed": 27,
+              "directions": {
+                "gain": 0,
+                "loss": 27,
+                "open": 0,
+                "tie": 7
+              },
+              "gains": 0,
+              "losses": 43,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 1,
+                  "before": 20,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 19,
+                  "n": 34,
+                  "neither": 14,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 29,
+                  "before": 33,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 4,
+                  "n": 34,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 0,
+                  "before": 14,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 14,
+                  "n": 34,
+                  "neither": 20,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 26,
+                  "before": 31,
+                  "both": 26,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 5,
+                  "n": 34,
+                  "neither": 3,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 33,
+                  "before": 34,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "label": {
+              "after": 255,
+              "before": 170,
+              "changed": 34,
+              "directions": {
+                "gain": 34,
+                "loss": 0,
+                "open": 0,
+                "tie": 0
+              },
+              "gains": 85,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 33,
+                  "before": 20,
+                  "both": 20,
+                  "from_open": 0,
+                  "gain": 13,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 29,
+                  "before": 1,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 28,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header2-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 31,
+                  "before": 14,
+                  "both": 14,
+                  "from_open": 0,
+                  "gain": 17,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 3,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 26,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 26,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 8,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header2-R1": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "note": {
+              "after": 271,
+              "before": 154,
+              "changed": 34,
+              "directions": {
+                "gain": 34,
+                "loss": 0,
+                "open": 0,
+                "tie": 0
+              },
+              "gains": 117,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 34,
+                  "before": 20,
+                  "both": 20,
+                  "from_open": 0,
+                  "gain": 14,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 34,
+                  "before": 1,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 33,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R2": {
+                  "after": 34,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 5,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 34,
+                  "before": 14,
+                  "both": 14,
+                  "from_open": 0,
+                  "gain": 20,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 34,
+                  "before": 31,
+                  "both": 31,
+                  "from_open": 0,
+                  "gain": 3,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 33,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 33,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R2": {
+                  "after": 34,
+                  "before": 26,
+                  "both": 26,
+                  "from_open": 0,
+                  "gain": 8,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            }
+          },
+          "named": {
+            "header": {
+              "after": 269,
+              "before": 272,
+              "changed": 2,
+              "directions": {
+                "gain": 0,
+                "loss": 2,
+                "open": 0,
+                "tie": 32
+              },
+              "gains": 0,
+              "losses": 3,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 33,
+                  "before": 34,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 33,
+                  "before": 34,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 33,
+                  "before": 34,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "label": {
+              "after": 271,
+              "before": 270,
+              "changed": 1,
+              "directions": {
+                "gain": 1,
+                "loss": 0,
+                "open": 0,
+                "tie": 33
+              },
+              "gains": 1,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header2-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 33,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 1,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header2-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "note": {
+              "after": 272,
+              "before": 269,
+              "changed": 2,
+              "directions": {
+                "gain": 2,
+                "loss": 0,
+                "open": 0,
+                "tie": 32
+              },
+              "gains": 3,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 34,
+                  "before": 34,
+                  "both": 34,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R2": {
+                  "after": 34,
+                  "before": 33,
+                  "both": 33,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 0,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            }
+          }
+        },
+        "controls": {
+          "grade": [],
+          "n": 272,
+          "reply": []
+        },
+        "exact": {
+          "all": {
+            "any": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 0
+            },
+            "both": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 0
+            },
+            "named": {
+              "missing": 0,
+              "n": 34,
+              "open": 0,
+              "passed": 27
+            }
+          },
+          "any": {
+            "header": {
+              "after": 163,
+              "before": 199,
+              "changed": 23,
+              "directions": {
+                "gain": 0,
+                "loss": 23,
+                "open": 0,
+                "tie": 11
+              },
+              "gains": 0,
+              "losses": 36,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 1,
+                  "before": 16,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 15,
+                  "n": 34,
+                  "neither": 18,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 24,
+                  "before": 28,
+                  "both": 24,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 4,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R2": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 0,
+                  "before": 12,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 12,
+                  "n": 34,
+                  "neither": 22,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 23,
+                  "before": 27,
+                  "both": 23,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 4,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 28,
+                  "before": 29,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R2": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "label": {
+              "after": 218,
+              "before": 144,
+              "changed": 29,
+              "directions": {
+                "gain": 29,
+                "loss": 0,
+                "open": 0,
+                "tie": 5
+              },
+              "gains": 74,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 28,
+                  "before": 16,
+                  "both": 16,
+                  "from_open": 0,
+                  "gain": 12,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 24,
+                  "before": 1,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 23,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 10,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header2-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 27,
+                  "before": 12,
+                  "both": 12,
+                  "from_open": 0,
+                  "gain": 15,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 7,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 23,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 23,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 11,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header2-R1": {
+                  "after": 29,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "note": {
+              "after": 231,
+              "before": 131,
+              "changed": 29,
+              "directions": {
+                "gain": 29,
+                "loss": 0,
+                "open": 0,
+                "tie": 5
+              },
+              "gains": 100,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 29,
+                  "before": 16,
+                  "both": 16,
+                  "from_open": 0,
+                  "gain": 13,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 29,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 29,
+                  "before": 1,
+                  "both": 1,
+                  "from_open": 0,
+                  "gain": 28,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R2": {
+                  "after": 29,
+                  "before": 24,
+                  "both": 24,
+                  "from_open": 0,
+                  "gain": 5,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 29,
+                  "before": 12,
+                  "both": 12,
+                  "from_open": 0,
+                  "gain": 17,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 29,
+                  "before": 27,
+                  "both": 27,
+                  "from_open": 0,
+                  "gain": 2,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 28,
+                  "before": 0,
+                  "both": 0,
+                  "from_open": 0,
+                  "gain": 28,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R2": {
+                  "after": 29,
+                  "before": 23,
+                  "both": 23,
+                  "from_open": 0,
+                  "gain": 6,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            }
+          },
+          "named": {
+            "header": {
+              "after": 228,
+              "before": 232,
+              "changed": 2,
+              "directions": {
+                "gain": 0,
+                "loss": 2,
+                "open": 0,
+                "tie": 32
+              },
+              "gains": 0,
+              "losses": 4,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 28,
+                  "before": 29,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R2": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 28,
+                  "before": 29,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 28,
+                  "before": 29,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 28,
+                  "before": 29,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R2": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "label": {
+              "after": 231,
+              "before": 229,
+              "changed": 2,
+              "directions": {
+                "gain": 2,
+                "loss": 0,
+                "open": 0,
+                "tie": 32
+              },
+              "gains": 2,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 29,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note2-header2-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 28,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note2-header2-R1": {
+                  "after": 29,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            },
+            "note": {
+              "after": 231,
+              "before": 229,
+              "changed": 2,
+              "directions": {
+                "gain": 2,
+                "loss": 0,
+                "open": 0,
+                "tie": 32
+              },
+              "gains": 2,
+              "losses": 0,
+              "n": 272,
+              "pairs": {
+                "recorded-note1-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header1-R2": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R1": {
+                  "after": 29,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "recorded-note1-header2-R2": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R1": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header1-R2": {
+                  "after": 29,
+                  "before": 29,
+                  "both": 29,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R1": {
+                  "after": 28,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 6,
+                  "open": 0,
+                  "to_open": 0
+                },
+                "swapped-note1-header2-R2": {
+                  "after": 29,
+                  "before": 28,
+                  "both": 28,
+                  "from_open": 0,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 34,
+                  "neither": 5,
+                  "open": 0,
+                  "to_open": 0
+                }
+              },
+              "scoreable": 272,
+              "ungraded": 0
+            }
+          }
+        },
+        "formats": {
+          "scored": 1088
+        },
+        "usage": {
+          "calls": 1088,
+          "completion_tokens": 64565,
+          "distinct_inputs": 1088,
+          "occurrences": 1088,
+          "prompt_tokens": 556496,
+          "seconds": 1654.6021
+        }
+      }
+    }
+  },
   "logs": {
     "ranking": {
       "bm25": {
@@ -32751,6 +35634,7 @@
     "readers-goal-wording/comparison.json": "4bf48cbfb015cc3e561dd69793c81c1e52f902071e82773b1abfe4c3db790f77",
     "readers-goal-wording/ranks.json": "6253d2184c1f2a69bea8ecf046e1bbf5228cb579851b99437586b57ac366ec9a",
     "readers-goal-wording/values.json": "efce06e188e167b94f46e754d4b05caa840ff6952f0e86a8ebd47b0c3da5b294",
+    "readers-layout/comparison.json": "867a6727a9ff61423cd66729f6d76f3f3b41ec36697476daf7b8d2965c59c8db",
     "readers-log/claims.json": "13e84bdc6ce33813bb5742859b1cab94541869ce46a64cd05b4a260fa390fd97",
     "readers-log/comparison.json": "b599299b8f75cff2f93ca78088c45c6753b99cd00a22e807dde1f18cb4e28e00",
     "readers-log/overlap.json": "f1f902d5bf098b5b47522921e2bb59c25b8d67cc80a62c1dd44699ef0cf6618f",

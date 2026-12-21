@@ -6,11 +6,13 @@ The [seven-page paper](memory-benchmark.pdf) follows one story from the first me
 
 ## A browser bookmark
 
-Open [the local reading page](index.html) in a web browser for the paper, both examples and the evidence explorers. The page uses relative links within a full checkout. On macOS, run `open paper/index.html` from the project root. If your chat app opens file paths in Terminal, open the page from Finder or use the browser’s **File → Open File** command. Bookmark the page once it opens.
+Open [the local reading page](index.html) in a web browser for the paper, all the examples and the evidence explorers. The page uses relative links within a full checkout. On macOS, run `open paper/index.html` from the project root. If your chat app opens file paths in Terminal, open the page from Finder or use the browser’s **File → Open File** command. Bookmark the page once it opens.
 
 ## Research record
 
 This draft asks whose report a memory system can still cite after it receives a conflicting claim. It starts from [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26) and checks the author’s [published selection rules](../integrations/check_stalebench.py) on our own searches. The central evidence comes from [48 matched synthetic situations](../reports/matched.md). One agreement failed. All disagreement and correction pairs are observed. The [planned reader comparison](../reports/matched.md#which-situations-count) uses the 47 situations with all five histories. On these, one net gain conceals 39 changed answers for Ministral. [Interactive Figure 3](../reports/transitions.html) switches between this comparison and the 48 observed pairs. Its [weighting control](../docs/mix.md) shows how the direction of the aggregate result can change with the relative weight of the questions. [Inspect a pair locally](../reports/paired.html).
+
+[The eight-message follow-up](../docs/crowded.md) uses fresh searches for both questions in 16 new disagreements. Selecting the first five after prioritizing active notes displaced ten named answers below fifth place. [Change the limit](../reports/length.html) to see where they went. Page 4 uses the relay example. Page 6 shows why matching only a person and the day of the event picks the wrong message about that relay.
 
 [Changing the wording](../docs/wording.md#results-on-the-stored-facts) of the second message while keeping the first and the answers fixed produced 30 lost disagreement values in 48 situations. Nineteen of those losses were common to both wordings. Appendix O illustrates why the literal criterion can pass when the surviving text changes the meaning. Appendix P gives [both readers on the rephrased reports](../docs/wording.md#reader-results). On the same 47 situations, Ministral lost 25 disagreements and gained 19 corrections. Qwen lost ground on disagreement with unchanged correction totals.
 

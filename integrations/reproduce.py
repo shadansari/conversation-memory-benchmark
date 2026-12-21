@@ -240,7 +240,18 @@ def main():
           "Four-branch text protocol with branch-invariant query IDs")
     run("-IS", "integrations/log_search.py", "--check")
     check(True, "Eight-message original log search by time, name and BM25")
-    recount_crowded("search")
+    eight = recount_crowded("search")
+    scores = expected("crowded/analysis.json")
+    rows = [row for row in scores["rows"] if row["branch"]=="disagree"]
+    primary = eight["primary"]
+    check(scores["completed"]==64 and scores["calls"]==2049 and
+          primary["missing"]==scores["primary"]["missing"]==[] and
+          all(primary[p]==sorted(r["story"] for r in rows if r["named"]["views"][p]["literal"])
+              for p in ("returned","valid_first","valid_only","ten")) and
+          sorted(set(primary["returned"])-set(primary["valid_first"]))==sorted(scores["primary"]["loss"]) and
+          len(scores["primary"]["displaced"])==10 and
+          sum(r["named"]["name_day"] for r in scores["rows"])==8,
+          "Eight messages · 64 complete histories and 10 named reports displaced below five")
     run("-IS", "integrations/study.py")
     run("-IS", "integrations/evidence_path.py", "--experiment", "study", "--check")
     study = expected("study/analysis.json")

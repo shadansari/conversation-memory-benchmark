@@ -400,3 +400,31 @@ def receipt_order(read,phase):
                 pairs["later"]==out["citation"]["any"]["two"], "Patterns and joint scores differ")
         rows[name] = dict(**out,patterns=counts,pairs=pairs,usage=r["usage"],repeats=r["repeats"])
     return dict(n=len(cases),two=len(subset),calls=plan["calls"],presentations=plan["presentations"],readers=rows)
+
+
+def cutoff_curve(read,search):
+    data = read("list-length.json")
+    studies = {}
+    for phase in ("study","crowded"):
+        exp = data[phase]
+        require(len(exp["rows"])==exp["all"]["n"]==(48 if phase=="study" else 128),
+                "Unexpected retrieval schedule")
+        for row in exp["rows"]:
+            for limit,counts in row["curve"].items():
+                require(counts["equal"]==(int(limit)<=row["active"] or row["active"]==row["n"]),
+                        "Active prefix differs from the prediction")
+        studies[phase] = {key:exp[key] for key in ("all","disagree")}
+    expanded = data["crowded"]
+    for g,block in expanded["disagree"].items():
+        for k,point in block["counts"].items():
+            if k in ("1","5","10"):
+                for p in ("valid_first","valid_only","returned"):
+                    rank = search[g]["ranks"][p][k]
+                    require(point[p]["word"]==rank["literal"]["after"] and
+                            point[p]["label"]==rank["label"]["after"],"Ranking summary differs")
+    row, = [r for r in expanded["rows"] if (r["story"],r["branch"],r["goal"])==("lanes","disagree","named")]
+    ranks = {p:next((i for i in range(1,11) if row["curve"][str(i)][p]["word"]),None)
+             for p in ("returned","valid_first","valid_only")}
+    require(ranks==dict(returned=1,valid_first=7,valid_only=None) and
+            not row["curve"]["5"]["valid_first"]["label"], "Inspect the swimming example")
+    return dict(lanes=ranks,**studies)

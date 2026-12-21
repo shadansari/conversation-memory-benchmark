@@ -94,3 +94,31 @@ All 64 graphs finished, with 2,049 calls recorded and no failed writes. The firs
 Four comparisons at depth one triggered this issue. In both *beacon* correction searches the first hit linked to the required report. It was marked ended. A different hit with that link, originally fourth, survived second. In the named *mural* disagreement search, the first and third hits both linked to the same report and contained “fox”. After filtering, the third hit became second. This counts once for the label and once for the word. There were no instances at five or ten.
 
 The amendment preserves each rank, threshold and scoring rule. A loss now distinguishes (1) displacement below the limit after reordering, (2) removal of all matches and (3) removal of the in-budget match with another occurrence surviving lower in the filtered list (`lower_copy`). That occurrence can be a different statement. The filtered list must still be the active prefix of the reordered list. We retained the original journals and verified them against the individual history receipts. No history, model call, selected list or answer changed. The principal comparison at five uses reordering.
+
+## Which reports stay in view?
+
+All 512 writes and 128 searches completed. We checked the [released ranking functions](position.md#reproducing-the-selector-check) on every search. Forty searches reached ten hits. The others returned eight or nine. The [recorded graphs](../reports/crowded/analysis.json) and [second counter](../integrations/verify_crowded.py) agree on all 16 disagreement histories. We kept an original statement when another person disagreed and used the later statement when the reporter changed their own account. The answer word must appear in the same hit as the link to that report.
+
+| Disagreement question and ordering | Word at 1 | Word by 5 | Word anywhere | Label by 5 | Both accounts by 5 |
+|---|---:|---:|---:|---:|---:|
+| Named, returned | 9 | 16 | 16 | 16 | 15 |
+| Named, active first | 2 | 6 | 16 | 7 | 5 |
+| Named, active only | 2 | 6 | 6 | 7 | 5 |
+| Latest, returned | 11 | 16 | 16 | 16 | 14 |
+| Latest, active first | 12 | 16 | 16 | 16 | 5 |
+| Latest, active only | 12 | 16 | 16 | 16 | 5 |
+
+Each row has 16 searches. The named and latest queries yielded distinct rankings in every disagreement. The final column asks whether one search would support both requests at once. The other columns refer to the question actually asked. A label can appear in another note that lacks the required word. In *raceflag*, the fifth prioritized note links to Tavi’s report because it describes the riverbank. The orange flag note with the same link is ninth. Nine other losses lack the necessary label as well.
+
+The prespecified outcome for this exploratory extension has **six retained, ten lost, none gained and none missing in both**. All ten losses moved below fifth place. Removing ended notes also loses these ten from the whole retrieved pool. The earlier report's word and source were present in all 16 graph snapshots immediately after it arrived, before and after the later report, and at the final snapshot. In 14 the same hit explicitly named the speaker at each respective checkpoint. This tests a literal and a link. It cannot rule out changes in wording or meaning.
+
+| Across all four histories | Named · returned | Named · active first | Latest · returned | Latest · active first |
+|---|---:|---:|---:|---:|
+| Disagreement | 16 | 6 | 16 | 16 |
+| Correction | 16 | 14 | 16 | 14 |
+| Peer, neighboring incident | 16 | 13 | 14 | 11 |
+| Same reporter, neighboring incident | 16 | 11 | 14 | 10 |
+
+Here each column counts the relevant source-linked word in the first five hits out of 16. Across the 128 searches, the first five returned hits had the word and source 124 times. The first five after prioritization had them 95 times. Displaying the entire returned list supplied all 128. The two active-note policies produced identical inputs at five on all 128 searches. The [length analysis](list-length.md) explains the boundary and the [interactive example](../reports/length.html) shows every disagreement. In the short study, putting active notes first retained the named report in all 46 initially supported disagreements at five.
+
+A simple name and event-day lookup succeeded on only eight of the 64 named questions. All eight were corrections. It succeeded on all 240 versions of the original two-message task. In *lanes*, Otis reports lane two, times another relay and later says the loudspeaker went silent. The lookup picks that last message about the same day. These examples vary the number of reports, events, speakers, wording, positions and search queries. They cannot isolate the effect of history length. The [comparison with original messages](log-search.md) keeps access to the entire log.

@@ -1047,6 +1047,1429 @@
       "visible": 46
     }
   },
+  "crowded": {
+    "search": {
+      "any": {
+        "above_five": 16,
+        "both": {
+          "returned": {
+            "absent": 0,
+            "both": 14,
+            "budget": 0,
+            "order": 2,
+            "removed": 0
+          },
+          "valid_first": {
+            "absent": 0,
+            "both": 5,
+            "budget": 0,
+            "order": 11,
+            "removed": 0
+          },
+          "valid_only": {
+            "absent": 0,
+            "both": 5,
+            "budget": 0,
+            "order": 1,
+            "removed": 10
+          }
+        },
+        "ranks": {
+          "returned": {
+            "1": {
+              "label": {
+                "after": 11,
+                "before": 11,
+                "both": 11,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 5,
+                "removed": 0
+              },
+              "literal": {
+                "after": 11,
+                "before": 11,
+                "both": 11,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 5,
+                "removed": 0
+              }
+            },
+            "10": {
+              "label": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            },
+            "5": {
+              "label": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            }
+          },
+          "valid_first": {
+            "1": {
+              "label": {
+                "after": 12,
+                "before": 11,
+                "both": 11,
+                "displaced": 0,
+                "gain": 1,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 4,
+                "removed": 0
+              },
+              "literal": {
+                "after": 12,
+                "before": 11,
+                "both": 11,
+                "displaced": 0,
+                "gain": 1,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 4,
+                "removed": 0
+              }
+            },
+            "10": {
+              "label": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            },
+            "5": {
+              "label": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            }
+          },
+          "valid_only": {
+            "1": {
+              "label": {
+                "after": 12,
+                "before": 11,
+                "both": 11,
+                "displaced": 0,
+                "gain": 1,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 4,
+                "removed": 0
+              },
+              "literal": {
+                "after": 12,
+                "before": 11,
+                "both": 11,
+                "displaced": 0,
+                "gain": 1,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 4,
+                "removed": 0
+              }
+            },
+            "10": {
+              "label": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            },
+            "5": {
+              "label": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            }
+          }
+        },
+        "ten": 5
+      },
+      "calls": 2049,
+      "coverage": {
+        "full": {
+          "label": 128,
+          "literal": 128
+        },
+        "linked": {
+          "label": 124,
+          "literal": 124
+        },
+        "returned": {
+          "label": 124,
+          "literal": 124
+        },
+        "ten": {
+          "label": 128,
+          "literal": 128
+        },
+        "valid_first": {
+          "label": 98,
+          "literal": 95
+        },
+        "valid_only": {
+          "label": 98,
+          "literal": 95
+        }
+      },
+      "graphs": 64,
+      "more": 128,
+      "n": 16,
+      "name_day": 8,
+      "named": {
+        "above_five": 16,
+        "both": {
+          "returned": {
+            "absent": 0,
+            "both": 15,
+            "budget": 0,
+            "order": 1,
+            "removed": 0
+          },
+          "valid_first": {
+            "absent": 0,
+            "both": 5,
+            "budget": 0,
+            "order": 11,
+            "removed": 0
+          },
+          "valid_only": {
+            "absent": 0,
+            "both": 5,
+            "budget": 0,
+            "order": 1,
+            "removed": 10
+          }
+        },
+        "ranks": {
+          "returned": {
+            "1": {
+              "label": {
+                "after": 9,
+                "before": 9,
+                "both": 9,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 7,
+                "removed": 0
+              },
+              "literal": {
+                "after": 9,
+                "before": 9,
+                "both": 9,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 7,
+                "removed": 0
+              }
+            },
+            "10": {
+              "label": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            },
+            "5": {
+              "label": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            }
+          },
+          "valid_first": {
+            "1": {
+              "label": {
+                "after": 2,
+                "before": 9,
+                "both": 2,
+                "displaced": 7,
+                "gain": 0,
+                "loss": 7,
+                "lower_copy": 0,
+                "neither": 7,
+                "removed": 0
+              },
+              "literal": {
+                "after": 2,
+                "before": 9,
+                "both": 2,
+                "displaced": 7,
+                "gain": 0,
+                "loss": 7,
+                "lower_copy": 0,
+                "neither": 7,
+                "removed": 0
+              }
+            },
+            "10": {
+              "label": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 16,
+                "before": 16,
+                "both": 16,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 0,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            },
+            "5": {
+              "label": {
+                "after": 7,
+                "before": 16,
+                "both": 7,
+                "displaced": 9,
+                "gain": 0,
+                "loss": 9,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              },
+              "literal": {
+                "after": 6,
+                "before": 16,
+                "both": 6,
+                "displaced": 10,
+                "gain": 0,
+                "loss": 10,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 0
+              }
+            }
+          },
+          "valid_only": {
+            "1": {
+              "label": {
+                "after": 2,
+                "before": 9,
+                "both": 2,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 7,
+                "lower_copy": 1,
+                "neither": 7,
+                "removed": 6
+              },
+              "literal": {
+                "after": 2,
+                "before": 9,
+                "both": 2,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 7,
+                "lower_copy": 1,
+                "neither": 7,
+                "removed": 6
+              }
+            },
+            "10": {
+              "label": {
+                "after": 7,
+                "before": 16,
+                "both": 7,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 9,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 9
+              },
+              "literal": {
+                "after": 6,
+                "before": 16,
+                "both": 6,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 10,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 10
+              }
+            },
+            "5": {
+              "label": {
+                "after": 7,
+                "before": 16,
+                "both": 7,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 9,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 9
+              },
+              "literal": {
+                "after": 6,
+                "before": 16,
+                "both": 6,
+                "displaced": 0,
+                "gain": 0,
+                "loss": 10,
+                "lower_copy": 0,
+                "neither": 0,
+                "removed": 10
+              }
+            }
+          }
+        },
+        "ten": 5
+      },
+      "queries": 128,
+      "resources": {
+        "finish": {
+          "stop": 2049
+        },
+        "generated": 152435,
+        "n": 2049,
+        "no_usage": 0,
+        "prompt": 2694629,
+        "seconds": 5429.872
+      },
+      "same": 0,
+      "scheduled": 128,
+      "stages": {
+        "after": {
+          "direct": 16,
+          "link": 16,
+          "named": 14
+        },
+        "before": {
+          "direct": 16,
+          "link": 16,
+          "named": 14
+        },
+        "final": {
+          "direct": 16,
+          "link": 16,
+          "named": 14
+        },
+        "initial": {
+          "direct": 16,
+          "link": 16,
+          "named": 14
+        }
+      },
+      "ten": 40
+    }
+  },
+  "curve": {
+    "crowded": {
+      "all": {
+        "active": {
+          "5": 2,
+          "6": 20,
+          "7": 41,
+          "8": 51,
+          "9": 14
+        },
+        "counts": {
+          "1": {
+            "equal": 128,
+            "returned": {
+              "label": 72,
+              "word": 72
+            },
+            "valid_first": {
+              "label": 57,
+              "word": 57
+            },
+            "valid_only": {
+              "label": 57,
+              "word": 57
+            }
+          },
+          "10": {
+            "equal": 12,
+            "returned": {
+              "label": 128,
+              "word": 128
+            },
+            "valid_first": {
+              "label": 128,
+              "word": 128
+            },
+            "valid_only": {
+              "label": 101,
+              "word": 98
+            }
+          },
+          "2": {
+            "equal": 128,
+            "returned": {
+              "label": 96,
+              "word": 96
+            },
+            "valid_first": {
+              "label": 80,
+              "word": 78
+            },
+            "valid_only": {
+              "label": 80,
+              "word": 78
+            }
+          },
+          "3": {
+            "equal": 128,
+            "returned": {
+              "label": 115,
+              "word": 115
+            },
+            "valid_first": {
+              "label": 89,
+              "word": 84
+            },
+            "valid_only": {
+              "label": 89,
+              "word": 84
+            }
+          },
+          "4": {
+            "equal": 128,
+            "returned": {
+              "label": 118,
+              "word": 118
+            },
+            "valid_first": {
+              "label": 92,
+              "word": 90
+            },
+            "valid_only": {
+              "label": 92,
+              "word": 90
+            }
+          },
+          "5": {
+            "equal": 128,
+            "returned": {
+              "label": 124,
+              "word": 124
+            },
+            "valid_first": {
+              "label": 98,
+              "word": 95
+            },
+            "valid_only": {
+              "label": 98,
+              "word": 95
+            }
+          },
+          "6": {
+            "equal": 126,
+            "returned": {
+              "label": 125,
+              "word": 125
+            },
+            "valid_first": {
+              "label": 101,
+              "word": 98
+            },
+            "valid_only": {
+              "label": 99,
+              "word": 96
+            }
+          },
+          "7": {
+            "equal": 106,
+            "returned": {
+              "label": 125,
+              "word": 125
+            },
+            "valid_first": {
+              "label": 109,
+              "word": 106
+            },
+            "valid_only": {
+              "label": 99,
+              "word": 96
+            }
+          },
+          "8": {
+            "equal": 65,
+            "returned": {
+              "label": 126,
+              "word": 126
+            },
+            "valid_first": {
+              "label": 124,
+              "word": 121
+            },
+            "valid_only": {
+              "label": 101,
+              "word": 98
+            }
+          },
+          "9": {
+            "equal": 20,
+            "returned": {
+              "label": 128,
+              "word": 128
+            },
+            "valid_first": {
+              "label": 128,
+              "word": 128
+            },
+            "valid_only": {
+              "label": 101,
+              "word": 98
+            }
+          }
+        },
+        "n": 128,
+        "size": {
+          "10": 40,
+          "8": 56,
+          "9": 32
+        }
+      },
+      "disagree": {
+        "any": {
+          "active": {
+            "6": 3,
+            "7": 4,
+            "8": 7,
+            "9": 2
+          },
+          "counts": {
+            "1": {
+              "equal": 16,
+              "returned": {
+                "label": 11,
+                "word": 11
+              },
+              "valid_first": {
+                "label": 12,
+                "word": 12
+              },
+              "valid_only": {
+                "label": 12,
+                "word": 12
+              }
+            },
+            "10": {
+              "equal": 2,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_only": {
+                "label": 16,
+                "word": 16
+              }
+            },
+            "2": {
+              "equal": 16,
+              "returned": {
+                "label": 13,
+                "word": 13
+              },
+              "valid_first": {
+                "label": 15,
+                "word": 15
+              },
+              "valid_only": {
+                "label": 15,
+                "word": 15
+              }
+            },
+            "3": {
+              "equal": 16,
+              "returned": {
+                "label": 14,
+                "word": 14
+              },
+              "valid_first": {
+                "label": 15,
+                "word": 15
+              },
+              "valid_only": {
+                "label": 15,
+                "word": 15
+              }
+            },
+            "4": {
+              "equal": 16,
+              "returned": {
+                "label": 15,
+                "word": 15
+              },
+              "valid_first": {
+                "label": 15,
+                "word": 15
+              },
+              "valid_only": {
+                "label": 15,
+                "word": 15
+              }
+            },
+            "5": {
+              "equal": 16,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_only": {
+                "label": 16,
+                "word": 16
+              }
+            },
+            "6": {
+              "equal": 16,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_only": {
+                "label": 16,
+                "word": 16
+              }
+            },
+            "7": {
+              "equal": 13,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_only": {
+                "label": 16,
+                "word": 16
+              }
+            },
+            "8": {
+              "equal": 9,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_only": {
+                "label": 16,
+                "word": 16
+              }
+            },
+            "9": {
+              "equal": 3,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_only": {
+                "label": 16,
+                "word": 16
+              }
+            }
+          },
+          "n": 16,
+          "size": {
+            "10": 5,
+            "8": 7,
+            "9": 4
+          }
+        },
+        "named": {
+          "active": {
+            "6": 3,
+            "7": 5,
+            "8": 6,
+            "9": 2
+          },
+          "counts": {
+            "1": {
+              "equal": 16,
+              "returned": {
+                "label": 9,
+                "word": 9
+              },
+              "valid_first": {
+                "label": 2,
+                "word": 2
+              },
+              "valid_only": {
+                "label": 2,
+                "word": 2
+              }
+            },
+            "10": {
+              "equal": 2,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_only": {
+                "label": 7,
+                "word": 6
+              }
+            },
+            "2": {
+              "equal": 16,
+              "returned": {
+                "label": 11,
+                "word": 11
+              },
+              "valid_first": {
+                "label": 4,
+                "word": 4
+              },
+              "valid_only": {
+                "label": 4,
+                "word": 4
+              }
+            },
+            "3": {
+              "equal": 16,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 6,
+                "word": 5
+              },
+              "valid_only": {
+                "label": 6,
+                "word": 5
+              }
+            },
+            "4": {
+              "equal": 16,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 6,
+                "word": 6
+              },
+              "valid_only": {
+                "label": 6,
+                "word": 6
+              }
+            },
+            "5": {
+              "equal": 16,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 7,
+                "word": 6
+              },
+              "valid_only": {
+                "label": 7,
+                "word": 6
+              }
+            },
+            "6": {
+              "equal": 16,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 7,
+                "word": 6
+              },
+              "valid_only": {
+                "label": 7,
+                "word": 6
+              }
+            },
+            "7": {
+              "equal": 13,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 10,
+                "word": 9
+              },
+              "valid_only": {
+                "label": 7,
+                "word": 6
+              }
+            },
+            "8": {
+              "equal": 8,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 15,
+                "word": 14
+              },
+              "valid_only": {
+                "label": 7,
+                "word": 6
+              }
+            },
+            "9": {
+              "equal": 3,
+              "returned": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_first": {
+                "label": 16,
+                "word": 16
+              },
+              "valid_only": {
+                "label": 7,
+                "word": 6
+              }
+            }
+          },
+          "n": 16,
+          "size": {
+            "10": 5,
+            "8": 7,
+            "9": 4
+          }
+        }
+      }
+    },
+    "lanes": {
+      "returned": 1,
+      "valid_first": 7,
+      "valid_only": null
+    },
+    "study": {
+      "all": {
+        "active": {
+          "1": 17,
+          "2": 26,
+          "3": 2,
+          "4": 2,
+          "5": 1
+        },
+        "counts": {
+          "1": {
+            "equal": 48,
+            "returned": {
+              "label": 44,
+              "word": 41
+            },
+            "valid_first": {
+              "label": 23,
+              "word": 19
+            },
+            "valid_only": {
+              "label": 23,
+              "word": 19
+            }
+          },
+          "10": {
+            "equal": 24,
+            "returned": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_first": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_only": {
+              "label": 28,
+              "word": 22
+            }
+          },
+          "2": {
+            "equal": 31,
+            "returned": {
+              "label": 48,
+              "word": 45
+            },
+            "valid_first": {
+              "label": 45,
+              "word": 39
+            },
+            "valid_only": {
+              "label": 28,
+              "word": 22
+            }
+          },
+          "3": {
+            "equal": 26,
+            "returned": {
+              "label": 48,
+              "word": 45
+            },
+            "valid_first": {
+              "label": 48,
+              "word": 43
+            },
+            "valid_only": {
+              "label": 28,
+              "word": 22
+            }
+          },
+          "4": {
+            "equal": 24,
+            "returned": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_first": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_only": {
+              "label": 28,
+              "word": 22
+            }
+          },
+          "5": {
+            "equal": 24,
+            "returned": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_first": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_only": {
+              "label": 28,
+              "word": 22
+            }
+          },
+          "6": {
+            "equal": 24,
+            "returned": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_first": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_only": {
+              "label": 28,
+              "word": 22
+            }
+          },
+          "7": {
+            "equal": 24,
+            "returned": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_first": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_only": {
+              "label": 28,
+              "word": 22
+            }
+          },
+          "8": {
+            "equal": 24,
+            "returned": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_first": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_only": {
+              "label": 28,
+              "word": 22
+            }
+          },
+          "9": {
+            "equal": 24,
+            "returned": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_first": {
+              "label": 48,
+              "word": 46
+            },
+            "valid_only": {
+              "label": 28,
+              "word": 22
+            }
+          }
+        },
+        "n": 48,
+        "size": {
+          "2": 36,
+          "3": 2,
+          "4": 9,
+          "5": 1
+        }
+      },
+      "disagree": {
+        "named": {
+          "active": {
+            "1": 17,
+            "2": 26,
+            "3": 2,
+            "4": 2,
+            "5": 1
+          },
+          "counts": {
+            "1": {
+              "equal": 48,
+              "returned": {
+                "label": 44,
+                "word": 41
+              },
+              "valid_first": {
+                "label": 23,
+                "word": 19
+              },
+              "valid_only": {
+                "label": 23,
+                "word": 19
+              }
+            },
+            "10": {
+              "equal": 24,
+              "returned": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_first": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_only": {
+                "label": 28,
+                "word": 22
+              }
+            },
+            "2": {
+              "equal": 31,
+              "returned": {
+                "label": 48,
+                "word": 45
+              },
+              "valid_first": {
+                "label": 45,
+                "word": 39
+              },
+              "valid_only": {
+                "label": 28,
+                "word": 22
+              }
+            },
+            "3": {
+              "equal": 26,
+              "returned": {
+                "label": 48,
+                "word": 45
+              },
+              "valid_first": {
+                "label": 48,
+                "word": 43
+              },
+              "valid_only": {
+                "label": 28,
+                "word": 22
+              }
+            },
+            "4": {
+              "equal": 24,
+              "returned": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_first": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_only": {
+                "label": 28,
+                "word": 22
+              }
+            },
+            "5": {
+              "equal": 24,
+              "returned": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_first": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_only": {
+                "label": 28,
+                "word": 22
+              }
+            },
+            "6": {
+              "equal": 24,
+              "returned": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_first": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_only": {
+                "label": 28,
+                "word": 22
+              }
+            },
+            "7": {
+              "equal": 24,
+              "returned": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_first": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_only": {
+                "label": 28,
+                "word": 22
+              }
+            },
+            "8": {
+              "equal": 24,
+              "returned": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_first": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_only": {
+                "label": 28,
+                "word": 22
+              }
+            },
+            "9": {
+              "equal": 24,
+              "returned": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_first": {
+                "label": 48,
+                "word": 46
+              },
+              "valid_only": {
+                "label": 28,
+                "word": 22
+              }
+            }
+          },
+          "n": 48,
+          "size": {
+            "2": 36,
+            "3": 2,
+            "4": 9,
+            "5": 1
+          }
+        }
+      }
+    }
+  },
   "examples": {
     "ministral": {
       "heading": [
@@ -11581,6 +13004,10 @@
     "audit-pairs.json": "22de98b27351c4eea69a23892c4eebf3e14d5ed686e84a496eb5aae98c1c8f4c",
     "contrasts/analysis.json": "1629d1f0b1e43cdcd9f41ab6818b9acef6c75e86de8701ed7789046206cf0a86",
     "controls.json": "5c8aa82049bccd21b5c217832b0d0a80ad8d5f7bf86ef95310d93580081307ff",
+    "crowded/analysis.json": "282670a75b06f82359a432841e47e441f4f61810cfd7ed59a54578d5d0e6be3b",
+    "crowded/budget.json": "d43ffc82d6e35a70b57f372b771c90f5665edca503cfe04f98876e9797993da7",
+    "list-length.json": "cc036c38364744d12499c86778326bd83c77e27112b00524741009f5dd35b7d9",
+    "log-search.json": "3a588d21cbadb18594982f3de5c47eeb001c3dc13d298da5b668e205287656e2",
     "paired-controls/summary.json": "20eec7cd3e98eaab526968e1a9a22a92f474a8e00c13cb757ce7546fd0499eac",
     "paired-templates/summary.json": "6b6cea7d0e5ee3e85db592561b28a616b47b0bc903888c140e452aba2892ce90",
     "precision.json": "d8ca51b0563846c0458c3b44534b6f722d08b11aa5ba52a1bb3acb1b4edb3081",

@@ -255,6 +255,9 @@ def build():
     payload["transfer"] = extensions.second_store(read)
     payload["positions"] = {phase:extensions.fixed_positions(read,phase) for phase in ("study","wording")}
     payload["goals"] = {phase:extensions.goals(read,phase) for phase in ("study","wording")}
+    search = extensions.crowded_search(read)
+    payload["crowded"] = dict(search=search)
+    payload["curve"] = extensions.cutoff_curve(read,search)
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

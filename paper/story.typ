@@ -1,5 +1,6 @@
 #import "reading.typ": *
 #let cases = e.main.searched
+#let scores = e.populations.complete.readers.ministral.exact
 #let title = "When is a new message a correction?"
 #block(below:9pt)[
   #set par(leading:4pt)
@@ -8,7 +9,7 @@
 #text(size:15.5pt,fill:muted)[A test of how AI remembers who said what]
 
 #v(5pt)
-*Abstract.* An assistant that remembers conversations has to decide when a new message replaces an earlier one. We tested that decision by changing just the sender of a message. In #e.main.before of #cases fictional disagreements, a memory system found a note linking the right person to the answer. A rule that hid notes marked out of date then removed the last such note in #e.main.lost cases. For one AI the overall score rose by a single answer. That small gain hid 18 fewer correct answers about disagreements.
+*Abstract.* An assistant that remembers conversations has to decide when a new message replaces an earlier one. We tested that decision by changing just the sender of a message. In #e.main.before of #cases fictional disagreements, a memory system found a note linking the right person to the answer. A rule that hid notes marked out of date then removed the last such note in #e.main.lost cases. On the #e.populations.complete.n complete stories, one AI’s score rose from #scores.pooled.before to #scores.pooled.after out of #scores.pooled.n. That small gain hid #(scores.disagree.before - scores.disagree.after) fewer correct answers about disagreements.
 
 #v(6pt)
 #rule()

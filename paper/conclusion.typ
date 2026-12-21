@@ -1,5 +1,5 @@
 #import "reading.typ": *
-#let study = e.study
+#let z = e.crowded.search
 = What should a memory test ask?
 
 A useful test needs one story where changing the answer would be a mistake, and another where sticking to the old answer would be a mistake. We can create both by changing only the sender of one message.
@@ -11,7 +11,9 @@ Suppose Ilia reports a copper chime at the fair *a week later*. The question sti
   *Try three versions.* Start with Ilia’s bronze report. Add a copper report from Ravi, from Ilia about the same fair, or from Ilia about the next fair. Ask what Ilia last said about the first fair. The answers should be *bronze, copper, bronze*. Each answer should point to its own source.
 ]
 
-We tried a simple database lookup. First match the person and the date of the event. Then take the most recent message that matches both. It found the right source in all 240 versions of the 48 stories. These stories make those clues unusually easy to find. Long conversations with vague dates may require more.
+We tried a simple lookup. Match the person and the event date. Then take their latest message that matches both. This found the right source in all 240 versions of our 48 short stories.
+
+In the longer test on page 4, several things happened on the same day. The same lookup found the right source in only #z.name_day of #z.graphs histories. Otis’s last message about the relay said the loudspeaker went silent. The question still asked which lane won.
 
 == What earlier work taught us
 SocialMemBench tests whether AI can track who said what in a group #citework("social"). GroupAssistBench includes disputes that the group eventually resolves #citework("groupassist"). TWIST distinguishes a correction from two statements that can both hold #citework("twist"). Our question can have a clear answer while a dispute is still open. The sender change tells us when an assistant must keep the first account available.

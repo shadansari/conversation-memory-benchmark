@@ -25,6 +25,16 @@ select{max-width:100%;font-size:14px;font-weight:550}button:hover,select:hover{b
 .chartkey,.note{font-size:13px;color:var(--muted)}.chartkey b{color:var(--navy)}.chartkey .peer{color:var(--pos)}
 #changes{background:var(--navy);color:white}#changes .num,#changes small{color:#fff}#changes .chartkey{color:#e3f2f3}
 #interpret{padding:12px 17px;background:#ebf2f0;border-left:3px solid var(--pos);font-size:14px}
+#mixture{border:1px solid var(--line);border-top:0;background:white;padding:11px 17px;font-size:14px}
+#mixture summary{cursor:pointer;font-weight:650;color:var(--navy)}
+#mixture summary:focus-visible,input:focus-visible{outline:3px solid #007ba1;outline-offset:2px}
+.mixgrid{margin:13px 0 6px;display:grid;grid-template-columns:minmax(210px,1fr) 1.3fr;gap:15px 29px;align-items:center}
+#weight{display:block;width:100%;margin:4px 0;accent-color:var(--pos);cursor:pointer;min-height:26px}
+.mixgrid label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--navy);font-weight:600}
+.mixgrid label span:first-child{color:var(--pos)}#mixreset{font-size:12px;padding:4px 8px}
+#weighted{font-variant-numeric:tabular-nums;color:var(--navy)}#weighted strong{font-size:18px}
+#margin{font-weight:650}#margin.up{color:var(--pos)}#margin.down{color:var(--neg)}
+@media(max-width:690px){.mixgrid{grid-template-columns:1fr;gap:9px}}
 .work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(354px,1fr);gap:clamp(20px,3vw,39px);margin:28px 0}
 .minor{color:var(--muted);font-size:13px}.split{margin:11px 0}.legend{gap:8px 14px;justify-content:flex-start;font-size:12px;margin-bottom:13px;line-height:1.6}
 .legend span{white-space:nowrap}.legend b{display:inline-block;min-width:21px;text-align:center;margin-right:3px;border-radius:3px}
@@ -69,6 +79,20 @@ footer{font-size:13px;color:var(--muted);padding-bottom:32px}footer p{max-width:
 <div id="before"></div><div id="after"></div><div id="changes"></div>
 </div>
 <p id="interpret" aria-live="polite"></p>
+<details id="mixture">
+<summary>What if more questions were about disagreements?</summary>
+<div class="mixgrid">
+<div>
+<label for="weight"><span id="dweight"></span><span id="cweight"></span></label>
+<input type="range" id="weight" aria-label="Percentage weight on disagreements" min="0" max="100" step="1" value="50">
+<div class="flex"><span class="minor">Change the weighting</span><button type="button" id="mixreset">Reset to 50 / 50</button></div>
+</div>
+<div id="weighted" aria-live="polite" aria-atomic="true">
+<strong id="weightedRates"></strong><p id="margin"></p><p id="breakpoint" class="minor"></p>
+</div>
+</div>
+<p class="minor">These are hypothetical weighted pass rates. Every recorded grade and pair count above stays fixed. An ungraded response gets no credit. The range, when shown, also allows it to pass. This check was added after seeing the original results.</p>
+</details>
 <div class="work">
 <section id="browse">
 <div class="flex"><h2>Explore the situations</h2><span id="count" class="minor"></span></div>
@@ -126,7 +150,7 @@ function summarize(pack,m,rule,scope){
   const cohort=scope==="complete"?pack.items.filter(row=>pack.complete.includes(row.id)):pack.items;
   const cells=cohort.map(row=>classify(row,m,rule));
   let stats={n:0,returned:0,valid_only:0,gain:0,loss:0,retained:0,miss:0,unknown:0,swaps:0,pair:[0,0]};
-  let columns=[[0,0],[0,0]];
+  let columns=[[0,0],[0,0]],open=[[0,0],[0,0]];
   for(const c of cells){
     if(c.x==="absent"||c.y==="absent")continue;
     stats.n++;
@@ -138,14 +162,37 @@ function summarize(pack,m,rule,scope){
       for(let j=0;j<2;j++)if(scores[j]===true){
         columns[i][j]++;
         stats[i===0?"returned":"valid_only"]++;
-      }
+      }else if(scores[j]===null){open[i][j]++}
     }
   }
   const reference=(scope==="complete"?pack.complete_totals:pack.totals)[m][rule];
   for(const [k,value] of Object.entries(stats)){
     if(JSON.stringify(reference[k])!==JSON.stringify(value))throw Error("Grade mismatch · "+k);
   }
-  return {cells,columns,stats};
+  return {cells,columns,stats,open,tie:pack.ties[scope][m][rule]};
+}
+function weightedRates(summary,weight){
+  const {columns,stats,open}=summary;
+  const rate=([d,c])=>(weight*d+(100-weight)*c)/stats.n;
+  const [a,b]=columns;
+  const delta=rate(b.map((v,j)=>v-a[j]));
+  return {before:rate(a),after:rate(b),delta,low:delta-rate(open[0]),high:delta+rate(open[1])};
+}
+function reweight(){
+  const w=Number($("weight").value);
+  const result=weightedRates(summary,w);
+  const fmt=v=>Math.abs(v)<1e-8?"0":Math.abs(v)<0.05?v.toFixed(2):v.toFixed(1);
+  const signed=v=>v>0?"+"+fmt(v):fmt(v);
+  const {delta,low,high}=result;
+  $("dweight").textContent=w+"% disagreement";
+  $("cweight").textContent=(100-w)+"% correction";
+  $("weightedRates").textContent=fmt(result.before)+"% returned → "+fmt(result.after)+"% filtered";
+  $("margin").className=delta>0?"up":delta<0?"down":"";
+  $("margin").textContent=(delta===0?"Tie":signed(delta)+" percentage points")+
+    (low<high?" · range "+signed(low)+" to "+signed(high)+" points":"");
+  const t=summary.tie, [a,b=1]=t.split("/").map(Number);
+  $("breakpoint").textContent=t==="none"?"The same view leads at every weight.":t==="all"?
+     "Both views tie at every weight.":"The views tie when disagreement has "+fmt(100*a/b)+"% of the weight ("+t+").";
 }
 function column(label,a,b,n){
   return `<small>${esc(label)}</small><div class="num">${a+b} <em>of ${2*n}</em></div>
@@ -231,6 +278,7 @@ function paint(){
   $("interpret").textContent=`Both questions passed in ${s.pair[0]} of ${s.n} situations before filtering and ${s.pair[1]} after. ${s.swaps} ${s.swaps===1?"situation lost":"situations lost"} the disagreement and gained the correction.`+
     (s.n<pack.items.length?` ${pack.items.length-s.n} of ${pack.items.length} situations excluded for ${state.scope==="complete"?"incomplete histories":"unobserved pairs"}.`:"");
   $("ruleText").textContent=explanations[state.rule];
+  reweight();
   shown=summary.cells.filter(c=>c.include[state.filter]);
   $("tiles").innerHTML=shown.map(c=>tile(c,state.item)).join("");
   $("empty").hidden=shown.length>0;
@@ -239,6 +287,8 @@ function paint(){
 }
 $("legend").innerHTML=Object.entries(words).map(([k,[sym,label]])=>`<span><b class="${k}">${sym}</b> ${label}</span>`).join("");
 $("phaseLabel").hidden=!D.wording;
+$("weight").oninput=reweight;
+$("mixreset").onclick=()=>{$("weight").value="50";reweight()};
 for(const k of ["phase","scope","model","rule","filter"]){
   $(k).value=state[k];
   $(k).onchange=()=>{state[k]=$(k).value;paint()};

@@ -46,7 +46,7 @@ class Changes(unittest.TestCase):
         parser = FigureParser()
         parser.feed(page)
         self.assertEqual(json.loads(parser.payload),data)
-        self.assertTrue({"dataset","filter","scope","tiles","phase","model","rule","detail"} <= parser.ids)
+        self.assertTrue({"dataset","filter","scope","tiles","phase","model","rule","detail","weight","mixture","mixreset"} <= parser.ids)
         self.assertEqual(parser.links,["paired.html"])
 
     def test_unavailable_sources(self):
@@ -68,6 +68,8 @@ class Changes(unittest.TestCase):
         parser.feed((figure.HERE.parent/"reports/transitions.html").read_text("utf-8"))
         original = json.loads(parser.payload)["study"]
         self.assertEqual(len({row["id"] for row in original["items"]}),48)
+        self.assertEqual(original["ties"]["complete"]["ministral"]["exact"],"19/37")
+        self.assertEqual(original["ties"]["observed"]["ministral"]["exact"],"1/2")
         full = set(original["complete"])
         self.assertEqual({row["id"] for row in original["items"]}-full,{"weather"})
         self.assertEqual(original["complete_totals"]["ministral"]["exact"]["returned"],49)

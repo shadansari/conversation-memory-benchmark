@@ -168,6 +168,10 @@ python3.11 -ISB integrations/proof_sensitivity.py --experiment study --check
 
 The [short recount](../integrations/verify_readers.py) checks the two critical branches and four presentations using reply records and the call mapping. The full replay also checks raw digests, evidence order, exact requests, missed obligations and grades.
 
+## Does the question mix matter?
+
+The original design gives one disagreement and one correction to each situation. Weight disagreement at 25% instead and filtering adds 20.7 percentage points to Ministral’s cited pass rate over the 47 complete situations. Give disagreement 75% and filtering costs 18.6 points. The underlying replies and joint score are the same. [Try the weights in Figure 3](transitions.html) and see the [exploratory calculation](../docs/mix.md) for both models. These weights have no claim to describe how often either question occurs in practice.
+
 ## How strict is the answer rule?
 
 **The equality depends on how answers are graded.** In the banner correction, Ministral answered “a sun” with the correct speaker and the correct source. The key says “sun”. The exact scoring rule rejected the article. We saw this example, [recorded two alternative checks](../docs/secondary.md) and applied both to all eight policies on the same late questions. Neither check changes the original grades. Here each arrow compares returned facts with filtering, on 48 situations and 96 questions.

@@ -17,3 +17,20 @@ change = [p D + (1 − p) C] / N.
 Show the direction and size at one quarter, one half and three quarters. Give the exact weight for a tie within this interval of possible weights from zero to one. Resolve ties at either end, a tie at every weight and the absence of a tie. Also bound the change allowing ungraded responses to pass or fail. These bounds are deliberately conservative. They allow unresolved answers to get credit even if a required label was unavailable. Preserve missing searches and every individual grade separately. Confirm that equal weighting recovers the two observed pass counts out of `2N`.
 
 This varies the mathematical weight of one question type, keeping situations equally weighted within each branch. It does not simulate a new retrieval or a new conversation. Equal weighting in the experiment is a design choice. No proportion estimates how often users ask either question. A joint test still asks how many situations pass **both** questions. No choice of single-question weights can replace that check.
+
+## Original outcomes
+
+For the 47 complete situations, Ministral gained 19 correction passes and lost 18 disagreement passes on net. With equal weights this adds one pass in 94 questions. The two policies tie at a disagreement weight of 19/37, about 51.4%. Above this the returned evidence has the higher rate. For Qwen the corresponding point is 1/21, about 4.8%. These are conditional summaries of the measured pass counts.
+
+| Reader | Situations | 25% disagreement | 50% disagreement | 75% disagreement | Exact tie |
+|---|---|---:|---:|---:|---:|
+| Ministral | Complete 47 | +20.7 | +1.1 | −18.6 | 19/37 |
+| Qwen | Complete 47 | −9.0 | −20.2 | −31.4 | 1/21 |
+| Ministral | Observed 48 | +19.8 | 0.0 | −19.8 | 1/2 |
+| Qwen | Observed 48 | −9.4 | −20.8 | −32.3 | 1/22 |
+
+Each entry reports **percentage points after filtering minus before**, using the exact rule. Crediting the ungraded Qwen response would shift its equal-weight rate change from −20.2 to −19.1 points for the 47. Under the two additional value rules the corresponding tie for Ministral occurs at 21/40 and 13/24. The [full calculations](../reports/readers-study/mix.json) retain unrounded fractions and bounds at both endpoints and each quarter. In the [interactive chart](../reports/transitions.html) expand “What if more questions were about disagreements?” to try other weights. The selected case and tile filter do not change the score.
+
+~~~sh
+python3.11 -ISB integrations/question_mix.py --experiment study --check
+~~~

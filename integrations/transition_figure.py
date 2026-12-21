@@ -9,6 +9,7 @@ import sys
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE.parent),str(HERE)]
 import crossread
+import question_mix
 import value_sensitivity
 from analyze import safe_payload
 from membench.fixtures import canonical, fingerprint
@@ -117,7 +118,13 @@ def details(root,phase):
     def scope(key):
         return {m:{k:compact(groups[key]["readers"][m][k]) for k in LEVELS} for m in MODELS}
     require(totals==scope("observed"),"Pair totals inconsistent")
+    weights=question_mix.build(root,phase)
+    require(weights==strict_json((path/"mix.json").read_text("utf-8")),"Different weighted comparison")
+    def tie(scope):
+        row=weights["groups"][scope]["readers"]
+        return {m:{level:row[m][level]["tie"] for level in LEVELS} for m in MODELS}
     return dict(items=items,totals=totals,complete=complete,complete_totals=scope("complete"),
+                ties={s:tie(s) for s in ("observed","complete")},
                 suite=fingerprint(schedule))
 
 

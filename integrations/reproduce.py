@@ -76,7 +76,35 @@ def verify_longer(result,phases):
           "All notes in returned order · Qwen listed the correct cited claim on all sixteen latest questions")
 
 
-def verify_displays(experiment):
+def verify_layout():
+    run("-IS","integrations/crossread.py","--experiment","layout")
+    run("-IS","integrations/layout_compare.py","--check")
+    data = expected("readers-layout/comparison.json")
+    with tempfile.TemporaryDirectory() as td:
+        for phase in ("layout","goal-study"):
+            run("-IS","integrations/export_displays.py","--experiment",phase,"--out",str(Path(td)/phase))
+        raw = json.loads(run("-IS","integrations/verify_layout.py",str(Path(td)/"layout"),
+                             "--originals",str(Path(td)/"goal-study")))
+    for m in ("qwen","ministral"):
+        fields = ("story","branch","cutoff","policy","citation","exact")
+        derived = [[r[k] for k in fields] for r in data["readers"][m]["rows"]]
+        check(raw[m]==derived and len(derived)==1088,
+              m+" · Original sources, dates and both grades under every numbering and order")
+
+
+def verify_note_positions(result,comparison,data):
+    check(result["orders"]==comparison["plan"]["two_notes"] and
+          sorted(result["orders"])==data["two_notes"],"Selected pairs from their actual source notes")
+    for m,metrics in result["readers"].items():
+        for k,labels in metrics.items():
+            pairs = data["readers"][m][k]["positions"]
+            for label,goals in labels.items():
+                for g,counts in goals.items():
+                    check(all(pairs[label][g][field]==n for field,n in counts.items()),
+                          " · ".join([m,k,label,g,"First and last including every changed grade"]))
+
+
+def verify_displays(experiment,positions=None):
     """Use request exports as an independent route from raw message words to the credited sets."""
     single = experiment == "single"
     comparison = expected("readers-"+experiment+"/comparison.json")
@@ -88,6 +116,9 @@ def verify_displays(experiment):
         folder = export(experiment)
         source = [] if single else ["--originals",export(experiment.replace("receipt-","goal-"))]
         result = json.loads(run("-IS","integrations/verify_displays.py",folder,*source))
+        if positions is not None:
+            direct = json.loads(run("-IS","integrations/verify_displays.py",folder,*source,"--by-position"))
+            verify_note_positions(direct,comparison,positions)
     for model in ("qwen","ministral"):
         data = comparison["readers"][model]
         if single:

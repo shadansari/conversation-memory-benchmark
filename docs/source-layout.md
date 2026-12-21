@@ -41,3 +41,18 @@ python3.11 -ISB integrations/crossread.py --experiment layout --plan
 ~~~
 
 Use the [local reader procedure](readers.md) with the experiment `layout` and new output folders for a fresh run. Keep the previous date study for the 272 response comparisons. The label in a policy such as `note1-header2-R1` refers to the *required* source. Here its note appears first, its header appears second and the intended citation is R1. These policy identifiers never enter the reader request.
+
+## Recount and inspect the recorded trials
+
+The [paired analysis](../integrations/layout_compare.py) derives each of the three settings from what was displayed. It checks the recorded replies against the underlying report IDs and compares new controls to earlier replies. The [separate calculation](../integrations/verify_layout.py) recovers the candidate words and owners from the original messages. For each display it finds the most recent receipt, follows that number through the two notes and checks every aspect of the order and content against the original. It derives both grades again without reading the keys or the grade table.
+
+~~~sh
+python3.11 -ISB integrations/crossread.py --experiment layout
+python3.11 -ISB integrations/layout_compare.py --check
+python3.11 -ISB integrations/export_displays.py --experiment layout --example chime any swapped note1-header2-R1
+python3.11 -ISB integrations/export_displays.py --experiment layout --out .runs/layout
+python3.11 -ISB integrations/export_displays.py --experiment goal-study --out .runs/layout-source
+python3.11 -ISB integrations/verify_layout.py .runs/layout --originals .runs/layout-source
+~~~
+
+For a fresh analysis use `--reports` and substitute `--out` with a new path for `--check`. Use fresh export folders. We tested both calculations with a simulated reader that always selected the later label and deliberately gave the wrong value. They both awarded the citation and rejected the answer on every request. This is a software check.

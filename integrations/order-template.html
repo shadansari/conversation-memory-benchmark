@@ -19,6 +19,9 @@ main{max-width:1070px}.grid{grid-template-columns:1fr 1.2fr;align-items:start}
 .explain{font-size:.95rem}.answers strong{text-transform:none}article.open{background:#eef1f3}
 h2{font-size:26px}.controls .hint{margin-bottom:0}.controls section:first-child{padding-bottom:19px}
 .source,small{overflow-wrap:anywhere}
+.compare h2{margin-bottom:12px}.compare fieldset{margin-bottom:10px}
+.compare .options label span{font-size:.82rem}
+.compare .hint+.hint{margin-top:10px}tfoot th,tfoot td{border-top:2px solid var(--teal);font-weight:650}
 tr.current{background:var(--pale);color:var(--teal);font-weight:650}th{font-weight:550}
 small{font-size:.79rem;display:block;font-weight:400}.sub{font-size:11px}button{background:transparent;cursor:pointer;
 color:var(--teal);border:0;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font:inherit;font-weight:600}
@@ -70,9 +73,19 @@ label span{padding:7px 8px;font-size:.82rem}.sources li{padding:7px}.evidence{fo
 </section>
 <section class="compare">
 <h2>Across 48 disagreements</h2>
+<fieldset>
+<legend>What should count?</legend>
+<div class="options">
+<label><input type="radio" name="score" value="citation" checked><span>Right source</span></label>
+<label><input type="radio" name="score" value="exact"><span>Answer and source</span></label>
+</div>
+</fieldset>
 <p class="hint" id="scope"></p>
+<div aria-live="polite" aria-atomic="true">
 @@TABLES@@
-<p class="hint">Each number counts correct answers with the right citation. Every question stays in the total, including any ungraded replies.</p>
+<p class="hint" id="criterion"></p>
+</div>
+<p class="hint">For <b>All four tests</b>, a story must pass in both orders (As found and Reversed) with each of the two date assignments. Ungraded replies earn no credit.</p>
 </section>
 </div>
 <section id="results" aria-live="polite" aria-atomic="true">
@@ -89,7 +102,11 @@ const controls=document.querySelectorAll('input[type="radio"]');
 function selected(name){return document.querySelector('input[name="'+name+'"]:checked').value}
 function show(){
  const q=selected('who'), t=selected('date'), p=selected('order');
- const key=q+'-'+t;
+ const key=q+'-'+t,score=selected("score");
+ for(const span of document.querySelectorAll("[data-grade]"))span.hidden=span.dataset.grade!==score;
+ document.getElementById("criterion").textContent=score==="exact"?
+   "Each pass requires one correct answer and the right source.":
+   "Each pass requires one claim citing only the right source. Its wording can be wrong.";
  for(const el of document.querySelectorAll('[data-frame]'))el.hidden=el.dataset.frame!==key+'-'+p;
  for(const el of document.querySelectorAll('[data-table]')){
    el.hidden=el.dataset.table!==key;

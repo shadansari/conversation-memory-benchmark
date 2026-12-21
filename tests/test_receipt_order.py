@@ -72,7 +72,7 @@ class OrderTests(unittest.TestCase):
             self.assertEqual(frame["days"]["R1"],"August 15" if t=="recorded" else "August 17")
             self.assertEqual(frame["source"],audit.wanted(q,t))
             self.assertIn("slate",frame["evidence"][0 if p=="returned" else -1]["text"])
-            item = dict(value="<test>",proof="&",correct=None,call=0,count=0,unresolved=48)
+            item = dict(value="<test>",proof="&",correct=None,call=0,count=0,unresolved=48,source_count=0,four=0,four_source=0)
             frame["results"] = dict(qwen=item,ministral=item)
         html = show_order.render(frames).decode()
         self.assertIn("default-src 'none'",html)
@@ -80,6 +80,16 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(html.count("&lt;test&gt;"),36)
         self.assertEqual(html.count("<div data-frame="),18)
         self.assertEqual(html.count("<table data-table="),6)
+
+    def test_recorded_answer_and_source_counts(self):
+        frames = show_order.example(ROOT/"reports")
+        for model,source,exact,joint in (("qwen",[47,40,23,44],[41,34,20,38],(15,13)),
+                                         ("ministral",[47,39,43,42],[36,31,36,36],(33,27))):
+            cells = [frames["any",t,p]["results"][model] for t in ("recorded","swapped")
+                     for p in ("returned","reverse")]
+            self.assertEqual([v["count"] for v in cells],exact)
+            self.assertEqual([v["source_count"] for v in cells],source)
+            self.assertEqual({(v["four_source"],v["four"]) for v in cells},{joint})
 
     def test_prior_requests_match_fresh_stub_with_failures(self):
         jobs,binary = crossread.plan(ROOT/"reports","receipt-study")

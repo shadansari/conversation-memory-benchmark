@@ -401,6 +401,9 @@ def main():
     for phase in ("study","wording"):
         verify_positions(phase)
         verify_objectives(phase)
+    run("-IS","integrations/crossread.py","--experiment","receipt-study")
+    run("-IS","integrations/receipt_order.py","--experiment","study","--check")
+    verify_displays("receipt-study")
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
     run("-IS", "integrations/stability.py", "--check")
@@ -412,6 +415,8 @@ def main():
     check(True, "Paired testimony explorer matches reader and graph journals")
     run("-IS", "integrations/show_chime.py", "--check", "reports/chime.html")
     check(True, "The two-message demonstration matches the six pairs of replies")
+    run("-IS", "integrations/show_order.py", "--check", "reports/order.html")
+    check(True, "The roof example matches all 18 combinations of date, order and question")
     run("-IS", "integrations/show_deadline.py", "--check", "reports/when.html")
     check(True, "Both time limits, all 12 chime replies and the 48-situation comparisons")
     run("-IS", "integrations/transition_figure.py", "--studies", "study", "wording", "--check", "reports/transitions.html")
@@ -447,7 +452,7 @@ def main():
         run("-IS", "paper/bibliography.py", "--check")
         page = ROOT/"paper/index.html"
         links = re.findall('href="([^"]+)"',page.read_text("utf-8"))
-        check(len(links) == len(set(links)) == 8 and
+        check(len(links) == len(set(links)) == 9 and
               all((page.parent/p).is_file() and (page.parent/p).resolve().is_relative_to(ROOT) for p in links),
               "Offline reading page links")
         check(all((ROOT / "paper" / f).read_bytes().startswith(b"%PDF-")

@@ -22,8 +22,8 @@ a.primary:hover{background:var(--green)}
 .examples{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .example{padding:clamp(17px,2.6vw,26px);border:1px solid #c3d9d4;border-radius:12px;background:#e9f5ef;
   display:flex;flex-direction:column;gap:12px}
-.example+ .example{background:#faf0e6;border-color:#e0d3c4}
-.example+ .example .label,.example+ .example a{color:#8b391c}
+.example:nth-child(even){background:#faf0e6;border-color:#e0d3c4}
+.example:nth-child(even) .label,.example:nth-child(even) a{color:#8b391c}
 h2{font-size:clamp(26px,3.3vw,32px)}
 .example p{flex:1;max-width:44ch}.example a{align-self:flex-start;padding:5px 0}
 .verification{margin:27px 0 0}.verification h2{font-size:25px;margin-bottom:15px}
@@ -53,11 +53,22 @@ li span,footer{color:var(--muted)}footer{border-top:1px solid var(--line);paddin
 <p>Keep both messages. Ask what Ilia had reported a day before the correction, then a day after. The right answer changes.</p>
 <a href="../reports/when.html">Try the date example →</a>
 </section>
+<section class="example">
+<div class="label">03 &nbsp; / &nbsp; How many notes fit?</div>
+<h2>Show more notes</h2>
+<p>Otis says lane two won a relay. Jori says lane four. Start with five notes. Show all the notes and see which answer each AI gives.</p>
+<a href="../reports/length.html">Change the list length →</a>
+</section>
+<section class="example">
+<div class="label">04 &nbsp; / &nbsp; Which arrived last?</div>
+<h2>Swap the dates</h2>
+<p>Arin says slate. Ada says tile. Swap the receipt dates or reverse the notes. See when each AI changes its answer about the roof.</p>
+<a href="../reports/order.html">Try the roof example →</a>
+</section>
 </div>
 <section class="verification">
 <h2>Check the findings</h2>
 <ul>
-<li><a href="../reports/length.html">What fits in five notes?</a><span>Change the limit and see where the named person’s answer went in 16 longer stories.</span></li>
 <li><a href="../reports/transitions.html">Explore Figure 3</a><span>See how 39 answers gained or lost credit while the total rose by one. Adjust the mix of disagreements and corrections.</span></li>
 <li><a href="../reports/paired.html">Inspect the messages</a><span>Compare the actual notes, source links and recorded replies for each fictional situation.</span></li>
 <li><a href="technical-report.pdf">Technical report · PDF</a><span>Read the methods, comparisons with prior work, additional experiments and limitations.</span></li>

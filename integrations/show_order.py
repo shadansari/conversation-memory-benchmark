@@ -82,11 +82,17 @@ def example(root):
             require(ans["token"]==frame["token"] and name not in frame["results"],"Wrong reader request")
             word,proof = reply(ans["result"],frame["ids"])
             grade = reader_audit.joint_grade([cell])
-            scores = r["exact"][q]["by_dates"][t]["orders"][p]
+            exact,cited = (r[metric][q] for metric in ("exact","citation"))
+            scores = exact["by_dates"][t]["orders"][p]
+            sources = cited["by_dates"][t]["orders"][p]
+            require(set(scores["passed"])<=set(sources["passed"]) and
+                    scores["unresolved"]==sources["unresolved"] and
+                    ("roof" in sources["passed"])==(grade is True),"Check source-only grade in the roof example")
             require(scores["observed"]==48 and ("roof" in scores["passed"])==(grade is True) and
                     ("roof" in scores["unresolved"])==(grade is None), "Different cited grades")
             frame["results"][name] = dict(value=word,proof=proof,correct=grade,call=cell["call"],
-                count=len(scores["passed"]),unresolved=len(scores["unresolved"]))
+                count=len(scores["passed"]),unresolved=len(scores["unresolved"]),source_count=len(sources["passed"]),
+                four=len(exact["four"]["passed"]),four_source=len(cited["four"]["passed"]))
     require(all(frame["results"].keys()==MODELS.keys() for frame in frames.values()), "Missing display")
     return frames
 
@@ -115,6 +121,11 @@ def panel(q,t,p,frame):
 <p>{receipt}. The labels R1 and R2 identify the sources throughout.</p></details></div>"""
 
 
+def numbers(row,yes,no):
+    return (f'<span data-grade="citation">{row[yes]}</span>'
+            f'<span data-grade="exact" hidden>{row[no]}</span>')
+
+
 def table(q,t,frames):
     lines = []
     for p,label in ORDERS.items():
@@ -122,11 +133,13 @@ def table(q,t,frames):
         for m in MODELS:
             row = frames[q,t,p]["results"][m]
             left = f' <small>({row["unresolved"]} ungraded)</small>' if row["unresolved"] else ""
-            cells.append(f'<td>{row["count"]}{left}</td>')
+            cells.append("<td>"+numbers(row,"source_count","count")+left+"</td>")
         lines.append(f'<tr data-order="{p}"><th scope="row">{label}</th>{"".join(cells)}</tr>')
+    joint = "".join("<td>"+numbers(frames[q,t,"returned"]["results"][m],"four_source","four")+"</td>"
+                    for m in MODELS)
     return f"""<table data-table="{q}-{t}" hidden><thead><tr>
 <th scope="col">Note order</th><th scope="col">Qwen</th><th scope="col">Ministral</th></tr></thead>
-<tbody>{"".join(lines)}</tbody></table>"""
+<tbody>{"".join(lines)}</tbody><tfoot><tr><th scope="row">All four tests</th>{joint}</tr></tfoot></table>"""
 
 
 def render(frames):

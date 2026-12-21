@@ -57,6 +57,9 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Review procedure | `85545d5`, `4055113` | We specified the [joint evidence check](../docs/review.md#connecting-question-judgments-to-the-evidence-result) and treatment of uncertain judgments before any independent ratings. |
 | Date controls in related work | `a5e40ed` | After designing the receipt-date study we read Hu and Ramachandran and Park et al. Both cover related controls. We recorded the overlap before collecting the new date responses. |
 | Length results | `b065527` | We compared [five notes with the full list](../docs/list-length.md#reader-results). We kept the relay and glaze examples from the earlier display and reader analyses. We looked at both goals and the effect of crediting the right claim within a list. |
+| Replay and wording of the paper | `0eeb09f`, `c2749ea` | We checked actual replies against both list lengths, added the [stamp counterexample](../reports/matched.md) to the short paper and checked the arrival times of all 24 original losses. |
+| Human review aids | `b635074`, `6aeba35` | We preserved the lock on a judgment when a reviewer pauses after seeing the sources and prepared [a blank writing exercise](../docs/fresh-stories.md). Only software fixtures were used. |
+| Position of the requested note | `8584fe2` | We had seen the original date results including Qwen’s 47 to 23 change and the roof replies, including both additional current-first displays per reader. We specified a [breakdown by displayed position](../docs/receipt-order.md#reading-the-displays-by-where-the-required-note-appears) before counting that breakdown or examining the new rephrased replies. |
 
 ## Check the historical files
 

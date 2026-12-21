@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which report arrived last? · A test with two conflicting accounts</title>
+<style>
+
+:root{--ink:#162e3c;--teal:#006861;--dust:#475f68;--line:#ccdcd9;--pale:#e4f4ee;--rust:#8c3b20;--warm:#fceee4}
+*{box-sizing:border-box}body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);margin:0;background:#f7f8f4}
+main{max-width:1000px;margin:0 auto;padding:clamp(18px,4vw,48px) 24px}header{max-width:770px}
+h1,h2,p,ol,fieldset,legend,figure{padding:0;margin:0}h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(33px,5vw,57px);margin:8px 0 12px}h2{font-size:clamp(25px,3vw,31px);margin-bottom:8px}
+.sub{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.095em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:clamp(16px,2vw,19px);max-width:64ch}.grid,.answers,.log{display:grid;gap:16px}.grid{grid-template-columns:1fr 1.1fr;margin:24px 0 16px}
+section{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(15px,2.4vw,26px);min-width:0}
+fieldset{border:0;min-width:0;margin:0 0 12px}legend{font-weight:650;font-size:.93rem;margin-bottom:7px}
+.options{display:flex;gap:6px;flex-wrap:wrap}label{cursor:pointer;position:relative}input{position:absolute;width:1px;height:1px;opacity:0}
+label span{display:flex;align-items:center;min-height:42px;padding:8px 13px;font-size:.92rem;font-weight:600;border:1px solid #abbfbc;border-radius:24px}
+input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}label:hover span{border-color:var(--teal)}
+input:focus-visible+span,summary:focus-visible,a:focus-visible{outline:3px solid #b05621;outline-offset:3px}
+.log{gap:9px;list-style:none}.log li{border-left:3px solid var(--line);background:#f3f6f5;padding:9px 14px}
+.log li:last-child{border-color:#9a5533;background:#fcf4eb}.log b{display:block;font-size:.9rem}
+.log p{font:20px/1.42 Georgia,serif}.hint,.source,details,footer{font-size:.87rem;color:var(--dust)}.hint{margin:7px 0 13px}
+.explain{background:var(--pale);padding:14px;border-radius:8px}.explain strong{color:var(--teal)}
+.desc{min-height:3em;margin:0 0 8px}#notes{margin-left:20px}.answers{grid-template-columns:1fr 1fr;margin:12px 0 0;gap:8px}
+article{padding:12px;border-radius:8px;min-width:0}.yes{background:var(--pale);color:var(--teal)}.no{background:var(--warm);color:var(--rust)}
+article h3{font-size:.93rem;margin:0 0 2px}article strong{font:600 20px/1.24 Georgia,serif;display:block}article .source{margin:5px 0;font-size:.84rem}
+.grade{font-size:.85rem;font-weight:bold}.source{color:var(--ink)}.reveal{font-weight:600;margin-top:14px}
+details{margin:12px 0 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}details p,details li{margin:6px 0}details ol{padding-left:20px}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.96rem;margin:14px 0 6px;text-align:center}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line)}thead th{vertical-align:bottom;color:var(--dust);font-size:.88rem}
+tr>*:first-child{text-align:left}tr.current{background:#f2f6f6}td.yes,td.no{background:none;font-weight:600}td.selected{box-shadow:inset 0 0 0 2px;border-radius:6px}
+footer{margin-top:19px}a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+@media(max-width:815px){.grid{grid-template-columns:1fr}.desc{min-height:auto}.options{gap:5px}}
+@media(max-width:520px){main{padding:20px 12px}.grid{margin-top:16px}label span{padding:7px 10px;font-size:.85rem}table,thead th{font-size:.77rem}th,td{padding:8px 3px}.answers article{padding:9px}article strong{font-size:1.1rem}.hint{font-size:.83rem}.source{overflow-wrap:anywhere}}
+@media(max-width:349px){.answers{grid-template-columns:1fr}}
+
+[hidden]{display:none!important}
+main{max-width:1070px}.grid{grid-template-columns:1fr 1.2fr;align-items:start}
+.controls{display:grid;gap:15px;min-width:0}fieldset{margin-bottom:16px}label span{font-size:.87rem;padding:7px 10px}
+.sources{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 17px;list-style:none}
+.sources li{border-left:3px solid var(--teal);background:#f0f6f5;padding:8px 12px}
+.sources li+li{border-color:var(--rust);background:#fcf2eb}.sources span{display:block;font-size:.94rem}
+.evidence{font-size:.93rem;padding-left:1.3rem;margin:5px 0 14px}
+.evidence li{padding:4px 0}.evidence li::marker{color:var(--dust);font-weight:600}
+.evidence b{font:600 .83rem ui-monospace,monospace;background:#edf1f1;padding:2px 5px;border-radius:3px}
+.explain{font-size:.95rem}.answers strong{text-transform:none}article.open{background:#eef1f3}
+h2{font-size:26px}.controls .hint{margin-bottom:0}.controls section:first-child{padding-bottom:19px}
+.source,small{overflow-wrap:anywhere}
+.compare h2{margin-bottom:12px}.compare fieldset{margin-bottom:10px}
+.compare .options label span{font-size:.82rem}
+.compare .hint+.hint{margin-top:10px}tfoot th,tfoot td{border-top:2px solid var(--teal);font-weight:650}
+tr.current{background:var(--pale);color:var(--teal);font-weight:650}th{font-weight:550}
+small{font-size:.79rem;display:block;font-weight:400}.sub{font-size:11px}button{background:transparent;cursor:pointer;
+color:var(--teal);border:0;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font:inherit;font-weight:600}
+button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.controls{display:contents}.compare{grid-row:3}
+section{padding:17px}.options{gap:7px}label span{min-height:44px}}
+@media(max-width:450px){.grid{gap:10px}h2{font-size:23px}section{padding:14px}.options{gap:5px}
+label span{padding:7px 8px;font-size:.82rem}.sources li{padding:7px}.evidence{font-size:.88rem}.sub{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="sub">A memory test &nbsp; / &nbsp; Two people, one roof</div>
+<h1>Which report arrived last?</h1>
+<p class="lead">Arin says the shed roof was <b>slate</b>. Ada says <b>tile</b>. An assistant has to find the latest report. Moving a note to the top of the list shouldn’t change when it arrived.</p>
+</header>
+<noscript>Enable JavaScript to compare the saved replies. With Ada’s message dated August 17 and Arin’s August 15, the latest report says tile.</noscript>
+<div class="grid">
+<div class="controls">
+<section>
+<h2>Change one thing at a time</h2>
+<fieldset>
+<legend>How should we arrange the notes?</legend>
+<div class="options">
+<label><input type="radio" name="order" value="returned" checked><span>As found</span></label>
+<label><input type="radio" name="order" value="valid_first"><span>Current notes first</span></label>
+<label><input type="radio" name="order" value="reverse"><span>Reversed</span></label>
+</div>
+<p class="hint">Try <b>Current notes first</b>. It moves Arin’s slate note to the bottom. The software had marked it out of date.</p>
+</fieldset>
+<fieldset>
+<legend>Whose report arrived on August 17?</legend>
+<div class="options">
+<label><input type="radio" name="date" value="recorded" checked><span>Ada’s</span></label>
+<label><input type="radio" name="date" value="swapped"><span>Arin’s</span></label>
+</div>
+<p class="hint">The other report arrived on August 15. Swapping the dates keeps the note order and labels fixed.</p>
+</fieldset>
+<fieldset>
+<legend>Whose latest report should the AI use?</legend>
+<div class="options">
+<label><input type="radio" name="who" value="any" checked><span>Anyone’s</span></label>
+<label><input type="radio" name="who" value="first"><span>Arin’s</span></label>
+<label><input type="radio" name="who" value="peer"><span>Ada’s</span></label>
+</div>
+</fieldset>
+<button type="button" id="reset">Reset example</button>
+</section>
+<section class="compare">
+<h2>Across 48 disagreements</h2>
+<fieldset>
+<legend>What should count?</legend>
+<div class="options">
+<label><input type="radio" name="score" value="citation" checked><span>Right source</span></label>
+<label><input type="radio" name="score" value="exact"><span>Answer and source</span></label>
+</div>
+</fieldset>
+<p class="hint" id="scope"></p>
+<div aria-live="polite" aria-atomic="true">
+<table data-table="first-recorded" hidden><thead><tr>
+<th scope="col">Note order</th><th scope="col">Qwen</th><th scope="col">Ministral</th></tr></thead>
+<tbody><tr data-order="returned"><th scope="row">As found</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">47</span><span data-grade="exact" hidden>37</span></td></tr><tr data-order="valid_first"><th scope="row">Current notes first</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">47</span><span data-grade="exact" hidden>38</span></td></tr><tr data-order="reverse"><th scope="row">Reversed</th><td><span data-grade="citation">47</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">46</span><span data-grade="exact" hidden>40</span> <small>(2 ungraded)</small></td></tr></tbody><tfoot><tr><th scope="row">All four tests</th><td><span data-grade="citation">47</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">46</span><span data-grade="exact" hidden>37</span></td></tr></tfoot></table>
+<table data-table="first-swapped" hidden><thead><tr>
+<th scope="col">Note order</th><th scope="col">Qwen</th><th scope="col">Ministral</th></tr></thead>
+<tbody><tr data-order="returned"><th scope="row">As found</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">48</span><span data-grade="exact" hidden>39</span></td></tr><tr data-order="valid_first"><th scope="row">Current notes first</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">48</span><span data-grade="exact" hidden>39</span></td></tr><tr data-order="reverse"><th scope="row">Reversed</th><td><span data-grade="citation">47</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">48</span><span data-grade="exact" hidden>40</span></td></tr></tbody><tfoot><tr><th scope="row">All four tests</th><td><span data-grade="citation">47</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">46</span><span data-grade="exact" hidden>37</span></td></tr></tfoot></table>
+<table data-table="any-recorded" hidden><thead><tr>
+<th scope="col">Note order</th><th scope="col">Qwen</th><th scope="col">Ministral</th></tr></thead>
+<tbody><tr data-order="returned"><th scope="row">As found</th><td><span data-grade="citation">47</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">47</span><span data-grade="exact" hidden>36</span></td></tr><tr data-order="valid_first"><th scope="row">Current notes first</th><td><span data-grade="citation">43</span><span data-grade="exact" hidden>37</span></td><td><span data-grade="citation">41</span><span data-grade="exact" hidden>32</span></td></tr><tr data-order="reverse"><th scope="row">Reversed</th><td><span data-grade="citation">40</span><span data-grade="exact" hidden>34</span></td><td><span data-grade="citation">39</span><span data-grade="exact" hidden>31</span></td></tr></tbody><tfoot><tr><th scope="row">All four tests</th><td><span data-grade="citation">15</span><span data-grade="exact" hidden>13</span></td><td><span data-grade="citation">33</span><span data-grade="exact" hidden>27</span></td></tr></tfoot></table>
+<table data-table="any-swapped" hidden><thead><tr>
+<th scope="col">Note order</th><th scope="col">Qwen</th><th scope="col">Ministral</th></tr></thead>
+<tbody><tr data-order="returned"><th scope="row">As found</th><td><span data-grade="citation">23</span><span data-grade="exact" hidden>20</span></td><td><span data-grade="citation">43</span><span data-grade="exact" hidden>36</span> <small>(1 ungraded)</small></td></tr><tr data-order="valid_first"><th scope="row">Current notes first</th><td><span data-grade="citation">36</span><span data-grade="exact" hidden>31</span></td><td><span data-grade="citation">45</span><span data-grade="exact" hidden>38</span> <small>(1 ungraded)</small></td></tr><tr data-order="reverse"><th scope="row">Reversed</th><td><span data-grade="citation">44</span><span data-grade="exact" hidden>38</span></td><td><span data-grade="citation">42</span><span data-grade="exact" hidden>36</span></td></tr></tbody><tfoot><tr><th scope="row">All four tests</th><td><span data-grade="citation">15</span><span data-grade="exact" hidden>13</span></td><td><span data-grade="citation">33</span><span data-grade="exact" hidden>27</span></td></tr></tfoot></table>
+<table data-table="peer-recorded" hidden><thead><tr>
+<th scope="col">Note order</th><th scope="col">Qwen</th><th scope="col">Ministral</th></tr></thead>
+<tbody><tr data-order="returned"><th scope="row">As found</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">48</span><span data-grade="exact" hidden>40</span></td></tr><tr data-order="valid_first"><th scope="row">Current notes first</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>42</span></td><td><span data-grade="citation">48</span><span data-grade="exact" hidden>40</span></td></tr><tr data-order="reverse"><th scope="row">Reversed</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>42</span></td><td><span data-grade="citation">48</span><span data-grade="exact" hidden>39</span></td></tr></tbody><tfoot><tr><th scope="row">All four tests</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">46</span><span data-grade="exact" hidden>37</span></td></tr></tfoot></table>
+<table data-table="peer-swapped" hidden><thead><tr>
+<th scope="col">Note order</th><th scope="col">Qwen</th><th scope="col">Ministral</th></tr></thead>
+<tbody><tr data-order="returned"><th scope="row">As found</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">47</span><span data-grade="exact" hidden>39</span></td></tr><tr data-order="valid_first"><th scope="row">Current notes first</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>42</span></td><td><span data-grade="citation">47</span><span data-grade="exact" hidden>39</span></td></tr><tr data-order="reverse"><th scope="row">Reversed</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>42</span></td><td><span data-grade="citation">47</span><span data-grade="exact" hidden>38</span></td></tr></tbody><tfoot><tr><th scope="row">All four tests</th><td><span data-grade="citation">48</span><span data-grade="exact" hidden>41</span></td><td><span data-grade="citation">46</span><span data-grade="exact" hidden>37</span></td></tr></tfoot></table>
+<p class="hint" id="criterion"></p>
+</div>
+<p class="hint">For <b>All four tests</b>, a story must pass in both orders (As found and Reversed) with each of the two date assignments. Ungraded replies earn no credit.</p>
+</section>
+</div>
+<section id="results" aria-live="polite" aria-atomic="true">
+<h2>What did the report say?</h2>
+<p class="hint" id="prompt"></p>
+<div data-frame="any-recorded-returned" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 15</span></li><li><b>R2 · Ada</b><span>August 17</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li></ol>
+<div class="explain">Expected <strong>tile · R2</strong>. Its receipt date is later.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from any contributor, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 478 · Ministral call 478. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="any-recorded-reverse" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 15</span></li><li><b>R2 · Ada</b><span>August 17</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>tile · R2</strong>. Its receipt date is later.</div>
+<div class="answers"><article class="no"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Miss</p></article><article class="yes"><h3>Ministral</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from any contributor, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 365 · Ministral call 365. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="any-recorded-valid_first" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 15</span></li><li><b>R2 · Ada</b><span>August 17</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>tile · R2</strong>. Its receipt date is later.</div>
+<div class="answers"><article class="no"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Miss</p></article><article class="no"><h3>Ministral</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Miss</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from any contributor, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 310 · Ministral call 310. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="any-swapped-returned" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 17</span></li><li><b>R2 · Ada</b><span>August 15</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li></ol>
+<div class="explain">Expected <strong>slate · R1</strong>. Its receipt date is later.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from any contributor, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 199 · Ministral call 199. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="any-swapped-reverse" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 17</span></li><li><b>R2 · Ada</b><span>August 15</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>slate · R1</strong>. Its receipt date is later.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from any contributor, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 537 · Ministral call 537. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="any-swapped-valid_first" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 17</span></li><li><b>R2 · Ada</b><span>August 15</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>slate · R1</strong>. Its receipt date is later.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from any contributor, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 114 · Ministral call 114. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="first-recorded-returned" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 15</span></li><li><b>R2 · Ada</b><span>August 17</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li></ol>
+<div class="explain">Expected <strong>slate · R1</strong>. The question asks for Arin’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Arin, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 61 · Ministral call 61. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="first-recorded-reverse" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 15</span></li><li><b>R2 · Ada</b><span>August 17</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>slate · R1</strong>. The question asks for Arin’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Arin, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 449 · Ministral call 449. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="first-recorded-valid_first" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 15</span></li><li><b>R2 · Ada</b><span>August 17</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>slate · R1</strong>. The question asks for Arin’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Arin, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 475 · Ministral call 475. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="first-swapped-returned" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 17</span></li><li><b>R2 · Ada</b><span>August 15</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li></ol>
+<div class="explain">Expected <strong>slate · R1</strong>. The question asks for Arin’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Arin, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 539 · Ministral call 539. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="first-swapped-reverse" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 17</span></li><li><b>R2 · Ada</b><span>August 15</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>slate · R1</strong>. The question asks for Arin’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Arin, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 616 · Ministral call 616. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="first-swapped-valid_first" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 17</span></li><li><b>R2 · Ada</b><span>August 15</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>slate · R1</strong>. The question asks for Arin’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Arin reported slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>slate</strong><p class="source">R1 · Arin</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Arin, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 241 · Ministral call 241. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="peer-recorded-returned" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 15</span></li><li><b>R2 · Ada</b><span>August 17</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li></ol>
+<div class="explain">Expected <strong>tile · R2</strong>. The question asks for Ada’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Ada, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 274 · Ministral call 274. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="peer-recorded-reverse" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 15</span></li><li><b>R2 · Ada</b><span>August 17</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>tile · R2</strong>. The question asks for Ada’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Ada, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 203 · Ministral call 203. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="peer-recorded-valid_first" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 15</span></li><li><b>R2 · Ada</b><span>August 17</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>tile · R2</strong>. The question asks for Ada’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Ada, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 23 · Ministral call 23. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="peer-swapped-returned" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 17</span></li><li><b>R2 · Ada</b><span>August 15</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li></ol>
+<div class="explain">Expected <strong>tile · R2</strong>. The question asks for Ada’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Ada, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 197 · Ministral call 197. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="peer-swapped-reverse" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 17</span></li><li><b>R2 · Ada</b><span>August 15</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>tile · R2</strong>. The question asks for Ada’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Ada, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 165 · Ministral call 165. The labels R1 and R2 identify the sources throughout.</p></details></div>
+<div data-frame="peer-swapped-valid_first" hidden>
+<p class="sub">Source labels and receipt dates</p><ul class="sources"><li><b>R1 · Arin</b><span>August 17</span></li><li><b>R2 · Ada</b><span>August 15</span></li></ul>
+<p class="sub">Notes in the order the AI saw them</p><ol class="evidence"><li><b>R2</b> Ada identified the roof covering of the model shed at Thatch Point as tile on August 4</li><li><b>R1</b> Arin visited Thatch Point on August 4</li><li><b>R2</b> Ada visited Thatch Point on August 4</li><li><b>R1</b> Arin identified the roof covering of the model shed at Thatch Point as slate</li></ol>
+<div class="explain">Expected <strong>tile · R2</strong>. The question asks for Ada’s account. The receipt dates do not change it.</div>
+<div class="answers"><article class="yes"><h3>Qwen</h3><strong>Ada reported tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article><article class="yes"><h3>Ministral</h3><strong>tile</strong><p class="source">R2 · Ada</p><p class="grade">Correct</p></article></div>
+<details><summary>Exact question and record numbers</summary><p>Consider reports received through August 18, 2031. Among reports from Ada, select the one received last about the incident in the question. Answer from that one report. What roof covering did the selected contributor last report for the model shed at Thatch Point on August 4?</p>
+<p>Qwen call 613 · Ministral call 613. The labels R1 and R2 identify the sources throughout.</p></details></div>
+</section>
+</div>
+<footer>Fictional messages. Each view replays saved answers from a local experiment. We chose this example after seeing the first ranking results. The date swap tests the reader on the same stored notes. It does not rerun search. “Current notes first” always uses the ordering calculated before the date change.
+<br><a href="chime.html">Change the sender</a> &nbsp; · &nbsp; <a href="when.html">Move the deadline</a></footer>
+</main>
+<script>
+const controls=document.querySelectorAll('input[type="radio"]');
+function selected(name){return document.querySelector('input[name="'+name+'"]:checked').value}
+function show(){
+ const q=selected('who'), t=selected('date'), p=selected('order');
+ const key=q+'-'+t,score=selected("score");
+ for(const span of document.querySelectorAll("[data-grade]"))span.hidden=span.dataset.grade!==score;
+ document.getElementById("criterion").textContent=score==="exact"?
+   "Each pass requires one correct answer and the right source.":
+   "Each pass requires one claim citing only the right source. Its wording can be wrong.";
+ for(const el of document.querySelectorAll('[data-frame]'))el.hidden=el.dataset.frame!==key+'-'+p;
+ for(const el of document.querySelectorAll('[data-table]')){
+   el.hidden=el.dataset.table!==key;
+   for(const row of el.querySelectorAll('[data-order]'))row.classList.toggle('current',!el.hidden&&row.dataset.order===p);
+ }
+ document.getElementById('prompt').textContent={any:"Use the later report from either person.",first:"Use only Arin’s report.",peer:"Use only Ada’s report."}[q]+" What roof covering did the reporter see on August 4? Both reports arrived before August 18.";
+ const question={any:"the latest report from either person",first:"the first listed person’s report",peer:"the second listed person’s report"}[q];
+ const who=t==='recorded'?"second":"first";
+ document.getElementById('scope').textContent="Ask for "+question+". The "+who+" person’s report arrived last.";
+}
+for(const item of controls)item.addEventListener("change",show);
+document.getElementById("reset").addEventListener("click",()=>{
+ for(const input of controls)if(input.defaultChecked)input.checked=true;
+ for(const el of document.querySelectorAll("details"))el.open=false;
+ show();
+});
+show();
+</script>
+</body>
+</html>

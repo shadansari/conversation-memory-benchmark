@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {"qwen":"Qwen","ministral":"Ministral"}
-DOCS = {"crowded":"crowded","log":"log-search","depth":"list-length"}
+DOCS = {"crowded":"crowded","log":"log-search","depth":"list-length",
+        "receipt-study":"receipt-order"}
 VIEWS = {
     "crowded":{"returned":"Returned 5","valid_first":"Active first 5","valid_only":"Active only 5",
                "ten":"All notes","linked":"Linked messages","full":"All messages"},
@@ -91,9 +92,50 @@ def longer(phase,data,claims):
     yield rows
 
 
+def receipt(data):
+    labels = {"any":"Latest","first":"First reporter","peer":"Second reporter",
+              "names":"Both names","all":"All three"}
+    def pair(c,e):
+        return tally(len(c["passed"]),len(e["passed"]))
+    def display(c,e,t,p):
+        return pair(*(x["by_dates"][t]["orders"][p] for x in (c,e)))
+
+    rows = [line("Reader","Question","Recorded, found","Recorded, reversed","Swapped, found",
+                 "Swapped, reversed","All four","Two notes")]
+    for m,name in MODELS.items():
+        r = data["readers"][m]
+        for key,label in labels.items():
+            c,e = [r[k][key] for k in ("citation","exact")]
+            grades = [display(c,e,t,p) for t in ("recorded","swapped") for p in ("returned","reverse")]
+            rows.append(line(name,label,*grades,pair(c["four"],e["four"]),pair(c["two_notes"],e["two_notes"])))
+    yield rows
+    rows = [line("Reader","Later","Earlier","R1","R2","Order only","Other","No choice","First note","Last note")]
+    for m,name in MODELS.items():
+        x = data["readers"][m]["patterns"]["any"]
+        groups = ("later","earlier","always_R1","always_R2","order_only","other","incomplete")
+        rows.append(line(name,*(len(x["groups"][k]) for k in groups),
+                         *(len(x["two_notes"][k]) for k in ("first_displayed","last_displayed"))))
+    yield rows
+    rows = [line("Reader","Dates","Question","Reverse, source","Reverse, cited","Active first",
+                 "Active first, source","Active first, cited")]
+    for m,name in MODELS.items():
+        r = data["readers"][m]
+        for t in ("recorded","swapped"):
+            for key in ("any","first","peer"):
+                c,e = [r[k][key]["by_dates"][t] for k in ("citation","exact")]
+                rows.append(line(name,t.title(),labels[key],
+                                 *(changes(d["vs_returned"]["reverse"]) for d in (c,e)),
+                                 pair(c["orders"]["valid_first"],e["orders"]["valid_first"]),
+                                 *(changes(d["vs_returned"]["valid_first"]) for d in (c,e))))
+    yield rows
+
+
 def tables(phase):
     folder = ROOT/"reports"/("readers-"+phase)
     data = json.loads((folder/"comparison.json").read_bytes())
+    if phase.startswith("receipt-"):
+        yield from receipt(data)
+        return
     yield from longer(phase,data,json.loads((folder/"claims.json").read_bytes()))
 
 

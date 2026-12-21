@@ -314,6 +314,12 @@ def main():
     verify_matched("wording")
     run("-IS", "integrations/reader_matrix.py", "--experiment", "compare", "--check")
     run("-IS", "integrations/wording_audit.py", "--check")
+    run("-IS", "integrations/topic_check.py", "--check")
+    omitted = expected("topic-check.json")
+    check(all(phase["observed"]["ranges"]["label"]["topics"]==12 and
+              phase["common"]["ranges"]["ministral"]["correction"]["positive"]==12 and
+              phase["common"]["ranges"]["ministral"]["disagree"]["negative"]==12
+              for phase in omitted.values()),"Topic omissions and direct cited-answer changes")
     overlap = expected("wording/exchanges.json")["ministral"]
     joint = overlap["overlap"]["paired"]
     require_both = overlap["versions"]["wording"]["paired"]

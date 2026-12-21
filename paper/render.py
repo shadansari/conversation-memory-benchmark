@@ -54,6 +54,14 @@ def inspect_pdf(pypdf, data, pages, strict, source):
     if strict and not all(word in whole for word in ("Qwen", "Ministral", "synthetic", "References")):
         raise ValueError("Missing content")
     if strict:
+        sections = [d for d in doc.outline if not isinstance(d, list)]
+        pages_in_order = [doc.get_destination_page_number(d) for d in sections]
+        if pages_in_order != list(range(len(doc.pages))) or not all(d.title.strip() for d in sections):
+            raise ValueError("Check page breaks and top-level bookmarks")
+        if source == ROOT/"report.typ":
+            letters = [d.title.split()[1] for d in sections if d.title.startswith("Appendix ")]
+            if not letters or "".join(letters) != "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[:len(letters)]:
+                raise ValueError("Check appendix order against the bookmarks")
         works = json.loads((ROOT / "references.json").read_text("utf-8"))
         if source == ROOT/"main.typ":
             sys.path.insert(0, str(ROOT))

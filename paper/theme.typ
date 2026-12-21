@@ -15,7 +15,7 @@
             "ops", "shift", "trace", "conflict", "tangle", "speaker", "eg", "persist",
             "hindsight", "gate", "revoke", "contrast", "checklist", "attribution", "timeline",
             "discern", "recon", "alce", "provenance", "collision", "restore", "flips", "ragflip", "fang",
-            "groupassist", "social", "atma", "lace", "subtopic", "typed", "jiang", "twist", "mix", "goyal", "comma")
+            "groupassist", "social", "atma", "lace", "subtopic", "typed", "jiang", "twist", "mix", "goyal", "comma", "bm")
 #let refwork(..keys) = {
   let parts = keys.pos().map(k => {
     let n = ids.position(id => id == k)
@@ -71,10 +71,12 @@
   body
 }
 #let chapter(label, title) = {
-  smallcap(label, color: ocean)
-  v(1pt)
-  set par(justify: false, leading: 3pt)
-  block(below: 9pt)[#text(size: 22.5pt, weight: "bold", fill: dark, title)]
+  show heading.where(level: 1): elem => block(above: 0pt, below: 9pt)[
+    #set par(justify: false, leading: 7pt)
+    #smallcap(elem.body, color: ocean) \
+    #text(size: 22.5pt, weight: "bold", fill: dark, title)
+  ]
+  heading(level: 1, numbering: none, label)
 }
 #let note(body, color: mint, pad: 8pt) = block(width: 100%, fill: color, inset: pad,
   breakable: false, above: 7pt, below: 7pt)[

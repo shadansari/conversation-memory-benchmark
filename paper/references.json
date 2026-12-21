@@ -665,5 +665,20 @@
     "pages": "1925--1944",
     "doi": "10.18653/2026.aacl-long.88",
     "url": "https://aclanthology.org/2026.aacl-long.88/"
+  },
+  "bm": {
+    "authors": [
+      "Stephen Robertson",
+      "Hugo Zaragoza"
+    ],
+    "year": "2009",
+    "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+    "source": "Found. Trends Inf. Retr. 4(1–2), 1–174",
+    "journal": "Foundations and Trends in Information Retrieval",
+    "volume": "4",
+    "number": "1--2",
+    "pages": "1--174",
+    "doi": "10.1561/1500000019",
+    "url": "https://doi.org/10.1561/1500000019"
   }
 }

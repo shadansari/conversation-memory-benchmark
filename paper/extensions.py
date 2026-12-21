@@ -358,6 +358,19 @@ def log_readers(read,graph):
                 x["usage"]["calls"]==data["requests"] and x["usage"]["occurrences"]==384, "Control changed")
         between = {p:{g:change(v) for g,v in tests.items()} for p,tests in x["graphs"]["to_bm25"].items()}
         observed[m] = dict(changes=pairs,controls=controls,from_graph=between,usage=x["usage"])
+    groups = read("readers-log/overlap.json")["groups"]
+    require(groups["both"]["n"]+groups["added"]["n"]==16 and
+            not groups["removed"]["n"] and not groups["neither"]["n"],"Different competing accounts")
+    for m,summary in observed.items():
+        fresh = groups["added"][m]
+        prior = groups["both"][m]
+        changes = summary["changes"]["disagree_any"]["recent_to_bm25"]
+        require(len(fresh["latest"]["loss"])==changes["loss"] and
+                len(prior["latest"]["gain"])==changes["gain"] and not changes["open"] and
+                not fresh["latest"]["gain"] and not prior["latest"]["loss"],
+                "Changed assignment of latest losses")
+        summary["overlap"] = dict(added=groups["added"]["n"],lost=changes["loss"],
+                                  named_gain=len(fresh["named_gained_latest_lost"]))
     return dict(ranking=rank,views=scores,readers=observed)
 
 

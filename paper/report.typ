@@ -55,6 +55,8 @@
 #pagebreak()
 #include "crowded.typ"
 #pagebreak()
+#include "logs.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

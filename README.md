@@ -18,6 +18,8 @@ The matched study builds on [StaleBench’s current-fact experiment](https://arx
 
 [Eight messages about two incidents on the same day](docs/crowded.md#reader-results-on-eight-reports) test a different problem. With five slots, prioritizing current notes pushed ten of 16 named answers out of view. Both readers did worse at citing the named reporter and better at giving just the latest submission. [Move the cutoff](reports/length.html) or [inspect exactly what each reader saw](docs/analysis-data.md#see-exactly-what-the-ai-received). A reply can include the right account and still fail to choose it.
 
+[Keyword search on the original messages](docs/log-search.md#reader-results) put the required report in the first five on all 128 questions. Qwen gave the right answer with its source 79 times and Ministral 90. On the 16 disagreements both gained answers about a named person and lost answers about the latest submission compared with the five most recent messages.
+
 Run a quick [recount](integrations/verify_primary.py) from the raw journal and input file with no dependencies.
 
 ```sh

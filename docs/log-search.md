@@ -161,3 +161,23 @@ The [independent calculation](crowded.md#check-the-counts-a-second-way) recovers
 ## Checking which other report was present
 
 We added this descriptive check **after** seeing the counts above, looking at the repeat discrepancy and inspecting the ranking for *raceflag*. For each disagreement on the latest question, record whether the first person’s report was present in the recent five, the BM25 five, both or neither. Count gains, losses, unchanged passes, unchanged misses and unresolved comparisons for each group. Record the direction when a named success appears on the same history as a latest loss. Group by the actual display and answer with the original exact rule. Retain all 16. The two displays can differ in other reports, placement and citation numbers. Even a perfect association would not isolate the effect of one competitor.
+
+### Both accounts in view
+
+On the **latest** question the five BM25 messages showed both competing accounts all 16 times. The recent five showed both four times. The [display check](../reports/readers-log/overlap.json) records each position and transition. The remaining groups, where BM25 dropped or never showed the earlier account, were empty. Each row below compares recent five to BM25 five on the same stories. No reply here was ungraded. The rightmost column is a subset of losses.
+
+| Reader | Earlier account | Cases | Right both times | Wrong both times | Gains | Losses | Lost latest and gained named |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Qwen | Added | 12 | 2 | 4 | 0 | 6 | 5 |
+| Qwen | Already present | 4 | 1 | 1 | 2 | 0 | 0 |
+| Ministral | Added | 12 | 5 | 0 | 0 | 7 | 7 |
+| Ministral | Already present | 4 | 2 | 1 | 1 | 0 | 0 |
+
+All new latest-answer losses came from the twelve displays which added the earlier account. Both readers gained a named success and lost a latest success on *raceflag*, *strata* and *weave*. Neither had a change in the opposite direction. The two questions require different sources. A reader that always selected the same report could get at most one of them right.
+
+In *raceflag*, Tavi described the starter’s flag at the dawn race as orange. Mina later reported purple. Both readers picked purple for the latest question with the recent five. Tavi’s message was absent. BM25 supplied both accounts. Both readers now picked orange correctly when asked about Tavi. On the latest question, Ministral also said orange. Qwen gave three claims, including Mina’s purple with the right citation and a white flag from the dusk race. In the latest display Mina’s message moved from second to fourth. Several things besides the choice of accounts changed. We selected this example after inspecting the results.
+
+~~~sh
+python3.11 -ISB integrations/log_overlap.py --check
+python3.11 -ISB integrations/export_displays.py --experiment log --example raceflag disagree any bm25
+~~~

@@ -291,6 +291,13 @@ def main():
     check(True, "Eight-message original log search by time, name and BM25")
     eight = recount_crowded("log")
     verify_longer(eight,("crowded","log"))
+    run("-IS","integrations/log_overlap.py","--check")
+    overlap = expected("readers-log/overlap.json")["groups"]
+    check(overlap["both"]["n"]==4 and overlap["added"]["n"]==12 and
+          all(not overlap["both"][m]["latest"]["loss"] and
+              len(overlap["added"][m]["latest"]["loss"])==n
+              for m,n in (("qwen",6),("ministral",7))),
+          "Log search · earlier account in view on all new latest-answer losses")
     scores = expected("crowded/analysis.json")
     rows = [row for row in scores["rows"] if row["branch"]=="disagree"]
     primary = eight["primary"]

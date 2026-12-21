@@ -2,7 +2,7 @@
 
 [One-page explanation for non-specialists](explained.pdf) · [Try the chime example](../reports/chime.html) · [Change the deadline](../reports/when.html) · [Read the working paper](memory-benchmark.pdf) · [Technical report](technical-report.pdf) · [Numerical tables](evidence.json)
 
-The [seven-page paper](memory-benchmark.pdf) follows one story from the first message to the AI’s reply. Page 2 shows where the useful note goes missing. Page 3 explains how the overall score can improve while answers about one person get worse. The [technical report](technical-report.pdf) gives the full protocol, earlier experiments, evidence checks and additional results. Numbered appendices and tables in the research notes refer to that report.
+The [seven-page paper](memory-benchmark.pdf) follows one story from the first message to the AI’s reply. Page 2 shows where the useful note goes missing. Page 3 explains how the overall score can improve while answers about one person get worse. The [technical report](technical-report.pdf) gives the full protocol, earlier experiments, evidence checks and additional results. Appendices and tables in the research notes refer to that report. Open the PDF’s bookmark panel to jump to any experiment.
 
 ## A browser bookmark
 
@@ -15,6 +15,8 @@ This draft asks whose report a memory system can still cite after it receives a 
 [The eight-message follow-up](../docs/crowded.md) uses fresh searches for both questions in 16 new disagreements. Selecting the first five after prioritizing active notes displaced ten named answers below fifth place. [Change the limit](../reports/length.html) to see where they went. Page 4 uses the relay example. Page 6 shows why matching only a person and the day of the event picks the wrong message about that relay.
 
 [Table 2 on page 4](memory-benchmark.pdf) gives both goals on those 16 disagreements. With current notes first, the two readers gave fewer correct answers about the named person and more about the latest report from anyone. [Checking for multiple claims](../docs/crowded.md#finding-a-report-and-choosing-it) shows why Qwen’s increase on the second question needs care. It often listed both accounts. Appendix T follows the test cup from two reports to two different questions. The [additional human review](../docs/review.md#additional-review-of-eight-message-histories) covers each of these situations.
+
+[Searching the original messages](../docs/log-search.md#reader-results) offered another way to answer the same 128 questions. The top five keyword matches contained the necessary message for every question. Qwen got 79 fully right and Ministral got 90. On the 16 disagreements both gained answers about a named person and lost answers about the latest report from anyone compared with the five most recent messages. Appendix U follows a starter’s flag through this change.
 
 [Goyal’s speaker-link study](https://aclanthology.org/2026.nora-1.10.pdf#page=4) shows why the overall score alone can mislead. On page 3 we ask whether a single topic could explain the opposing changes. Leaving out [each topic in turn](../docs/concentration.md) preserves both directions for Ministral in both wordings. The [presentation export](../docs/analysis-data.md#see-exactly-what-the-ai-received) reconstructs exactly what each AI was shown and connects each label to the original report.
 

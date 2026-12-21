@@ -8,7 +8,7 @@
 #pagebreak()
 #chapter([References   /   Evaluation and evidence], [Tests, sources and ranking])
 #note(pad:9pt)[
-  *How the checks fit together.* Contrast sets #refwork("contrast") motivate changing one sender. RAGFlip and Goyal #refwork("ragflip","goyal") track gains and losses. SocialMemBench #refwork("social") examines dissent. CoMMA #refwork("comma") chooses among conflicting claims at read time.
+  *How the checks fit together.* Contrast sets #refwork("contrast") motivate changing one sender. RAGFlip and Goyal #refwork("ragflip","goyal") track gains and losses. SocialMemBench #refwork("social") examines dissent. The original-message search uses BM25 #refwork("bm") to rank reports by overlap with the question.
 ]
 #v(4pt)
 #bibliography(names: ids.slice(22))

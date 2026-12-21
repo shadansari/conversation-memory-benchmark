@@ -50,6 +50,9 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Topic sensitivity | `5a6c7f6`, `11a7827` | After the two wordings and the main topic table, we read Goyal and CoMMA. Goyal’s analysis of speaker links prompted a [check omitting each topic](../docs/concentration.md). We saved its design before computing those omissions. |
 | Eight-report replies | `537b007` | We counted paired answer changes and looked at *lanes*, *raceflag*, *glaze* and *inlay* before specifying a check for multiple claims. We selected *glaze* to illustrate how the same change affects both goals. |
 | A single answer | `f315eec`, `b635aae`, `b9afc09` | Qwen’s reply lists on the full set of notes prompted the [instruction test](../docs/one-report.md). Before constructing the new requests, we replaced a proposed term that would have repeated the answer in *beacon*. The [claim comparison](../docs/crowded.md#finding-a-report-and-choosing-it) checks the original results. |
+| Longer histories in the paper | `2f7c212` | We added the joint scores and the alternative claim check before seeing the results for other selections of original messages. |
+| Independent grade checks | `17481c4` | The [standalone display audit](../integrations/verify_displays.py) was implemented before collecting the new date and instruction responses. It has access to the public messages and a small vocabulary. |
+| Reading the original reports | `bf7d6b5` | The [log search results](../docs/log-search.md#reader-results) prompted a check of the earlier report’s presence. We had inspected the aggregate, a control difference and one set of ranks. We selected the starter’s flag example after seeing the results. |
 
 ## Check the historical files
 

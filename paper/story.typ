@@ -2,10 +2,13 @@
 #let cases = e.main.searched
 #let scores = e.populations.complete.readers.ministral.exact
 #let title = "When is a new message a correction?"
-#block(below:9pt)[
-  #set par(leading:4pt)
-  #text(fill:dark,weight:"bold",size:27pt,title)
-]
+#{
+  show heading.where(level:1): h => block(below:9pt)[
+    #set par(leading:4pt)
+    #text(fill:dark,weight:"bold",size:27pt,h.body)
+  ]
+  heading(level:1,title)
+}
 #text(size:15.5pt,fill:muted)[A test of how AI remembers who said what]
 
 #v(5pt)

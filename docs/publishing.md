@@ -8,6 +8,8 @@ Venue calls checked 19 December 2026, US Pacific time. Research positioning upda
 
 Another useful precedent is [SocialMemBench](https://arxiv.org/abs/2605.17789v2), whose author reports acceptance to the EACL 2027 main conference. Its [review procedure](https://arxiv.org/pdf/2605.17789v2#page=5) combines synthetic data with a human check on every question. [GroupAssistBench, Appendix A.4](https://arxiv.org/pdf/2611.04867v2#page=16) helps define the gap. Its M3 examples admit a dispute between members once the group resolves it. A question about one member’s testimony can be answered while that dispute is still open. These precedents do not predict acceptance.
 
+There is also a concrete example of an independent researcher publishing a related paper. The [NORA 2026 proceedings](https://aclanthology.org/2026.nora-1.10/) include Dev D. Goyal’s study of speaker links. The [title page](https://aclanthology.org/2026.nora-1.10.pdf#page=1) identifies the author as an independent researcher. The published [gain and loss analysis](https://aclanthology.org/2026.nora-1.10.pdf#page=4) makes a small total change a weak claim to novelty. Lead with the sender contrast and the point where a required source becomes unavailable. This workshop precedent gives no assurance about a future venue or call.
+
 A concise paper should lead with the 48-situation study. Keep the four-story development run and its planted cache violations separate. A claim about deployment prevalence needs independently authored scenarios, a separately adjudicated key and external replication. The [trial](design.md) implements access enforcement outside the stores. The [evidence register](paper.md) and [prior work](position.md) set out the claim boundaries.
 
 ## A practical first target

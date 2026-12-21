@@ -294,10 +294,9 @@ def main():
     depth = expected("readers-depth/comparison.json")["readers"]
     for name,after,recovered,restored in (("qwen",12,8,7),("ministral",15,9,8)):
         r = depth[name]
-        controls = r["controls"]
         tests = r["changes"]
         increases = [tests[g]["five_to_all_first"] for g in ("disagree_named","displaced","missing_label")]
-        check(all(v==dict(n=128,grade=[],response=[]) for v in controls.values()) and
+        check(all(v==dict(n=128,grade=[],response=[]) for v in r["controls"].values()) and
               [v["after"] for v in increases]==[after,recovered,restored] and
               increases[0]["gains"]==increases[1]["gains"] and
               len(tests["disagree_any"]["five_to_all_first"]["losses"])==7,

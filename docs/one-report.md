@@ -8,7 +8,9 @@ The reader handles both questions that request one fact and questions about mult
 
 Add exactly one sentence at the end of the **question**.
 
-> Give just one answer and cite just one report.
+> Give a single answer and cite a single report.
+
+**Correction before inference.** The first plan in revision `f315eec` used “Give just one answer and cite just one report.” While checking for accidental answer cues we found “one” is the later answer in *beacon*. The original sentence therefore failed our own requirement. We changed both instances to “a single” and checked all 48 candidate words including the neighboring incidents. No request for this control had been built or run. All questions, conditions, outcomes and examples remain in the plan.
 
 Do this after search and evidence selection. Repeat the original question for comparison. Keep system instruction, response schema, model settings, order, source labels, question prefix, evidence, speaker names, dates and answer constant. The added instruction contains no name, label, date, order, answer value or indication of which report is later. Check the actual rendered inputs. No graph search, message or scoring rule changes. The model can still ask for clarification, return no answer or cite more than one report.
 

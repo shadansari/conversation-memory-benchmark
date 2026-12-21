@@ -19,7 +19,7 @@ from membench.trace import contains
 from receipts import load_records,require
 
 PHASES = ("study","wording","transfer","positions-study","positions-wording",
-          "goal-study","goal-wording","crowded","log","depth","receipt-study","receipt-wording")
+          "goal-study","goal-wording","crowded","log","depth","receipt-study","receipt-wording","single")
 KEY = ("story","branch","cutoff","policy")
 COLUMNS = ["experiment",*KEY,"question_id","call","reader","label","first_link","first_linked_word",
            "answer_key","required_source","response","speaker","value","chosen","status",

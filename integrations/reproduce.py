@@ -54,6 +54,28 @@ def recount_crowded(through):
     return check_public
 
 
+def verify_longer(result,phases):
+    for phase in phases:
+        analysis = {"crowded":"crowded_compare","log":"log_read","depth":"depth_read"}[phase]
+        run("-IS","integrations/crossread.py","--experiment",phase)
+        run("-IS","integrations/"+analysis+".py","--check")
+        run("-IS","integrations/answer_sets.py","--experiment",phase,"--check")
+        comparison = expected("readers-"+phase+"/comparison.json")
+        if phase=="depth":
+            check(all(comparison["plan"][k]==v for k,v in result["subsets"].items()),
+                  "Longer displays · Independent reconstruction of displaced reports and lost labels")
+        for model,reader in comparison["readers"].items():
+            data = reader["views"]
+            if phase=="crowded":
+                cases = {p:{g:v["passed"] for g,v in groups.items()} for p,groups in data.items()}
+            else:
+                cases = {p:{g:v[p]["passed"] for g,v in data.items()} for p in comparison["limits"]}
+            check(cases==result[phase][model],phase+" · "+model+" · Exact answer sets by question and group")
+    ten = expected("readers-crowded/claims.json")["qwen"]["views"]["ten"]["any"]
+    check(ten["passed"]["cited"]==[] and len(ten["passed"]["in_list"])==len(ten["multiple"])==16,
+          "All notes in returned order · Qwen listed the correct cited claim on all sixteen latest questions")
+
+
 def verify_objectives(phase):
     run("-IS", "integrations/crossread.py","--experiment","goal-"+phase)
     for script in ("objectives","goal_rank","goal_values"):
@@ -240,7 +262,8 @@ def main():
           "Four-branch text protocol with branch-invariant query IDs")
     run("-IS", "integrations/log_search.py", "--check")
     check(True, "Eight-message original log search by time, name and BM25")
-    eight = recount_crowded("search")
+    eight = recount_crowded("crowded")
+    verify_longer(eight,("crowded",))
     scores = expected("crowded/analysis.json")
     rows = [row for row in scores["rows"] if row["branch"]=="disagree"]
     primary = eight["primary"]

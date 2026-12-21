@@ -22,3 +22,19 @@ Do this after search and evidence selection. Repeat the original question for co
 4. Show counts only. Do not change the main grading rule, add alternate instructions in response to the results or infer the reader’s internal reasoning. Giving one answer on request is useful only if it is also the right one. The two questions in each history require different reports. The full eight originals are the same for both, while the two graph searches can differ.
 
 There are 16 × 2 × 4 × 2 = 256 presentations per reader. Each has one source and a single expected value, as in the original comparison. Use fresh local calls for both readers, including the original questions. Rerun no other part of the benchmark.
+
+## Checks before the experiment
+
+The design and wording correction are in revisions `f315eec` and `b635aae`. The [implementation](../integrations/one_report.py) checks all three candidate values in each situation against the instruction. It verifies each original request against the earlier version and compares all fields of both displays. It also derives the appropriate message from the two competing reports and their receipt times. The 256 presentations require 242 calls per reader after exact reuse. The assignment digest is `189bd62986dab99df255f602c35a67257f12966d97c7702ec9a34283959cbe67`.
+
+~~~sh
+python3.11 -ISB integrations/one_report.py --plan
+python3.11 -ISB integrations/crossread.py --experiment single --plan
+~~~
+
+For fresh calls, use `--experiment single` with the [local reader procedure](readers.md) and unused destinations. Store the portable reader records under `readers-single` in the new reports folder. To generate the analysis on that folder, pass `--reports` to each command and supply `--out` with a fresh filename in place of `--check`. The comparison requires the original graph and matched reader records.
+
+~~~sh
+python3.11 -ISB integrations/crossread.py --experiment single
+python3.11 -ISB integrations/one_report.py --check
+~~~

@@ -87,6 +87,7 @@ Replace `--example` and its four arguments with `--out` and a fresh directory to
 | `goal-study`, `goal-wording` | Situation | Requested contributor | Late deadline | Evidence selection |
 | `crowded`, `log`, `depth` | Situation | History | Named speaker or any | Evidence selection and length |
 | `receipt-study`, `receipt-wording` | Situation | Requested contributor | Recorded or exchanged dates | Note order |
+| `single` | Situation | Named speaker or any | Original or explicit single answer | Evidence selection |
 
 * `presentations.csv` has one row per observed presentation per reader. `cited` checks the answer with its citation. `citation_only` checks for exactly one claim with exactly the required source, regardless of the answer word. Both are empty for an ungraded response. `label` is empty if the necessary source was unavailable. `first_link` gives the first displayed evidence entry with the source and `first_linked_word` the first with the word and that link. Both count from one. `chosen` identifies the labels of a single answer claim with `?` for unmapped citations. A blank can reflect an unknown, multiple claims or no source. See the structured record to distinguish these.
 * `calls.jsonl` has one record per scheduled call **index**, each with the same input content for two separately executed readers. A record can have multiple uses. Match using the experiment and call number, then select the reader. Do not treat multiple uses as independent observations. Model costs should be summed over calls per reader.

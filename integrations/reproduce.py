@@ -40,6 +40,20 @@ def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def recount_crowded(through):
+    with tempfile.TemporaryDirectory() as td:
+        folder = Path(td)/"packets"
+        run("-IS","integrations/paired_adapter.py","compile","--suite","crowded","--out",str(folder))
+        check_public = json.loads(run("-IS","integrations/verify_crowded.py",str(folder/"runner"),
+                                      "--through",through))
+    search = expected("log-search.json")
+    goals = [r[g] for r in search["rows"] for g in ("named","any")]
+    check(len(goals)==128 and check_public["targets"]=={q["query"]:q["source"] for q in goals}
+          and check_public["bm25"]=={q["query"]:q["order"]["bm25"] for q in goals},
+          "Eight messages · All target sources and BM25 ranks from public text and a vocabulary")
+    return check_public
+
+
 def verify_objectives(phase):
     run("-IS", "integrations/crossread.py","--experiment","goal-"+phase)
     for script in ("objectives","goal_rank","goal_values"):
@@ -226,6 +240,7 @@ def main():
           "Four-branch text protocol with branch-invariant query IDs")
     run("-IS", "integrations/log_search.py", "--check")
     check(True, "Eight-message original log search by time, name and BM25")
+    recount_crowded("inputs")
     run("-IS", "integrations/study.py")
     run("-IS", "integrations/evidence_path.py", "--experiment", "study", "--check")
     study = expected("study/analysis.json")

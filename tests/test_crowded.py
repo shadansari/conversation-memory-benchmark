@@ -15,6 +15,8 @@ import crowded
 import crowded_compare
 import crossread
 import host
+import paired_adapter
+import verify_crowded
 from test_collection import GraphWithFailure
 from test_reader_replay import Stub
 
@@ -68,6 +70,16 @@ class DepthTests(unittest.TestCase):
             jobs = read(root)
             self.assertEqual(sum(len(j["occurrences"]) for j in jobs),62*12)
             result = crowded_compare.build(root)
+            public = paired_adapter.schedule(task=paired_adapter.CROWDED)
+            paired_adapter.export(public,"text",root/"export",paired_adapter.CROWDED)
+            check = verify_crowded.public_schedule(root/"export"/"runner")
+            displayed,recount = verify_crowded.graph_inputs(check,root/"crowded")
+            self.assertEqual(recount["missing"],["raceflag"])
+            self.assertEqual(set(recount["returned"])-set(recount["valid_first"]),set(a["loss"]))
+            for model,reader in result["readers"].items():
+                fresh=verify_crowded.answers(check,displayed,root/"readers-crowded"/model)
+                self.assertEqual(fresh,{p:{g:x["passed"] for g,x in v.items()}
+                                        for p,v in reader["views"].items()})
             self.assertEqual(result["limits"]["full"]["all"]["ceiling"],14)
             self.assertEqual(result["limits"]["full"]["pair"]["missing"],["glaze","raceflag"])
             for reader in result["readers"].values():

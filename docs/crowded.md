@@ -75,3 +75,14 @@ python3.11 -ISB integrations/crowded_compare.py --check
 The three five-hit selections use the names `returned`, `valid_first` and `valid_only`. The controls are `ten` for the entire returned list, `linked` for original messages from the first five returned hits and `full` for all eight originals. Only `ten` repeats the ordinary derived call exactly. The ordinary second reader path uses originals linked from *all* returned hits. These differ whenever a source first appears below fifth place.
 
 The [log search comparison](log-search.md) ranks original reports by recency or BM25 with and without an explicit author restriction. Its question and ranking rules were recorded separately before any eight-message graphs ran. It provides a retrieval baseline on all 128 questions.
+
+## Check the counts a second way
+
+Use an empty destination outside the repository. Only the exported `runner` directory goes to [the second counter](../integrations/verify_crowded.py). The script uses Python's standard library and reads the two incident phrases, three candidate words and name of each situation from [the vocabulary](../integrations/crowded_cases.json). It never imports the compiler, the evaluator, the BM25 implementation or the grader. It locates messages by text, checks receipt times against the deadlines and selects the last eligible report. These steps can expose an error in the implementation. Shared vocabulary and the simplifying assumption that each word appears in a single relevant report limit their independence. Human interpretation remains a separate question.
+
+~~~sh
+python3.11 -ISB integrations/paired_adapter.py compile --suite crowded --out ../eight-check
+python3.11 -ISB integrations/verify_crowded.py ../eight-check/runner --through inputs
+~~~
+
+The first check gives the expected source and the full BM25 order for all 128 questions. For the journal checks the script uses public message IDs to find the right search, reconstructs the order and visibility of citation labels, then reads the saved replies. It uses the occurrence-to-call links in the analysis files but ignores their grades. Choose `--through search` for the evidence counts or `--through crowded` to include reader answers on those lists. Omitting `--through` also checks the original-message experiment. Missing histories remain separate from wrong answers. Each output group lists the situations with a fully correct cited answer on every required question.

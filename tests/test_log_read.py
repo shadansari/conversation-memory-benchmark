@@ -13,6 +13,8 @@ sys.path.insert(0,str(ROOT/"integrations"))
 import crossread
 import host
 import log_read
+import paired_adapter
+import verify_crowded
 from test_reader_replay import Stub
 import test_crowded
 
@@ -69,7 +71,14 @@ class LogReaders(unittest.TestCase):
             data = log_read.build(root)
             self.assertEqual(data["limits"]["recent"]["goals"]["ceiling"],4)
             self.assertEqual(data["limits"]["bm25"]["all"]["ceiling"],16)
-            for reader in data["readers"].values():
+            public = paired_adapter.schedule(task=paired_adapter.CROWDED)
+            paired_adapter.export(public,"text",root/"export",paired_adapter.CROWDED)
+            schedule = verify_crowded.public_schedule(root/"export"/"runner")
+            selected,_ = verify_crowded.log_inputs(schedule)
+            for model,reader in data["readers"].items():
+                actual = verify_crowded.answers(schedule,selected,root/"readers-log"/model)
+                self.assertEqual(actual,{p:{g:x[p]["passed"] for g,x in reader["views"].items()}
+                                         for p in log_read.VIEWS})
                 self.assertEqual(reader["graphs"]["repeat"],
                     {"n":126,"withheld":2,"response":0,"proof":0,"visible":0})
                 comparison = reader["graphs"]["to_bm25"]["returned"]["goals"]

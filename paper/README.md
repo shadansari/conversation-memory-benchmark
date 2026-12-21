@@ -4,6 +4,8 @@
 
 The [seven-page paper](memory-benchmark.pdf) follows one story from the first message to the AI’s reply. Page 2 shows where the useful note goes missing. Page 3 explains how the overall score can improve while answers about one person get worse. The [technical report](technical-report.pdf) gives the full protocol, earlier experiments, evidence checks and additional results. Appendices and tables in the research notes refer to that report. Open the PDF’s bookmark panel to jump to any experiment.
 
+**For the organizer** · See the [plan for independent review, publication and the next experiment](next-steps.md). Give each volunteer only their assigned worksheet. This page reveals results.
+
 ## A browser bookmark
 
 Open [the local reading page](index.html) in a web browser for the paper, all the examples and the evidence explorers. The page uses relative links within a full checkout. On macOS, run `open paper/index.html` from the project root. If your chat app opens file paths in Terminal, open the page from Finder or use the browser’s **File → Open File** command. Bookmark the page once it opens.

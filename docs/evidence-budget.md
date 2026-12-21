@@ -40,3 +40,15 @@ The [per-search record](../reports/study/budget.json) preserves first ranks, min
 ~~~sh
 python3.11 -ISB integrations/evidence_budget.py --experiment study --check
 ~~~
+
+## Other writers and wording
+
+On the same 48 disagreements, changing the writer and changing the second message gave different outcomes. Each row gives the count with **both linked values** among the first two or five hits. The columns show the original order, placing valid hits first and removing ended hits. Ten hits gave the same counts as five throughout. No single returned hit supplied both linked values in any run.
+
+| Writer and second message | Returned at 2 | Valid first at 2 | Valid only at 2 | Returned at 5 | Valid first at 5 | Valid only at 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen, original | 41 | 38 | 21 | 46 | 46 | 22 |
+| Ministral, original | 26 | 24 | 22 | 47 | 47 | 38 |
+| Qwen, rephrased | 42 | 35 | 14 | 46 | 46 | 16 |
+
+With [Ministral writing](../reports/writers/alternate/budget.json), a single hit could cover both source links on one list, but it lacked at least one of the two strings. There were two first-place exchanges from the named report to the latest. The net change was zero for each target. With [Qwen and rephrased messages](../reports/wording/budget.json), valid first moved the named count from 42 to 14, and latest from three to 31. There were 27 direct exchanges. At five, keeping only valid facts retained both *links* on 43 and 20 lists, respectively. These are related checks on the same content. See [writer variation](sensitivity.md) and [wording variation](wording.md) for the missing graphs and the repeated first write.

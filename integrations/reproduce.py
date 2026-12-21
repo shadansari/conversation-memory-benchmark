@@ -176,7 +176,18 @@ def main():
     check(alternate["matched"]["margins"] == [24, 4, 7, 22] and
           alternate["comparison"]["all_early"]["dated"] == 33,
           "Alternative writer · shifts between peer branches and receipt deadlines")
-    for experiment in ("study", "alternate"):
+    run("-IS", "integrations/wording.py")
+    run("-IS", "integrations/evidence_path.py", "--experiment", "wording", "--check")
+    run("-IS", "integrations/writer_dates.py", "--experiment", "wording", "--check")
+    run("-IS", "integrations/wording_audit.py", "--first-only", "--check")
+    initial = expected("wording/first-write.json")
+    changes = expected("wording/path.json")
+    check(initial["n"] == initial["same_inputs"] == 239 and initial["calls_compared"] == 493 and
+          initial["distinct_changed"] == 1 and initial["affected"] == ["soundcheck"] and
+          changes["planned"] == changes["observed"] == 240 and changes["resources"]["total"]["n"] == 2430 and
+          changes["branches"]["disagree"]["late"]["lost"] == 30,
+          "Rephrased second reports · all branches and the repeated first-write control")
+    for experiment in ("study", "alternate", "wording"):
         run("-IS", "integrations/check_stalebench.py", "--experiment", experiment, "--check", *source)
         run("-IS", "integrations/evidence_budget.py", "--experiment", experiment, "--check")
         check(True, experiment + " · StaleBench selectors and attainable two-report coverage" +
@@ -206,7 +217,7 @@ def main():
         check(sum(len(ids) for ids in mapping.values()) == 1280, "Blind forms cover the full primary trial")
         for scope, task, size in [("pilot", "key", 32), ("study", "key", 480), ("pilot", "evidence", 38),
                                    ("study", "evidence", 599), ("wording", "key", 480),
-                                   ("writers", "evidence", 1359),
+                                   ("wording", "evidence", 621), ("writers", "evidence", 1359),
                                    ("focus", "key", 96), ("focus", "evidence", 72), ("focus", "reply", 211)]:
             target = folder / (scope + "-" + task)
             run("-IS", "integrations/state_review.py", "--task", task, "--scope", scope, "--out", str(target))

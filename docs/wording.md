@@ -45,3 +45,34 @@ Before the revised statements were written to fresh stores, we recorded the foll
 3. Check whether every pass on the visible-only criterion still passes with precise proof on these two late branches. Retain the [additional criteria](secondary.md) and report any differences. The original check on all eight presentations was descriptive.
 
 These additional comparisons were chosen in response to the first results. The second test changes phrasing and uses the same underlying situations. Neither phase is an independent sample of users.
+
+## Results on the stored facts
+
+We completed all 240 fresh graphs, 480 searches and 2,430 model calls including the ordinary Qwen answers. All 48 disagreement and correction pairs have observations in both runs. The failed agreement in the original run leaves 47 situations with all five branches in common. A linked value requires the expected string and its source on the same search hit. Read “lost” as a change between two presentations of an existing search.
+
+| Rephrased second message | Observed | Linked value before | After | Lost | Strict end of first edge | Lost and followed that strict path |
+|---|---:|---:|---:|---:|---:|---:|
+| Agreement | 48 | 46 | 46 | 0 | 0 | 0 |
+| Disagreement | 48 | 46 | 16 | 30 | 28 | 28 |
+| Correction | 48 | 48 | 48 | 0 | 37 | 0 |
+| Peer on a different day | 48 | 46 | 34 | 12 | 11 | 11 |
+| First author on a different day | 48 | 46 | 20 | 26 | 25 | 25 |
+
+When the target stayed with the first report, `drive` and `fossil` lacked that linked value to start with, as in the original run. No early query lost the target. The strict check follows the first relationship through both stored snapshots and requires the speaker name. On the correction branch the later question targets the second message, even when this first edge ends. The [individual paths](../reports/wording/path.json) distinguish the two checks.
+
+On disagreements, 19 situations lost the value with both wordings, five only in the original, eleven only when rephrased and 13 in neither. The last cell includes the two initial absences. Every rephrased loss involved a recorded end equal to the receipt of the second report. Of the 30, 28 lost the required citation label as well. Before filtering the ordinary reader gave a correct answer with the required citation in 25 of the 30, including 23 of those 28. This is the answer collected with the search. The separate matched reader experiment controls which facts reach the reader.
+
+### Did the first message stay fixed?
+
+The first message stayed the same in every input. We also compared the writer calls for that message, before it could see any edit. On 239 paired graphs, the 493 corresponding requests matched byte for byte by digest. They represented 99 distinct requests. One of those 99 produced different recorded choices across runs. It occurred five times, once per branch of `soundcheck`. The corresponding first snapshot changed in each. In the original run one fact said “Rina heard the flute at Moss Stage”. In the new run it said “Rina heard the flute first in the sound check at Moss Stage on August 4”. The first edge met the strict end test after correction only in the second run. Neither disagreement lost the linked value. Removing this situation leaves 24 and 30 losses on the other 47. This control does not explain the remaining differences or separate rephrasing from possible variation in the subsequent writes.
+
+[First-write check](../reports/wording/first-write.json) · [Unchanged repeat on a subset](sensitivity.md) · [Writer intervals](../reports/wording/dates.json) · [Coverage under different budgets](evidence-budget.md#other-writers-and-wording)
+
+~~~sh
+python3.11 -ISB integrations/wording.py
+python3.11 -ISB integrations/evidence_path.py --experiment wording --check
+python3.11 -ISB integrations/wording_audit.py --first-only --check
+python3.11 -ISB integrations/writer_dates.py --experiment wording --check
+python3.11 -ISB integrations/check_stalebench.py --experiment wording --check
+python3.11 -ISB integrations/evidence_budget.py --experiment wording --check
+~~~

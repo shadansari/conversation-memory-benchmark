@@ -41,3 +41,5 @@ Follow the [same reader setup](readers.md) with `--experiment positions-study`. 
 python3.11 -ISB integrations/fixed_positions.py --experiment study --out reports/readers-positions-study/comparison.json
 python3.11 -ISB integrations/fixed_positions.py --experiment study --check
 ~~~
+
+On the rephrased graphs, 20 disagreement and 26 correction searches allow the opposite mask. Twenty-five of the 96 questions have identical returned and masked requests. In total 334 presentations give 284 calls per reader. The plan digest from those lists is `d40571da10b16ad4495fa8688654f464becbe33b07058c2c452093e04345e4d6`.

@@ -54,3 +54,5 @@ python3.11 -ISB integrations/objectives.py --experiment study --check
 ~~~
 
 The comparison preserves one row per presentation. A grade requires both the answer and its direct citation. The change tables compare the same observed cases and keep a separate row and column for ungraded responses. The paired score requires the first account and latest submission on the same case. A definite miss in either question rules out a joint pass. Otherwise any unresolved answer leaves the pair unresolved. Missing searches are listed separately and earn no pass. A label being present only makes a citation possible under the scorer.
+
+The rephrased schedule also contains 144 questions and 576 presentations. It yields 471 distinct calls per reader. The plan digest is `f9a890766f08e2baadc45794e10131108e32678e71f58ec456e7cf4bbac72887`. This digest was calculated from the stored lists before running the additional questions.

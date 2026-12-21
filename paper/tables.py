@@ -257,7 +257,8 @@ def build():
     payload["positions"] = {phase:extensions.fixed_positions(read,phase) for phase in ("study","wording")}
     payload["goals"] = {phase:extensions.goals(read,phase) for phase in ("study","wording")}
     search = extensions.crowded_search(read)
-    payload["crowded"] = dict(search=search)
+    payload["crowded"] = dict(search=search,**extensions.crowded_readers(read,search))
+    payload["claims"] = {"crowded": extensions.claim_sets(read,"crowded",payload["crowded"])}
     payload["curve"] = extensions.cutoff_curve(read,search)
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload

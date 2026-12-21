@@ -52,7 +52,8 @@ def main():
              "ffd323e":("log_search.py",),
              "4bbaaf4":("log_read.py","crowded_compare.py"),
              "3af84dd":("receipt_order.py",),
-             "ed1320c":("list_length.py","depth_read.py")}
+             "ed1320c":("list_length.py","depth_read.py"),
+             "b9afc09":("one_report.py","answer_sets.py")}
     for ref,names in files.items():
         for name in names:
             path = "integrations/"+name

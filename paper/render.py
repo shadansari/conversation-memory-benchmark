@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-STAMP = 1797724800  # 20 December 2026, 00:00 UTC. Avoid per-machine build timestamps.
+STAMP = 1797811200  # 21 December 2026, 00:00 UTC. Avoid per-machine build timestamps.
 
 
 def compile_file(typst, source, fmt, ppi):

@@ -16,6 +16,8 @@ The matched study builds on [StaleBench’s current-fact experiment](https://arx
 
 [Asking for the latest report](docs/objectives.md#original-wording) on the original searches gave another check. Putting current notes first moved the latest word and its source into the top spot on 21 additional searches, yet both readers lost four latest-report answers. [Keeping every citation label](docs/fixed-positions.md#original-wording) while hiding the older text still cost Ministral the same 19 disagreement answers on the 48 observed pairs.
 
+[Eight messages about two incidents on the same day](docs/crowded.md#reader-results-on-eight-reports) test a different problem. With five slots, prioritizing current notes pushed ten of 16 named answers out of view. Both readers did worse at citing the named reporter and better at giving just the latest submission. [Move the cutoff](reports/length.html) or [inspect exactly what each reader saw](docs/analysis-data.md#see-exactly-what-the-ai-received). A reply can include the right account and still fail to choose it.
+
 Run a quick [recount](integrations/verify_primary.py) from the raw journal and input file with no dependencies.
 
 ```sh

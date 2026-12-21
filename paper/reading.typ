@@ -7,14 +7,14 @@
   link(works.at(key).url,text(fill:ocean,size:10.4pt,box([#sym.bracket.l#(n + 1)#sym.bracket.r])))
 }
 #let article(title,body) = {
-  set document(title:title,date:datetime(year:2026,month:12,day:20))
+  set document(title:title,date:datetime(year:2026,month:12,day:21))
   set page(
     paper: "us-letter",
     margin: (left: 61pt, right: 61pt, top: 60pt, bottom: 56pt),
     header-ascent: 13pt, footer-descent: 14pt,
     header: context {
       grid(columns:(1fr,auto),align:(left,right),smallcap([Conversation Memory Benchmark],color:ocean,size:7.7pt),
-        folio([RESEARCH DRAFT   /   20 DEC 2026]))
+        folio([RESEARCH DRAFT   /   21 DEC 2026]))
       v(3pt)
       rule(color:if counter(page).get().first()==1 { ocean } else { light })
     },

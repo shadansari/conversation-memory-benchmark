@@ -5,15 +5,18 @@
 #let q = goals.qwen.changes.valid_first.any
 #let m = goals.ministral.changes.valid_first.any
 #let z = e.crowded.search
+#let fresh = e.claims.crowded
+#let cq = fresh.qwen.changes.returned_to_valid_first.cited
+#let cm = fresh.ministral.changes.returned_to_valid_first.cited
 #let named = z.named.ranks.valid_first.at("5")
 #let other = z.any.ranks.valid_first.at("5")
 #let source = "https://github.com/thenexuslab/stalebench-release/blob/" + r.revision + "/stalebench/diag_graphiti.py#L43-L53"
 = What if we just change the order?
 
-In *StaleBench*, Murshed found that putting current notes first helped an AI answer questions about current facts #citework("stale"). We used the #link(source)[published code] to move notes marked out of date to the end of our own search results. Could that keep both people’s accounts available?
+In *StaleBench*, Murshed found that putting current notes first helped an AI answer questions about current facts #citework("stale"). We used the #link(source)[published code] to move notes marked out of date to the back of our search results.
 
 == Who gets the first spot?
-For each of the #r.n disagreements, we searched for the first person’s account. We checked the same list against two questions. Which answer appeared in the first note, together with a link to its source?
+We searched for the first person’s account in each disagreement. Which answer appeared in the first note with a link to its source?
 
 #exhibit(
   ([Which report do we want?], [Original order], [Current notes first]),
@@ -26,17 +29,23 @@ For each of the #r.n disagreements, we searched for the first person’s account
 == Did a better rank help the AI?
 We asked for the last report from anyone. We gave the AIs up to five notes from those same searches. In either order, #f.named5.before of #r.n stories showed both answer words and their sources.
 
-The last report reached the top more often. *Both AIs gave fewer correct, cited answers.* Qwen went from #q.before to #q.after and Ministral from #m.before to #m.after out of #q.n. Both did worse even when we checked only which message they cited.
+*Both AIs gave fewer correct, cited answers.* Qwen went from #q.before to #q.after and Ministral from #m.before to #m.after out of #q.n. Both did worse even when we checked only which message they cited.
 
 Arin reported slate for a roof. Ada later reported tile. Both AIs said *tile* until Ada’s note moved to the top. Then both said *slate*. Asked for Ada’s report by name, both got it right either way.
 
 == What if more than five notes turn up?
-We wrote #z.n new situations with eight messages each. This time we ran a separate search for each question. Every list had at least five notes marked current. Putting those first filled every slot the AI could read.
+We wrote #z.n new situations with eight messages each. We ran a separate search for each question. Every list had at least five notes marked current. Putting those first filled every slot.
 
 #aside[
   *Otis says lane two won the relay. Jori says lane four.* When we asked about Otis, his answer came first. Reordering moved it to seventh. An AI allowed to see five notes could no longer cite his message.
 ]
 
-For the named person, the answer word and link appeared in the first five in *#named.literal.before of #z.n* searches before reordering and *#named.literal.after of #z.n* after. In #named.label.loss of the #named.literal.loss losses, the AI could no longer cite the message. For the last report from anyone, all #other.literal.after answers stayed in view.
+The named person’s word and link stayed in the first five in *#named.literal.after of #z.n* searches, down from *#named.literal.before*. In #named.label.loss of #named.literal.loss losses the citation disappeared too. The latest report from anyone stayed in view in all #other.literal.after.
 
-These are follow-up tests. We chose them after seeing the first results.
+#exhibit(
+  ([Correct answers with a citation],[Qwen],[Ministral]),
+  (([What did this person report?], moving(cq.named), moving(cm.named)),
+   ([What was the last report from anyone?], moving(cq.any), moving(cm.any))),
+  (2.4fr,.8fr,.86fr),size:11.65pt,pad:4.3pt,
+)
+#shortcap([Table 2.],[Before → after reordering, out of #z.n. Credit requires a single answer. In #cq.from_lists of Qwen’s #cq.any.gain gains, the right answer was already in its earlier reply, alongside another answer. We chose these follow-ups after seeing the first results.])

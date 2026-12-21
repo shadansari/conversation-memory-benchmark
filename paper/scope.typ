@@ -26,7 +26,7 @@ We went back to the original wording. This time we let Ministral write the notes
    ([Someone else described another day], g.cells.other_event.late.lost, a.cells.other_event.late.lost)),
   (2.6fr,1fr,1.19fr),size:11.8pt,pad:5pt,
 )
-#shortcap([Table 2.],[Losses out of 48 searches of each kind. We counted a loss only if search found the word and the source together and filtering removed the last such result.])
+#shortcap([Table 3.],[Losses out of 48 searches of each kind. We counted a loss only if search found the word and the source together and filtering removed the last such result.])
 
 With Ministral writing, more of the notes we needed survived a disagreement. Many more went missing when someone described a different day. Changing the order no longer gave the latest report an overall advantage at the top of the list.
 

@@ -57,7 +57,7 @@
 #v(7pt)
 #columns(2)[
   == Human review
-  SocialMemBench paired synthetic generation with human checks on every question #refwork("social"). Blank independent worksheets cover 96 late questions and 72 evidence sets. An optional third task covers all 384 main reply occurrences in the late comparison, grouped into 211 distinct judgments. These forms contain no human ratings.
+  SocialMemBench paired synthetic generation with human checks on every question #refwork("social"). Blank independent worksheets cover 96 late questions and 72 evidence sets. An optional third task covers all 384 main reply occurrences in the late comparison, grouped into 211 distinct judgments. A separate audit covers 48 longer questions and 29 sets of notes. No form contains human ratings.
   #colbreak()
   == AI assistance and status
   An AI assistant helped design experiments, write synthetic material and code, run analyses, review prior work and draft this document and its figures. All experimental conversations are fictional. There is no independent adjudication, external replication, human author approval or submission.

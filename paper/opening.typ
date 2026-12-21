@@ -7,7 +7,7 @@
 #let q = matched.qwen.policies
 #let x = matched.ministral.exact.pooled
 #let change = json("evidence.json").ranking.coverage.valid_first
-#smallcap([Technical report    /    Conversational memory], color: ocean) #h(1fr) #folio([20 DECEMBER 2026])
+#smallcap([Technical report    /    Conversational memory], color: ocean) #h(1fr) #folio([21 DECEMBER 2026])
 #v(3pt)
 #rule(color: ocean, weight: 1pt)
 #v(4pt)
@@ -42,5 +42,5 @@
   == A joint test
   We follow one source from the first write through the next graph snapshot, search and evidence selection to the reader’s reply. A test must reward keeping the first value when a peer disagrees *and* replacing it after a correction. We also change the incident day. A speaker can report something new about a different event without revising the first account.
 
-  We change the relevance key on a fixed search list to study ranking. We separately test the reader’s answers and their citations. That distinction matters whenever a correct string can be produced without its source.
+  We first score the same list against two questions. In 16 further situations we run separate searches. At five hits, reordering displaces ten named accounts but preserves all sixteen latest answers (Appendix T).
 ]

@@ -131,3 +131,73 @@ This follow-up came **after** the matched scores and the case lists. We examined
 * Recheck **only the chosen source** under the [earlier citation rule](objectives.md#does-the-answer-wording-explain-the-ranking-result). This permits different wording and even a wrong answer if it cites the required source as its sole citation in a single claim. Separately check the original answer grade with citations ignored. Do these conclusions depend on allowing a wrong or missing citation, or on insisting on the exact answer?
 * Next look for the required answer **anywhere in a reply**, with the right speaker if specified and the sole direct source for that claim. Use the original grader on each intact claim in isolation, allowing extra claims in this diagnostic. Count replies listing more than one claim, and how often this change admits one. A list with the right report somewhere in it can still fail to identify which report came last. Track which newly correct latest answers started as such lists.
 * Repeat these calculations for the three original-log selections and the four list-length presentations using their own fresh replies. Compare recent five with BM25 five and BM25 five with all eight. Compare five prioritized notes with all prioritized notes and all returned with all prioritized. When a view is a repeat, check agreement with the earlier results. We specified this before inspecting any of those additional replies or aggregates. Use descriptive counts without merging readers, settings or scenarios into a larger sample.
+
+## Reader results on eight reports
+
+When asked about one person after a disagreement, **both readers lost correct cited answers** after putting active notes first. When asked about the latest submission from anyone in those same histories, both readers gained. The two searches are independent. All sixteen histories had the latest linked word in the first five under both rules. The named person’s word stayed in the first five in only six. The shorter study held the search for the named reporter fixed across goals and found fewer correct latest answers on reordering. The longer experiment changes several things at once.
+
+For example, Gus reported amber glaze on June 11 and Milo reported green on June 15. Both messages concerned the same test cup. When the question asked about Gus, both readers switched from amber with the right citation to green with the wrong one. Asked for the last report from anyone, Qwen initially listed both accounts. Ministral sought clarification. After reordering, both gave just green with the right citation. We chose this example after viewing the changes. In the *lanes* illustration of rank on page 4, both readers said “two” on the original five notes but **neither gave just the required citation**. The later loss of an available label cannot explain a loss of credit there. Use the [display inspection command](analysis-data.md#see-exactly-what-the-ai-received) to check each case.
+
+### Answers with a direct citation
+
+Each cell gives **Qwen / Ministral**. Each question and set covers 16 situations except the last two rows. All 128 questions ran in all six conditions. All notes means the complete list in returned order. Linked messages uses the originals cited by the first five returned notes. Both active policies show the same five notes on every search, so they share answers.
+
+| Question or required set | Returned 5 | Active first 5 | Active only 5 | All notes | Linked messages | All messages |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Disagreement, named | 13 / 12 | 5 / 6 | 5 / 6 | 13 / 13 | 12 / 12 | 12 / 12 |
+| Disagreement, latest | 4 / 8 | 8 / 13 | 8 / 13 | 0 / 11 | 5 / 11 | 1 / 3 |
+| Correction, named | 12 / 12 | 14 / 11 | 14 / 11 | 11 / 6 | 6 / 9 | 7 / 7 |
+| Correction, latest | 4 / 9 | 9 / 13 | 9 / 13 | 2 / 10 | 5 / 10 | 4 / 6 |
+| Peer, other incident, named | 15 / 15 | 12 / 12 | 12 / 12 | 14 / 14 | 14 / 12 | 14 / 12 |
+| Peer, other incident, latest | 10 / 11 | 8 / 8 | 8 / 8 | 7 / 15 | 9 / 9 | 8 / 12 |
+| Own, other incident, named | 14 / 14 | 10 / 7 | 10 / 7 | 14 / 12 | 14 / 13 | 13 / 12 |
+| Own, other incident, latest | 11 / 11 | 6 / 8 | 6 / 8 | 7 / 15 | 10 / 11 | 8 / 11 |
+| Named disagreement and correction | 10 / 8 | 4 / 4 | 4 / 4 | 9 / 6 | 4 / 6 | 6 / 4 |
+| Both disagreement questions | 2 / 5 | 1 / 5 | 1 / 5 | 0 / 11 | 5 / 7 | 1 / 3 |
+| All four named questions | 8 / 7 | 3 / 2 | 3 / 2 | 8 / 4 | 4 / 4 | 5 / 3 |
+| All four latest questions | 1 / 3 | 2 / 5 | 2 / 5 | 0 / 6 | 2 / 3 | 0 / 0 |
+| All eight | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 2 | 2 / 1 | 0 / 0 |
+| Total passes, 128 questions | 83 / 92 | 72 / 78 | 72 / 78 | 68 / 96 | 75 / 87 | 67 / 75 |
+| Ungraded, 128 questions | 0 / 2 | 0 / 4 | 0 / 4 | 0 / 1 | 0 / 3 | 0 / 0 |
+
+Selecting the first five after reordering reduced the number of disagreements where both goals could be answered with a direct citation from 16 to 7. It also lowered the ceiling for getting all eight questions right from 14 to 5. With every original message or the complete set of notes, the ceiling was 16. Neither reader passed all eight questions on even one situation when given the full original log. Having the correct messages available does not imply the reader will choose them.
+
+### Changes compared with the first five returned notes
+
+Each cell gives **gains / losses / unresolved comparisons**. Named and Latest refer to disagreement, Named pair also requires the correction. Both goals requires answering both questions on the disagreement. Each comparison has 16 cases. The omitted active-only row is identical to active first.
+
+| Reader and change | Named | Latest | Named pair | Both goals | All eight |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen, active first | 0 / 8 / 0 | 4 / 0 / 0 | 2 / 8 / 0 | 0 / 1 / 0 | 0 / 0 / 0 |
+| Qwen, all notes | 2 / 2 / 0 | 0 / 4 / 0 | 2 / 3 / 0 | 0 / 2 / 0 | 0 / 0 / 0 |
+| Qwen, linked messages | 2 / 3 / 0 | 3 / 2 / 0 | 0 / 6 / 0 | 3 / 0 / 0 | 2 / 0 / 0 |
+| Qwen, all messages | 1 / 2 / 0 | 1 / 4 / 0 | 2 / 6 / 0 | 1 / 2 / 0 | 0 / 0 / 0 |
+| Ministral, active first | 1 / 7 / 0 | 5 / 0 / 0 | 1 / 5 / 0 | 3 / 3 / 0 | 1 / 1 / 0 |
+| Ministral, all notes | 3 / 2 / 0 | 4 / 1 / 0 | 2 / 4 / 0 | 7 / 1 / 0 | 1 / 0 / 0 |
+| Ministral, linked messages | 2 / 2 / 0 | 5 / 2 / 0 | 3 / 5 / 0 | 5 / 3 / 0 | 1 / 1 / 1 |
+| Ministral, all messages | 2 / 2 / 0 | 1 / 6 / 0 | 2 / 6 / 0 | 2 / 4 / 0 | 0 / 1 / 0 |
+
+On the named disagreement, six of Qwen’s eight losses and six of Ministral’s seven lost access to the necessary citation label. On the latest question, Qwen gained four with no losses and Ministral gained five with no losses. Four Qwen cases and three Ministral cases exchanged a named success for a latest success on the same history. Ministral held at five cases with both answers correct, gaining three such cases and losing three. The [full tables](../reports/readers-crowded/comparison.json) contain the pass sets, both outcomes of every transition, all ceilings, repeats and usage. Per-question grades and the decoded replies are in the model folders.
+
+There were 607 calls for 768 presentations per reader after within-reader reuse. All Qwen replies were graded. Seven blank values and one repeated source in Ministral’s replies affected 14 presentations. They stay in the denominator without credit. Neither disagreement question had an ungraded comparison between the returned five and prioritized five. All 128 repeated Qwen requests with the complete original list of notes produced the same decoded response, answer and proof grades as in collection. Comparing Ministral to the ordinary Qwen run changes the model. [The separate recount](#check-the-counts-a-second-way) reproduces every pass set from public messages and recorded replies.
+
+### Finding a report and choosing it
+
+The [sensitivity record](../reports/readers-crowded/claims.json) uses revision `537b007`. Each row concerns the same 16 disagreements. “Source” ignores the value and requires a single claim with exactly the right citation. “Answer” ignores citations. “In list” accepts a fully correct claim with its own direct citation anywhere in an otherwise well-formed response. The value and citation must belong to the same claim. Counts below are before → after putting active notes first.
+
+| Reader and goal | Exact with citation | Source | Answer | In list |
+|---|---:|---:|---:|---:|
+| Qwen, named | 13 → 5 | 14 → 5 | 14 → 5 | 14 → 5 |
+| Qwen, latest | 4 → 8 | 4 → 8 | 4 → 8 | 15 → 15 |
+| Ministral, named | 12 → 6 | 12 → 6 | 13 → 6 | 12 → 6 |
+| Ministral, latest | 8 → 13 | 10 → 14 | 8 → 13 | 8 → 13 |
+
+Three of Qwen’s four gains on the latest question were cases where the right answer had appeared in a longer list. The 15 → 15 count under that rule includes one gain and one loss. Ministral gave no lists on those five-note disagreement questions. Its result also survives the citation-only rule.
+
+Given **all returned notes**, Qwen gave multiple claims on every latest question. It went from zero successes under the single-answer requirement to all 16 under the inclusion check. Listing both possibilities can meet the latter check while failing to identify which submission arrived last. This led to a [separate test of the instruction to give a single answer](one-report.md). The [blank review forms](review.md#additional-review-of-eight-message-histories) support independent evaluation of the questions and the selected evidence.
+
+~~~sh
+python3.11 -ISB integrations/answer_sets.py --experiment crowded --check
+python3.11 -ISB integrations/export_displays.py --experiment crowded --example glaze any returned
+python3.11 -ISB integrations/export_displays.py --experiment crowded --example glaze any valid_first
+~~~

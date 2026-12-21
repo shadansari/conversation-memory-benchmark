@@ -29,7 +29,7 @@
 #let folio(body) = text(font: mono, size: 7.25pt, tracking: 0.38pt, fill: muted, body)
 #let rule(color: light, weight: 0.65pt) = line(length: 100%, stroke: (paint: color, thickness: weight))
 #let setup(title, short, body) = {
-  set document(title: title, date: datetime(year: 2026, month: 12, day: 20))
+  set document(title: title, date: datetime(year: 2026, month: 12, day: 21))
   set page(
     paper: "us-letter",
     margin: (left: 51pt, right: 51pt, top: 55pt, bottom: 52pt),

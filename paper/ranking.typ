@@ -58,5 +58,5 @@
 ]
 #v(5pt)
 #note(pad: 8pt)[
-  *Could both reports fit?* Zhai et al. #refwork("subtopic") compare coverage with the best attainable order. Suppose one list must serve both questions. In all #d.budget.literal.needed exchanges at rank one, no single hit anywhere on the list carried both linked values. A choice was unavoidable at that depth. With two hits, #joint("returned",2) returned lists and #joint("valid_first",2) reordered lists covered both targets out of #b.returned.at("1").budget possible. With five hits, both orders attained that limit. Dropping ended hits left #joint("valid_only",5) lists covering both. Those losses cannot be explained by the five-hit limit.
+  *Could both reports fit?* Zhai et al. #refwork("subtopic") compare coverage with the best attainable order. Suppose one list must serve both questions. In all #d.budget.literal.needed exchanges at rank one, no single hit anywhere on the list carried both linked values. A choice was unavoidable at that depth. With two hits, #joint("returned",2) returned lists and #joint("valid_first",2) reordered lists covered both targets out of #b.returned.at("1").budget possible. With five hits, both orders attained that limit. Dropping ended hits left #joint("valid_only",5) lists covering both. With eight messages, a five-hit limit can also bind after reordering (Appendix T).
 ]

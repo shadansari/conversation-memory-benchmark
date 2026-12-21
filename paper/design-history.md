@@ -48,6 +48,8 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Five versus the full list | `ed1320c`, `6a4821b`, `0e34f76` | We implemented the additional comparison before collecting its replies. We selected the swimming example from the graph rankings and added it to the short paper before examining the eight-message reader results. |
 | Human review and display inspection | `c5a93aa`, `94d1ed0` | We prepared the eight-message worksheets after the search results and the display exporter after completing the earlier reader comparisons. These are audit aids. No human ratings are included. |
 | Topic sensitivity | `5a6c7f6`, `11a7827` | After the two wordings and the main topic table, we read Goyal and CoMMA. Goyal’s analysis of speaker links prompted a [check omitting each topic](../docs/concentration.md). We saved its design before computing those omissions. |
+| Eight-report replies | `537b007` | We counted paired answer changes and looked at *lanes*, *raceflag*, *glaze* and *inlay* before specifying a check for multiple claims. We selected *glaze* to illustrate how the same change affects both goals. |
+| A single answer | `f315eec`, `b635aae`, `b9afc09` | Qwen’s reply lists on the full set of notes prompted the [instruction test](../docs/one-report.md). Before constructing the new requests, we replaced a proposed term that would have repeated the answer in *beacon*. The [claim comparison](../docs/crowded.md#finding-a-report-and-choosing-it) checks the original results. |
 
 ## Check the historical files
 

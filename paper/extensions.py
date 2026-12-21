@@ -491,3 +491,82 @@ def topic_ranges(read,populations):
                         "Different topic range")
         out[tag]=item["ranges"]
     return out
+
+
+def claim_sets(read,phase,summary):
+    data = read("readers-"+phase+"/claims.json")
+    result = {}
+    for model,r in data.items():
+        views,shifts = {},{}
+        for p,groups in r["views"].items():
+            views[p]={}
+            for k,v in groups.items():
+                sets = {g:set(s) for g,s in v["passed"].items()}
+                primary = summary["views"][p][model]["tests"]["disagree_"+k]
+                require(len(sets["cited"])==primary["passed"] and len(v["ungraded"])==primary["open"]
+                        and sets["cited"]<=sets["citation_only"] and sets["cited"]<=sets["visible"]
+                        and sets["in_list"]-sets["cited"]==set(v["added"])<=set(v["multiple"])
+                        and sets["in_list"]==sets["cited"]|set(v["added"]),"Different claim totals")
+                views[p][k] = dict({g:len(s) for g,s in sets.items()},ungraded=len(v["ungraded"]),
+                                    added=len(v["added"]),multiple=len(v["multiple"]))
+        for key,tests in r["changes"].items():
+            start,end = key.split("_to_")
+            shifts[key] = {}
+            for test,row in tests.items():
+                cases = {g:change(row[g]) for g in ("named","any","both")}
+                for g in ("named","any"):
+                    require((cases[g]["before"],cases[g]["after"])==
+                            (views[start][g][test],views[end][g][test]),"Different choice comparison")
+                require(set(row["switches"])==set(row["named"]["losses"]) & set(row["any"]["gains"]),
+                        "Unmatched named and latest changes")
+                shifts[key][test]=dict(**cases,swaps=len(row["switches"]),from_lists=len(row["from_lists"]))
+        result[model]=dict(views=views,changes=shifts,controls=r["controls"])
+    require(set(result)==set(MODELS),"Missing claim reader")
+    return result
+
+
+def instruction(read,claims,graph):
+    data = read("readers-single/comparison.json")
+    base,readers = {},{}
+    plan = data["plan"]
+    require(len(plan["stories"])==16 and plan["occurrences"]==256 and
+            set(data["readers"])==set(MODELS),"Different instruction schedule")
+    for name,r in data["readers"].items():
+        earlier = claims[name]
+        base[name] = {}
+        require(r["repeats"]["n"]==128 and r["usage"]["calls"]==plan["calls"] and
+                sum(r["formats"].values())==r["usage"]["occurrences"]==plan["occurrences"],
+                "Missing instruction checks")
+        views = {}
+        for p,v in r["views"].items():
+            counts = {}
+            original = earlier["views"][p]
+            for t,by_goal in v["counts"].items():
+                counts[t] = {g:{k:len(a) for k,a in groups.items()} for g,groups in by_goal.items()}
+                counts[t]["both"] = len(set(by_goal["named"]["cited"]) & set(by_goal["any"]["cited"]))
+            changes = {}
+            for test,record in v["changes"].items():
+                changes[test] = {}
+                for goal in ("named","any","both"):
+                    pair = change(record[goal])
+                    if goal!="both" or test=="cited":
+                        expected = [counts[t][goal] if goal=="both" else counts[t][goal][test]
+                                    for t in ("original","single")]
+                        require([pair["before"],pair["after"]]==expected and pair["n"]==16,
+                                "Instruction comparison differs from answer sets")
+                    changes[test][goal] = pair
+            if not r["repeats"]["response"]:
+                require(all(counts["original"][g][k]==original[g][k]
+                            for g in ("named","any") for k in ("multiple","cited","visible","citation_only","in_list")),
+                        "Earlier claims and repeat control differ")
+            views[p] = dict(counts=counts,changes=changes)
+            base[name][p] = dict(original)
+        tr = earlier["changes"]["returned_to_valid_first"]["cited"]["both"]
+        base[name]["returned"]["both"]=tr["before"]
+        base[name]["valid_first"]["both"]=tr["after"]
+        for p in ("ten","full"):
+            base[name][p]["both"]=graph["views"][p][name]["tests"]["goals"]["passed"]
+        reordered = {version:{goal:change(tests["cited"][goal]) for goal in ("named","any","both")}
+                     for version,tests in r["reordered"].items()}
+        readers[name]=dict(views=views,reordered=reordered,repeats=r["repeats"],usage=r["usage"],formats=r["formats"])
+    return dict(base=base,readers=readers,calls=plan["calls"],presentations=plan["occurrences"])

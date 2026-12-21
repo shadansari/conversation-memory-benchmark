@@ -40,6 +40,28 @@ def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_objectives(phase):
+    run("-IS", "integrations/crossread.py","--experiment","goal-"+phase)
+    for script in ("objectives","goal_rank"):
+        run("-IS", "integrations/"+script+".py", "--experiment",phase, "--check")
+    folder="readers-goal-"+phase
+    data = expected(folder+"/comparison.json")
+    ranking = expected(folder+"/ranks.json")
+    revised = phase == "wording"
+    check((data["plan"]["calls"],data["plan"]["questions"],data["plan"]["occurrences"]) ==
+          (471 if revised else 429,144,576) and not ranking["missing"] and len(ranking["observed"]) == 48,
+          phase+" · Changed contributor in the question only, with 48 shared lists")
+    for model,scores in (("qwen",(8,0) if revised else (3,0)),
+                         ("ministral",(7,2) if revised else (4,0))):
+        group = ranking["readers"][model]["valid_first"]["any"]
+        promoted = group["matrix"]["promoted"]
+        check((len(promoted["loss"]),len(promoted["gain"])) == scores and
+              sum(len(v) for v in promoted.values()) == (28 if revised else 21) and
+              all(x["same_notes"] and x["same_headers"] for x in group["cases"].values()) and
+              sum(x["presentation"] == "order" for x in group["cases"].values()) == (30 if revised else 23),
+              phase+" · "+model+" answers after the latest report moved into first place")
+
+
 def verify_positions(phase):
     run("-IS", "integrations/crossread.py", "--experiment", "positions-"+phase)
     run("-IS", "integrations/fixed_positions.py", "--experiment", phase, "--check")
@@ -268,6 +290,7 @@ def main():
     verify_transfer()
     for phase in ("study","wording"):
         verify_positions(phase)
+        verify_objectives(phase)
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
     run("-IS", "integrations/stability.py", "--check")

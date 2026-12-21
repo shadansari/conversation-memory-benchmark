@@ -101,3 +101,33 @@ The [rank and answer check](../reports/readers-goal-study/ranks.json) found that
 Neither reader gained a single latest-report answer from reordering. The four losses for Qwen were *cargo*, *plinth*, *roof* and *stamp*. For Ministral they were *paving*, *ribbon*, *roof* and *weather*. All but *stamp* moved the latest report's word and source from second to first. For *stamp* the rank went from third to second. In each loss the reply cited the earlier message. The same model still answered the peer question correctly in both orders in each affected case. Restricting the question to the original author gave unchanged answers by pass status for Qwen and one gain for Ministral.
 
 For example, Arin reported slate for the shed roof and Ada later reported tile. The four notes initially described slate, tile, Arin's visit and Ada's visit, in that order. The ranking change moved the slate note to the end. Both models switched from tile with Ada’s message to slate with Arin’s when asked for the last submission. Both still answered tile for Ada and slate for Arin by name. This example was chosen after examining both sets of losses. We cannot identify an attention mechanism or explain why one ordering was easier. All comparisons reuse a list retrieved with the original author question. A fresh search for the latest submission could rank a different pool.
+
+### Changing only the wording of the second message
+
+We retained the same three question forms and the same 48 situations. The [second run](../reports/readers-goal-wording/comparison.json) used newly built graphs. Each reader saw 576 presentations requiring 471 distinct calls. These include 18 identical input pairs under returned and valid first per question. All 30 changed presentations moved notes and retained the same words and source headers. See the [rank and answer table](../reports/readers-goal-wording/ranks.json).
+
+| Reader and evidence | First | Any | Peer | Pair | All |
+|---|---:|---:|---:|---:|---:|
+| Qwen · returned | 41 | 41 | 41 | 38 | 38 |
+| Qwen · valid first | 42 | 34 | 41 | 32 | 32 |
+| Qwen · valid only | 16 | 41 | 41 | 15 | 15 |
+| Qwen · originals | 42 | 45 | 45 | 42 | 42 |
+| Ministral · returned | 37 | 34 | 38 | 32 | 32 |
+| Ministral · valid first | 38 | 29 | 34 | 29 | 29 |
+| Ministral · valid only | 12 | 36 | 36 | 11 | 11 |
+| Ministral · originals | 37 | 42 | 41 | 37 | 36 |
+
+Only 20 lists after removal allowed the first source to be cited, while all 48 retained the second label. Qwen lost 25 first-author passes and 23 of those lost the label. It gained one latest submission and lost one. The first loss and latest gain coincided only on *marbles*. Ministral lost 23 first-author answers, 22 without the label. Two passes went ungraded. It gained four and lost two latest submissions. A first loss coincided with a latest gain on *case*, *heading* and *loaf*. Three blank responses from Ministral affected five first-author presentations. The *drive* reply was shared by the three derived views. The other two were *roof* and *bloom* after removal. Other replies were graded.
+
+| Where the latest word and source ranked | Cases | Qwen before → after | Ministral before → after |
+|---|---:|---:|---:|
+| Reached first | 28 | 24 → 16 | 22 → 17 |
+| Stayed first | 3 | 3 → 3 | 2 → 2 |
+| Below first or absent in both | 17 | 14 → 15 | 10 → 10 |
+| All | 48 | 41 → 34 | 34 → 29 |
+
+For the latest submission, reordering put the linked word first on 31 searches instead of three. On those 28 promotions Qwen lost eight answers and gained none. Its one gain elsewhere was *marbles*, with a move from fourth to second. Ministral lost seven and gained two, all on promotions. In five losses it cited the first report. In the other two the cited source stayed correct. “Roman numerals” replaced “Roman” on *clock* and “linen fiber” replaced “linen” on *loom*. These are strict grading failures. Allowing these longer values alone cannot explain the five changes of cited source.
+
+For seven of the eight Qwen losses and four of the seven Ministral losses, the peer question still elicited the correct answer in both orders. No individual latest-report loss was shared by both readers on the new wording. Qwen lost *roof* and *plinth* under both wordings. Ministral lost *ribbon* under both. The direction of an aggregate change can be stable even when individual errors move.
+
+Rebuild the second table from the same commands above by replacing `study` with `wording` in the experiment and paths. Neither comparison claims that an assistant should move older material later or earlier by default. The reader can react to position, to how the question refers to a contributor, and to the words and structure of the supplied notes.

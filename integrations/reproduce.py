@@ -289,8 +289,19 @@ def main():
           "Four-branch text protocol with branch-invariant query IDs")
     run("-IS", "integrations/log_search.py", "--check")
     check(True, "Eight-message original log search by time, name and BM25")
-    eight = recount_crowded("log")
-    verify_longer(eight,("crowded","log"))
+    eight = recount_crowded("depth")
+    verify_longer(eight,("crowded","log","depth"))
+    depth = expected("readers-depth/comparison.json")["readers"]
+    for name,after,recovered,restored in (("qwen",12,8,7),("ministral",15,9,8)):
+        r = depth[name]
+        controls = r["controls"]
+        tests = r["changes"]
+        increases = [tests[g]["five_to_all_first"] for g in ("disagree_named","displaced","missing_label")]
+        check(all(v==dict(n=128,grade=[],response=[]) for v in controls.values()) and
+              [v["after"] for v in increases]==[after,recovered,restored] and
+              increases[0]["gains"]==increases[1]["gains"] and
+              len(tests["disagree_any"]["five_to_all_first"]["losses"])==7,
+              name+" · Label recovery, displaced reports and full-order repeats")
     run("-IS","integrations/log_overlap.py","--check")
     overlap = expected("readers-log/overlap.json")["groups"]
     check(overlap["both"]["n"]==4 and overlap["added"]["n"]==12 and

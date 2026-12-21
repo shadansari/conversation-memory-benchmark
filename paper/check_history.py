@@ -53,7 +53,13 @@ def main():
              "4bbaaf4":("log_read.py","crowded_compare.py"),
              "3af84dd":("receipt_order.py",),
              "ed1320c":("list_length.py","depth_read.py"),
-             "b9afc09":("one_report.py","answer_sets.py")}
+             "b9afc09":("one_report.py","answer_sets.py"),
+             "3b99289":("date_positions.py",),
+             "0dea787":("source_layout.py",),
+             "72bb11b":("layout_compare.py","verify_layout.py"),
+             "8ba898a":("version_cues.py",),
+             "5c8b073":("cue_evidence.py","verify_cues.py"),
+             "c4d1d79":("cue_read.py","verify_cue_read.py")}
     for ref,names in files.items():
         for name in names:
             path = "integrations/"+name

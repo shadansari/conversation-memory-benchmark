@@ -25,6 +25,12 @@ Literature checked through 20 December 2026. This comparison covers selected clo
 
 These four papers were considered when revising the argument after the main results. A-TMA also appeared in the earlier landscape. The StaleBench functions and the GateMem auxiliary rules are separate executable comparisons. All data, responses and keys used here come from this synthetic study.
 
+## Matched controls and question weighting
+
+[Panda, TWIST §§3.1–3.4](https://arxiv.org/pdf/2609.28575v1#page=4) distinguishes contradiction, revision and coexistence. Its proposed Track C asks for a current belief, its history and separate answers when apparent updates can both hold. The reported draft-vetting experiments in that version concern Track B. Matched controls for overreaction already exist. Our test sends the same purported final value under a different author, traces one returned source and checks the report that can still be cited while a disagreement remains unresolved. It can be applied even when neither underlying world claim is established. A result on our setup cannot supply a Track C score.
+
+[Ethayarajh and Jurafsky](https://aclanthology.org/2020.emnlp-main.393/) ask how aggregate evaluations relate to user needs. [Jung et al., §4.2](https://arxiv.org/pdf/2604.21769v1#page=10) let users adjust the weight of prompt categories in a leaderboard. Our [weighting comparison](mix.md) changes how often two questions count for a single reader, holding all of its answers fixed. Weighting and interactive exploration are established methods. We added these two comparisons with earlier work after inspecting the original matched results.
+
 ## Other checks that affect the claim
 
 [Gardner et al.](https://aclanthology.org/2020.findings-emnlp.117/) and [Ribeiro et al.](https://aclanthology.org/2020.acl-main.442/) established contrast sets and behavioral testing as ways to find local failures in NLP. The new element to evaluate is whether using two reporters with interchangeable message bodies helps diagnose the path from graph validity through search and evidence selection to an attributed answer. A paired design by itself is established practice.

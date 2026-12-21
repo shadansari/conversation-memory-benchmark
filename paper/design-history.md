@@ -32,6 +32,8 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Shared evidence budget | `cee4f61` | The [two-target coverage check](../docs/evidence-budget.md) followed the observed first-rank exchanges. The alternative writer was still running. We specified the categories before examining its graph results and before the rephrased and eight-report experiments. |
 | After both writers | `bdd3525` | The [date audit](../docs/writer-dates.md) followed inspection of both writers’ date patterns and the offsets between peer branches. It preceded collection of the rephrased histories. |
 | Fixed evidence positions | `b58f6f4` | We read Jiang et al. after both writers’ results and the first unchanged reader repeat. The [presentation comparison](../docs/fixed-positions.md) specifies the conditions and the two-hit subset before the inference for it and before the rephrased graphs. |
+| Rephrased graph results | `d57d0ba` | We compared the first writes and graph coverage before examining the second reader run. Only one distinct first-write request gave different recorded output, across five branches of one situation. |
+| Question mix | `b995eea` | We specified a [weighting sensitivity](../docs/mix.md) for disagreement and correction after inspecting original reader scores and both Qwen graph runs. Rephrased reader calls were in progress. |
 
 ## Check the historical files
 

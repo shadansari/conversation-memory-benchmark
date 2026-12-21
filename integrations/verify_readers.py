@@ -17,9 +17,9 @@ def raw(path):
         yield from map(json.loads,stream)
 
 
-def targets():
+def targets(experiment="study"):
     key = design()
-    rows = raw(ROOT/"reports/study/graphiti.jsonl.gz")
+    rows = raw(ROOT/"reports"/experiment/"graphiti.jsonl.gz")
     seen = {s:set() for s in key}
     expected = {}
     for _,one,two,_,late in zip(*([rows]*5),strict=True):
@@ -44,10 +44,10 @@ def targets():
     return set(key),expected,{s for s,v in seen.items() if v==all_five}
 
 
-def recount(model,complete=False):
-    scheduled,expected,all_five = targets()
+def recount(model,complete=False,experiment="study"):
+    scheduled,expected,all_five = targets(experiment)
     key = all_five if complete else scheduled
-    folder = ROOT/"reports/readers-study"/model
+    folder = ROOT/"reports"/("readers-"+experiment)/model
     answers = list(raw(folder/"answers.jsonl.gz"))
     links = json.loads((folder/"analysis.json").read_bytes())["rows"]
     results = {}
@@ -76,10 +76,11 @@ def recount(model,complete=False):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--experiment",choices=("study","wording"),default="study")
     cli.add_argument("--complete",action="store_true",help="require all five successful graphs")
     cli.add_argument("--brief",action="store_true",help="omit lists of case names")
     args = cli.parse_args()
-    result = {m:recount(m,args.complete) for m in ("qwen","ministral")}
+    result = {m:recount(m,args.complete,args.experiment) for m in ("qwen","ministral")}
     if args.brief:
         for table in result.values():
             for row in table.values():

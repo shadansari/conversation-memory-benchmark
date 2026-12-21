@@ -1,4 +1,5 @@
 """Short, standalone recount from the two raw files. No benchmark or scoring imports."""
+import argparse
 from collections import Counter
 from datetime import datetime
 import gzip
@@ -40,12 +41,12 @@ def design():
     return key
 
 
-def recount():
+def recount(experiment="study"):
     key = design()
     pair = {}
     lost = []
     total = Counter()
-    with gzip.open(ROOT/"reports/study/graphiti.jsonl.gz") as f:
+    with gzip.open(ROOT/"reports"/experiment/"graphiti.jsonl.gz") as f:
         records = map(json.loads, f)
         for batch in zip(*([records]*5),strict=True):
             reset, first, second, early, late = batch
@@ -79,7 +80,7 @@ def recount():
                     total["lost_no_label"] += not can_cite
                     total["lost_cited_and_no_label"] += cited and not can_cite
     if len(pair) != 2*len(key) or len(key) != 48:
-        raise ValueError("Missing critical branch in the original study")
+        raise ValueError("Missing critical branch in this study")
     for story in key:
         d,c = pair[story,"disagree"],pair[story,"correction"]
         total["ordinary_pairs"] += d[0] and c[0]
@@ -88,4 +89,7 @@ def recount():
 
 
 if __name__ == "__main__":
-    print(json.dumps(recount(),sort_keys=True,indent=2))
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--experiment", choices=("study","wording"), default="study",
+                     help="Both schedules use the same design, first source and answer key")
+    print(json.dumps(recount(cli.parse_args().experiment),sort_keys=True,indent=2))

@@ -53,3 +53,7 @@ To compare like changes, find the subset with a matching first graph snapshot ac
 This comparison describes what else changed when a label disappeared. It cannot isolate the effect of hiding a label from the effect of hiding a sentence, shortening a list or remapping the surviving label. Subsets selected by a graph outcome are unsuitable for estimating a treatment effect.
 
 The [original breakdown](../reports/matched.md#the-same-first-source-can-play-opposite-roles) also records whether each actual request changed. Recompute from the completed journals with `python3.11 -ISB integrations/first_source.py --experiment study --check`. Use `wording` for the separate rephrasing check after computing its pattern and grading tables.
+
+## Recounting the rephrased second reports
+
+The same small scripts accept `--experiment wording`. The messages change but the correct reports, values and senders do not. Using the graph journal alone with the fixed answer design, we counted 37 ordinary cited pairs before filtering. In 20 of 48 pairs both correct citations were still accessible after removing ended facts. On disagreement the same removal excluded the last required label in 28 situations, 23 of which had a correct answer and citation in the ordinary run. The [rephrasing analysis](wording.md) checks the first write before the changed words appeared.

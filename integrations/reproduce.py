@@ -76,22 +76,23 @@ def verify_matched(phase):
           all(value["presentations"] == 16*path["observed"] for value in audits.values()) and
           len(set(value["distinct_calls"] for value in audits.values())) == 1,
           phase + " · Graph paths, answer receipts, policies, proof criteria and incompatible requests")
-    if phase == "study":
-        complete = json.loads(run("-IS", "integrations/verify_readers.py", "--complete"))
+    if phase in ("study", "wording"):
+        script = ("-IS", "integrations/verify_readers.py", "--experiment", phase)
+        complete = json.loads(run(*script, "--complete"))
         groups = expected(f"readers-{phase}/populations.json")["complete"]
         for model,data in complete.items():
             scores = groups["readers"][model]["exact"]["policies"]
-            check(all(item["n"]==groups["n"]==47 and item["count"]==scores[v]["pair"] and
+            check(all(item["n"]==groups["n"]==len(path["early"]["complete"]) and item["count"]==scores[v]["pair"] and
                       all(item[b]==scores[v][b] for b in ("disagree","correction")) and
                       item["pairs"]==matrix["readers"][model]["policies"][v]["pair_on_complete"]
-                      for v,item in data.items()),"Matched reader recount on complete situations · " + model)
-        counts = json.loads(run("-IS", "integrations/verify_readers.py"))
+                      for v,item in data.items()),phase + " · Recount on complete situations · " + model)
+        counts = json.loads(run(*script))
         for model,data in counts.items():
             p = matrix["readers"][model]["policies"]
             check(all(entry["pairs"] == p[view]["groups"]["pair"]["passed"] and
                       all(entry[b] == p[view]["branches"][b]["late"]["cited"] for b in ("disagree","correction"))
                       for view,entry in data.items()) and len(data) == 4,
-                  "Separate count from reply records and call links · " + model)
+                  phase + " · Recount from reply records and call links · " + model)
 
 
 def main():
@@ -181,12 +182,22 @@ def main():
     run("-IS", "integrations/writer_dates.py", "--experiment", "wording", "--check")
     run("-IS", "integrations/wording_audit.py", "--first-only", "--check")
     initial = expected("wording/first-write.json")
+    recount = json.loads(run("-IS", "integrations/verify_primary.py", "--experiment", "wording"))
     changes = expected("wording/path.json")
     check(initial["n"] == initial["same_inputs"] == 239 and initial["calls_compared"] == 493 and
           initial["distinct_changed"] == 1 and initial["affected"] == ["soundcheck"] and
           changes["planned"] == changes["observed"] == 240 and changes["resources"]["total"]["n"] == 2430 and
           changes["branches"]["disagree"]["late"]["lost"] == 30,
           "Rephrased second reports · all branches and the repeated first-write control")
+    changed = [r for r in changes["rows"] if r["branch"] == "disagree" and r["late"]["lost"]]
+    ordinary = {b:{r["story"] for r in changes["rows"] if r["branch"] == b and r["late"]["cited"]}
+                for b in ("disagree", "correction")}
+    check(recount["loss_cases"] == sorted(r["story"] for r in changed) and recount["before"] == 46
+          and recount["kept"] == 16 and recount["ordinary_pairs"] ==
+          len(ordinary["disagree"] & ordinary["correction"]) == 37 and
+          recount["lost_ordinary_cited"] == 25 and recount["lost_no_label"] == 28 and
+          recount["lost_cited_and_no_label"] == 23 and recount["both_labels_still_available"] == 20,
+          "Rephrased histories · Standalone recount matches the graph journal")
     for experiment in ("study", "alternate", "wording"):
         run("-IS", "integrations/check_stalebench.py", "--experiment", experiment, "--check", *source)
         run("-IS", "integrations/evidence_budget.py", "--experiment", experiment, "--check")

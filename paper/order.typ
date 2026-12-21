@@ -16,7 +16,7 @@
 In *StaleBench*, Murshed found that putting current notes first helped an AI answer questions about current facts #citework("stale"). We used the #link(source)[published code] to move notes marked out of date to the back of our search results.
 
 == Who gets the first spot?
-We searched for the first person’s account in each disagreement. Which answer appeared in the first note with a link to its source?
+We searched for the first person’s account in each disagreement. Did the top note give the answer and link to the right message?
 
 #exhibit(
   ([Which report do we want?], [Original order], [Current notes first]),
@@ -37,10 +37,10 @@ Arin reported slate for a roof. Ada later reported tile. Both AIs said *tile* un
 We wrote #z.n new situations with eight messages each. We ran a separate search for each question. Every list had at least five notes marked current. Putting those first filled every slot.
 
 #aside[
-  *Otis says lane two won the relay. Jori says lane four.* When we asked about Otis, his answer came first. Reordering moved it to seventh. An AI allowed to see five notes could no longer cite his message.
+  *Otis says lane two won the relay. Jori later says lane four.* Reordering moved Otis’s note from first to seventh. With five slots, neither AI could cite Otis. With all the notes, both AIs cited him correctly. They also cited him when we asked for the latest report. That one came from Jori.
 ]
 
-The named person’s word and link stayed in the first five in *#named.literal.after of #z.n* searches, down from *#named.literal.before*. In #named.label.loss of #named.literal.loss losses the citation disappeared too. The latest report from anyone stayed in view in all #other.literal.after.
+The named person’s word and link stayed in the first five in *#named.literal.after of #z.n* searches, down from *#named.literal.before*. In #named.label.loss of the #named.literal.loss losses the citation disappeared too. All #other.literal.after latest reports stayed in view.
 
 #exhibit(
   ([Correct answers with a citation],[Qwen],[Ministral]),
@@ -48,4 +48,4 @@ The named person’s word and link stayed in the first five in *#named.literal.a
    ([What was the last report from anyone?], moving(cq.any), moving(cm.any))),
   (2.4fr,.8fr,.86fr),size:11.65pt,pad:4.3pt,
 )
-#shortcap([Table 2.],[Before → after reordering, out of #z.n. Credit requires a single answer. In #cq.from_lists of Qwen’s #cq.any.gain gains, the right answer was already in its earlier reply, alongside another answer. We chose these follow-ups after seeing the first results.])
+#shortcap([Table 2.],[First five notes before → after reordering, out of #z.n. Credit requires one answer. In #cq.from_lists of Qwen’s #cq.any.gain gains, the right answer was already in its earlier reply, alongside another answer. We chose these follow-ups after seeing the first results.])

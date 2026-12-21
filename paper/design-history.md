@@ -53,6 +53,10 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Longer histories in the paper | `2f7c212` | We added the joint scores and the alternative claim check before seeing the results for other selections of original messages. |
 | Independent grade checks | `17481c4` | The [standalone display audit](../integrations/verify_displays.py) was implemented before collecting the new date and instruction responses. It has access to the public messages and a small vocabulary. |
 | Reading the original reports | `bf7d6b5` | The [log search results](../docs/log-search.md#reader-results) prompted a check of the earlier report’s presence. We had inspected the aggregate, a control difference and one set of ranks. We selected the starter’s flag example after seeing the results. |
+| Original messages in the report | `2b61456` | After the original-message results we compared gains and losses with the presence of the earlier report. We chose the flag example to follow both questions. |
+| Review procedure | `85545d5`, `4055113` | We specified the [joint evidence check](../docs/review.md#connecting-question-judgments-to-the-evidence-result) and treatment of uncertain judgments before any independent ratings. |
+| Date controls in related work | `a5e40ed` | After designing the receipt-date study we read Hu and Ramachandran and Park et al. Both cover related controls. We recorded the overlap before collecting the new date responses. |
+| Length results | `b065527` | We compared [five notes with the full list](../docs/list-length.md#reader-results). We kept the relay and glaze examples from the earlier display and reader analyses. We looked at both goals and the effect of crediting the right claim within a list. |
 
 ## Check the historical files
 

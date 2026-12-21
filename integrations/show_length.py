@@ -10,6 +10,7 @@ sys.path[:0] = [str(HERE.parent),str(HERE)]
 import analyze
 import crowded
 import list_length
+import export_displays
 from membench.fixtures import canonical
 from membench.runner import strict_json
 from membench.trace import contains
@@ -56,6 +57,76 @@ def compact(ep,records,expected):
     return dict(name=ep["name"],title=TITLES[ep["name"]],question=first,messages=messages,queries=searches)
 
 
+# Results were collected at these limits only. Other limits do not inherit grades.
+RUNS = {
+    "5": ("crowded", {"returned":"returned", "valid_first":"valid_first", "valid_only":"valid_only"}),
+    "10": ("depth", {"returned":"returned", "all_first":"valid_first", "all_only":"valid_only"}),
+}
+MODELS = ("qwen","ministral")
+
+
+def recorded(root, screens, numbers):
+    """Join each reply to its exact note list, with citations translated to original message numbers."""
+    totals = {}
+    for limit,(phase,mapping) in RUNS.items():
+        calls,rows = export_displays.capture(root,phase)
+        tests = strict_json((root/("readers-"+phase)/"comparison.json").read_text("utf-8"))["readers"]
+        for r in rows:
+            p = r["policy"]
+            if r["branch"]!="disagree" or p not in mapping:
+                continue
+            name,goal,m = r["story"], r["cutoff"], r["reader"]
+            view = mapping[p]
+            item = screens[name]
+            q = item["queries"][goal]
+            src = numbers[name]
+            expect = [q["notes"][i-1] for i in q["orders"][view][:int(limit)]]
+            rec = calls[r["call"]]
+            display = rec["display"]
+            labels = {k:src[s] for k,s in rec["labels"].items()}
+            seen = sorted({h["message"] for h in expect})
+            require([h["text"] for h in display["evidence"]]==[h["text"] for h in expect] and
+                    [[labels[l] for l in h["reports"]] for h in display["evidence"]]==
+                    [[h["message"]] for h in expect] and list(labels.values())==seen and
+                    [h["reporter"] for h in display["reports"]]==[item["messages"][i-1]["author"] for i in seen]
+                    and [h["received"][:10] for h in display["reports"]]==[item["messages"][i-1]["date"] for i in seen]
+                    and q["question"]==display["question"] and q["word"]==r["answer_key"] and
+                    q["message"]==src[r["required_source"]],"Recorded response does not match the display")
+            test = "disagree_"+goal
+            scores = tests[m]["views"]
+            comparison = scores[p][test] if phase=="crowded" else scores[test][p]
+            require(r["status"]=="scored" and r["cited"] is (name in comparison["passed"]) and
+                    comparison["observed"]==16 and not comparison["unresolved"],"Unexpected disagreement grade")
+            entry = q.setdefault("answers",{}).setdefault(view,{}).setdefault(limit,{})
+            require(m not in entry, "Duplicate answer")
+            reply = rec["readers"][m]["result"]["reply"]
+            claims = [dict(value=c["value"],speaker=c["speaker"],sources=[src.get(s) for s in c["sources"]])
+                      for c in reply["claims"]]
+            entry[m] = dict(action=reply["action"],claims=claims,cited=r["cited"],call=r["call"],
+                            count=len(comparison["passed"]))
+            group = totals.setdefault((view,limit,goal,m), [])
+            if r["cited"]:
+                group.append(name)
+    for item in screens.values():
+        for goal,q in item["queries"].items():
+            require(q["orders"].keys()==q["answers"].keys(),"Missing presentation")
+            for view,limits in q["answers"].items():
+                require(limits.keys()==RUNS.keys(),"Missing length")
+                for limit,answers in limits.items():
+                    require(set(answers)==set(MODELS) and
+                            all(a["count"]==len(totals[view,limit,goal,m]) for m,a in answers.items()),
+                            "Missing reader or different total")
+    for goal in ("named","any"):
+        q = screens["lanes"]["queries"][goal]
+        named = screens["lanes"]["queries"]["named"]["message"]
+        for m in MODELS:
+            r = q["answers"]["valid_first"]
+            require(r["10"][m]["claims"][0]["sources"]==[named] and
+                    r["10"][m]["cited"]==(goal=="named") and
+                    (r["5"][m]["claims"][0]["sources"]==[q["message"]])==(goal=="any"),
+                    "Recheck the relay example against the paper")
+
+
 def data(root):
     study,packets,_ = crowded.analyze(root/"crowded")
     analyze.verify(root/"crowded",study)
@@ -66,6 +137,9 @@ def data(root):
     screens = {ep["name"]:compact(ep,r,index) for ep,r in packets if ep["variant"]=="disagree"}
     require(screens.keys()==TITLES.keys() and all(len(x["queries"])==2 for x in screens.values()),
             "Missing disagreement or search")
+    numbers = {ep["name"]:{m["id"]:i for i,m in enumerate(ep["ops"][1:9],1)}
+               for ep,_ in packets if ep["variant"]=="disagree"}
+    recorded(root,screens,numbers)
     example = screens["lanes"]["queries"]["named"]
     require(example["word"]=="two" and example["notes"][0]["match"] and
             example["orders"]["valid_first"][6]==1 and screens["lanes"]["queries"]["any"]["word"]=="four",
@@ -96,7 +170,7 @@ def main():
     else:
         with args.out.open("xb") as f:
             f.write(output)
-    print("Verified 16 disagreements, two independent searches each, three policies and ten limits")
+    print("Verified 16 disagreements, two independent searches each, three policies, ten limits and 384 reader grades")
 
 
 if __name__=="__main__":

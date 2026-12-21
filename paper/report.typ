@@ -57,6 +57,8 @@
 #pagebreak()
 #include "logs.typ"
 #pagebreak()
+#include "depth.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

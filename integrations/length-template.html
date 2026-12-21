@@ -43,6 +43,17 @@ font-size:.9rem;padding:5px 0}.bar em{white-space:nowrap;text-align:right;font:6
 #evidence b,#messages b{display:block;color:var(--teal);margin-bottom:3px}
 #evidence .skipped{background:#f8f5f2;border-left-color:#cbb099}#evidence .skipped b{color:var(--rust)}
 .records details{margin-top:0}.records details+details{margin-top:13px}.records summary{font-size:1rem}
+.recorded{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0 0}
+.recorded button{font-size:.86rem;min-height:41px;padding:7px 13px;text-decoration:none;border:1px solid var(--line);border-radius:8px}
+.recorded button:hover{border-color:var(--teal)}
+.recorded button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+#replies article{overflow-wrap:anywhere;display:flex;flex-direction:column}
+#replies .grade{padding-top:6px;margin-top:auto;border-top:1px solid currentColor}
+#replies .source{font-size:.8rem;color:inherit}
+#answered p{margin-bottom:0}#answered .instruction{padding:10px 13px;background:#f2f6f5;color:var(--dust);border-radius:7px;font-size:.9rem;margin-top:13px}
+#replies[hidden]{display:none}#replies .item+.item{margin-top:6px}
+#replies .meta{font-size:.77rem;line-height:1.35;margin-top:5px}
+#replies .item strong{font-size:1.14rem}.responses{margin-top:8px}
 @media(max-width:890px){.grid{grid-template-columns:1fr}.stack{gap:10px}main{max-width:700px}}
 @media(max-width:520px){#evidence,#messages{grid-template-columns:1fr}.quote div{padding:9px}
 .quote small{font-size:.76rem}.bar{grid-template-columns:98px 1fr 56px;gap:6px;font-size:.79rem}.bar em{font-size:12px}
@@ -70,13 +81,17 @@ font-size:.9rem;padding:5px 0}.bar em{white-space:nowrap;text-align:right;font:6
 <div class="options">
 <label><input name="order" type="radio" value="returned"><span>As found</span></label>
 <label><input name="order" type="radio" value="valid_first" checked><span>Current first</span></label>
-<label><input name="order" type="radio" value="valid_only"><span>Hide older notes</span></label>
+<label><input name="order" type="radio" value="valid_only"><span>Hide ended notes</span></label>
 </div>
 <p class="hint">“Current” means the memory system has given the note no end date. A note with an end date can still tell us what someone said.</p>
 </fieldset>
 <label class="select-label" for="limit">Limit on notes shown &nbsp;<output for="limit" id="number">5</output></label>
 <input type="range" id="limit" min="1" max="10" value="5" step="1">
 <div class="tick" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+<div class="recorded" role="group" aria-label="Jump to a limit with recorded replies">
+<button type="button" id="short" aria-pressed="true">Show five</button>
+<button type="button" id="long" aria-pressed="false">Show all available</button>
+</div>
 <p class="hint" id="try">Try <b>As found</b>, then <b>Current first</b>. Move the limit to seven.</p>
 <button id="reset" type="button">Reset example</button>
 </section>
@@ -88,22 +103,30 @@ font-size:.9rem;padding:5px 0}.bar em{white-space:nowrap;text-align:right;font:6
 <div aria-live="polite" aria-atomic="true" id="state"></div>
 <p id="hit"></p>
 </section>
+<section id="answered">
+<h2>What did the AIs say?</h2>
+<div aria-live="polite" aria-atomic="true" class="responses">
+<p id="correct" class="hint"></p>
+<div class="answers" id="replies"></div>
+<p class="hint" id="rule"></p>
+</div>
+</section>
+</div>
+</div>
 <section>
 <h2>Across 16 disagreements</h2>
 <p id="total" class="hint"></p>
 <div id="bars" class="chart"></div>
 <p class="hint">Each bar counts searches where the AI was shown the answer word and a link to the right message together. The AI could still give a wrong answer.</p>
 </section>
-</div>
-</div>
-<section class="records">
+<section class="records" style="margin-top:15px">
 <details><summary>Inspect the search results in this order</summary>
 <p id="request"></p><ol id="evidence"></ol></details>
 <details><summary>Read the eight original messages</summary>
 <p>These are the fictional reports submitted before the question. Each date tells you when the message arrived.</p>
 <ol id="messages"></ol></details>
 </section>
-<footer>We ran two separate searches on each history. Switching the question loads the results of the corresponding search. Changing the order or limit uses the same results. The page shows what would fit, without asking a model to answer. We chose the relay example after inspecting the rankings.
+<footer>We ran two separate searches on each history. Switching the question loads the results of the corresponding search. Changing the order or limit uses the same results. The buttons replay the two tested settings, a limit of five and a limit of ten. Ten fits every available note. Other slider settings show only what could fit. We chose the relay example after inspecting the rankings. Each call number refers to that model’s journal in readers-crowded (five) or readers-depth (all). All reports are fictional.
 <br><a href="chime.html">Change the sender</a> &nbsp; · &nbsp; <a href="when.html">Move the deadline</a></footer>
 </main>
 <script type="application/json" id="dataset">@@DATA@@</script>
@@ -112,10 +135,44 @@ const by=id=>document.getElementById(id);
 const data=JSON.parse(by("dataset").textContent);
 const selected=name=>document.querySelector('input[name="'+name+'"]:checked').value;
 const make=(tag,text,css="")=>{const el=document.createElement(tag);el.textContent=text;el.className=css;return el};
-const names={returned:"As found",valid_first:"Current first",valid_only:"Hide older notes"};
+const names={returned:"As found",valid_first:"Current first",valid_only:"Hide ended notes"};
 const date=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 for(const item of data.cases){
  const option=make('option',item.title);option.value=item.name;by("story").append(option)
+}
+function showResponses(q,message,mode,limit){
+ const pair=q.answers[mode][String(limit)];
+ const replies=by("replies");
+ replies.replaceChildren();
+ replies.hidden=!pair;
+ by("short").setAttribute("aria-pressed",String(limit===5));
+ by("long").setAttribute("aria-pressed",String(limit===10));
+ const target=message(q.message);
+ by("correct").textContent="Expected “"+q.word+"” from "+target.author+" · Message "+q.message+".";
+ by("rule").className=pair?"hint":"instruction";
+ if(!pair){
+  by("rule").textContent="We only checked which notes fit here. Choose Show five or Show all available to see recorded AI answers.";
+  return;
+ }
+ by("rule").textContent="Credit requires one answer with the exact value and its source. The totals count correct answers across all 16 stories.";
+ for(const [id,name] of [["qwen","Qwen"],["ministral","Ministral"]]){
+  const result=pair[id];
+  const card=make("article","",result.cited?"yes":"no");
+  card.append(make("h3",name));
+  if(!result.claims.length)card.append(make("strong",result.action==="clarify"?"Asked for clarification":"I don’t know"));
+  for(const c of result.claims){
+    const row=make("div","","item");
+    row.append(make("strong",(c.speaker?c.speaker+" · ":"")+c.value));
+    const proof=c.sources.map(n=>n?"Message "+n+" · "+message(n).author:"Unmapped source").join(", ");
+    row.append(make("p",proof||"No citation","source"));card.append(row)
+  }
+  const explanation=result.cited?"Correct":result.claims.length>1?"Miss · several answers":
+    !result.claims.length?"Miss · no answer":!result.claims[0].sources.length?"Miss · no citation":
+    result.claims[0].sources.length!==1||result.claims[0].sources[0]!==q.message?"Miss · wrong citation":
+    "Miss · check wording";
+  card.append(make("div",explanation,"grade"),make("div",result.count+" of 16 correct · Call "+result.call,"meta"));
+  replies.append(card)
+ }
 }
 function display(){
  const story=data.cases[by('story').selectedIndex],active=selected("goal"),mode=selected("order"),limit=Number(by("limit").value);
@@ -123,7 +180,16 @@ function display(){
  const intro=by("intro");
  if(!intro.dataset.original)intro.dataset.original=intro.textContent;
  intro.textContent=story.name==="lanes"?intro.dataset.original:"Two people disagree about the same incident. Both reports are on file. See how many notes reach the AI and which person’s account it can still cite.";
- by("try").textContent=story.name==="lanes"?"Compare As found with Current first. Move the limit to seven.":"Change the order or the limit and follow the highlighted note.";
+ let tip="Change the order or the limit and follow the highlighted note.";
+ if(story.name==="lanes"){
+   if(mode==="valid_only")tip="This setting removes Otis’s note. Choose Current first to keep it.";
+   else if(mode==="returned")tip="Choose Current first to see why Otis’s note moves to seventh place.";
+   else if(active==="any")tip="Compare Show five with Show all available. Which message did each AI cite?";
+   else if(limit<7)tip="Try seven to bring Otis’s note back. Then show all available and switch to Latest from anyone.";
+   else if(limit<10)tip="Otis’s note is back. Choose Show all available for both AIs’ replies.";
+   else tip="Both AIs cited Otis. Switch to Latest from anyone to check whose report they use next.";
+ }
+ by("try").textContent=tip;
  by("question").textContent=story.question;
  by("speaker").textContent=message(story.queries.named.message).author+"’s report";
  by("number").value=String(limit);
@@ -137,6 +203,7 @@ function display(){
  const found=notes.findIndex(x=>x.match),passed=found>=0&&found<limit,origin=q.notes.find(x=>x.match);
  const kept=notes.slice(0,limit),linked=kept.some(n=>n.message===q.message);
  by("summary").textContent="The AI sees "+kept.length+" of the "+q.notes.length+" search results. The numbers show their positions after selection.";
+ showResponses(q,message,mode,limit);
  by("request").textContent=q.question;
  by("tiles").replaceChildren();by("evidence").replaceChildren();
  const removed=q.notes.filter(n=>!notes.includes(n));
@@ -178,6 +245,9 @@ function display(){
  }
 }
 for(const el of document.querySelectorAll("input,select"))el.addEventListener("input",display);
+for(const [id,n] of [["short",5],["long",10]])by(id).addEventListener("click",()=>{
+ by("limit").value=String(n);display()
+});
 by("reset").addEventListener("click",()=>{
  for(const el of document.querySelectorAll("input[type=radio]"))if(el.defaultChecked)el.checked=true;
  by("story").selectedIndex=0;by("limit").value=5;

@@ -17,7 +17,7 @@ In the 128 eight-message searches, the active count ranges from five to nine. Th
 
 ## Explore the result
 
-Open [What fits in five notes?](../reports/length.html) locally. We chose the relay example after inspecting the search lists. Otis’s answer about the senior relay starts first. Prioritizing active hits puts it seventh. Moving the slider from five to seven brings the answer back into view. Removing ended hits leaves the note out at every depth. Switch to the latest question or try the other fifteen disagreements. Expand either list to check the original messages and the exact notes linked to them. The page concerns available evidence only.
+Open [What fits in five notes?](../reports/length.html) locally. We chose the relay example after inspecting the search lists. Otis’s answer about the senior relay starts first. Prioritizing active hits puts it seventh. Moving the slider from five to seven brings the answer back into view. Removing ended hits leaves the note out at every depth. Switch to the latest question or try the other fifteen disagreements. Expand either list to check the original messages and the exact notes linked to them. Select **Show five** or **Show all available** to see both AIs’ recorded answers, their citations translated to original message numbers and the count correct for each model. We ran the readers at these two limits. Other slider settings show the available evidence alone. Each of the 384 grades has a call number in the corresponding reader journal. At five the two active policies share a presentation on every question. The counts include both settings.
 
 ## Reconstruct and rerun
 

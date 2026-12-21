@@ -262,6 +262,8 @@ def build():
     payload["curve"] = extensions.cutoff_curve(read,search)
     payload["logs"] = extensions.log_readers(read,payload["crowded"])
     payload["claims"]["log"] = extensions.claim_sets(read,"log",payload["logs"])
+    payload["depth"] = extensions.depth_readers(read,search)
+    payload["claims"]["depth"] = extensions.claim_sets(read,"depth",payload["depth"])
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

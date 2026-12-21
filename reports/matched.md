@@ -9,6 +9,7 @@ This is a question about **what a given person reported**. Both people had permi
 ## Does it repeat?
 
 * In [two fresh sessions per reader](../docs/stability.md#outcomes), the same 768 requests gave exactly the same responses as before. With the same machine and settings the changes on disagreement and correction repeated, including one ungraded Qwen reply.
+* In a [fresh collection without the opening sentences](../docs/version-cues.md#results-on-the-stored-notes), the filter removed the last matching note in 27 of 48 disagreements, including 22 of the 24 original losses. Nineteen stories, including *chime*, lost the note with both openings, either one or neither.
 * [Changing the writer](../docs/sensitivity.md#alternative-writer-results) from Qwen to Ministral reduced the disagreement loss count from 24 to seven and removed the net rank-one advantage for newer submissions. It increased the losses from four to 22 when a different speaker described a different day. The [date comparison](../docs/writer-dates.md) traces one way a filter can use the wrong clock.
 * The [two-report coverage calculation](../docs/evidence-budget.md#original-questions) checks whether both accounts fit in a shared list. In all 20 original exchanges at first place a single hit could never cover both accounts. By five, the 46 lists containing both targets covered both in either order. Removing ended hits left 22 with both.
 

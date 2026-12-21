@@ -268,6 +268,9 @@ def build():
     payload["note_positions"] = extensions.note_positions(read,payload["receipt"])
     payload["instruction"] = extensions.instruction(read,payload["claims"]["crowded"],payload["crowded"])
     payload["layout"] = extensions.layout_results(read)
+    payload["openings"] = extensions.openings(read)
+    payload["opening_readers"] = extensions.opening_readers(read,payload["openings"])
+    payload["opening_checks"] = extensions.opening_checks(read)
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

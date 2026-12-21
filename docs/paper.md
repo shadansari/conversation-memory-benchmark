@@ -12,6 +12,8 @@ The matched readers add a second observation. In the [47 complete situations](..
 
 Goyal’s [false speaker links study](https://aclanthology.org/2026.nora-1.10.pdf#page=4) already connects changed retrieval to offsetting gains and losses in memory QA. Our [topic check](concentration.md) found loss of the required label in all twelve topics. Removing any one topic preserved both opposing effects on Ministral, even though the combined outcome depends on inclusion and wording. Lead with what the sender contrast permits us to test.
 
+The [opening-sentence check](version-cues.md#results-on-the-stored-notes) removes a plausible shortcut. All four wordings lost the linked answer after a disagreement in 19 of the same stories. With neither introduction, the unfiltered search found it in all 48 and the filter removed it in 27. The word “final” was unnecessary for those losses. The correction about the stamp did depend on the second opening in these runs. This exploratory result addresses one possible reading of the template. The follow-up reuses all 48 situations and still asks what someone most recently **reported**.
+
 Preserve the counterevidence. Simple source selection can solve the two-message templates. Both the fact that ended edges can be retrieved and the general obstruction from indistinguishable histories have clear precedents. The [authored wording errors](wording-quality.md), failed writes and successful alternatives belong in any account of the result. A claim about permanent erasure or a general advantage for one store would exceed this evidence.
 
 ## Original candidate questions

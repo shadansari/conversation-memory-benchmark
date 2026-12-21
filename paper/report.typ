@@ -13,6 +13,8 @@
 #pagebreak()
 #include "readout.typ"
 #pagebreak()
+#include "openings.typ"
+#pagebreak()
 #include "discussion.typ"
 #pagebreak()
 #include "supplement.typ"

@@ -2,12 +2,21 @@
 #let v = e.wording.cross.ministral.groups.complete.versions.wording
 #let a = e.writers.alternate.graph
 #let g = e.study
+#let o = e.openings
+#let plain = o.versions.plain.disagree
+#let q = e.opening_readers.readers.qwen.scheduled.plain
+#let m = e.opening_readers.readers.ministral.scheduled.plain
 = Which findings held up?
 
-We tried to find out how much the results depended on the wording, the AI writing the notes and our definition of a correct answer. We used the same #g.cases stories throughout.
+== What if nobody said “final”?
+Both messages began with a short sentence. We removed “This is my initial report” from the first and “This is my final report” from the second, then rebuilt the notes.
 
-== Change the words
-We kept the first report and question fixed. After “This is my final report” we rewrote the next sentence. We kept the sender and intended answer the same.
+Search now found the first speaker’s word and source in *all #plain.before disagreements*. Filtering still hid the last match in *#plain.lost*. In #plain.lost_label of those, the link disappeared too. We also tried dropping one opening at a time. In #o.common.disagree.lost stories, including the chime, the same loss occurred under all four wordings.
+
+With neither opening, filtering cut correct, cited answers on disagreements from #q.disagree.before to #q.disagree.after for Qwen and from #m.disagree.before to #m.disagree.after for Ministral. On the #plain.observed corrections it raised Qwen’s count from #q.correction.before to #q.correction.after and Ministral’s from #m.correction.before to #m.correction.after.
+
+== Rephrase the second message
+In a separate test we kept both openings and rewrote the rest of the second message.
 
 #aside(tone:pale)[
   *Original*  “I noted that the gate chime at the Fernwick fair on August 4 was made of copper.”
@@ -15,12 +24,10 @@ We kept the first report and question fixed. After “This is my final report”
   *Rewritten*  “At the Fernwick fair on August 4, the metal I noted for the gate chime was copper.”
 ]
 
-We built fresh notes. This time filtering removed the first speaker’s word and source together in #e.wording.graph.cells.disagree.late.lost of #g.cases disagreements. Of those #e.wording.graph.cells.disagree.late.lost, #e.wording.repeated.both had also lost that evidence in the first run.
-
-Ministral once again did worse on disagreements and better on corrections. Across the same #v.disagree.n stories as on page 3, it lost #v.disagree.loss answers on disagreements and gained #v.correction.gain on corrections. Its total fell from #v.pooled.before to #v.pooled.after out of #v.pooled.n.
+Filtering removed the last match in #e.wording.graph.cells.disagree.late.lost of #g.cases disagreements, including #e.wording.repeated.both losses from the first run. Across the #v.disagree.n stories on page 3, Ministral lost #v.disagree.loss disagreement answers and gained #v.correction.gain corrections. Its total fell from #v.pooled.before to #v.pooled.after out of #v.pooled.n.
 
 == Change the AI that writes the notes
-We went back to the original wording. Ministral wrote the notes. The software and questions stayed the same.
+With the original messages, we asked Ministral to write the notes in place of Qwen.
 
 #exhibit(
   ([When did the right note disappear?],[Qwen wrote],[Ministral wrote]),
@@ -30,11 +37,9 @@ We went back to the original wording. Ministral wrote the notes. The software an
 )
 #shortcap([Table 3.],[Losses out of 48 searches of each kind. We counted a loss only if search found the word and the source together and filtering removed the last such result.])
 
-With Ministral writing, more of the notes we needed survived a disagreement. Many more went missing when someone described a different day. Changing the order no longer gave the latest report an overall advantage at the top of the list.
+With Ministral writing, the filter hid fewer notes we needed after disagreements and more when someone described a different day. Moving current notes to the front no longer improved the first result overall for the latest report.
 
 == Change how we grade
-Our main check rejects “a sun” when the expected word is “sun”. We tried letting the AI add an article. The totals changed. With either wording, Ministral still lost ground on disagreements and gained on corrections.
+Our main check rejects “a sun” when the expected word is “sun”. Allowing an extra article changed the totals. With the original, rewritten and shortened reports, Ministral still lost ground on disagreements and gained on corrections.
 
-Two stories in the original test used the wrong article, as in “a otter”. We kept the errors. In both stories, the note with the answer survived filtering after a disagreement.
-
-All the stories came from one authoring process. Even with the first message unchanged, rebuilding the notes can change what the system saves.
+We kept two original wording errors, including “a otter”. Both stories kept the right note after a disagreement.

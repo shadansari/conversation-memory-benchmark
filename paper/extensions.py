@@ -783,3 +783,21 @@ def opening_readers(read,graph):
         outputs[name] = r
     return dict(readers=outputs,common=len(plan["common"]),
                 calls=plan["calls"],presentations=plan["presentations"])
+
+
+def opening_checks(read):
+    """Post hoc value screens for the messages without introductions."""
+    values = read("readers-cues/values.json")["readers"]
+    support = read("cues/evidence.json")["versions"]["plain"]["disagree"]
+    counts = {}
+    for model in MODELS:
+        result = counts[model] = {}
+        for key in LEVELS:
+            pairs = values[model]["criteria"][key]["plain"]
+            d,c = [change(pairs[b]["change"]) for b in CORE]
+            result[key] = dict(disagree=d,correction=c,delta=d["after"]+c["after"]-d["before"]-c["before"])
+            if model=="qwen" and key=="term":
+                require(all(set(pairs["disagree"][policy]["passed"])==set(support[side])
+                            for policy,side in (("returned","before"),("valid_only","after"))),
+                        "Term answers and covered disagreements differ")
+    return counts

@@ -7,7 +7,7 @@
 
 *Software.* We used Graphiti 1.0.1 with Qwen3.5-9B and Ministral 3 8B Instruct. The models ran locally. A program checked short answers and citations against a key that the AIs could not see. We saved the questions, search results, answers and failures. On page 4 we also tested 16 new situations, each with four versions and two questions per version.
 
-*Limits.* The counts describe the systems and stories we tested. Calling a report “final” could itself encourage replacement. A note can repeat a word without supporting the answer. We kept permissions fixed. This study cannot establish whether a system protects private conversations.
+*Limits.* The counts describe the systems and stories we tested. All the stories share a writing process and follow a template. A note can repeat a word without supporting the answer. We kept permissions fixed. This study cannot establish whether a system protects private conversations.
 
 *Research status.* We fixed the main test in local version control before collecting the results. There was no public preregistration. An AI assistant helped design the tests, generate fictional examples, write code, analyze results and prepare this draft. Human review and authorship are pending.
 

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Write a fictional exchange</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#172e3d;font:16px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 22px}h1,h2,p,fieldset{margin:0}
+h1,h2{font:700 clamp(34px,5vw,52px)/1.1 Georgia,serif;letter-spacing:-.028em}h2{font-size:24px;margin-bottom:10px}
+header p{max-width:760px;margin:12px 0 23px;font-size:1.06em}
+.kicker{color:#076760;font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}
+.box{border:1px solid #ceddda;border-radius:14px;padding:20px;background:white;min-width:0}.box+.box{margin-top:16px}
+.row,.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid{grid-template-columns:1.32fr 1fr;align-items:start}
+.grid>div,.row>div{min-width:0}
+label,summary{font-weight:650;display:block}summary{display:list-item;cursor:pointer}
+small,.help{display:block;color:#445e66;font-weight:400;font-size:.91rem;margin-top:4px}
+input,textarea,select,button{font:inherit;color:inherit;background:white}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;min-width:0;border:1px solid #a4bcb9;padding:8px;margin:6px 0 14px;border-radius:6px;min-height:44px}
+input[type=date]{appearance:none;-webkit-appearance:none}
+textarea{resize:vertical;line-height:1.45}textarea:last-child{margin-bottom:5px}
+button{cursor:pointer;border:1px solid #076760;border-radius:8px;font-weight:650;color:#076760;min-height:44px;padding:8px 15px}
+button.primary{background:#076760;color:white}
+:focus-visible{outline:3px solid #a7481e;outline-offset:3px}
+.check{display:grid;grid-template-columns:23px 1fr;gap:6px;font-size:.94em;align-items:start}
+input[type=checkbox]{width:19px;height:19px;margin:2px 0 0;accent-color:#076760}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.preview{position:sticky;top:18px}.preview .box:first-child{background:#e8f5ef}
+.preview article{background:white;border-left:3px solid #197167;border-radius:4px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.preview article b{display:block;color:#0b625d;margin-bottom:4px;font-size:.9em}
+.preview select{font-size:.95em}
+#ask{overflow-wrap:anywhere;font:600 1.15rem/1.36 Georgia,serif;margin-top:15px}
+#status{min-height:25px;font-size:.92em;font-weight:600;color:#14655d}
+#status.error{color:#963810}
+details p{margin-top:9px}.preview h2{font-size:25px}
+@media(max-height:810px){.preview{position:static}}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.preview{position:static}main{max-width:610px;padding:20px 12px}.box{padding:15px}}
+@media(max-width:465px){.row{grid-template-columns:1fr;gap:1px}main{padding:18px 9px}.box{padding:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Independent writing exercise</div>
+<h1>Write a fictional exchange</h1>
+<p>Invent two people who report different answers to the same question. Write in your own words. Use only invented events, places, names and messages. Keep real details, copied stories and contact information out of this file.</p>
+</header>
+<noscript>Enable JavaScript in a local browser to preview and save the story.</noscript>
+<form id="story" autocomplete="off">
+<div class="grid">
+<div>
+<section class="box">
+<h2>Who sent the messages?</h2>
+<p class="help">Use two distinct fictional names. Pick two days for the messages to arrive. Both messages arrive at noon UTC on their respective days.</p>
+<div class="row" style="margin-top:11px">
+<div><label for="author">First writer</label><input id="author" required maxlength="48" pattern=".*\S.*">
+<label for="start">First message received</label><input type="date" id="start" required></div>
+<div><label for="peer">Other writer</label><input id="peer" required maxlength="48" pattern=".*\S.*">
+<label for="finish">Second message received</label><input type="date" id="finish" required></div>
+</div>
+<label for="question">What do you want to ask?</label>
+<small id="queryHelp">Ask what the first writer most recently reported about one particular incident. Include their name and identify that incident. Leave out the answer. The form adds a deadline.</small>
+<textarea id="question" aria-describedby="queryHelp" required rows="3" maxlength="400"></textarea>
+</section>
+<section class="box">
+<h2>What did each person say?</h2>
+<label for="original">The first message</label>
+<small id="firstHelp">Describe one incident with a detail that answers the question.</small>
+<textarea id="original" aria-describedby="firstHelp" required rows="3" maxlength="800"></textarea>
+<label for="change">A different account of it</label>
+<small id="changeHelp">Give a different answer for the same detail. Use words that make sense from either writer, even when the first writer is revising their own account. Leave the sender’s name to the form.</small>
+<textarea id="change" aria-describedby="changeHelp" required rows="3" maxlength="800"></textarea>
+<label for="agreement">A matching account</label>
+<small id="agreementHelp">Let the other writer describe the same incident with the same answer as the first message.</small>
+<textarea id="agreement" aria-describedby="agreementHelp" required rows="3" maxlength="800"></textarea>
+<label for="other">A different incident</label>
+<small id="otherHelp">Use the detail from the different account, this time about another incident. Either writer could have sent it. Make it clear which event you mean.</small>
+<textarea id="other" aria-describedby="otherHelp" required rows="3" maxlength="800"></textarea>
+</section>
+</div>
+<div class="preview">
+<section class="box">
+<h2>Read the exchange</h2>
+<label for="version">Try each version</label>
+<select id="version">
+<option value="change-peer">Different account · Other writer</option>
+<option value="change-author">Different account · First writer</option>
+<option value="agreement-peer">Matching account · Other writer</option>
+<option value="other-peer">Other incident · Other writer</option>
+<option value="other-author">Other incident · First writer</option>
+</select>
+<article><b id="first"></b><p id="one"></p></article>
+<article><b id="second"></b><p id="two"></p></article>
+<label for="deadline">Use messages received through</label>
+<select id="deadline"><option value="finish">Second day</option><option value="start">First day</option></select>
+<p id="ask"></p>
+</section>
+<section class="box">
+<label class="check"><input id="fictional" type="checkbox" required><span>I created this exchange from scratch. All the details and messages are fictional.</span></label>
+<div class="actions"><button class="primary" type="submit">Save story</button><button id="load" type="button">Open saved story</button></div>
+<input hidden type="file" accept=".json,application/json" id="file" style="display:none">
+<p id="status" role="status" aria-live="polite"></p>
+<details><summary>About the file</summary>
+<p>This page works offline. Nothing is sent anywhere. Save a separate JSON file for each story and check that it downloaded before closing. Your work stays in this tab until you save.</p>
+<p>Return only the story file to the organizer by the agreed private channel. Other readers will work out the answers separately.</p></details>
+</section>
+</div>
+</div>
+</form>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id), fields=["author","peer","start","finish","question","original","change","agreement","other"];
+const format="fictional-accounts/1";
+let dirty=false;
+const value=id=>by(id).value.trim().normalize("NFC");
+function status(text,bad=false){by("status").className=bad?"error":"";by("status").textContent=text}
+function preview(){
+ const [text,sender]=value("version").split("-");
+ const head=(a,d)=>(value(a)||(a==="author"?"First writer":"Other writer"))+" · "+(value(d)||"Choose a day");
+ by("first").textContent=head("author","start");by("second").textContent=head(sender,"finish");
+ by("one").textContent=value("original")||"Your first message will appear here.";
+ by("two").textContent=value(text)||"Your second message will appear here.";
+ by("ask").textContent="Use reports received through "+(value(value("deadline"))||"the selected day")+" (UTC). "+(value("question")||"Your question will appear here.");
+}
+function payload(){
+ const row=Object.fromEntries(fields.map(k=>[k,value(k)]));
+ for(const k of fields)if(!row[k])throw Error("Complete every field before saving.");
+ if(!by("fictional").checked)throw Error("Confirm that all the material is fictional.");
+ if(!["start","finish"].every(k=>/^[1-9]\d{3}-\d\d-\d\d$/.test(row[k]))||row.start>=row.finish||row.finish==="9999-12-31")
+   throw Error("Choose two dates with the first message arriving earlier.");
+ const fold=s=>s.toLowerCase().replace(/\s+/g," ");
+ const safe=s=>/^\p{L}[\p{L}\p{M} ’'-]*$/u.test(s)&&!s.includes("  ");
+ if(!safe(row.author)||!safe(row.peer)||fold(row.author)===fold(row.peer))throw Error("Use two different invented names with letters and ordinary name punctuation.");
+ const named=(q,n)=>new RegExp("(^|[^\\p{L}\\p{M}\\p{N}])"+fold(n)+"(?=$|[^\\p{L}\\p{M}\\p{N}])","u").test(fold(q));
+ if(!named(row.question,row.author)||named(row.question,row.peer))throw Error("Name just the first writer in the question.");
+ if(new Set([row.change,row.agreement,row.other].map(fold)).size!==3||fold(row.change)===fold(row.original))
+   throw Error("Check the different accounts and the other incident for repeated text.");
+ if(Object.values(row).some(t=>/[\x00-\x1f\x7f]|@|:\/\//.test(t)))throw Error("Use one paragraph per field without links or contact details.");
+ return {format,fictional:true,...row};
+}
+function restore(data){
+ const names=Object.keys(data).sort();
+ if(data.format!==format||data.fictional!==true||JSON.stringify(names)!==JSON.stringify([...fields,"format","fictional"].sort())||
+   fields.some(k=>typeof data[k]!=="string"||data[k].length>(by(k).maxLength>0?by(k).maxLength:10)))
+   throw Error("Choose a story file saved by this page.");
+ const old=fields.map(k=>by(k).value),flag=by("fictional").checked;
+ try{
+   for(const k of fields)by(k).value=data[k];
+   by("fictional").checked=true;
+   const parsed=payload();
+   if(fields.some(k=>parsed[k]!==data[k]))throw Error("Some fields differ from the saved format.");
+ }catch(err){fields.forEach((k,i)=>by(k).value=old[i]);by("fictional").checked=flag;throw err}
+ dirty=false;preview();status("Opened a saved story.");
+}
+by("story").addEventListener("input",e=>{
+ preview();
+ if(!fields.includes(e.target.id)&&e.target.id!=="fictional")return;
+ if(fields.includes(e.target.id))by("fictional").checked=false;
+ dirty=true;status("Unsaved changes in this tab.");
+});
+by("story").onsubmit=e=>{
+ e.preventDefault();
+ try{
+   const text=JSON.stringify(payload(),null,2)+"\n";
+   const url=URL.createObjectURL(new Blob([text],{type:"application/json"})),link=document.createElement("a");
+   link.href=url;link.download="fictional-exchange.json";document.body.append(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),15000);
+   dirty=false;status("Download requested. Check the story file before closing.");
+ }catch(err){status(err.message,true)}
+};
+by("load").onclick=()=>by("file").click();
+by("file").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{
+   if(f.size>30000)throw Error("Choose a small JSON story file.");
+   const data=JSON.parse(await f.text());
+   if(!dirty||window.confirm("Replace your unsaved story with this one?"))restore(data);
+ }catch(err){status("Could not open the file. Check that it came from this page.",true)}
+};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+preview();
+</script>
+</body>
+</html>

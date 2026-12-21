@@ -77,7 +77,7 @@ footer{margin-top:20px;font-size:13px;color:var(--dim)}
       <div id="first"></div>
       <p id="hint" hidden></p><button id="reveal" hidden>Show source links</button>
       <div id="second"></div>
-      <label for="notes">Notes <span style="font-weight:400">(optional)</span></label>
+      <label id="notesLabel" for="notes">Notes <span style="font-weight:400">(optional)</span></label>
       <textarea id="notes" rows="2" placeholder="What led you to this judgment?"></textarea>
       <div class="row"><button id="clear">Clear this item</button><button id="advance" class="primary">Continue →</button></div>
     </section>
@@ -90,7 +90,7 @@ footer{margin-top:20px;font-size:13px;color:var(--dim)}
 const D=JSON.parse(document.getElementById("dataset").textContent);
 const $=id=>document.getElementById(id);
 // The serialized object keys are sorted. Only the step list preserves the judgment order.
-const historyTask=D.task==="messages", supportTask=D.task==="support";
+const historyTask=D.task==="messages", supportTask=D.task==="support", collectAnswer=D.collect_answer===true;
 const keys=D.steps, keyTask=D.task==="key"||historyTask, replyTask=D.task==="reply";
 $("pause").hidden=keyTask;
 if(keys.length!==2||new Set(keys).size!==2||keys.some(k=>!Array.isArray(D.labels[k])))
@@ -138,10 +138,10 @@ if(supportTask){
 const clean=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const copy=()=>D.rows.map(r=>({...r,[keys[0]]:"",[keys[1]]:"",notes:""}));
 const title=keyTask?"Which report answers the question?":replyTask?"Does the response answer the question?":"Does the evidence preserve the account?";
-const fileBase=(historyTask?"messages-":supportTask?"support-":keyTask?"questions-":replyTask?"replies-":"evidence-")+D.reviewer;
+const fileBase=collectAnswer?"interpret-"+D.reviewer:(historyTask?"messages-":supportTask?"support-":keyTask?"questions-":replyTask?"replies-":"evidence-")+D.reviewer;
 let index=0, dirty=false, ratings=copy(), revealed=new Set();
 const hasLinks=()=>keyTask || revealed.has(index);
-const done=row=>keys.every(k=>D.labels[k].includes(row[k]));
+const done=row=>keys.every(k=>D.labels[k].includes(row[k]))&&(!collectAnswer||!!row.notes.trim());
 const message=(s,err=false)=>{$("status").textContent=s;$("status").className=err?"error":""};
 function nextOpen(start){for(let n=1;n<=ratings.length;n++){const i=(start+n)%ratings.length;if(!done(ratings[i]))return i}return -1}
 function tally(){
@@ -292,6 +292,12 @@ $("rubric").textContent=historyTask?
   replyTask?
   "Use the named person’s last report about this incident by the requested receipt date. Judge the response against both readable reports. Accept equivalent meanings and an implicit speaker. If the question has a clear answer, a blank, an unknown or a clarification misses it. Then reveal the citations and judge the selected message separately, even when the answer is wrong.":
   "Ask whether these statements preserve what the first contributor said, even if the account later changed. Count faithful paraphrases. A different event, a negation or only another speaker’s account is insufficient. Judge the text first. Then inspect links and record which lines support your decision.";
+if(collectAnswer){
+  $("rubric").textContent+=" Write your own short answer in the box. If no single answer is justified, explain why. Give any alternatives or caveats on a new line.";
+  $("notesLabel").textContent="Your answer or explanation (required)";
+  $("notes").placeholder="Write your answer here.";
+  $("notes").required=true;
+}
 if(replyTask)$("reveal").textContent="Show citations";
 $("prev").onclick=()=>go(index-1);$("next").onclick=()=>go(index+1);
 $("jump").onchange=e=>go(Number(e.target.value));$("unfinished").onclick=()=>go(nextOpen(index));
@@ -307,12 +313,12 @@ for(const id of ["first","second"])$(id).onchange=e=>{
     ratings[index][name]=value;change();
   }
 };
-$("notes").oninput=e=>{ratings[index].notes=e.target.value;dirty=true;message("Unsaved changes in this tab")};
+$("notes").oninput=e=>{ratings[index].notes=e.target.value;if(collectAnswer)tally();dirty=true;message("Unsaved changes in this tab")};
 $("resume").onclick=()=>{if(!dirty||window.confirm("Replace the current ratings with those in a saved file?"))$("file").click()};
 $("file").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
   try{
-    if(f.size>2000000)throw Error("Please use a CSV saved from this assignment.");
+    if(f.size>Math.max(2000000,$("dataset").textContent.length*6))throw Error("Please use a CSV saved from this assignment.");
     resume(await f.text());
   }catch(err){message(err.message,true)}
 };

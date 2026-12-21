@@ -4,6 +4,8 @@ The development contact is [Shad Ansari](mailto:shadansari.dev@gmail.com).
 
 ## Add a case
 
+To contribute new wording for a separate two-message study, see the [blank writing page and interpretation procedure](docs/fresh-stories.md). A prospective independent writer should receive the blank file alone before seeing the existing examples.
+
 1. Invent a new situation from scratch. Use fictional roles, dates, organizations and codes. Do not copy, paraphrase, anonymize or transform a real conversation, profile or incident. Do not import another benchmark's text.
 2. Write the first two independent accounts, a targeted correction, a genuinely different incident and a reader-specific policy change. Record receipt times with offsets and an IANA zone. Give the shared claim two independent sources and the protected marker exactly one.
 3. Derive an expected response matrix independently of the generator. For a proposed evaluation split, ask another reviewer to derive it blind. Record the origin, ambiguity decisions, variants and split together.

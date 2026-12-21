@@ -59,6 +59,10 @@ function exerciseWorksheet(page) {
     }
     check(nodes.second.innerHTML.includes('name="'+b+'"'),"Wrong second question");
     choose("second",b,0);
+    if(doc.collect_answer){
+      check(nodes.advance.disabled,"Blank answer counted");
+      nodes.notes.oninput({target:{value:"In-memory test only."}});
+    }
     check(!nodes.advance.disabled,"Completed item not recognized");
   }
   check(nodes.unfinished.disabled,"Incomplete ratings");

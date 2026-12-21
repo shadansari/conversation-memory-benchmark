@@ -12,6 +12,8 @@ One possible primary score awards a success only when **both** the disagreement 
 
 ## Before looking at a new test set
 
+The [blank writing page and interpretation procedure](fresh-stories.md) let a separate writer and two reviewers work from new fictional reports. The organizer tool prepares the assignments without importing a suggested key. No such independent cases have been collected.
+
 1. Have independent contributors write fresh, wholly invented situations. Never adapt a real conversation. Assign whole templates, paraphrase families, mirrored roles and near duplicates together to one split. Record who designed each family and what prior results they saw.
 2. Ask two other people to derive the key, ambiguity policy and permissible proofs from the written history before seeing model answers. Resolve disagreements in advance. Preserve other plausible interpretations and rejection counts.
 3. Freeze the targets, the privacy and citation contracts, model weights, adapter revisions, budgets, inclusion rules and stop rule. Choose one primary contrast and one analysis population. Decide how to handle ties, refusals, interrupted writes, unavailable instrumentation and omitted support. Keep the frozen test sealed from tuning.

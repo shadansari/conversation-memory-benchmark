@@ -136,3 +136,140 @@ Only 31 of the 34 returned lists in this subset started with the note linked to 
 * With the *same target in the same display*, naming that later person gave 34 correct citations under each combination of receipt assignment and note order for each reader. Exact answers were less consistent. For example, on the R1 comparison Qwen went from 12 to 29 exact answers with a citation on Latest and gave 29 in either order when asked by name.
 
 The difference can appear even with only two short notes in view. A label that happens to be first in our source list has a fixed number. Here we can change the position of the note without changing that number. The two sources still differ in author, text and which report the memory store processed first.
+
+## Rephrased reports
+
+We rewrote the second report and rebuilt the graph. The event, senders, intended values and questions stayed the same. In the earlier run [we also varied which question the reader saw](objectives.md). As before, a cell gives **the right source / the exact answer with that source**. All four requires the same story to succeed with either date assignment and either order. Each total is out of 48, except the two-note column, which uses 29.
+
+| Reader | Question | Recorded, found | Recorded, reversed | Swapped, found | Swapped, reversed | All four | Two notes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Latest | 48 / 41 | 39 / 33 | 21 / 19 | 42 / 36 | 13 / 10 | 9 / 6 |
+| Qwen | First reporter | 48 / 41 | 48 / 42 | 48 / 41 | 48 / 42 | 48 / 41 | 29 / 25 |
+| Qwen | Second reporter | 48 / 41 | 48 / 40 | 48 / 42 | 48 / 40 | 48 / 40 | 29 / 24 |
+| Qwen | Both names | 48 / 38 | 48 / 38 | 48 / 39 | 48 / 38 | 48 / 37 | 29 / 22 |
+| Qwen | All three | 48 / 38 | 39 / 31 | 21 / 18 | 42 / 32 | 13 / 10 | 9 / 6 |
+| Ministral | Latest | 43 / 34 | 34 / 24 | 41 / 33 | 42 / 35 | 24 / 16 | 20 / 14 |
+| Ministral | First reporter | 47 / 37 | 46 / 39 | 47 / 37 | 46 / 39 | 46 / 37 | 29 / 23 |
+| Ministral | Second reporter | 48 / 38 | 45 / 33 | 48 / 40 | 42 / 31 | 42 / 31 | 29 / 22 |
+| Ministral | Both names | 47 / 36 | 43 / 33 | 47 / 36 | 40 / 31 | 40 / 30 | 29 / 21 |
+| Ministral | All three | 42 / 32 | 32 / 23 | 41 / 31 | 36 / 27 | 23 / 15 | 20 / 13 |
+
+Qwen cited each named author on every one of the four displays for all 48 situations. It picked the right source on all four displays of Latest in 13. On the returned order alone, it cited the right latest source in 48 cases with the recorded dates and 21 with the dates swapped. Ministral changed less in that one comparison, from 43 to 41. Its four-way success count on Latest was 24.
+
+### Which source appeared four times?
+
+The first seven columns use all 48. The two position checks on the right use only the 29 two-note situations.
+
+| Reader | Later | Earlier | R1 | R2 | Order only | Other | No choice | First note | Last note |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen | 13 | 0 | 0 | 3 | 4 | 28 | 0 | 0 | 2 |
+| Ministral | 24 | 0 | 4 | 3 | 1 | 16 | 0 | 0 | 0 |
+
+### Changes after reordering
+
+As in the original comparison, the change columns show **gains / losses / ungraded comparisons**. Active first gives the new source and exact totals.
+
+| Reader | Dates | Question | Reverse, source | Reverse, cited | Active first | Active first, source | Active first, cited |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Recorded | Latest | 0 / 9 / 0 | 0 / 8 / 0 | 39 / 34 | 0 / 9 / 0 | 1 / 8 / 0 |
+| Qwen | Recorded | First reporter | 0 / 0 / 0 | 1 / 0 / 0 | 48 / 42 | 0 / 0 / 0 | 1 / 0 / 0 |
+| Qwen | Recorded | Second reporter | 0 / 0 / 0 | 0 / 1 / 0 | 48 / 41 | 0 / 0 / 0 | 1 / 1 / 0 |
+| Qwen | Swapped | Latest | 24 / 3 / 0 | 20 / 3 / 0 | 36 / 32 | 15 / 0 / 0 | 13 / 0 / 0 |
+| Qwen | Swapped | First reporter | 0 / 0 / 0 | 1 / 0 / 0 | 48 / 42 | 0 / 0 / 0 | 1 / 0 / 0 |
+| Qwen | Swapped | Second reporter | 0 / 0 / 0 | 0 / 2 / 0 | 48 / 41 | 0 / 0 / 0 | 1 / 2 / 0 |
+| Ministral | Recorded | Latest | 1 / 10 / 0 | 2 / 12 / 0 | 40 / 29 | 2 / 5 / 0 | 2 / 7 / 0 |
+| Ministral | Recorded | First reporter | 0 / 0 / 2 | 2 / 0 / 2 | 47 / 38 | 0 / 0 / 1 | 1 / 0 / 1 |
+| Ministral | Recorded | Second reporter | 0 / 3 / 0 | 0 / 5 / 0 | 46 / 34 | 0 / 2 / 0 | 0 / 4 / 0 |
+| Ministral | Swapped | Latest | 4 / 3 / 0 | 4 / 2 / 0 | 42 / 35 | 2 / 1 / 0 | 2 / 0 / 0 |
+| Ministral | Swapped | First reporter | 0 / 0 / 2 | 2 / 0 / 2 | 47 / 38 | 0 / 0 / 1 | 1 / 0 / 1 |
+| Ministral | Swapped | Second reporter | 0 / 6 / 0 | 0 / 9 / 0 | 46 / 36 | 0 / 2 / 0 | 0 / 4 / 0 |
+
+With recorded dates, moving active notes to the front changed 30 lists. On Latest, Qwen gained one exact cited answer and lost eight. Ministral gained two and lost seven. Swapping dates but keeping those same priorities produced 13 gains with no losses for Qwen and two gains with no losses for Ministral.
+
+There were 636 calls for 864 displays per reader. Every one of the 288 repeated presentations, made from 234 distinct inputs, reproduced its earlier response and grade. All Qwen replies could be scored. Six Ministral replies had a blank value, affecting eight presentations. Each was on the first reporter question. Neither reader missed a scheduled presentation. The [rephrased record](../reports/readers-receipt-wording/comparison.json) gives the replies by case and grade.
+
+## Compare positions and questions
+
+Only the note linked to the required source changes its position relative to the other note. The source list stays fixed. When the question changes from Latest to the named question, we choose the sender of that same later report. Keep the same note, date and number in each comparison. The two-note screen used no answers.
+
+Each cell gives **before → after (gains / losses / ungraded pairs)**. Source counts just the citation. Cited also requires the correct answer. N is 34 for original reports and 29 for rephrased reports.
+
+| Wording | Reader | Later | Test | Latest, first to last | Named, first to last | Latest to named, first | Latest to named, last |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Original | Qwen | R1 | Source | 14 → 34 (20 / 0 / 0) | 34 → 34 (0 / 0 / 0) | 14 → 34 (20 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Original | Qwen | R1 | Cited | 12 → 29 (17 / 0 / 0) | 29 → 29 (0 / 0 / 0) | 12 → 29 (17 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Original | Qwen | R2 | Source | 29 → 34 (5 / 0 / 0) | 34 → 34 (0 / 0 / 0) | 29 → 34 (5 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Original | Qwen | R2 | Cited | 24 → 29 (5 / 0 / 0) | 29 → 29 (0 / 0 / 0) | 24 → 29 (5 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Original | Ministral | R1 | Source | 32 → 34 (2 / 0 / 0) | 34 → 34 (0 / 0 / 0) | 32 → 34 (2 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Original | Ministral | R1 | Cited | 28 → 30 (2 / 0 / 0) | 29 → 30 (1 / 0 / 0) | 28 → 29 (1 / 0 / 0) | 30 → 30 (0 / 0 / 0) |
+| Original | Ministral | R2 | Source | 28 → 34 (6 / 0 / 0) | 34 → 34 (0 / 0 / 0) | 28 → 34 (6 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Original | Ministral | R2 | Cited | 23 → 27 (5 / 1 / 0) | 27 → 28 (1 / 0 / 0) | 23 → 27 (5 / 1 / 0) | 27 → 28 (1 / 0 / 0) |
+| Rephrased | Qwen | R1 | Source | 11 → 29 (18 / 0 / 0) | 29 → 29 (0 / 0 / 0) | 11 → 29 (18 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Rephrased | Qwen | R1 | Cited | 10 → 26 (16 / 0 / 0) | 25 → 26 (1 / 0 / 0) | 10 → 25 (15 / 0 / 0) | 26 → 26 (0 / 0 / 0) |
+| Rephrased | Qwen | R2 | Source | 25 → 29 (4 / 0 / 0) | 29 → 29 (0 / 0 / 0) | 25 → 29 (4 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Rephrased | Qwen | R2 | Cited | 21 → 25 (4 / 0 / 0) | 24 → 25 (1 / 0 / 0) | 21 → 24 (3 / 0 / 0) | 25 → 25 (0 / 0 / 0) |
+| Rephrased | Ministral | R1 | Source | 28 → 29 (1 / 0 / 0) | 29 → 29 (0 / 0 / 0) | 28 → 29 (1 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Rephrased | Ministral | R1 | Cited | 24 → 25 (1 / 0 / 0) | 23 → 25 (2 / 0 / 0) | 24 → 23 (0 / 1 / 0) | 25 → 25 (0 / 0 / 0) |
+| Rephrased | Ministral | R2 | Source | 21 → 29 (8 / 0 / 0) | 29 → 29 (0 / 0 / 0) | 21 → 29 (8 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Rephrased | Ministral | R2 | Cited | 15 → 24 (10 / 1 / 0) | 22 → 24 (2 / 0 / 0) | 15 → 22 (8 / 1 / 0) | 24 → 24 (0 / 0 / 0) |
+
+All 29 two-note cases after rephrasing also met the original screen. When R1 arrived last, moving its note from first to last changed Qwen’s source count from 11 to 29. When R2 arrived last it went from 25 to 29. For Ministral the changes were 28 to 29 and 21 to 29. When the later sender was named, every one of these source counts was 29. A correct citation could still accompany the wrong value.
+
+### Can the reader consistently find both people but miss the latest?
+
+Here Both names requires success on all **eight** named questions, including when the requested person sent the earlier report. Latest requires success on **four** questions. We compare both sets on the same stories. A loss means the reader passed every named question but missed at least one Latest. A gain means it got every Latest question but missed at least one named question. An unresolved comparison is a separate category. A known failure on any display rules out passing a set even if another display in that set is ungraded.
+
+| Wording | Reader | Test | Both names to Latest, all 48 | Both names to Latest, two notes |
+| --- | --- | --- | --- | --- |
+| Original | Qwen | Source | 47 → 15 (0 / 32 / 0) | 34 → 12 (0 / 22 / 0) |
+| Original | Qwen | Cited | 40 → 13 (0 / 27 / 0) | 29 → 10 (0 / 19 / 0) |
+| Original | Ministral | Source | 44 → 33 (2 / 13 / 1) | 32 → 27 (2 / 7 / 0) |
+| Original | Ministral | Cited | 35 → 27 (2 / 10 / 0) | 25 → 22 (2 / 5 / 0) |
+| Rephrased | Qwen | Source | 48 → 13 (0 / 35 / 0) | 29 → 9 (0 / 20 / 0) |
+| Rephrased | Qwen | Cited | 37 → 10 (0 / 27 / 0) | 22 → 6 (0 / 16 / 0) |
+| Rephrased | Ministral | Source | 40 → 24 (1 / 17 / 2) | 29 → 20 (0 / 9 / 0) |
+| Rephrased | Ministral | Cited | 30 → 16 (1 / 15 / 0) | 21 → 14 (1 / 8 / 0) |
+
+On the original 34 two-note cases, Qwen cited both people throughout yet missed Latest on at least one display in 22 cases. The reverse never happened. The corresponding counts for Ministral were seven and two. With the second reports rephrased, every reader cited both people throughout the 29 two-note cases. Twenty cases for Qwen and nine for Ministral had at least one miss on Latest.
+
+### Which exact four choices did the readers make?
+
+The digits give the source numbers in returned order (recorded then swapped dates) followed by reversed order (recorded then swapped). The four correct choices are `2121`. One question mark indicates an ungraded response.
+
+| Code | Original Qwen | Original Ministral | Rephrased Qwen | Rephrased Ministral |
+| --- | --- | --- | --- | --- |
+| 1111 | 0 | 1 | 0 | 4 |
+| 1121 | 0 | 0 | 0 | 1 |
+| 1122 | 1 | 0 | 0 | 0 |
+| 2111 | 4 | 6 | 5 | 9 |
+| 2112 | 0 | 1 | 0 | 0 |
+| 2121 | 15 | 33 | 13 | 24 |
+| 2122 | 3 | 2 | 3 | 3 |
+| 2211 | 4 | 1 | 4 | 1 |
+| 2221 | 21 | 1 | 20 | 3 |
+| 2222 | 0 | 2 | 3 | 3 |
+| 2?22 | 0 | 1 | 0 | 0 |
+
+Qwen’s most common pattern was `2221` in both runs. It followed the dates after reversal, but cited R2 under both assignments in the returned order. That pattern differed from consistently taking the last note. The latter matched three original two-note cases and two rephrased ones.
+
+### What changed in the same 48 stories?
+
+Here the comparison is original → rephrased, using the joint scores across four displays throughout. The counts in parentheses retain both directions and unresolved pairs.
+
+| Reader | Test | Latest | Both names | All three |
+| --- | --- | --- | --- | --- |
+| Qwen | Source | 15 → 13 (4 / 6 / 0) | 47 → 48 (1 / 0 / 0) | 15 → 13 (4 / 6 / 0) |
+| Qwen | Cited | 13 → 10 (4 / 7 / 0) | 40 → 37 (0 / 3 / 0) | 13 → 10 (4 / 7 / 0) |
+| Ministral | Source | 33 → 24 (3 / 12 / 0) | 44 → 40 (2 / 6 / 2) | 31 → 23 (4 / 12 / 0) |
+| Ministral | Cited | 27 → 16 (3 / 14 / 0) | 35 → 30 (3 / 8 / 0) | 25 → 15 (3 / 13 / 0) |
+
+Qwen’s small net change in following the date with its citation, from 15 to 13, includes six newly failing cases and four newly passing ones. Ministral went from 33 to 24, losing twelve and gaining three. Rebuilding a graph can change the number, text and order of the notes. The repeated situations give no independent estimate of accuracy on new stories.
+
+The [paired results](../reports/receipt-positions.json) give each change by story. The [position script](../integrations/date_positions.py) checks the two displays for each question against the source list and links. The [second implementation](../integrations/verify_displays.py) reconstructs subset membership and grades from the public messages and displayed evidence. Each comparison agreed. Run the following after the [display export](analysis-data.md#recount-the-date-and-instruction-comparisons).
+
+~~~sh
+python3.11 -ISB integrations/date_positions.py --check
+python3.11 -ISB integrations/verify_displays.py .runs/changed-dates --originals .runs/original-displays --by-position
+~~~
+
+After seeing the original position results we specified a [separate check of numbers and header order](source-layout.md). We chose it before inspecting responses to the rephrased date test.

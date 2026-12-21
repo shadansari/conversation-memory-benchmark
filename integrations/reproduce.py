@@ -434,7 +434,12 @@ def main():
         verify_objectives(phase)
     run("-IS","integrations/crossread.py","--experiment","receipt-study")
     run("-IS","integrations/receipt_order.py","--experiment","study","--check")
-    verify_displays("receipt-study")
+    run("-IS","integrations/date_positions.py","--check")
+    positions = expected("receipt-positions.json")
+    verify_displays("receipt-study",positions["study"])
+    run("-IS","integrations/crossread.py","--experiment","receipt-wording")
+    run("-IS","integrations/receipt_order.py","--experiment","wording","--check")
+    verify_displays("receipt-wording",positions["wording"])
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
     run("-IS", "integrations/stability.py", "--check")

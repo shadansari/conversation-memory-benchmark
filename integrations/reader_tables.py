@@ -8,7 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {"qwen":"Qwen","ministral":"Ministral"}
 DOCS = {"crowded":"crowded","log":"log-search","depth":"list-length",
-        "receipt-study":"receipt-order"}
+        "receipt-study":"receipt-order",
+        "receipt-wording":"receipt-order",
+        "pairs":"receipt-order"}
 VIEWS = {
     "crowded":{"returned":"Returned 5","valid_first":"Active first 5","valid_only":"Active only 5",
                "ten":"All notes","linked":"Linked messages","full":"All messages"},
@@ -130,7 +132,47 @@ def receipt(data):
     yield rows
 
 
+def positions(data):
+    phases = {"study":"Original","wording":"Rephrased"}
+    metrics = {"citation":"Source","exact":"Cited"}
+    def combine(comparison):
+        return movement(comparison)+" ("+changes(comparison)+")"
+
+    rows = [line("Wording","Reader","Later","Test","Latest, first to last","Named, first to last",
+                 "Latest to named, first","Latest to named, last")]
+    for phase,title in phases.items():
+        for m,name in MODELS.items():
+            r = data[phase]["readers"][m]
+            for label in ("R1","R2"):
+                for metric,measure in metrics.items():
+                    positions = r[metric]["positions"][label]
+                    rows.append(line(title,name,label,measure,*(combine(positions[k]) for k in
+                               ("latest","named","latest_to_named_1","latest_to_named_2"))))
+    yield rows
+    rows = [line("Wording","Reader","Test","Both names to Latest, all 48","Both names to Latest, two notes")]
+    for phase,title in phases.items():
+        for m,name in MODELS.items():
+            for metric,measure in metrics.items():
+                r = data[phase]["readers"][m][metric]
+                rows.append(line(title,name,measure,combine(r["all_names_to_latest"]),combine(r["names_to_latest"])))
+    yield rows
+    counts = [data[phase]["readers"][m]["patterns"] for phase in phases for m in MODELS]
+    rows = [line("Code","Original Qwen","Original Ministral","Rephrased Qwen","Rephrased Ministral")]
+    for key in sorted({k for d in counts for k in d}):
+        rows.append(line(key,*(d.get(key,0) for d in counts)))
+    yield rows
+    rows = [line("Reader","Test","Latest","Both names","All three")]
+    for m,name in MODELS.items():
+        for metric,measure in metrics.items():
+            r = data["across"]["readers"][m][metric]
+            rows.append(line(name,measure,*(combine(r[k]) for k in ("any","names","all"))))
+    yield rows
+
+
 def tables(phase):
+    if phase=="pairs":
+        yield from positions(json.loads((ROOT/"reports/receipt-positions.json").read_bytes()))
+        return
     folder = ROOT/"reports"/("readers-"+phase)
     data = json.loads((folder/"comparison.json").read_bytes())
     if phase.startswith("receipt-"):

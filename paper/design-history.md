@@ -41,6 +41,7 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Visibility of dates | `96963c4`, `2c53ba2` | We inspected the chime example and other wrong-day answers before specifying and running [the date check](../docs/transfer.md#could-the-reader-see-both-event-dates). No change to the primary grades. |
 | Second store and text masking | `5c205b7`, `9688abe`, `0ecd25d` | Both store runs precede the new masking results. We chose to highlight the early correction branch after reading the second store results. The fixed-position schedule used all observed late pairs. |
 | Three questions | `f7a3c0b`, `b01c380`, `c79a8ff` | We read the original answers to the [three questions](../docs/objectives.md) before specifying the comparison of answers with *changes* in rank. At that point we knew which four latest-submission answers each model lost on reordering. The second wording was running. We selected *roof* to illustrate a shared loss. |
+| Citation wording | `fe39084` | We added [alternative answer and source criteria](../docs/objectives.md#does-the-answer-wording-explain-the-ranking-result) for these questions after reading both sets of replies. Two longer Ministral phrases prompted the check. |
 
 ## Check the historical files
 

@@ -137,3 +137,21 @@ Rebuild the second table from the same commands above by replacing `study` with 
 This diagnostic follows inspection of **both** goal results and the longer *clock* and *loom* answers. Those cases motivate checking all the replies. We might also be missing real gains among questions that failed the short answer key in both orders. Keep the exact grades intact. Compare the same questions with each of the two [existing alternative value tests](secondary.md#are-tiny-wording-differences-driving-the-answer-counts). In a separate check, count just the selection of the right message. A response must be well formed, answer with one claim, and cite only that message. Here we disregard the value and any written speaker name. This last count can give credit for a bad answer and measures only the chosen citation.
 
 Apply all three checks to each model, question, presentation and wording in the goal study. Present the changes on the latest-submission question under valid first in the text. Keep the other comparisons, the subset newly at rank one, the ungraded cases and newly admitted values in the data. Preserve existing inputs and responses and use no new model calls.
+
+| Latest submission, out of 48 | Exact | Allow an article | Allow the term | Citation alone |
+|---|---:|---:|---:|---:|
+| Qwen · original | 41 → 37 | 41 → 37 | 47 → 43 | 47 → 43 |
+| Ministral · original | 36 → 32 | 39 → 34 | 47 → 41 | 47 → 41 |
+| Qwen · rephrased | 41 → 34 | 41 → 34 | 48 → 39 | 48 → 39 |
+| Ministral · rephrased | 34 → 29 | 35 → 30 | 42 → 39 | 43 → 40 |
+
+Each arrow compares the returned list with the same notes reordered by valid first. With either wording both models still lose correct citations overall. In the original run Qwen lost four and Ministral lost six with no gains. Of those losses, three and five respectively occurred when the later message newly reached the top spot. On rephrasing, Qwen lost nine and gained none. Ministral lost five and gained two. All those rephrased citation changes occurred when the later message's linked word moved into the top spot. No latest-submission response was ungraded. A correct citation in this check need not support what the reader said.
+
+See the [original](../reports/readers-goal-study/values.json) and [rephrased](../reports/readers-goal-wording/values.json) tables. The audit includes all ungraded responses and all single-source selections of the expected report that failed the exact criterion. A response outside that set cannot become a cited success merely by relaxing its value.
+
+~~~sh
+python3.11 -ISB integrations/goal_values.py --experiment study --out reports/readers-goal-study/values.json
+python3.11 -ISB integrations/goal_values.py --experiment study --check
+~~~
+
+Use `wording` in place of `study` on the second set of notes. The [offline replay](../README.md#verify-the-full-checkout-offline) checks all six goal analyses, including the rank and source tables.

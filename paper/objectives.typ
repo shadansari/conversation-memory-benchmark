@@ -62,5 +62,7 @@
 ]
 #v(6pt)
 #note(pad:8pt)[
+  *Does the exact word matter?* After reading both results we kept only the requirement to give a single answer citing just the right source. On Any the changes were #pair(a.qwen.sensitivity.all.citation_only) for Qwen and #pair(a.ministral.sensitivity.all.citation_only) for Ministral with the original reports. On rephrasing they were #pair(b.qwen.sensitivity.all.citation_only) and #pair(b.ministral.sensitivity.all.citation_only). Repeating the tests from Appendix I for articles and longer phrases gave the same direction for all four changes. Selecting the right source alone cannot establish a correct answer.
+
   *Limits.* Each reader saw 576 presentations per wording through #z.study.calls then #z.wording.calls distinct calls. Ministral left a value blank on one original call and three rephrased calls, affecting only First. We designed the question comparison after the original rankings and crossed rank changes with answers after reading the first set of replies. A fresh search could retrieve a different list. We cannot infer attention from a changed answer. See #raw("docs/objectives.md").
 ]

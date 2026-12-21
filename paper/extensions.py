@@ -181,10 +181,18 @@ def position_changes(groups):
 def goals(read,phase):
     report = objectives(read,phase)
     ranks = read(f"readers-goal-{phase}/ranks.json")
+    wording = read(f"readers-goal-{phase}/values.json")
+    require(ranks["observed"] == wording["observed"] and wording["study"] == phase,
+            "Unmatched answer screens")
     require(phase == ranks["study"] and report["n"] == len(ranks["observed"]) and
             report["missing"] == ranks["missing"], "Different question and rank schedules")
     for m,reader in report["readers"].items():
         raw = ranks["readers"][m]["valid_first"]
+        reader["sensitivity"] = {g:{k:change(v) for k,v in tests.items()} for g,tests in
+            wording["readers"][m]["scores"]["valid_first"]["any"].items()}
+        require(reader["sensitivity"]["all"]["exact"] ==
+                {k:v for k,v in reader["changes"]["valid_first"]["any"].items() if k!="blocked"},
+                "Main question scores differ")
         groups = {k:position_changes(v) for k,v in raw.items()}
         for k,g in groups.items():
             base = reader["changes"]["valid_first"][k]

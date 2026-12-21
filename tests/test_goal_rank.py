@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"integrations"))
 import goal_rank as goals
+import goal_values
 
 
 class GoalRankingTests(unittest.TestCase):
@@ -43,6 +44,17 @@ class GoalRankingTests(unittest.TestCase):
         self.assertEqual(goals.compare(a,c,False,False)["presentation"],"content")
         with self.assertRaises(ValueError):
             goals.compare(a,dict(c,question="other question"),False,False)
+
+    def test_citation_only_ignores_value_but_keeps_the_single_source_contract(self):
+        self.assertIsNone(goal_values.citation_only(dict(cited=None),{},"A"))
+        def select(*sources):
+            claim = dict(speaker="unrelated",value="not the right word",sources=list(sources))
+            answer = dict(reply=dict(action="answer",claims=[claim]))
+            return goal_values.citation_only(dict(cited=False),answer,"A")
+        self.assertTrue(select("A"))
+        self.assertFalse(select("B"))
+        self.assertFalse(select("A","B"))
+        self.assertFalse(select())
 
     def test_rank_needs_link_and_full_word_within_five(self):
         j=dict(token="x",gold=dict(claims=[dict(value="salt",proofs=[["A"]])]),args=())

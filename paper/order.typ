@@ -33,7 +33,7 @@ Suppose the assistant can read five notes. In #f.named5.before of the #r.n stori
 We then asked the AIs for the latest report from anyone. We reused the search results from the original question and let each AI see up to five notes. Changing the order kept the same notes and sources.
 
 #aside[
-  *The latest report reached first place more often. Both AIs got fewer answers right.* Qwen went from #q.before to #q.after and Ministral from #m.before to #m.after out of #q.n.
+  *The latest report reached first place more often. Both AIs got fewer answers right.* Qwen went from #q.before to #q.after and Ministral from #m.before to #m.after out of #q.n. Both also did worse when we checked only which message they cited.
 ]
 Arin reported a slate roof. Ada later reported tile. At first both AIs correctly said *tile*. When Ada’s note moved to the top, both said *slate*. Asked for Ada’s report by name, both got it right in either order.
 

@@ -1971,6 +1971,108 @@
               "weather"
             ]
           },
+          "sensitivity": {
+            "all": {
+              "article": {
+                "after": 34,
+                "before": 39,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 5,
+                "n": 48,
+                "neither": 9,
+                "open": 0,
+                "to_open": 0
+              },
+              "citation_only": {
+                "after": 41,
+                "before": 47,
+                "both": 41,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 6,
+                "n": 48,
+                "neither": 1,
+                "open": 0,
+                "to_open": 0
+              },
+              "exact": {
+                "after": 32,
+                "before": 36,
+                "both": 32,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "term": {
+                "after": 41,
+                "before": 47,
+                "both": 41,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 6,
+                "n": 48,
+                "neither": 1,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "promoted": {
+              "article": {
+                "after": 12,
+                "before": 16,
+                "both": 12,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 21,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "citation_only": {
+                "after": 15,
+                "before": 20,
+                "both": 15,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 5,
+                "n": 21,
+                "neither": 1,
+                "open": 0,
+                "to_open": 0
+              },
+              "exact": {
+                "after": 12,
+                "before": 16,
+                "both": 12,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 21,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "term": {
+                "after": 15,
+                "before": 20,
+                "both": 15,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 5,
+                "n": 21,
+                "neither": 1,
+                "open": 0,
+                "to_open": 0
+              }
+            }
+          },
           "usage": {
             "calls": 429,
             "completion_tokens": 20890,
@@ -2454,6 +2556,108 @@
               "roof",
               "stamp"
             ]
+          },
+          "sensitivity": {
+            "all": {
+              "article": {
+                "after": 37,
+                "before": 41,
+                "both": 37,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "citation_only": {
+                "after": 43,
+                "before": 47,
+                "both": 43,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 1,
+                "open": 0,
+                "to_open": 0
+              },
+              "exact": {
+                "after": 37,
+                "before": 41,
+                "both": 37,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "term": {
+                "after": 43,
+                "before": 47,
+                "both": 43,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 1,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "promoted": {
+              "article": {
+                "after": 15,
+                "before": 18,
+                "both": 15,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 3,
+                "n": 21,
+                "neither": 3,
+                "open": 0,
+                "to_open": 0
+              },
+              "citation_only": {
+                "after": 18,
+                "before": 21,
+                "both": 18,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 3,
+                "n": 21,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "exact": {
+                "after": 15,
+                "before": 18,
+                "both": 15,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 3,
+                "n": 21,
+                "neither": 3,
+                "open": 0,
+                "to_open": 0
+              },
+              "term": {
+                "after": 18,
+                "before": 21,
+                "both": 18,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 3,
+                "n": 21,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            }
           },
           "usage": {
             "calls": 429,
@@ -2955,6 +3159,108 @@
               "ribbon"
             ]
           },
+          "sensitivity": {
+            "all": {
+              "article": {
+                "after": 30,
+                "before": 35,
+                "both": 28,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 7,
+                "n": 48,
+                "neither": 11,
+                "open": 0,
+                "to_open": 0
+              },
+              "citation_only": {
+                "after": 40,
+                "before": 43,
+                "both": 38,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 5,
+                "n": 48,
+                "neither": 3,
+                "open": 0,
+                "to_open": 0
+              },
+              "exact": {
+                "after": 29,
+                "before": 34,
+                "both": 27,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 7,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "term": {
+                "after": 39,
+                "before": 42,
+                "both": 37,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 5,
+                "n": 48,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "promoted": {
+              "article": {
+                "after": 17,
+                "before": 22,
+                "both": 15,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 7,
+                "n": 28,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "citation_only": {
+                "after": 22,
+                "before": 25,
+                "both": 20,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 5,
+                "n": 28,
+                "neither": 1,
+                "open": 0,
+                "to_open": 0
+              },
+              "exact": {
+                "after": 17,
+                "before": 22,
+                "both": 15,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 7,
+                "n": 28,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "term": {
+                "after": 22,
+                "before": 25,
+                "both": 20,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 5,
+                "n": 28,
+                "neither": 1,
+                "open": 0,
+                "to_open": 0
+              }
+            }
+          },
           "usage": {
             "calls": 471,
             "completion_tokens": 22587,
@@ -3449,6 +3755,108 @@
               "roof",
               "soup"
             ]
+          },
+          "sensitivity": {
+            "all": {
+              "article": {
+                "after": 34,
+                "before": 41,
+                "both": 33,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 8,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "citation_only": {
+                "after": 39,
+                "before": 48,
+                "both": 39,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 9,
+                "n": 48,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "exact": {
+                "after": 34,
+                "before": 41,
+                "both": 33,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 8,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "term": {
+                "after": 39,
+                "before": 48,
+                "both": 39,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 9,
+                "n": 48,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "promoted": {
+              "article": {
+                "after": 16,
+                "before": 24,
+                "both": 16,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 8,
+                "n": 28,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "citation_only": {
+                "after": 19,
+                "before": 28,
+                "both": 19,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 9,
+                "n": 28,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              },
+              "exact": {
+                "after": 16,
+                "before": 24,
+                "both": 16,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 8,
+                "n": 28,
+                "neither": 4,
+                "open": 0,
+                "to_open": 0
+              },
+              "term": {
+                "after": 19,
+                "before": 28,
+                "both": 19,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 9,
+                "n": 28,
+                "neither": 0,
+                "open": 0,
+                "to_open": 0
+              }
+            }
           },
           "usage": {
             "calls": 471,
@@ -11178,8 +11586,10 @@
     "precision.json": "d8ca51b0563846c0458c3b44534b6f722d08b11aa5ba52a1bb3acb1b4edb3081",
     "readers-goal-study/comparison.json": "3aa7ad5b2618d1d4478b61d5e76f86f8f8053c129da2d574123611d10e97bba7",
     "readers-goal-study/ranks.json": "b3b3e9842cda8ade42b74d40472c5095d3c1645cc794728d4f8e16e27e2d6b79",
+    "readers-goal-study/values.json": "ba0a8ca59b134771b074d043b68b79f9ca862ff701511aae522e1b9e25a59e44",
     "readers-goal-wording/comparison.json": "4bf48cbfb015cc3e561dd69793c81c1e52f902071e82773b1abfe4c3db790f77",
     "readers-goal-wording/ranks.json": "6253d2184c1f2a69bea8ecf046e1bbf5228cb579851b99437586b57ac366ec9a",
+    "readers-goal-wording/values.json": "efce06e188e167b94f46e754d4b05caa840ff6952f0e86a8ebd47b0c3da5b294",
     "readers-pilot/audit.json": "881b87aef7327f23bc77f2747e3662991cd5704e50a441023a1718ac2836cc6f",
     "readers-pilot/limits.json": "fbe33b0f62e2b2a24fa6973b654fa08a11d5b03cf3f8ff69a5026b66c6921b8a",
     "readers-pilot/ministral/analysis.json": "9911d7487dc1b31d0764d3ac4648635ff2888dd99c6bfa36fbc9845db091333c",

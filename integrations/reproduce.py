@@ -42,11 +42,12 @@ def file_hash(path):
 
 def verify_objectives(phase):
     run("-IS", "integrations/crossread.py","--experiment","goal-"+phase)
-    for script in ("objectives","goal_rank"):
+    for script in ("objectives","goal_rank","goal_values"):
         run("-IS", "integrations/"+script+".py", "--experiment",phase, "--check")
     folder="readers-goal-"+phase
     data = expected(folder+"/comparison.json")
     ranking = expected(folder+"/ranks.json")
+    wording = expected(folder+"/values.json")
     revised = phase == "wording"
     check((data["plan"]["calls"],data["plan"]["questions"],data["plan"]["occurrences"]) ==
           (471 if revised else 429,144,576) and not ranking["missing"] and len(ranking["observed"]) == 48,
@@ -54,6 +55,9 @@ def verify_objectives(phase):
     for model,scores in (("qwen",(8,0) if revised else (3,0)),
                          ("ministral",(7,2) if revised else (4,0))):
         group = ranking["readers"][model]["valid_first"]["any"]
+        tests = wording["readers"][model]["scores"]["valid_first"]["any"]["all"]
+        check(all(x["before"] > x["after"] and x["scoreable"] == 48 for x in tests.values()),
+              phase+" · "+model+" latest-report answer tests and source selection")
         promoted = group["matrix"]["promoted"]
         check((len(promoted["loss"]),len(promoted["gain"])) == scores and
               sum(len(v) for v in promoted.values()) == (28 if revised else 21) and

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>When did Ilia say it? · A two-message memory test</title>
+<style>@@STYLE@@
+[hidden]{display:none!important}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}
+header{max-width:none}.lead{max-width:68ch}section h2{margin:6px 0 14px}.headings{margin-bottom:22px}
+#choices fieldset+fieldset{margin-top:18px}fieldset{margin-bottom:18px}
+#choices legend{font-size:1.02rem}#choices .options label span{border-radius:10px}
+.line{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:22px}
+.line li{padding:11px 13px;background:#e8eeed;border-top:3px solid #98b4af}
+.line b{display:block;font:600 .79rem/1.5 ui-monospace,monospace}
+.line .cut{background:var(--ink);color:#fff;border-color:var(--ink)}
+.line .after{background:var(--warm);color:var(--rust);border-color:#bb795c}
+[data-panel] .sub{font-size:.7rem}[data-panel] .reveal{font-weight:500;min-height:3em}
+details p{overflow-wrap:anywhere}#answers{min-width:0}#answers section{height:100%}
+tr.current{color:var(--teal);background:var(--pale);font-weight:700}
+table{margin-top:7px}#summary .hint{margin-bottom:0}
+@media(max-width:815px){.grid{grid-template-columns:1fr}.line{font-size:.91rem}.line li{padding:10px}}
+@media(max-width:600px){.line{grid-template-columns:1fr 1fr}.line li{font-size:.93rem}
+  .line b{font-size:.8rem}#choices fieldset:last-of-type{margin-bottom:8px}.sub{font-size:.68rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="sub"><a href="chime.html">The chime</a> &nbsp; / &nbsp; A question about time</div>
+<h1>When did Ilia say it?</h1>
+<p class="lead">The fair was on August 4. Ilia first said the chime was bronze, then corrected it to copper. Today is August 20. What had Ilia reported <b>by a date you choose</b>?</p>
+</header>
+<ol class="line" id="timeline" aria-label="Message timeline" aria-live="polite"></ol>
+<noscript><p>Ilia sent the bronze report on August 15 and the copper report on August 17. All six recorded comparisons follow.</p></noscript>
+<div class="grid">
+<section id="choices" hidden>
+<h2>Set the deadline</h2>
+<fieldset>
+<legend>Include reports through which day?</legend>
+<div class="options">
+<label><input type="radio" name="when" value="early" checked><span>August 16</span></label>
+<label><input type="radio" name="when" value="late"><span>August 18</span></label>
+</div></fieldset>
+<fieldset>
+<legend>What should the AI see?</legend>
+<div class="options">
+<label><input type="radio" name="view" value="returned" checked><span>All notes</span></label>
+<label><input type="radio" name="view" value="received"><span>Notes received in time</span></label>
+<label><input type="radio" name="view" value="linked"><span>Both messages</span></label>
+</div></fieldset>
+<p id="explanation"></p>
+<p class="hint">Try both dates with the original messages. Watch which reply changes from a miss to a correct answer.</p>
+</section>
+<div id="answers" aria-live="polite">
+@@PANELS@@
+</div>
+</div>
+<section id="summary">
+@@TABLES@@
+<p class="hint">Each number is out of 48. Asking for clarification is a miss here because the reports give a definite answer. A longer phrase can also miss the strict answer key.</p>
+</section>
+<footer>
+<p>Recorded results on fictional messages. Hindsight supplied the notes. Our application checked message dates when you selected the middle option. The two AI readers are Qwen and Ministral. “Please clarify” represents a request for clarification. No model or network connection is needed to use this page.</p>
+<p><a href="chime.html">Change the sender</a> &nbsp; · &nbsp; <a href="transitions.html">See what the overall score hides</a></p>
+</footer>
+</main>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const current = name => document.querySelector('input[name="' + name + '"]:checked').value;
+const messages = {
+ returned:"The search found four notes about the two messages. Both the first report and the correction are in view.",
+ received:"The program keeps only notes tied to messages received by your deadline.",
+ linked:"The AI reads Ilia’s two original messages in the order they arrived. You can see them below the answers."
+};
+function marker(date, words, style="") {
+ const entry=document.createElement("li");
+ const title=document.createElement("b");
+ title.textContent="August "+date;
+ entry.className=style;
+ entry.append(title,words);
+ return entry;
+}
+function refresh() {
+ const when=current("when"),view=current("view"),id=when+"-"+view;
+ const early=when==="early";
+ const change=marker(17,early?"Copper · too late":"Copper · in time",early?"after":"");
+ const limit=marker(early?16:18,"Your deadline","cut");
+ get("timeline").replaceChildren(marker(15,"Bronze · in time"),early?limit:change,
+                                early?change:limit,marker(20,"You ask today"));
+ get("explanation").textContent=messages[view]+(view==="received"?
+     (early?" Two notes about bronze remain.":" All four notes remain."):"");
+ for(const section of document.querySelectorAll("[data-panel]"))section.hidden=section.dataset.panel!==id;
+ for(const table of document.querySelectorAll("[data-count]"))table.hidden=table.dataset.count!==when;
+ for(const row of document.querySelectorAll("[data-row]"))row.classList.toggle("current",row.dataset.row===id);
+}
+get("choices").addEventListener("change",refresh);
+window.addEventListener("pageshow",refresh);
+refresh();
+get("choices").hidden=false;
+</script>
+</body>
+</html>

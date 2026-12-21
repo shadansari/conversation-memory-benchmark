@@ -72,6 +72,8 @@ All 240 banks completed. Their 480 searches returned at least one note containin
 
 ### Changing which messages are in time
 
+[Try the two deadlines](../reports/when.html) on the chime. Select **Both messages**. When you move from August 16 to August 18, the original messages stay the same. The correct answer changes. The [generator](../integrations/show_deadline.py) rebuilds each view from the journals.
+
 Both messages had arrived by the time we asked the question. For the early deadline the answer has to come from a report received by August 16. The second message arrived on August 17. Filtering by receipt time kept the required word and link together and excluded the second label in all 240 early cases. Applying this same test at the later deadline left the two reports eligible. This comparison supplies the parsed deadline directly.
 
 | Reader and evidence | Late disagreement | Late correction | Both late | All five late | Early correction | All five early | All ten |

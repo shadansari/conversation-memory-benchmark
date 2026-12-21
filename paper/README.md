@@ -1,6 +1,6 @@
 # When is a new message a correction?
 
-[One-page explanation for non-specialists](explained.pdf) · [Try the chime example](../reports/chime.html) · [Read the working paper](memory-benchmark.pdf) · [Technical report](technical-report.pdf) · [Numerical tables](evidence.json)
+[One-page explanation for non-specialists](explained.pdf) · [Try the chime example](../reports/chime.html) · [Change the deadline](../reports/when.html) · [Read the working paper](memory-benchmark.pdf) · [Technical report](technical-report.pdf) · [Numerical tables](evidence.json)
 
 The [seven-page paper](memory-benchmark.pdf) follows one story from the first message to the AI’s reply. Page 2 shows where the useful note goes missing. Page 3 explains how the overall score can improve while answers about one person get worse. The [technical report](technical-report.pdf) gives the full protocol, earlier experiments, evidence checks and additional results. Numbered appendices and tables in the research notes refer to that report.
 

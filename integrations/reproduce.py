@@ -531,13 +531,16 @@ def main():
     if (ROOT / "paper").is_dir():
         run("-IS", "paper/tables.py", "--check")
         run("-IS", "paper/bibliography.py", "--check")
-        page = ROOT/"paper/index.html"
-        links = re.findall('href="([^"]+)"',page.read_text("utf-8"))
-        check(len(links) == len(set(links)) == 11 and
-              all((page.parent/p).is_file() and (page.parent/p).resolve().is_relative_to(ROOT) for p in links),
+        page = ROOT / "paper/index.html"
+        papers = {"iclr-draft.pdf", "memory-benchmark.pdf", "technical-report.pdf", "explained.pdf"}
+        demos = {"chime", "when", "length", "order", "numbers", "instruction", "transitions", "paired"}
+        links = re.findall('href="([^"]+)"', page.read_text("utf-8"))
+        expected_links = papers | {f"../reports/{name}.html" for name in demos}
+        check(sorted(links) == sorted(expected_links) and
+              all((page.parent / p).is_file() and (page.parent / p).resolve().is_relative_to(ROOT)
+                  for p in links),
               "Offline reading page links")
-        check(all((ROOT / "paper" / f).read_bytes().startswith(b"%PDF-")
-                  for f in ("memory-benchmark.pdf", "technical-report.pdf", "explained.pdf")),
+        check(all((page.parent / p).read_bytes().startswith(b"%PDF-") for p in papers),
               "Manuscript tables, citation coverage, bibliography and PDF presence")
     if args.gatemem:
         folder = str(args.gatemem.resolve(strict=True))

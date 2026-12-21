@@ -240,7 +240,7 @@ def main():
           "Four-branch text protocol with branch-invariant query IDs")
     run("-IS", "integrations/log_search.py", "--check")
     check(True, "Eight-message original log search by time, name and BM25")
-    recount_crowded("inputs")
+    recount_crowded("search")
     run("-IS", "integrations/study.py")
     run("-IS", "integrations/evidence_path.py", "--experiment", "study", "--check")
     study = expected("study/analysis.json")
@@ -260,6 +260,11 @@ def main():
           simple["lost_cited_and_no_label"] == 17 and simple["both_labels_still_available"] == 27,
           "Standalone two-file recount matches the graded journals")
     source = ["--upstream", str(args.stalebench.resolve(strict=True))] if args.stalebench else []
+    run("-IS", "integrations/crowded.py", *source)
+    run("-IS", "integrations/evidence_budget.py", "--experiment", "crowded", "--check")
+    run("-IS", "integrations/list_length.py", "--check", *source)
+    run("-IS", "integrations/show_length.py", "--check", "reports/length.html")
+    check(True, "Eight-message graphs, 176 searches at ten limits and the interactive evidence lists")
     run("-IS", "integrations/writer_check.py", "--modes", "alternate")
     run("-IS", "integrations/evidence_path.py", "--experiment", "alternate", "--check")
     run("-IS", "integrations/branch_patterns.py", "--experiment", "alternate", "--check")
@@ -349,7 +354,7 @@ def main():
         run("-IS", "paper/bibliography.py", "--check")
         page = ROOT/"paper/index.html"
         links = re.findall('href="([^"]+)"',page.read_text("utf-8"))
-        check(len(links) == len(set(links)) == 7 and
+        check(len(links) == len(set(links)) == 8 and
               all((page.parent/p).is_file() and (page.parent/p).resolve().is_relative_to(ROOT) for p in links),
               "Offline reading page links")
         check(all((ROOT / "paper" / f).read_bytes().startswith(b"%PDF-")

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What fits in five notes? · Explore 16 disagreements</title>
+<style>
+@@STYLE@@
+main{max-width:1110px}.grid{grid-template-columns:1fr 1.18fr;align-items:start}.stack{display:grid;min-width:0;gap:15px}
+.select-label{font-weight:650}select{color:var(--ink);font:inherit;border:1px solid #acbfba;appearance:none;-webkit-appearance:none;
+background:linear-gradient(45deg,transparent 50%,var(--teal) 51%) calc(100% - 17px) 50% / 6px 6px no-repeat,
+linear-gradient(135deg,var(--teal) 50%,transparent 51%) calc(100% - 11px) 50% / 6px 6px no-repeat,#fff;
+padding:9px 30px 9px 10px;min-height:44px;border-radius:7px;width:100%;margin:5px 0 16px}
+#question{font:600 clamp(20px,2.4vw,24px)/1.15 Georgia,serif}.quote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 17px}
+.quote div{padding:10px 14px;background:#ecf3f1;border-radius:8px;border:2px solid transparent}
+.quote div.focal{border-color:var(--teal);color:var(--teal);background:#e8f7f0}
+.quote strong{display:block;font:600 1.42rem/1.28 Georgia,serif}.quote small{font-size:.82rem}
+label span{min-height:44px;font-size:.88rem;padding:7px 11px}legend{margin-top:5px}
+input[type=range]{position:relative;width:100%;height:30px;margin:2px 0;opacity:1;accent-color:var(--teal)}
+.tick{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:var(--dust)}
+.tick span{width:16px;text-align:center}output{font:600 1.25em ui-monospace,monospace;color:var(--teal)}
+input[type=range]:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button{font:inherit;font-weight:600;border:0;padding:7px 0;background:transparent;cursor:pointer;
+color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+h2{font-size:clamp(24px,2.8vw,31px)}.tiles{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));
+gap:4px;margin:15px 0 11px;list-style:none;align-items:center}
+.tiles li{background:#edf0ef;color:#4a6169;font:600 clamp(12px,1.3vw,16px)/1 ui-monospace,monospace;
+padding:12px 0;border-radius:5px;border:1.5px dashed #8b9d9f;text-align:center}
+.tiles li.kept{background:#d6e6e2;color:var(--ink);border:1.5px solid #b1c9c3}
+.tiles li.match{background:var(--rust);border:1.5px solid var(--rust);color:white}
+.tiles li.kept.match{background:var(--teal);border:1.5px solid var(--teal)}
+#state{border-radius:9px;padding:12px;font-size:.97rem}#state b{font-size:1.06rem;display:block;margin-bottom:3px}
+#hit{margin-top:9px;font:1.08rem/1.35 Georgia,serif;border-left:3px solid var(--line);padding-left:12px}
+#hit small{font:600 .8rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:block;color:var(--dust);margin-bottom:2px}
+.chart{margin:10px 0 8px}.bar{display:grid;grid-template-columns:121px 1fr 66px;gap:8px;align-items:center;
+font-size:.9rem;padding:5px 0}.bar em{white-space:nowrap;text-align:right;font:600 14px ui-monospace,monospace}
+.bar i{display:block;height:12px;background:#e4ecea;border-radius:3px;overflow:hidden}
+.bar i b{display:block;height:100%;background:#677d84}.bar.on{font-weight:650;color:var(--teal)}
+.bar.on i b{background:var(--teal)}.bar.on em{font-weight:700}
+#evidence,#messages{padding-left:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+#evidence li,#messages li{padding:12px;color:var(--ink);background:#f3f6f5;border-left:3px solid #aac2bc;margin:0}
+#evidence b,#messages b{display:block;color:var(--teal);margin-bottom:3px}
+#evidence .skipped{background:#f8f5f2;border-left-color:#cbb099}#evidence .skipped b{color:var(--rust)}
+.records details{margin-top:0}.records details+details{margin-top:13px}.records summary{font-size:1rem}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.stack{gap:10px}main{max-width:700px}}
+@media(max-width:520px){#evidence,#messages{grid-template-columns:1fr}.quote div{padding:9px}
+.quote small{font-size:.76rem}.bar{grid-template-columns:98px 1fr 56px;gap:6px;font-size:.79rem}.bar em{font-size:12px}
+.tiles{gap:2px}.tiles li{font-size:11px;padding:11px 0}label span{font-size:.83rem;padding:6px 9px}}
+</style></head>
+<body><main>
+<header>
+<div class="sub">Which evidence reaches the reader?</div>
+<h1>What fits in five notes?</h1>
+<p class="lead" id="intro">Otis says lane two won the senior relay. Jori says lane four. Search finds both. Watch what happens to Otis’s report when the software puts notes marked current at the front.</p>
+</header>
+<noscript>Enable JavaScript to explore the searches. The note with Otis’s answer moved from first to seventh. A five-note limit hid it.</noscript>
+<div class="grid">
+<section>
+<label for="story" class="select-label">Choose a fictional disagreement</label>
+<select id="story"></select>
+<p id="question"></p>
+<div class="quote" id="quotes"></div>
+<fieldset><legend>Which report do you want?</legend>
+<div class="options">
+<label><input name="goal" type="radio" value="named" checked><span id="speaker"></span></label>
+<label><input name="goal" type="radio" value="any"><span>Latest from anyone</span></label>
+</div></fieldset>
+<fieldset><legend>How should the software choose notes?</legend>
+<div class="options">
+<label><input name="order" type="radio" value="returned"><span>As found</span></label>
+<label><input name="order" type="radio" value="valid_first" checked><span>Current first</span></label>
+<label><input name="order" type="radio" value="valid_only"><span>Hide older notes</span></label>
+</div>
+<p class="hint">“Current” means the memory system has given the note no end date. A note with an end date can still tell us what someone said.</p>
+</fieldset>
+<label class="select-label" for="limit">Limit on notes shown &nbsp;<output for="limit" id="number">5</output></label>
+<input type="range" id="limit" min="1" max="10" value="5" step="1">
+<div class="tick" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+<p class="hint" id="try">Try <b>As found</b>, then <b>Current first</b>. Move the limit to seven.</p>
+<button id="reset" type="button">Reset example</button>
+</section>
+<div class="stack">
+<section>
+<h2>Can the AI see the answer?</h2>
+<p class="hint" id="summary"></p>
+<ol id="tiles" class="tiles" aria-label="Search results in display order"></ol>
+<div aria-live="polite" aria-atomic="true" id="state"></div>
+<p id="hit"></p>
+</section>
+<section>
+<h2>Across 16 disagreements</h2>
+<p id="total" class="hint"></p>
+<div id="bars" class="chart"></div>
+<p class="hint">Each bar counts searches where the AI was shown the answer word and a link to the right message together. The AI could still give a wrong answer.</p>
+</section>
+</div>
+</div>
+<section class="records">
+<details><summary>Inspect the search results in this order</summary>
+<p id="request"></p><ol id="evidence"></ol></details>
+<details><summary>Read the eight original messages</summary>
+<p>These are the fictional reports submitted before the question. Each date tells you when the message arrived.</p>
+<ol id="messages"></ol></details>
+</section>
+<footer>We ran two separate searches on each history. Switching the question loads the results of the corresponding search. Changing the order or limit uses the same results. The page shows what would fit, without asking a model to answer. We chose the relay example after inspecting the rankings.
+<br><a href="chime.html">Change the sender</a> &nbsp; · &nbsp; <a href="when.html">Move the deadline</a></footer>
+</main>
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>
+const by=id=>document.getElementById(id);
+const data=JSON.parse(by("dataset").textContent);
+const selected=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+const make=(tag,text,css="")=>{const el=document.createElement(tag);el.textContent=text;el.className=css;return el};
+const names={returned:"As found",valid_first:"Current first",valid_only:"Hide older notes"};
+const date=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+for(const item of data.cases){
+ const option=make('option',item.title);option.value=item.name;by("story").append(option)
+}
+function display(){
+ const story=data.cases[by('story').selectedIndex],active=selected("goal"),mode=selected("order"),limit=Number(by("limit").value);
+ const message=i=>story.messages[i-1];
+ const intro=by("intro");
+ if(!intro.dataset.original)intro.dataset.original=intro.textContent;
+ intro.textContent=story.name==="lanes"?intro.dataset.original:"Two people disagree about the same incident. Both reports are on file. See how many notes reach the AI and which person’s account it can still cite.";
+ by("try").textContent=story.name==="lanes"?"Compare As found with Current first. Move the limit to seven.":"Change the order or the limit and follow the highlighted note.";
+ by("question").textContent=story.question;
+ by("speaker").textContent=message(story.queries.named.message).author+"’s report";
+ by("number").value=String(limit);
+ by("quotes").replaceChildren();
+ for(const type of ['named','any']){
+  const info=story.queries[type],source=message(info.message),div=make('div','',type===active?'focal':'');
+  div.append(make('b',source.author),make('strong',info.word),make('small','Received '+date(source.date)));
+  by('quotes').append(div)
+ }
+ const q=story.queries[active],notes=q.orders[mode].map(n=>q.notes[n-1]);
+ const found=notes.findIndex(x=>x.match),passed=found>=0&&found<limit,origin=q.notes.find(x=>x.match);
+ const kept=notes.slice(0,limit),linked=kept.some(n=>n.message===q.message);
+ by("summary").textContent="The AI sees "+kept.length+" of the "+q.notes.length+" search results. The numbers show their positions after selection.";
+ by("request").textContent=q.question;
+ by("tiles").replaceChildren();by("evidence").replaceChildren();
+ const removed=q.notes.filter(n=>!notes.includes(n));
+ for(const [i,n] of notes.concat(removed).entries()){
+  const visible=i<kept.length,absent=i>=notes.length;
+  const state=absent?'Removed':visible?'Shown':'Below limit';
+  const label=absent?'':String(i+1);
+  if(!absent){
+    const tile=make("li",label,(visible?"kept ":"")+(n.match?"match":""));
+    tile.setAttribute("aria-label",label+" · "+state+(n.match?" · Answer and source":""));
+    by("tiles").append(tile)
+  }
+  const row=make('li','',visible?'':'skipped');
+  const info=(label?label+" · ":"")+state+" · Message "+n.message+" · "+message(n.message).author+(n.active?'':' · Ended');
+  row.append(make('b',info),n.text);by("evidence").append(row);
+ }
+ const who=message(q.message).author,tag=who+"’s answer";
+ const explanation=passed?"The note includes the answer and links to the right message.":
+  linked?"Another note still links to that message. It leaves out the answer word.":
+  "No displayed note links to the required message. The AI cannot cite it.";
+ const heading=passed?tag+" is in view at position "+(found+1)+".":found>=0?
+   tag+" is at position "+(found+1)+", below the limit.":tag+" was filtered out.";
+ by("state").className=passed?'yes':'no';
+ by("state").replaceChildren(make('b',heading),explanation);
+ by("hit").replaceChildren(make("small","Matching note · Originally at "+origin.n+" · Linked to message "+q.message),origin.text);
+ by("total").textContent="Looking for "+(active==="named"?"the named person’s account":"the latest report from anyone")+" with room for "+limit+(limit===1?" note.":" notes.");
+ by("bars").replaceChildren();
+ for(const [key,caption] of Object.entries(names)){
+    const n=data.curves[active][limit][key].word;
+    const bar=make("div","","bar"+(mode===key?" on":"")),track=make("i",""),fill=make("b","");
+    fill.style.width=(100*n/16)+"%";track.append(fill);bar.append(make("span",caption),track,make("em",n+" / 16"));
+    by("bars").append(bar)
+ }
+ by("messages").replaceChildren();
+ for(const [i,msg] of story.messages.entries()){
+    const row=make("li","");
+    row.append(make('b',"Message "+(i+1)+" · "+msg.author+" · "+date(msg.date)),msg.text);
+    by("messages").append(row)
+ }
+}
+for(const el of document.querySelectorAll("input,select"))el.addEventListener("input",display);
+by("reset").addEventListener("click",()=>{
+ for(const el of document.querySelectorAll("input[type=radio]"))if(el.defaultChecked)el.checked=true;
+ by("story").selectedIndex=0;by("limit").value=5;
+ for(const el of document.querySelectorAll("details"))el.open=false;
+ display()
+});
+display();
+</script>
+</body></html>

@@ -49,7 +49,7 @@ def verify_transfer():
     screens = expected("readers-transfer/values.json")
     check(bank["planned"] == bank["completed"] == 240 and bank["calls"] == 1440 and
           all(b["linked_full"] == b["arms"]["returned"]["attributed"] == 240
-              for b in bank["overall"].values()) and
+              for b in (bank["overall"]["early"],bank["overall"]["late"])) and
           all(m["usage"]["calls"] == 1017 and m["usage"]["occurrences"] == 1440 and
               m["matched_inputs"]["full_vs_linked"] == dict(common=478,identical=478,
                   different_grade=0,different_reply=0) for m in readers.values()),

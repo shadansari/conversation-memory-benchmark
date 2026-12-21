@@ -101,6 +101,8 @@ class TransferTests(unittest.TestCase):
         comp = data["across"]["returned"]
         self.assertEqual(comp["pair"]["n"],2)
         self.assertEqual(comp["pair_complete"]["n"],1)
+        self.assertEqual(comp["early_agree"]["n"],1)
+        self.assertEqual(comp["early_correction"]["n"],2)
         self.assertEqual(comp["late"]["n"],1)
         self.assertEqual(comp["all"]["left_only"],[plan[0]["name"]])
         self.assertEqual(data["matched_inputs"]["full_vs_linked"]["common"],18)

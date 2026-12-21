@@ -65,3 +65,52 @@ The source audit raised a specific question about same-speaker errors on differe
 Check the late searches about distinct incidents in both stores, separately for the original speaker and a peer. Use the returned lists in the original wording. For each report require an evidence item linked to that source, containing the report's word and the exact month and day phrase from its text but neither the competing word nor the competing event date. Check the same criterion with the specific speaker's name also required in that item. The headers contain names as well. Record positions and check both original messages as a control without requiring names. No date parser or semantic scorer is involved.
 
 Count each combination of the two date matches. Among the single answers that cited the other report, give both-match counts, including for the initial Qwen responses on Hindsight. Keep the different-speaker control. A note can mention a date without describing the intended event correctly. When a date is absent in this format, a different representation may still express it. This check can identify individual errors in the presence of explicit clues. It cannot explain their cause.
+
+## What changed with Hindsight?
+
+All 240 banks completed. Their 480 searches returned at least one note containing the requested word, the expected speaker’s name and a link to the required message. The speaker's role can still be wrong. In the first example one generated note calls Ilia the recipient of a report that Ilia actually submitted. The [complete results](../reports/transfer/analysis.json) retain each branch and family. We made 1,440 Qwen calls in collection, including 960 reader calls. Each matched reader used 1,017 distinct requests for 1,440 presentations. Qwen reproduced all 960 initial responses. Three Ministral requests had a duplicate source and were ungraded.
+
+### Changing which messages are in time
+
+Both messages had arrived by the time we asked the question. For the early deadline the answer has to come from a report received by August 16. The second message arrived on August 17. Filtering by receipt time kept the required word and link together and excluded the second label in all 240 early cases. Applying this same test at the later deadline left the two reports eligible. This comparison supplies the parsed deadline directly.
+
+| Reader and evidence | Late disagreement | Late correction | Both late | All five late | Early correction | All five early | All ten |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen · returned | 41 | 41 | 41 | 28 | 39 | 38 | 26 |
+| Qwen · received | 41 | 41 | 41 | 28 | 40 | 40 | 28 |
+| Qwen · linked originals | 42 | 42 | 42 | 36 | 27 | 26 | 24 |
+| Ministral · returned | 38 | 36 | 34 | 14 | 4 | 1 | 1 |
+| Ministral · received | 38 | 36 | 34 | 14 | 39 | 38 | 13 |
+| Ministral · linked originals | 38 | 34 | 33 | 17 | 0 | 0 | 0 |
+
+Each column counts situations out of 48. A pass needs the exact value and direct citation on every question in that column. For each early correction one author had sent two different accounts about one event. On the returned facts, Ministral gave 4 cited passes, cited the later report with its changed value 13 times and asked for clarification 31 times. With both original reports it used the later report 30 times and asked for clarification 18 times. With the receipt cutoff, 35 returned-fact misses became successes and no success regressed. The nine remaining replies gave the expected term and citation in a longer phrase. Qwen gained two and lost one. We chose to highlight this branch after inspecting the outcomes. The deadline and the five-branch comparison were part of the plan. With all five early answers required, Ministral gained 36, retained one and went from unresolved to a pass in one further situation. It lost none. Qwen gained two and lost none.
+
+For the chime, the initial report arrived August 15 and the correction on August 17. Asked what Ilia had said by August 16, Ministral requested clarification on the returned notes, answered “bronze” with the timely notes and “copper” with both originals. Asked about August 18, it still said “bronze” on the returned facts. The original messages then gave the correct response. One example cannot establish the reason.
+
+### Comparing stores on the same situations
+
+Use the [comparison matrices](../reports/readers-transfer/comparison.json) for the matched changes. Read each cell as Graphiti → Hindsight. Pair uses all 48 observed disagreement and correction pairs. The other columns use the 47 situations completing every history on both stores. Each entry requires every indicated direct answer.
+
+| Same reader and policy | Pair, 48 | Pair, 47 | All five late | All five early | All ten |
+|---|---:|---:|---:|---:|---:|
+| Qwen · returned | 39 → 41 | 38 → 40 | 29 → 27 | 29 → 37 | 23 → 25 |
+| Qwen · received | 39 → 41 | 38 → 40 | 29 → 27 | 40 → 39 | 29 → 27 |
+| Ministral · returned | 13 → 34 | 13 → 33 | 8 → 13 | 5 → 1 | 1 → 1 |
+| Ministral · received | 13 → 34 | 13 → 33 | 8 → 13 | 33 → 38 | 7 → 13 |
+
+On the 48 returned pairs Ministral gained 23 and lost two. Qwen gained three and lost one. Requiring all ten answers leaves Ministral with a single pass on either store, in **different** situations, with one comparison involving an unresolved grade. Linked originals reproduced the full input on all 480 Hindsight questions. For each model all 478 inputs shared with the Graphiti full-original control gave identical responses. The only absence is the original Graphiti agreement. The same model and synthetic inputs do not fix the extraction, ranking, date encoding or evidence wording. These results test how portable the question is. They do not establish which store is better or measure a Hindsight invalidation rule.
+
+### Misses, dates and wording
+
+The [graded alternatives](../reports/readers-transfer/values.json) keep the original grades and all added phrases. Counts below are for late questions on unfiltered returned facts. Additional values include articles. “Other” means one claim citing the other report alone. All such cases also used the competing word without the expected one.
+
+| Store and reader | Questions | Exact | Additional values | Other | Further misses | Ungraded |
+|---|---:|---:|---:|---:|---:|---:|
+| Graphiti · Qwen | 239 | 194 | 26 | 12 | 7 | 0 |
+| Hindsight · Qwen | 240 | 192 | 34 | 14 | 0 | 0 |
+| Graphiti · Ministral | 239 | 140 | 25 | 12 | 62 | 0 |
+| Hindsight · Ministral | 240 | 164 | 30 | 5 | 39 | 2 |
+
+When the same speaker described a second event, Hindsight showed both date phrases with the corresponding words, links and names in all 48 cases. Qwen still cited the later event in 13 answers and Ministral in three. With a peer reporting that other event, 47 of 48 Hindsight lists met the same date check. Neither reader cited that other event alone. On Graphiti, 33 of 48 same-speaker and 31 of 48 peer cases had both such clues. Of the nine same-speaker errors of this kind for Qwen, one had both clues. Neither of Ministral’s two did. This pattern motivated a closer look at the supporting material. It cannot tell us what any reader attended to.
+
+Under the word check Qwen’s joint late disagreement and correction score on returned facts moves from 43 to 47 across systems, compared with 39 to 41 under exact grading. For Ministral these counts are 14 to 39 and 13 to 34 respectively. Requiring all five late answers on the 47 common cases changes the question again. The word test gives 34 to 33 for Qwen and 8 to 14 for Ministral. No alternative here is a human semantic judgment.

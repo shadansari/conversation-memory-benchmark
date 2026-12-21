@@ -94,7 +94,7 @@ def summarize(rows, policy, layout, reference=None):
     if reference:
         for g,x in grouped["exact"].items():
             if g not in reference["groups"]:
-                require(g in BRANCHES, "Missing primary group")
+                require(g.removeprefix("early_") in BRANCHES, "Missing primary group")
                 continue
             base = reference["groups"][g]
             require((x["observed"],x["passed"],x["unresolved"]) ==
@@ -135,9 +135,7 @@ def analyze(root, experiment, model, plan, jobs, binary, primary):
         if k[-1] in views:
             idx = cell["call"]-1
             rows[k] = classify(episodes[k[:2]],choices[k[0]],cell,answers[idx]["result"],jobs[idx])
-    layout = reader_matrix.groups(plan)
-    for b in BRANCHES:
-        layout[b] = {s:[(b,"late")] for s in layout["pair"]}
+    layout = comparison.layout_for(plan)
     report, states = {}, {}
     for policy in views:
         report[policy], states[policy] = summarize(rows,policy,layout,primary[policy])

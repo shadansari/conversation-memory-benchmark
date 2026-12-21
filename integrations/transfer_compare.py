@@ -74,10 +74,16 @@ def same_prompts(left, right, a, b):
                 different_grade=sum(left[k+(a,)]["cited"] != right[k+(b,)]["cited"] for k in same))
 
 
-def summaries(plan, original, second):
+def layout_for(plan):
     layout = reader_matrix.groups(plan)
     for branch in BRANCHES:
         layout[branch] = {s:[(branch,"late")] for s in layout["pair"]}
+        layout["early_"+branch] = {s:[(branch,"early")] for s in layout["pair"]}
+    return layout
+
+
+def summaries(plan, original, second):
+    layout = layout_for(plan)
     topics = {e["name"]:e["family"] for e in plan}
     cases = set(topics)
     a = {p:score(original,layout,p) for p in COMMON}

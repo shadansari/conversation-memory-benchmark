@@ -36,6 +36,9 @@ These are short identifiers for this checkout. The first author metadata was cor
 | Fixed evidence positions | `b58f6f4` | We read Jiang et al. after both writers’ results and the first unchanged reader repeat. The [presentation comparison](../docs/fixed-positions.md) specifies the conditions and the two-hit subset before the inference for it and before the rephrased graphs. |
 | Rephrased graph results | `d57d0ba` | We compared the first writes and graph coverage before examining the second reader run. Only one distinct first-write request gave different recorded output, across five branches of one situation. |
 | Question mix | `b995eea` | We specified a [weighting sensitivity](../docs/mix.md) for disagreement and correction after inspecting original reader scores and both Qwen graph runs. Rephrased reader calls were in progress. |
+| Rephrased reader results and short paper | `5e50337`, `33c9e2a` | The report follows the same situations through two wordings. The shorter paper and the older technical draft use the same recorded results. |
+| Second store and grading | `fe40010`, `3d7ad5e` | The [wording audit](../docs/transfer.md#follow-up-on-answer-wording) followed the ordinary Qwen bank responses. We inspected all its late misses before specifying this comparison. The matched reader requests were in progress. |
+| Visibility of dates | `96963c4`, `2c53ba2` | We inspected the chime example and other wrong-day answers before specifying and running [the date check](../docs/transfer.md#could-the-reader-see-both-event-dates). No change to the primary grades. |
 
 ## Check the historical files
 

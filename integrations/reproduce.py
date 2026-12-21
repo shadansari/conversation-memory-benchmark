@@ -39,6 +39,35 @@ def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_transfer():
+    run("-IS", "integrations/transfer.py")
+    run("-IS", "integrations/crossread.py", "--experiment", "transfer")
+    for script in ("transfer_compare", "transfer_values"):
+        run("-IS", "integrations/"+script+".py", "--check")
+    bank = expected("transfer/analysis.json")
+    readers = expected("readers-transfer/comparison.json")["readers"]
+    screens = expected("readers-transfer/values.json")
+    check(bank["planned"] == bank["completed"] == 240 and bank["calls"] == 1440 and
+          all(b["linked_full"] == b["arms"]["returned"]["attributed"] == 240
+              for b in bank["overall"].values()) and
+          all(m["usage"]["calls"] == 1017 and m["usage"]["occurrences"] == 1440 and
+              m["matched_inputs"]["full_vs_linked"] == dict(common=478,identical=478,
+                  different_grade=0,different_reply=0) for m in readers.values()),
+          "Hindsight · 240 fresh banks and 478 identical original-message controls per reader")
+    for m,pairs,earlier in (("qwen",(39,41),(39,40)),("ministral",(13,34),(4,39))):
+        pair = readers[m]["across"]["returned"]["pair"]
+        deadline = readers[m]["within"]["received"]["early_correction"]
+        check(pair["n"] == deadline["n"] == 48 and (pair["before"],pair["after"]) == pairs and
+              (deadline["before"],deadline["after"]) == earlier,
+              m+" · Observed pairs across stores and early correction answers by receipt deadline")
+    ordinary = screens["ordinary"]["deadlines"]["late"]
+    dates = screens["dates"]["transfer"]["own_other"]
+    check(ordinary["exact"] == 192 and ordinary["article"] + ordinary["term"] == 34 and
+          ordinary["wrong_report"] == ordinary["other_value"] == 14 and
+          dates["overall"]["named"]["both"] == 48 and dates["wrong_report"]["qwen"]["named"]["both"] == 13,
+          "Second store · Answer wording, other citations and date clues")
+
+
 def verify_repeat():
     """Compare write calls by operation and within-write position, ignoring reader interleaving."""
     run("-IS", "integrations/writer_check.py", "--modes", "repeat")
@@ -215,6 +244,7 @@ def main():
           (require_both["pooled"]["before"],require_both["pooled"]["after"]) == (52,47),
           "Same-situation reader changes in the two wordings")
     verify_repeat()
+    verify_transfer()
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
     run("-IS", "integrations/stability.py", "--check")

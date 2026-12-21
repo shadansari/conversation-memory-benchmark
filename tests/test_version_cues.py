@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"integrations"))
 import collect
 import version_cues as cues
+import cue_evidence as evidence
+import verify_cues as independent
 from test_writer_check import make_records
 from membench.fixtures import canonical,fingerprint,public
 
@@ -66,3 +68,40 @@ class VersionTests(unittest.TestCase):
                 self.assertEqual(row["branches"]["correction"]["late"]["direct"],dict(before=48,lost=0))
             cues.journal.bundle(dest,dest/"packed",data,replay=cues.analyze)
             cues.journal.verify(dest/"packed",data)
+            checked = independent.recount(dest/"packed",evidence.public_messages())
+            derived = []
+            for ep,records in packets:
+                s,v = ep["name"].split(".")
+                entry = evidence.observation(ep,records)
+                derived.append([s,v,ep["variant"],{k:entry[k] for k in evidence.FLAGS}])
+            self.assertEqual(sorted(derived),checked)
+
+    def test_an_initial_absence_is_not_a_filter_loss(self):
+        base = dict(valid_at=None,invalid_at=None,text="bronze",sources=["a"])
+        when = "2031-08-17T14:00:00Z"
+        wrong = dict(base,sources=["b"])
+        expired = dict(base,invalid_at=when)
+        end = dict(base,invalid_at="2031-08-19T00:00:00Z")
+        def count(*rows):
+            return independent.assess(rows,"a","bronze",when)
+        self.assertFalse(count(wrong)["lost"])
+        self.assertFalse(count(end)["lost"])
+        self.assertTrue(count(expired)["lost_label"])
+        mixed = count(expired,dict(base,text="a note about the fair"))
+        self.assertTrue(mixed["lost"])
+        self.assertTrue(mixed["end_at_second"])
+        self.assertFalse(mixed["lost_label"])
+        self.assertFalse(count(expired,base)["lost"])
+
+    def test_missing_history_is_unpaired(self):
+        sample = dict(before=True,after=False,lost=True,label_before=True,label_after=False,
+                      lost_label=True,end_at_second=True,strict=False,all_end_at_second=True,
+                      reasons=["second_receipt"],first="one",second="two",raw="three",order="four",filtered="five")
+        cells = {k:{"a":sample,"b":sample} for k in cues.CONDITIONS}
+        del cells["plain","disagree"]["b"]
+        out = evidence.analyze(cells,{"a","b"})
+        x = out["versions"]["plain"]
+        self.assertEqual(x["paired"]["missing"],["b"])
+        self.assertEqual(x["disagree"]["loss_bounds"],[1,2])
+        self.assertEqual(out["comparisons"]["both_to_plain"]["disagree"]["lost"]["both"],["a"])
+        self.assertEqual(out["same_first"]["without"]["comparisons"],9)

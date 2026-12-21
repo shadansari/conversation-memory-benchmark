@@ -42,3 +42,17 @@ A new local collection requires the [isolated runtime](runtime.md) and an existi
 python3.11 -IB integrations/collect.py --phases cues --runtime .runtime \
   --out .runs/opening-collection --bundle .runs/opening-reports
 ~~~
+
+### Checking the evidence
+
+The [evidence analysis](../integrations/cue_evidence.py) uses the existing support calculation and reads the actual ranked hits and both snapshots. It retains the list of situations satisfying every test. Full snapshot comparisons remove internal identifiers, transaction timestamps and incidental order. Comparisons of ranked hits keep order. A changed filtered result can reflect different extracted text even if both versions keep the required word and source.
+
+The [independent program](../integrations/verify_cues.py) uses only the Python standard library, the two candidate words per story, a public text export, the compressed raw search journal and the record of unsuccessful writes. It infers the experimental conditions from the submitted words and speakers, matches the report IDs and rechecks every late search on seven binary outcomes. It also checks the time on each lost hit. End at second counts at least one matching end at the later report’s receipt. The main analysis also records whether every lost hit for that question had that end. The recount shares the rule about which report is relevant. It cannot verify interpretation of free text.
+
+~~~sh
+python3.11 -ISB integrations/cue_evidence.py --check
+python3.11 -ISB integrations/cue_evidence.py --messages .runs/cue-messages.jsonl
+python3.11 -ISB integrations/verify_cues.py .runs/cue-messages.jsonl
+~~~
+
+To analyze a new run, put the reference `study` and new `cues` together in a reports folder and pass that folder to `--reports`. Replace `--check` with `--out` and a new file path. The standalone calculation takes the `cues` subfolder as `--folder`.

@@ -81,6 +81,16 @@ We consulted this line of work after seeing the first reader results. It prompte
 
 The [receipt-order control](receipt-order.md) asks when switching the dates *should* switch the citation. The same two people submitted reports about one incident. The date determines who submitted last, but each reporter’s own account stays fixed. A reader should change which source it uses for the first question while keeping its answer to each question by name. We crossed both assignments with the same notes read forward and backward. We consulted both papers after observing the rank changes and the latest-submission errors. Their inputs do not enter our study.
 
+### Authority, display order and source identity
+
+[Hu and Ramachandran, §3 and Table 4](https://arxiv.org/pdf/2609.01852v2#page=6) vary a stale note’s apparent recency, position, label and source authority independently in a controlled setting. Their [Safety questions](https://arxiv.org/pdf/2609.01852v2#page=3) supply current information directly in the prompt. One intended action stays correct. The authors report different effects of position at different model sizes. Testing date and position jointly has clear precedent.
+
+[Park, Yoon and Lim, §§3.1–3.4](https://arxiv.org/pdf/2612.25252v1#page=4) assign user and assistant roles to records derived from revision histories. Their comparison changes the date of a conflicting assistant record while keeping its position and the intended user value fixed. They randomize identifiers and include a deletion of an unrelated record to control list length. [Table 2](https://arxiv.org/pdf/2612.25252v1#page=7) separates answers and reported sources. Its three models improve when the conflicting record is dated oldest even with a written preference for the user. These are controls worth preserving in a replication.
+
+In our [receipt test](receipt-order.md), both contributors are legitimate and neither outranks the other. A question can require either account. We ask whether the same reader *changes* its choice when recency matters and *keeps* each answer when the person is named. The [single-answer instruction](one-report.md) concerns how many claims to return. It gives neither source priority. In these controls the header order and label numbers stay tied to the speakers. We can test following the dates despite that tie but cannot separate name, label and header position as explanations for a fixed choice.
+
+We read both papers after freezing our date and instruction tests, before collecting their new answers. They inform interpretation and future design. No source passage, data file or response from either paper serves as experimental material here.
+
 ## Counterevidence matters
 
 * A graph edge may express the world state. The log author can also be an incidental mention. A state flag requires independent interpretation before alleging a bad update.

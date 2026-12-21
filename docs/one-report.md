@@ -41,6 +41,8 @@ python3.11 -ISB integrations/one_report.py --check
 
 ## Results
 
+[Compare the original question and the new one in a browser](../reports/instruction.html). Try the mural, then the relay. Choose the latest report from anyone or ask about the first speaker. Each example shows the words, displayed source numbers and scores on each view. The two forms of the question are separate requests, in shuffled order, without conversation history.
+
 With **all the notes in returned order**, Qwen gave exactly one correct, cited answer to the latest question **0 → 7 times out of 16** when we added the sentence. Before, it included that answer in all 16 lists. After, it gave only one answer every time. Nine chose the earlier account. On these same lists Ministral **fell from 11 to 5**. It had already supplied single answers. When we showed the original eight messages instead of notes, both readers improved by six. We need to say which reader, which evidence and which question we mean when reporting a prompt effect.
 
 Each reader made 242 fresh calls for 256 presentations. For each reader, all 128 presentations with the original prompt matched the earlier request hashes, decoded replies and grades. All responses were gradable. The 16 situations remain the unit throughout. Each one recurs in all eight conditions for each question.
@@ -116,6 +118,7 @@ For each Latest reply we checked whether it would have passed the separate **Nam
 On all notes, each reader gave exactly the earlier contributor’s answer in nine cases after the change. Six of those cases overlap. All six original Ministral successes that it lost on this view became cited earlier answers. The complete [sets of situations](../reports/readers-single/choices.json) and [paired comparisons](../reports/readers-single/comparison.json) distinguish an older answer from a response that never selects one report. We cannot infer why a model picked a report from the answer alone.
 
 ~~~sh
+python3.11 -ISB integrations/show_instruction.py --check reports/instruction.html
 python3.11 -ISB integrations/answer_choice.py --check
 python3.11 -ISB integrations/reader_tables.py --print single
 python3.11 -ISB integrations/export_displays.py --experiment single --example mural any original ten

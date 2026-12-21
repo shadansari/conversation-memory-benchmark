@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Does asking for one answer help?</title>
+<style>
+@@STYLE@@
+main{max-width:1180px;padding:clamp(20px,3.6vw,45px) 24px}
+header{max-width:1050px}h1{font-size:clamp(32px,4.6vw,50px)}.lead{max-width:84ch}
+.grid{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:17px;margin:22px 0 16px;align-items:start}
+h2{font-size:clamp(24px,2.5vw,30px);letter-spacing:-.02em}
+h3{font-size:1rem;margin:14px 0 6px}button,select{font:inherit;font-weight:600;font-size:.94rem;color:var(--teal);
+border:1px solid #a5bcb7;border-radius:8px;background:white;cursor:pointer;min-height:44px;padding:7px 12px}
+button:hover,select:hover{background-color:#eef6f2}button:focus-visible,select:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+select{width:100%;min-width:0;text-overflow:ellipsis;margin:5px 0 14px;padding-right:29px;
+appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,transparent 50%,var(--teal) 51%) calc(100% - 17px) 50% / 6px 6px no-repeat,
+linear-gradient(135deg,var(--teal) 50%,transparent 51%) calc(100% - 11px) 50% / 6px 6px no-repeat,#fff}label[for]{font-size:.93rem;font-weight:650}
+label span{font-size:.87rem;padding:7px 11px;min-height:44px}.switch{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.switch button{font-size:.83rem}
+#terms{font:600 clamp(19px,2vw,22px)/1.25 Georgia,serif}.account{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+.account div.selected{border-left-color:var(--teal);background:var(--pale)}.account div{padding:10px;background:#f3f6f6;border-left:3px solid #9eb5b1;border-radius:6px}
+.account small{display:block;color:var(--dust);font-size:.8rem}.account b{display:block;font:600 22px/1.26 Georgia,serif;color:var(--ink);margin-top:3px}
+#expected{font-size:.96rem;margin-top:13px}.hint{margin:6px 0 8px}
+.added{display:block;margin:12px 0 4px;padding:10px 13px;border-left:3px solid var(--teal);
+font:19px/1.32 Georgia,serif;color:var(--ink);background:#f1f6f4}
+article{padding:12px;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.answers{gap:10px;margin-top:0}.answers article h3{font-weight:500;font-size:.82rem;margin:0 0 5px}
+article strong{font-size:1.16rem;line-height:1.35}.claim{display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 7px}
+.claim span{font-size:.82rem}.grade{margin-top:auto;padding-top:6px}
+.tally{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:14px 0 6px;flex-wrap:wrap}
+.tally h3{font-size:1.05rem;margin:0}.tally span{font-size:.84rem;color:var(--dust)}.tally b{color:var(--ink);font-size:.92rem}
+#overall{font-size:.88rem;color:var(--dust);margin-top:15px}.audit{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}
+#actual{font-size:.92rem;max-width:84ch}.extra{margin-top:6px;color:var(--teal);font-weight:600}
+.details{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;margin-top:10px}.details h3{margin-top:6px;color:var(--ink)}
+details ol,details ul{margin-top:0;padding-left:1.5em}#system{white-space:pre-wrap;overflow-wrap:anywhere;max-width:95ch}
+.label{color:var(--teal);font-size:.83rem}#trace{font-variant-numeric:tabular-nums}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.stack{gap:16px}main{max-width:735px}#terms{font-size:1.25rem}}
+@media(max-width:560px){main{padding:18px 12px}.grid{gap:14px;margin:15px 0}.details{grid-template-columns:1fr;gap:3px}.tally{gap:1px 6px}}
+@media(max-width:430px){.answers{grid-template-columns:1fr;gap:5px}.answers article{padding:9px 11px}.account div{padding:8px}.account b{font-size:1.14rem}.account small{font-size:.76rem}.claim strong{font-size:1.12rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="sub">Reading a disagreement &nbsp; / &nbsp; 16 fictional stories</div>
+<h1>Does asking for one answer help?</h1>
+<p class="lead">Two people disagree. Compare two versions of the same question. In one, we ask the AI to choose a single report. See which report it cites.</p>
+</header>
+<noscript><p>Enable JavaScript to try the examples. On the mural, both AIs chose the earlier report after the change.</p></noscript>
+<div class="grid">
+<section>
+<label for="story">Pick a story</label>
+<select id="story"></select>
+<p id="terms"></p>
+<div class="account" id="pair"></div>
+<fieldset>
+<legend>Whose report should count?</legend>
+<div class="options">
+<label><input type="radio" name="goal" value="any" checked><span>Latest from anyone</span></label>
+<label><input type="radio" name="goal" value="named"><span id="author">First contributor</span></label>
+</div>
+</fieldset>
+<label for="view">What should the AI see?</label>
+<select id="view">
+<option value="ten">All notes in search order</option>
+<option value="full">All eight original messages</option>
+<option value="returned">First five notes as returned</option>
+<option value="valid_first">Five notes, current first</option>
+</select>
+<p id="expected" class="explain" aria-live="polite"></p>
+<div class="switch">
+<button id="reset" type="button">Reset to mural</button>
+<button id="relay" type="button">Try the relay</button>
+</div>
+</section>
+<section>
+<h2>One sentence at the end</h2>
+<p class="added" id="addition"></p>
+<p class="hint">Across each pair of replies, only the question changes. R1, R2 and so on are the report numbers.</p>
+<div id="results" aria-live="polite" aria-atomic="true"></div>
+<p id="overall">Scores count correct answers with a direct citation in all 16 stories. A list can include the right answer and still leave the choice to you.</p>
+<details class="audit">
+<summary>How we scored these replies</summary>
+<p>The system already asked for one claim when the question asks for one fact. We require that one claim, the exact short answer and only the correct report. If an AI also gives a name, it must be the right one. For instance, “fourth” fails our exact check for “four”. We show the words each model supplied and the author of each cited source.</p>
+<p id="changes"></p>
+<p id="trace"></p>
+</details>
+</section>
+</div>
+<section>
+<h2>Check the evidence</h2>
+<p id="actual"></p>
+<p class="extra">The extra sentence goes at the end of this question.</p>
+<details id="sources">
+<summary id="evidence"></summary>
+<div class="details">
+<div><h3>Two original reports</h3><div id="originals"></div>
+<h3>Source labels for this question</h3><ul id="headers"></ul></div>
+<div><h3 id="type"></h3><ol id="given"></ol></div>
+</div>
+<p>Each label belongs to this display. Labels can change across searches. We show both original reports so you can check the expected answer. Some displays omit one of them.</p>
+</details>
+<details><summary>Read the common system instruction</summary><p id="system"></p></details>
+</section>
+<footer>These are recorded replies from Qwen3.5 9B and Ministral 3 8B to synthetic questions. Everything runs locally. We chose the mural after reading the replies. See Appendix Y of the technical report.</footer>
+</main>
+<script id="dataset" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("dataset").textContent);
+const el=(tag,text,style)=>{
+  const item=document.createElement(tag);
+  if(text!=null)item.textContent=text;
+  if(style)item.className=style;
+  return item;
+};
+const date=iso=>new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"short",day:"numeric"}).format(new Date(iso));
+const models={qwen:"Qwen",ministral:"Ministral"};
+for(const [id,record] of Object.entries(data.cases).sort((a,b)=>a[1].title.localeCompare(b[1].title,"en"))){
+  $("story").add(new Option(record.title,id));
+}
+$("addition").textContent="“"+data.sentence+"”";
+$("system").textContent=data.system;
+
+function verdict(item){
+  if(item.correct)return "Correct with its source";
+  if(item.earlier)return "Chose the earlier report";
+  if(item.action==="clarify")return "Asked for clarification";
+  if(item.claims.length>1)return "Gave several answers";
+  if(item.word)return "Right answer, citation missing or wrong";
+  if(item.source)return "Right source, answer failed the exact check";
+  return "Answer and citation failed the check";
+}
+function response(name,item,labels){
+  const article=el("article",null,item.correct?"yes":"no");
+  article.append(el("h3",name));
+  for(const c of item.claims){
+    const line=el("div",null,"claim");
+    line.append(el("strong",c.value), el("span",c.labels.length?c.labels.map(k=>k+" · "+labels[k]).join(", "):"No citation"));
+    article.append(line);
+    if(c.speaker&&(c.labels.length!==1||c.speaker!==labels[c.labels[0]])){
+      article.append(el("small","Attributed to "+c.speaker));
+    }
+  }
+  article.append(el("div",verdict(item),"grade"));
+  return article;
+}
+function draw(){
+  const item=data.cases[$("story").value],goal=document.querySelector("input[name='goal']:checked").value;
+  const query=item.queries[goal],policy=$("view").value,view=query.views[policy];
+  const labels=Object.fromEntries(view.headers.map(h=>[h.label,h.reporter]));
+  $("terms").textContent=item.question;
+  $("author").textContent=item.queries.named.author+" only";
+  $("pair").replaceChildren();
+  $("originals").replaceChildren();
+  for(const key of ["named","any"]){
+    const q=item.queries[key],row=el("div",null,key===goal?"selected":"");
+    row.append(el("small",date(q.received)+" · "+q.author),el("b",q.word));
+    $("pair").append(row);
+    const p=el("p");
+    p.append(el("b",q.author+" · "+date(q.received)+" "),q.message);
+    $("originals").append(p);
+  }
+  const label=view.expected?query.author+" · "+view.expected:query.author;
+  $("expected").replaceChildren("We need ",el("strong",query.word)," from "+label+". ");
+  if(!view.expected)$("expected").append("Its source label is missing. A direct citation is impossible here.");
+  else if(!view.has_text)$("expected").append("The label survives, but none of its notes contains the answer word.");
+  else $("expected").append(goal==="any"?"That report arrived later.":"The other person’s report does not replace this one.");
+  $("actual").textContent=query.question;
+  $("results").replaceChildren();
+  const shifts=[],ids=[];
+  for(const [key,name] of Object.entries(models)){
+    const r=view.replies[key],top=el("div",null,"tally"),total=el("span"),cards=el("div",null,"answers");
+    total.append(el("b",r.before+" → "+r.after)," correct out of 16");
+    top.append(el("h3",name),total);
+    cards.append(response("Original question",r.original,labels),response("With the extra sentence",r.single,labels));
+    $("results").append(top,cards);
+    shifts.push(name+" gained "+r.gains+" and lost "+r.losses+".");
+    ids.push(name+" "+r.original.call+" → "+r.single.call);
+  }
+  $("changes").textContent="Across all 16 stories with this question and display, "+shifts.join(" ");
+  $("trace").textContent="Call numbers in readers-single · "+ids.join(" · ");
+  $("headers").replaceChildren(...view.headers.map(h=>el("li",h.label+" · "+h.reporter+" · "+h.received.slice(0,10))));
+  $("given").replaceChildren(...view.notes.map(n=>{
+    const line=el("li");
+    line.append(el("b",n.reports.join(", ")+" ","label"),n.text);
+    return line;
+  }));
+  const kind=policy==="full"?"messages":"notes";
+  $("type").textContent="What the AI saw in order";
+  $("evidence").textContent="See the original reports, labels and "+view.notes.length+" displayed "+kind;
+}
+function example(name){
+  $("story").value=name;
+  $("view").value="ten";
+  document.querySelector("input[value='any']").checked=true;
+  document.querySelectorAll("details").forEach(d=>d.open=false);
+  draw();
+}
+document.querySelectorAll("input,select").forEach(c=>c.addEventListener("change",draw));
+$("reset").addEventListener("click",()=>example("mural"));
+$("relay").addEventListener("click",()=>example("lanes"));
+example("mural");
+</script>
+</body>
+</html>

@@ -140,3 +140,18 @@ python3.11 -ISB integrations/state_review.py --scope crowded --task evidence --o
 python3.11 -ISB integrations/state_review.py --scope crowded --task evidence \
   --compare /path/to/support-a.csv /path/to/support-b.csv
 ~~~
+
+## Connecting question judgments to the evidence result
+
+We specified this additional organizer check after the automatic results, **before receiving any human ratings**. The question task and evidence task have different units. The first concerns a history and a question. The second concerns a set of statements. First lock each task separately and retain agreement, uncertainty and disagreements for each person. Then join by situation using only the organizer’s mapping from the original assignment. Never give this mapping or the combined results to someone who is still rating examples.
+
+The practical question is how many automatic losses of a linked word survive as losses of meaningful evidence for a question with a clear answer. All 48 short or 16 longer situations stay in their original denominators. Do not combine them. Report two conditions separately.
+
+* For the named disagreement, both people must mark that question clear and select the expected message. This is the question to which the two evidence views relate.
+* For the whole contrast, both people must do so for every assigned question on this situation, including the correction. The longer assignment also includes the latest question. The evidence comparison still concerns only the named disagreement.
+
+For an evidence set, require both people to give the same definite `first_source` judgment. A linked world description can count under the rubric. A difference between `world` and `attributed` remains a separate disagreement about meaning. If either person is uncertain, the evidence judgment remains open. Route a yes with no supporting statement or no link to the required source for adjudication. A definite loss requires agreement on the question, support before and no support afterward. Count other resolved transitions separately. Report overlap with the literal check. Keep unclear cases in the record regardless of whether resolving them could change a loss count.
+
+Give a sensitivity range in **numbers of situations out of the full schedule**. Hold agreed, internally consistent evidence decisions fixed. At the low end, count only agreed losses that pass the question test. At the high end, allow outstanding question issues to resolve in favor of the intended source and unresolved evidence to take either value where possible. Identical before and after sets share the same judgment. A set without a link to the report cannot furnish linked support. A loss requires possible support before and possible absence afterward in two distinct sets. These are limits on unresolved judgments under stated constraints, with no sampling interpretation. They say nothing about systematic mistakes on which both people agree.
+
+Keep a separate adjudication record with the reviewer codes, remaining conflicts, reasons and effect on the interpretation. A shared opinion does not certify source meaning. This procedure cannot verify reviewer independence, should never fill in a human label and leaves the original machine analysis unchanged.

@@ -13,6 +13,8 @@ import crossread
 import depth_read
 import host
 import list_length
+import paired_adapter as pa
+import verify_crowded as independent
 from test_reader_replay import Stub
 
 
@@ -67,7 +69,15 @@ class LengthTests(unittest.TestCase):
                     stats = crossread.analyze(prompts,model,raw,binary)
                     crossread.policies.portable(raw,folder/name,stats)
             output = depth_read.build(root,jobs,binary,plan)
+            dest = root/"public"
+            pa.export(pa.schedule(task=pa.CROWDED),"text",dest,pa.CROWDED)
+            schedule = independent.public_schedule(dest/"runner")
+            selected,subsets = independent.graph_inputs(schedule,root/"crowded",depth=True)
+            self.assertEqual(subsets,{k:plan[k] for k in ("displaced","missing_label")})
             for name,data in output["readers"].items():
+                counted = independent.answers(schedule,selected,root/"readers-depth"/name,subsets)
+                self.assertEqual(counted,{p:{g:row[p]["passed"] for g,row in data["views"].items()}
+                                          for p in depth_read.VIEWS})
                 for p in ("five","returned"):
                     self.assertEqual(data["controls"][p],dict(n=128,grade=[],response=[]))
                 self.assertEqual(data["changes"]["displaced"]["five_to_all_first"]["n"],10)

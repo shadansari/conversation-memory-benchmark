@@ -119,7 +119,7 @@ def raw(path):
         yield from map(json.loads,f)
 
 
-def graph_inputs(schedule,folder):
+def graph_inputs(schedule,folder,*,depth=False):
     selections, coverage, observed = {}, {}, set()
     records=raw(folder/"graphiti.jsonl.gz")
     for batch in zip(*([records]*11),strict=True):
@@ -139,19 +139,32 @@ def graph_inputs(schedule,folder):
             check(len(hits)<=10 and query["scope"]==ids, "Different depth or scope")
             active = [h for h in hits if h["invalid_at"] is None]
             sorted_hits = sorted(hits,key=lambda h:h["invalid_at"] is not None)
-            for p,shown in (("ten",hits),("returned",hits[:5]),("valid_first",sorted_hits[:5]),
-                            ("valid_only",active[:5])):
+            orders = (("ten",hits),("returned",hits[:5]),("valid_first",sorted_hits[:5]),
+                      ("valid_only",active[:5]))
+            if depth:
+                orders = (("five",sorted_hits[:5]),("all_only",active),
+                          ("all_first",sorted_hits),("returned",hits))
+            for p,shown in orders:
                 links = {label for h in shown for label in h["sources"]}
                 check(links<=set(ids), "Unknown source in result")
                 selections[s,b,g,p] = [i for i in ids if i in links]
                 if b == "disagree" and g == "named":
                     coverage.setdefault(s,{})[p] = any(key["source"] in h["sources"]
                         and contains(h["text"],key["value"]) for h in shown)
-            selections[s,b,g,"linked"] = selections[s,b,g,"returned"]
-            selections[s,b,g,"full"] = ids
+            if depth and b == "disagree" and g == "named":
+                coverage[s]["original_five"] = any(key["source"] in h["sources"] and
+                                                    contains(h["text"],key["value"]) for h in hits[:5])
+            if not depth:
+                selections[s,b,g,"linked"] = selections[s,b,g,"returned"]
+                selections[s,b,g,"full"] = ids
     run=json.loads((folder/"run.json").read_bytes())
     missed={(f["story"],f["branch"]) for f in run["collection"]["failures"]}
     check(observed.isdisjoint(missed) and observed|missed == schedule.keys(),"Missing history unaccounted for")
+    if depth:
+        missing = sorted(s for s in coverage if schedule[s,"disagree"][1]["named"]["source"]
+                         not in selections[s,"disagree","named","five"])
+        displaced = sorted(s for s,v in coverage.items() if v["original_five"] and not v["five"])
+        return selections,dict(displaced=displaced,missing_label=missing)
     primary = {p:sorted(s for s,v in coverage.items() if v[p]) for p in ("returned","valid_first","valid_only","ten")}
     primary["missing"] = sorted(s for s,b in missed if b=="disagree")
     return selections,primary
@@ -172,7 +185,7 @@ def passed(item,key):
             and normalize(c["value"]) == normalize(key["value"]))
 
 
-def answers(schedule, selections, folder):
+def answers(schedule, selections, folder, subsets=None):
     # Use the link to a raw response, never a stored visible, proof, or aggregate score.
     rows = json.loads((folder/"analysis.json").read_bytes())["rows"]
     runs = list(raw(folder/"answers.jsonl.gz"))
@@ -196,15 +209,19 @@ def answers(schedule, selections, folder):
     tests["all_latest"] = [(b,"any") for b in BRANCHES]
     tests["goals"] = [("disagree",g) for g in GOALS]
     tests["all"] = [(b,g) for b in BRANCHES for g in GOALS]
-    return {p:{test:[s for s in cases if all((s,b,g,p) in positives for b,g in tasks)]
-               for test,tasks in tests.items()} for p in sorted({k[-1] for k in selections})}
+    result = {p:{test:[s for s in cases if all((s,b,g,p) in positives for b,g in tasks)]
+                 for test,tasks in tests.items()} for p in sorted({k[-1] for k in selections})}
+    for scores in result.values():
+        for name,items in (subsets or {}).items():
+            scores[name] = sorted(set(items) & set(scores["disagree_named"]))
+    return result
 
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("runner",type=Path,help="The public runner folder of a compiled crowded suite")
     cli.add_argument("--reports",type=Path,default=ROOT/"reports")
-    cli.add_argument("--through",choices=("inputs","search","crowded","log"),default="log")
+    cli.add_argument("--through",choices=("inputs","search","crowded","log","depth"),default="log")
     args=cli.parse_args()
     schedule=public_schedule(args.runner)
     logs,rankings=log_inputs(schedule)
@@ -219,6 +236,11 @@ def main():
                 break
             out[phase]={m:answers(schedule,inputs,args.reports/("readers-"+phase)/m)
                         for m in ("qwen","ministral")}
+    if args.through=="depth":
+        inputs,groups=graph_inputs(schedule,args.reports/"crowded",depth=True)
+        out["subsets"]=groups
+        out["depth"]={m:answers(schedule,inputs,args.reports/"readers-depth"/m,groups)
+                      for m in ("qwen","ministral")}
     print(json.dumps(out,indent=2,sort_keys=True))
 
 

@@ -39,6 +39,29 @@ class RecountTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"Incomplete"):
                 independent.public_schedule(path/"runner")
 
+    def test_depth_recounts_positions_and_labels_separately(self):
+        with TemporaryDirectory() as td:
+            dest = Path(td)/"packets"
+            pa.export(pa.schedule(task=pa.CROWDED),"text",dest,pa.CROWDED)
+            schedule = independent.public_schedule(dest/"runner")
+        reports = ROOT/"reports"/"crowded"
+        graph,primary = independent.graph_inputs(schedule,reports)
+        display,subsets = independent.graph_inputs(schedule,reports,depth=True)
+        self.assertEqual(len(display),512)
+        expected = sorted(set(primary["returned"])-set(primary["valid_first"]))
+        self.assertEqual(len(expected),10)
+        self.assertEqual(subsets["displaced"],expected)
+        self.assertEqual(set(expected)-set(subsets["missing_label"]),{"raceflag"})
+        self.assertEqual(len(subsets["missing_label"]),9)
+        for s,b in schedule:
+            for g in independent.GOALS:
+                five = display[s,b,g,"five"]
+                self.assertEqual(five,graph[s,b,g,"valid_first"])
+                self.assertEqual(display[s,b,g,"returned"],graph[s,b,g,"ten"])
+                self.assertEqual(display[s,b,g,"all_first"],graph[s,b,g,"ten"])
+                self.assertLessEqual(set(five),set(display[s,b,g,"all_only"]))
+                self.assertLessEqual(set(display[s,b,g,"all_only"]),set(display[s,b,g,"returned"]))
+
     def test_grade_checks_source_speaker_value_and_support(self):
         key = dict(source="m3",author="Gio",value="tile")
         def run(allowed=True,**changes):

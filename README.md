@@ -18,7 +18,7 @@ The matched study builds on [StaleBench’s current-fact experiment](https://arx
 
 [Swap the dates or reverse the notes](reports/order.html) in the roof example. With dates and notes in their original order, both AIs cited the most recent report in 47 of 48 disagreements. Requiring the right source on all four displays of each story left [15 for Qwen and 33 for Ministral](docs/receipt-order.md#original-wording).
 
-[Eight messages about two incidents on the same day](docs/crowded.md#reader-results-on-eight-reports) test a different problem. With five slots, prioritizing current notes pushed ten of 16 named answers out of view. Both readers did worse at citing the named reporter and better at giving just the latest submission. [Showing all the notes](docs/list-length.md#reader-results) recovered eight and nine of the ten displaced answers. Both AIs then did worse on the latest question. [Move the cutoff and replay the answers](reports/length.html) or [inspect exactly what each reader saw](docs/analysis-data.md#see-exactly-what-the-ai-received). A reply can include the right account and still fail to choose it.
+[Eight messages about two incidents on the same day](docs/crowded.md#reader-results-on-eight-reports) test a different problem. With five slots, prioritizing current notes pushed ten of 16 named answers out of view. Both readers did worse at citing the named reporter and better at giving just the latest submission. [Showing all the notes](docs/list-length.md#reader-results) recovered eight and nine of the ten displaced answers. Both AIs then did worse on the latest question. [Move the cutoff and replay the answers](reports/length.html) or [inspect exactly what each reader saw](docs/analysis-data.md#see-exactly-what-the-ai-received). A reply can include the right account and still fail to choose it. [Asking explicitly for a single answer](docs/one-report.md#results) changed which report each reader chose.
 
 [Keyword search on the original messages](docs/log-search.md#reader-results) put the required report in the first five on all 128 questions. Qwen gave the right answer with its source 79 times and Ministral 90. On the 16 disagreements both gained answers about a named person and lost answers about the latest submission compared with the five most recent messages.
 
@@ -45,6 +45,8 @@ Use Python 3.11+ with the IANA time zone database. The core has no third-party P
 ```sh
 python3.11 -ISB integrations/reproduce.py
 ```
+
+The [local compute record](docs/compute.md) separates measured request time for the main comparison from the cost of the follow-ups, including interrupted and failed attempts.
 
 The verifier runs the tests, replays the seven controls, checks input and result digests, rescores the stored model answers, validates the paired experiments and rebuilds the [local evidence explorer](reports/review.html). It makes no new model calls. For the individual checks, run the following commands.
 

@@ -41,7 +41,7 @@ This draft asks whose report a memory system can still cite after it receives a 
 The [four-history trial](../reports/README.md) and the separate [pilot with explicit corrections](../docs/two-reports.md) motivated the design. The [matched study](../docs/attribution-study.md), [writer check](../docs/sensitivity.md) and [reader question change](../docs/objectives.md) have separate specifications and denominators.
 
 * [Decisions for a human author](author-brief.md) and [evidence budget](../docs/evidence-budget.md)
-* [Plan and amendments](design-history.md), [historical content check](check_history.py), [replay and resource use](record.typ)
+* [Plan and amendments](design-history.md), [historical content check](check_history.py), [research record](record.typ), [compute by experiment](../docs/compute.md)
 * [What prior work establishes](../docs/position.md) and [claim checks](../docs/paper.md)
 * [Paired runs](../docs/contrasts.md) and [local replication](../docs/runtime.md)
 * [Text-only shortcut and typed controls](../docs/paired-adapter.md), [reviewer forms](../docs/review.md) and [two readers](../docs/readers.md)

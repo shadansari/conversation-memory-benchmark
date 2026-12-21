@@ -47,7 +47,7 @@
     reading([Ministral · matched],r.ministral.usage),
   ), (2.3fr,0.75fr,1.06fr,1.16fr,0.8fr),pad:3.4pt,fillrows:(4,5),
 )
-#caption([Resources], [*Separate phases of the 48-situation main run.* Model calls include all recorded retries. Each of the last two rows covers #grouped(r.qwen.usage.occurrences) presentations. Seconds sum recorded request times and exclude other tasks such as indexing. Additional experiments and development runs are separate.])
+#caption([Resources], [*Separate phases of the 48-situation main run.* Model calls include all recorded retries. Each of the last two rows covers #grouped(r.qwen.usage.occurrences) presentations. Seconds sum recorded request times and exclude other tasks such as indexing. For every archived experiment, including failed and interrupted attempts, see #raw("docs/compute.md").])
 #v(4pt)
 #note(pad:9pt)[
   #smallcap([Synthetic inputs    /    Main schedule SHA-256],color:ocean)

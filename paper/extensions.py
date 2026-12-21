@@ -643,6 +643,7 @@ def note_positions(read,dates):
 
 
 def layout_results(read):
+    import layout_dates
     data = read("readers-layout/comparison.json")
     plan = data["plan"]
     cases = set(plan["stories"])
@@ -676,7 +677,8 @@ def layout_results(read):
                     "Wrong joint layout pass set")
             tests["all"] = count_items(all_cases,len(cases))
             out[metric] = tests
-        readers[model] = dict(out,controls=r["controls"],formats=r["formats"],usage=r["usage"])
+        readers[model] = dict(out,controls=r["controls"],formats=r["formats"],usage=r["usage"],
+                              date_pairs=layout_dates.summarize(r["rows"],cases))
     require(set(readers)==set(MODELS), "Missing layout reader")
     return dict(n=len(cases),calls=plan["calls"],controls=plan["controls"],readers=readers)
 

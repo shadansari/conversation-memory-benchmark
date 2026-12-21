@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT),str(ROOT/"integrations")]
 MODELS = {"qwen":"Qwen","ministral":"Ministral"}
 DOCS = {"crowded":"crowded","log":"log-search","depth":"list-length",
         "receipt-study":"receipt-order",
@@ -248,6 +250,21 @@ def layout(data):
                              ("any","named","both"))))
     yield rows
     yield chime_choices(data)
+    yield date_pairs(data)
+
+
+def date_pairs(data):
+    import layout_dates
+    rows = [line("Reader","Ask","Last note","Its header","Later","Last","First","Earlier",
+                 "Missing / ?","Exact","All four","Last twice","All exact")]
+    for m,name in MODELS.items():
+        summary = layout_dates.summarize(data["readers"][m]["rows"],data["plan"]["stories"])
+        for goal,title in (("any","Latest"),("named","Named")):
+            for key in layout_dates.LAYOUTS:
+                r = summary[goal][key]
+                rows.append(line(name,title,*key.split("-"),r["later"],r["last"],r["first"],r["earlier"],
+                                 tally(r["invalid"],r["open"]),r["exact"],r["four"],r["fixed_last"],r["four_exact"]))
+    return rows
 
 
 def chime_choices(data):

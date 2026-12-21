@@ -193,7 +193,7 @@ For instance, give Ilia the later date, the first note, the second header and th
 
 A test designer knows which report is required. A deployed system may not. Sorting records by a supplied receipt date can be easy in a two-note display. The longer [relay](list-length.md) has several later reports about the same event that do not answer the question. We make no recommendation to put the last message last in every context.
 
-The [comparison file](../reports/readers-layout/comparison.json) includes each call number, selected label, source and exact grades, the affected sets of stories and all three pairings. The following commands show the two versions of the chime prompt and check all six tables.
+The [comparison file](../reports/readers-layout/comparison.json) includes each call number, selected label, source and exact grades, the affected sets of stories and all three pairings. The following commands show the two versions of the chime prompt and check all seven tables.
 
 ~~~sh
 python3.11 -ISB integrations/export_displays.py --experiment layout --example chime any swapped note1-header2-R1
@@ -202,3 +202,37 @@ python3.11 -ISB integrations/show_numbers.py --check reports/numbers.html
 python3.11 -ISB integrations/reader_tables.py --print layout
 python3.11 -ISB integrations/reader_tables.py --check
 ~~~
+
+## Did the citation switch when the date switched?
+
+After inspecting the results above, we paired the same replies a different way. This section is exploratory. In a pair, the notes stay in place. Each person keeps the same number and position in the source list. Only the receipt dates trade places on **Latest**. The correct citation has to switch. On **Named**, the name in the question changes too, so the same report is still required as on Latest.
+
+For each row we describe the note at the **bottom** of the display regardless of who sent it or which report came later. Its header is the line giving its sender and date in the source list. Either author can have that bottom note. With 34 stories and two orders of the authors, we have 68 pairs per row.
+
+* **Later** means the citations followed the dates on both displays. **Last** means the AI stuck to the bottom note both times. **First** means it stuck to the top note. **Earlier** means it cited the earlier report both times. **Missing / ?** counts pairs without two usable citations and pairs with any ungraded reply, separately. **Exact** also requires the correct words on both displays.
+* The last three columns count stories out of 34. **All four** requires citing the later report under both orderings of the authors and both receipt assignments. **Last twice** counts stories where each pair stayed with the bottom note, whichever author it belonged to. **All exact** requires all four answers with citations.
+
+| Reader | Ask | Last note | Its header | Later | Last | First | Earlier | Missing / ? | Exact | All four | Last twice | All exact |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen | Latest | R2 | 1 | 1 | 67 | 0 | 0 | 0 / 0 | 1 | 0 | 33 | 0 |
+| Qwen | Latest | R2 | 2 | 34 | 34 | 0 | 0 | 0 / 0 | 28 | 9 | 9 | 7 |
+| Qwen | Latest | R1 | 1 | 55 | 13 | 0 | 0 | 0 / 0 | 47 | 22 | 1 | 19 |
+| Qwen | Latest | R1 | 2 | 63 | 4 | 1 | 0 | 0 / 0 | 54 | 30 | 0 | 26 |
+| Qwen | Named | R2 | 1 | 66 | 2 | 0 | 0 | 0 / 0 | 56 | 32 | 0 | 27 |
+| Qwen | Named | R2 | 2 | 68 | 0 | 0 | 0 | 0 / 0 | 58 | 34 | 0 | 29 |
+| Qwen | Named | R1 | 1 | 67 | 1 | 0 | 0 | 0 / 0 | 57 | 33 | 0 | 28 |
+| Qwen | Named | R1 | 2 | 68 | 0 | 0 | 0 | 0 / 0 | 57 | 34 | 0 | 28 |
+| Ministral | Latest | R2 | 1 | 12 | 56 | 0 | 0 | 0 / 0 | 11 | 0 | 22 | 0 |
+| Ministral | Latest | R2 | 2 | 64 | 3 | 0 | 0 | 1 / 0 | 51 | 30 | 0 | 24 |
+| Ministral | Latest | R1 | 1 | 52 | 16 | 0 | 0 | 0 / 0 | 44 | 22 | 4 | 19 |
+| Ministral | Latest | R1 | 2 | 65 | 1 | 2 | 0 | 0 / 0 | 52 | 31 | 0 | 25 |
+| Ministral | Named | R2 | 1 | 67 | 0 | 0 | 0 | 1 / 0 | 53 | 33 | 0 | 25 |
+| Ministral | Named | R2 | 2 | 68 | 0 | 0 | 0 | 0 / 0 | 54 | 34 | 0 | 27 |
+| Ministral | Named | R1 | 1 | 68 | 0 | 0 | 0 | 0 / 0 | 55 | 34 | 0 | 27 |
+| Ministral | Named | R1 | 2 | 67 | 0 | 0 | 0 | 1 / 0 | 53 | 33 | 0 | 26 |
+
+When the last note was R2 and its header came first, Qwen chose that note under both date assignments in 67 of 68 pairs. Ministral did so in 56. Neither AI cited the latest report in all four displays of any story. With just the numbers reversed and the same header order, **each succeeded in 22 of 34 stories**. Also reversing the header order raised those counts to 30 for Qwen and 31 for Ministral. With the difficult layout but the later person named, they succeeded in 32 and 33 stories.
+
+In the [chime replay](../reports/numbers.html), the left panel starts with Ravi’s copper note last, R2, first in the source list. Select **Swap dates**. Both AIs cite Ravi either way. In the right panel only the numbers differ from those on the left. Both AIs switch their citations with the dates. The names within each panel stay in place.
+
+The two replies that ask for clarification and the one unrecognized citation are all from *cargo*. These cases count against success. We used the same displays to choose the comparison and measure it. The differences describe the recorded responses. They give no independent estimate for new material or explanation of the models’ internal use of time. The [calculation](../integrations/layout_dates.py) groups the source choices recorded in the original comparison. A [second check](../tests/test_layout_dates.py) pairs the requests by comparing their content directly.

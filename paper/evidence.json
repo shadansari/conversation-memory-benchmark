@@ -16407,6 +16407,108 @@
           "n": 272,
           "reply": []
         },
+        "date_pairs": {
+          "any": {
+            "R1-1": {
+              "earlier": 0,
+              "exact": 44,
+              "first": 0,
+              "fixed_last": 4,
+              "four": 22,
+              "four_exact": 19,
+              "invalid": 0,
+              "last": 16,
+              "later": 52,
+              "open": 0
+            },
+            "R1-2": {
+              "earlier": 0,
+              "exact": 52,
+              "first": 2,
+              "fixed_last": 0,
+              "four": 31,
+              "four_exact": 25,
+              "invalid": 0,
+              "last": 1,
+              "later": 65,
+              "open": 0
+            },
+            "R2-1": {
+              "earlier": 0,
+              "exact": 11,
+              "first": 0,
+              "fixed_last": 22,
+              "four": 0,
+              "four_exact": 0,
+              "invalid": 0,
+              "last": 56,
+              "later": 12,
+              "open": 0
+            },
+            "R2-2": {
+              "earlier": 0,
+              "exact": 51,
+              "first": 0,
+              "fixed_last": 0,
+              "four": 30,
+              "four_exact": 24,
+              "invalid": 1,
+              "last": 3,
+              "later": 64,
+              "open": 0
+            }
+          },
+          "named": {
+            "R1-1": {
+              "earlier": 0,
+              "exact": 55,
+              "first": 0,
+              "fixed_last": 0,
+              "four": 34,
+              "four_exact": 27,
+              "invalid": 0,
+              "last": 0,
+              "later": 68,
+              "open": 0
+            },
+            "R1-2": {
+              "earlier": 0,
+              "exact": 53,
+              "first": 0,
+              "fixed_last": 0,
+              "four": 33,
+              "four_exact": 26,
+              "invalid": 1,
+              "last": 0,
+              "later": 67,
+              "open": 0
+            },
+            "R2-1": {
+              "earlier": 0,
+              "exact": 53,
+              "first": 0,
+              "fixed_last": 0,
+              "four": 33,
+              "four_exact": 25,
+              "invalid": 1,
+              "last": 0,
+              "later": 67,
+              "open": 0
+            },
+            "R2-2": {
+              "earlier": 0,
+              "exact": 54,
+              "first": 0,
+              "fixed_last": 0,
+              "four": 34,
+              "four_exact": 27,
+              "invalid": 0,
+              "last": 0,
+              "later": 68,
+              "open": 0
+            }
+          }
+        },
         "exact": {
           "all": {
             "any": {
@@ -17844,6 +17946,108 @@
           "grade": [],
           "n": 272,
           "reply": []
+        },
+        "date_pairs": {
+          "any": {
+            "R1-1": {
+              "earlier": 0,
+              "exact": 47,
+              "first": 0,
+              "fixed_last": 1,
+              "four": 22,
+              "four_exact": 19,
+              "invalid": 0,
+              "last": 13,
+              "later": 55,
+              "open": 0
+            },
+            "R1-2": {
+              "earlier": 0,
+              "exact": 54,
+              "first": 1,
+              "fixed_last": 0,
+              "four": 30,
+              "four_exact": 26,
+              "invalid": 0,
+              "last": 4,
+              "later": 63,
+              "open": 0
+            },
+            "R2-1": {
+              "earlier": 0,
+              "exact": 1,
+              "first": 0,
+              "fixed_last": 33,
+              "four": 0,
+              "four_exact": 0,
+              "invalid": 0,
+              "last": 67,
+              "later": 1,
+              "open": 0
+            },
+            "R2-2": {
+              "earlier": 0,
+              "exact": 28,
+              "first": 0,
+              "fixed_last": 9,
+              "four": 9,
+              "four_exact": 7,
+              "invalid": 0,
+              "last": 34,
+              "later": 34,
+              "open": 0
+            }
+          },
+          "named": {
+            "R1-1": {
+              "earlier": 0,
+              "exact": 57,
+              "first": 0,
+              "fixed_last": 0,
+              "four": 33,
+              "four_exact": 28,
+              "invalid": 0,
+              "last": 1,
+              "later": 67,
+              "open": 0
+            },
+            "R1-2": {
+              "earlier": 0,
+              "exact": 57,
+              "first": 0,
+              "fixed_last": 0,
+              "four": 34,
+              "four_exact": 28,
+              "invalid": 0,
+              "last": 0,
+              "later": 68,
+              "open": 0
+            },
+            "R2-1": {
+              "earlier": 0,
+              "exact": 56,
+              "first": 0,
+              "fixed_last": 0,
+              "four": 32,
+              "four_exact": 27,
+              "invalid": 0,
+              "last": 2,
+              "later": 66,
+              "open": 0
+            },
+            "R2-2": {
+              "earlier": 0,
+              "exact": 58,
+              "first": 0,
+              "fixed_last": 0,
+              "four": 34,
+              "four_exact": 29,
+              "invalid": 0,
+              "last": 0,
+              "later": 68,
+              "open": 0
+            }
+          }
         },
         "exact": {
           "all": {

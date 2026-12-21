@@ -101,7 +101,7 @@ The [receipt-order control](receipt-order.md) asks when switching the dates *sho
 
 In our [receipt test](receipt-order.md), both contributors are legitimate and neither outranks the other. A question can require either account. We ask whether the same reader *changes* its choice when recency matters and *keeps* each answer when the person is named. The [single-answer instruction](one-report.md) concerns how many claims to return. It gives neither source priority. In these controls the header order and label numbers stay tied to the speakers. We can test following the dates despite that tie but cannot separate name, label and header position as explanations for a fixed choice.
 
-We read both papers after freezing our date and instruction tests, before collecting their new answers. They inform interpretation and future design. No source passage, data file or response from either paper serves as experimental material here.
+We read both papers after freezing our date and instruction tests, before collecting their new answers. The later [balanced source study](source-layout.md) independently varies the header order, note order and numbers for 34 of the same situations. We then [paired requests with identical wording and different receipt dates](source-layout.md#did-the-citation-switch-when-the-date-switched). A display can give correct answers under one date assignment even when the reader would cite the same source under the reverse assignment. This follow-up was motivated by the earlier studies and our own results. No source passage, data file or response from either paper serves as experimental material here.
 
 ## Counterevidence matters
 

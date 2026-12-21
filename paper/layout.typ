@@ -2,6 +2,11 @@
 #let x = json("evidence.json").layout
 #let q = x.readers.qwen
 #let m = x.readers.ministral
+#let anchor = "R2-1"
+#let other = "R1-1"
+#let bottom = q.date_pairs.any.at(anchor)
+#let fixed = m.date_pairs.any.at(anchor)
+#assert(bottom.four == 0 and fixed.four == 0 and q.date_pairs.any.at(other).four == m.date_pairs.any.at(other).four)
 #let score(text,v,goal,f) = {
   let c = v.citation.at(goal).at(f)
   let e = v.exact.at(goal).at(f)
@@ -57,10 +62,14 @@
 #v(6pt)
 #block[
   #columns(2)[
-    == The number and the note interact
-    Across the 34 stories with the same layout and the first author’s report arriving later, switching R1 to R2 raised the Latest source count from 0 to 26 for Qwen and from 3 to 24 for Ministral. With that note last, the same change gave 33 to 34 and 32 to 34. We chose this comparison after seeing Table Z1.
+    == Did citations follow the dates?
+    After seeing the results we paired requests that differed only in receipt dates. When the bottom note was R2 and its header came first, Qwen cited that note both times in #bottom.last of #(2*x.n) pairs, Ministral in #fixed.last. Each story supplies two pairs, one with each author’s note last.
     #colbreak()
-    == Checks and limits
-    All #x.calls requests per reader were gradable. All #x.controls controls repeated the previous reply and grade for each reader. This follow-up to Appendix X uses the same stories. The counts cannot tell us why a reader chose a report. All paired changes appear in #box(raw("docs/source-layout.md")).
+    == Same test, different numbers
+    Neither reader cited the later report on all four displays of any story in that layout. With only the numbers switched, each did so in #q.date_pairs.any.at(other).four of #x.n stories. With the original numbers and the later sender named, the totals were #q.date_pairs.named.at(anchor).four and #m.date_pairs.named.at(anchor).four.
   ]
+]
+#v(6pt)
+#note(pad:8pt)[
+  *How to interpret the switches.* Earlier work varied position or dates while holding the preferred source fixed #refwork("trust","served"). Here either reporter can supply the answer. We observed the same grades and replies on all #x.controls repeated requests per reader from Appendix X. These are #x.n stories, each used many times. See #raw("docs/source-layout.md") for all four layouts and both questions.
 ]

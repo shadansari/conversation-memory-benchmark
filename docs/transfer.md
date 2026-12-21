@@ -31,6 +31,8 @@ python3.11 -IB integrations/crossread.py --runtime .runtime --alt-dir .runtime/a
   --bundle .runs/reports/readers-transfer
 python3.11 -ISB integrations/transfer_compare.py --reports .runs/reports \
   --out .runs/reports/readers-transfer/comparison.json
+python3.11 -ISB integrations/transfer_values.py --reports .runs/reports \
+  --out .runs/reports/readers-transfer/values.json
 ~~~
 
 To inspect the recorded outcomes with no new inference, use the following commands from a checkout that contains the corresponding reports.
@@ -39,6 +41,7 @@ To inspect the recorded outcomes with no new inference, use the following comman
 python3.11 -ISB integrations/transfer.py
 python3.11 -ISB integrations/crossread.py --experiment transfer
 python3.11 -ISB integrations/transfer_compare.py --check
+python3.11 -ISB integrations/transfer_values.py --check
 ~~~
 
 In `comparison.json`, `across` uses Graphiti as the first coordinate, Hindsight as the second. For `within` both coordinates use Hindsight, with the returned facts first. Each matrix lists rows then columns in the named order. A gain requires a scored miss followed by a scored pass. An ungraded reply with a known error elsewhere in the same group cannot change that group's failure. An ungraded reply with no known miss leaves the group unresolved. Group counts always treat unresolved and missing cases as non-passes.
@@ -50,3 +53,7 @@ In `comparison.json`, `across` uses Graphiti as the first coordinate, Hindsight 
 Apply the [two existing answer screens](secondary.md#are-tiny-wording-differences-driving-the-answer-counts) to all five branches, both deadlines and both readers in the original Graphiti and Hindsight experiments. Keep the original exact answer and direct citation test primary. Compare the shared returned and received policies. Keep Hindsight’s linked originals and Graphiti’s complete originals as a check. Preserve each additional accepted phrase, message attribution, call number and unresolved answer. For agreement, the two reports share a value. Use the other candidate word for that situation from the disagreement branch as the exclusion in the permissive word check. This changes no grade used in the original results.
 
 For each view separate exact passes, newly admitted values, single answers citing only the other message, further misses and ungraded outputs. Among single answers citing the other report check whether its distinct value also occurs without the requested one. Retain counts for the same speaker describing a second incident. Compare the paired outcomes, late and early sets of five and all ten questions across the two stores on matched cases. Reconcile every exact result against the main analysis. A matching citation does not establish that the answer is correct or supported. A longer phrase can reverse the meaning. No model or human has adjudicated the added phrases.
+
+The follow-up uses the [verified answer jobs](../integrations/transfer_values.py). In `deadlines` each question is counted once, under the first passing test in the order `exact`, `article`, `term`. The `groups` scores are cumulative. `wrong_report` counts one claim with a citation to the other source alone. `other_value` counts the subset that also used the other report’s distinct word and omitted the expected word. `further` covers the rest of the scored misses. `audit` lists all non-passes with call numbers, including ungraded responses. Each group comparison includes missing cases separately. The `full` comparison pairs the original reports in Graphiti with linked originals in Hindsight. Check the actual prompt matches before interpreting any change.
+
+On the initial Qwen responses to the returned Hindsight facts, the 34 extra late acceptances under the word test came from eight situations. For example, the reader said “plum jam” in four versions and “fig jam” for the correction. The strict answer keys are “plum” and “fig”. The five grades are related. Treating them as independent estimates of failure would exaggerate the evidence.

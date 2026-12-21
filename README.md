@@ -14,6 +14,8 @@ One agreement failed. Counting its two observed companion questions gives [all 4
 
 The matched study builds on [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26). Applying its released ordering to our disagreement searches helped rank a later submission first and hurt the original speaker’s account. Removing ended facts altogether eliminated the last returned fact with that speaker’s value and source in 24 cases. [Changing the writer](docs/sensitivity.md#alternative-writer-results) from Qwen to Ministral reduced those losses to seven and the ranking advantage disappeared. The same change increased losses when a different person described a different day. [Inspect the dates](docs/writer-dates.md).
 
+[Asking for the latest report](docs/objectives.md#original-wording) on the original searches gave another check. Putting current notes first moved the latest word and its source into the top spot on 21 additional searches, yet both readers lost four latest-report answers. [Keeping every citation label](docs/fixed-positions.md#original-wording) while hiding the older text still cost Ministral the same 19 disagreement answers on the 48 observed pairs.
+
 Run a quick [recount](integrations/verify_primary.py) from the raw journal and input file with no dependencies.
 
 ```sh

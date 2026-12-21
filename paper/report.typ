@@ -51,6 +51,8 @@
 #pagebreak()
 #include "positions.typ"
 #pagebreak()
+#include "objectives.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"

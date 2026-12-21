@@ -14,6 +14,8 @@ This draft asks whose report a memory system can still cite after it receives a 
 
 [Changing the wording](../docs/wording.md#results-on-the-stored-facts) of the second message while keeping the first and the answers fixed produced 30 lost disagreement values in 48 situations. Nineteen of those losses were common to both wordings. Appendix O illustrates why the literal criterion can pass when the surviving text changes the meaning. Appendix P gives [both readers on the rephrased reports](../docs/wording.md#reader-results). On the same 47 situations, Ministral lost 25 disagreements and gained 19 corrections. Qwen lost ground on disagreement with unchanged correction totals.
 
+[Asking about the latest submission](../docs/objectives.md#does-first-place-help-answer-the-latest-report-question) tests whether a better rank helps a reader use the result. Reordering put the last speaker’s word and source first in 25 lists instead of four. Both AIs gave four fewer correct responses to the latest-submission question. Page 4 follows a single roof example. Appendix S compares the three questions with both wordings.
+
 [Keeping every label and list position](../docs/fixed-positions.md#original-wording) while hiding the text reproduced all 19 of Ministral’s disagreement losses on the 48 original pairs. Appendix R shows the same comparison after rephrasing. The label check uses both questions wherever both were available.
 
 [Giving both readers the same evidence again](../docs/stability.md#outcomes) reproduced all 768 recorded choices across two additional runs per reader. This check uses the same hardware and decoding settings.

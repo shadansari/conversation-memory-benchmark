@@ -136,3 +136,83 @@ def fixed_positions(read,phase):
                          usage=reader["usage"])
     return dict(paired=len(plan["paired"]),unchanged=len(plan["identical"]),readers=result,
                 calls=plan["calls"],presentations=plan["occurrences"])
+
+
+def objectives(read,phase):
+    plan,raw = load_readers(read,"goal",phase)
+    out = {}
+    for model,r in raw.items():
+        views = {}
+        for p,view in r["views"].items():
+            groups = view["groups"]
+            scores = {k:len(v["pass"]) for k,v in groups.items()}
+            pair = set(groups["first"]["pass"]) & set(groups["any"]["pass"])
+            require(pair == set(groups["pair"]["pass"]) and
+                    (pair & set(groups["peer"]["pass"])) == set(groups["all"]["pass"]) and
+                    all(x["n"] == len(plan["observed"]) for x in groups.values()), "Different goal units")
+            views[p] = dict(passed=scores,limit={k:data["available"] for k,data in groups.items()},
+                            peer=change(view["any_to_peer"]),changed=len(view["any_to_peer"]["different_reply"]))
+        delta = {}
+        for p,x in r["vs_returned"].items():
+            d = {k:dict(change(y),blocked=len(y["label_blocked_losses"])) for k,y in x["groups"].items()}
+            require(all(z["before"] == views["returned"]["passed"][k] and z["after"] == views[p]["passed"][k]
+                        for k,z in d.items()), "Different changed question scores")
+            delta[p] = dict(d, swaps={k:len(v) for k,v in x["switches"].items()})
+        out[model] = dict(views=views,changes=delta,usage=r["usage"])
+    return dict(n=len(plan["observed"]),missing=plan["missing"],calls=plan["calls"],revision=plan["revision"],
+                questions=plan["questions"],presentations=plan["occurrences"],readers=out)
+
+
+def position_changes(groups):
+    rows = groups["cases"]
+    out = {}
+    for name,bins in groups["matrix"].items():
+        keys = sorted(s for v in bins.values() for s in v)
+        require(keys == sorted(s for s,x in rows.items() if x["rank"]==name) and
+                all(rows[s]["answer"] == k for k,v in bins.items() for s in v),
+                "Rank change table differs from observed questions")
+        out[name] = dict(n=len(keys),before=sum(rows[s]["before"] is True for s in keys),
+                         after=sum(rows[s]["after"] is True for s in keys),
+                         gain=len(bins["gain"]),loss=len(bins["loss"]),open=len(bins["ungraded"]))
+    require(sum(v["n"] for v in out.values()) == len(rows), "Omitted rank transition")
+    return out
+
+
+def goals(read,phase):
+    report = objectives(read,phase)
+    ranks = read(f"readers-goal-{phase}/ranks.json")
+    require(phase == ranks["study"] and report["n"] == len(ranks["observed"]) and
+            report["missing"] == ranks["missing"], "Different question and rank schedules")
+    for m,reader in report["readers"].items():
+        raw = ranks["readers"][m]["valid_first"]
+        groups = {k:position_changes(v) for k,v in raw.items()}
+        for k,g in groups.items():
+            base = reader["changes"]["valid_first"][k]
+            require(all(sum(z[field] for z in g.values()) == base[field]
+                        for field in ("n","before","after","gain","loss","open")),
+                    "Missing displayed rank or paired response")
+        later = raw["any"]["cases"]
+        peer = raw["peer"]["cases"]
+        require(all(x["same_notes"] and x["same_headers"] and x["presentation"] != "content"
+                    for x in later.values()),"Review reordered evidence")
+        losses = sorted(s for s,x in later.items() if x["answer"] == "loss")
+        named = [s for s in losses if peer[s]["before"] is True and peer[s]["after"] is True]
+        cited = [s for s in losses if later[s]["responses"][1]["cites_other"]
+                 and not later[s]["responses"][1]["cites_target"]]
+        reader["ranking"] = dict(groups=groups,loss_stories=losses,peer_both=named,other_report=cited,
+            changed=sum(x["presentation"] == "order" for x in later.values()))
+    left,right = [report["readers"][m]["ranking"] for m in MODELS]
+    require(left["changed"] == right["changed"] and all(
+        left["groups"][k][g]["n"] == right["groups"][k][g]["n"]
+        for k,groups in left["groups"].items() for g in groups), "Different lists sent to the two readers")
+    report["shared_losses"] = sorted(set(left["loss_stories"]) & set(right["loss_stories"]))
+    if phase=="study":
+        require(report["shared_losses"] == ["roof"], "Inspect the roof example")
+        for model in MODELS:
+            rows = ranks["readers"][model]["valid_first"]
+            case = rows["any"]["cases"]["roof"]
+            require((case["first"],case["second"]) == (2,1) and case["presentation"] == "order"
+                    and all(rows[k]["cases"]["roof"]["answer"] == "pass" for k in ("first","peer"))
+                    and [(r["claims"][0]["speaker"],r["claims"][0]["value"]) for r in case["responses"]] ==
+                    [("Ada","tile"),("Arin","slate")], "Roof responses differ")
+    return report

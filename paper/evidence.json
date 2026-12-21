@@ -1613,6 +1613,1981 @@
       }
     }
   },
+  "goals": {
+    "study": {
+      "calls": 429,
+      "missing": [],
+      "n": 48,
+      "presentations": 576,
+      "questions": 144,
+      "readers": {
+        "ministral": {
+          "changes": {
+            "full": {
+              "all": {
+                "after": 35,
+                "before": 36,
+                "blocked": 0,
+                "both": 33,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 3,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 41,
+                "before": 36,
+                "blocked": 0,
+                "both": 36,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 0,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 38,
+                "before": 37,
+                "blocked": 0,
+                "both": 37,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 38,
+                "before": 36,
+                "blocked": 0,
+                "both": 36,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 0,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 38,
+                "before": 40,
+                "blocked": 0,
+                "both": 37,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 3,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 1,
+                "both_regress": 0,
+                "first_only": 0,
+                "newer_only": 0,
+                "unknown": 0
+              }
+            },
+            "valid_first": {
+              "all": {
+                "after": 32,
+                "before": 36,
+                "blocked": 0,
+                "both": 32,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 32,
+                "before": 36,
+                "blocked": 0,
+                "both": 32,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 38,
+                "before": 37,
+                "blocked": 0,
+                "both": 37,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 32,
+                "before": 36,
+                "blocked": 0,
+                "both": 32,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 40,
+                "before": 40,
+                "blocked": 0,
+                "both": 40,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 8,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 0,
+                "both_regress": 0,
+                "first_only": 0,
+                "newer_only": 0,
+                "unknown": 0
+              }
+            },
+            "valid_only": {
+              "all": {
+                "after": 18,
+                "before": 36,
+                "blocked": 16,
+                "both": 18,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 17,
+                "n": 48,
+                "neither": 12,
+                "open": 1,
+                "to_open": 1
+              },
+              "any": {
+                "after": 35,
+                "before": 36,
+                "blocked": 0,
+                "both": 34,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 2,
+                "n": 48,
+                "neither": 11,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 18,
+                "before": 37,
+                "blocked": 16,
+                "both": 18,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 18,
+                "n": 48,
+                "neither": 11,
+                "open": 1,
+                "to_open": 1
+              },
+              "pair": {
+                "after": 18,
+                "before": 36,
+                "blocked": 16,
+                "both": 18,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 17,
+                "n": 48,
+                "neither": 12,
+                "open": 1,
+                "to_open": 1
+              },
+              "peer": {
+                "after": 38,
+                "before": 40,
+                "blocked": 0,
+                "both": 38,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 2,
+                "n": 48,
+                "neither": 8,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 0,
+                "both_regress": 2,
+                "first_only": 0,
+                "newer_only": 1,
+                "unknown": 1
+              }
+            }
+          },
+          "ranking": {
+            "changed": 23,
+            "groups": {
+              "any": {
+                "absent": {
+                  "after": 17,
+                  "before": 17,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 23,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 3,
+                  "before": 3,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 4,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 12,
+                  "before": 16,
+                  "gain": 0,
+                  "loss": 4,
+                  "n": 21,
+                  "open": 0
+                }
+              },
+              "first": {
+                "absent": {
+                  "after": 4,
+                  "before": 4,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 7,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 18,
+                  "before": 17,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 22,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 16,
+                  "before": 16,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 19,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                }
+              },
+              "peer": {
+                "absent": {
+                  "after": 20,
+                  "before": 20,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 23,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 3,
+                  "before": 3,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 4,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 17,
+                  "before": 17,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 21,
+                  "open": 0
+                }
+              }
+            },
+            "loss_stories": [
+              "paving",
+              "ribbon",
+              "roof",
+              "weather"
+            ],
+            "other_report": [
+              "paving",
+              "ribbon",
+              "roof",
+              "weather"
+            ],
+            "peer_both": [
+              "paving",
+              "ribbon",
+              "roof",
+              "weather"
+            ]
+          },
+          "usage": {
+            "calls": 429,
+            "completion_tokens": 20890,
+            "distinct_inputs": 429,
+            "format": {
+              "blank_value": 1,
+              "scored": 428
+            },
+            "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+            "occurrences": 576,
+            "prompt_tokens": 218587,
+            "runtime_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6",
+            "seconds": 482.8128,
+            "sha256": "5dbc3647eb563b9f8d3c70ec3d906cce84b86bb35c5e0b8a36e7df3937ab7174"
+          },
+          "views": {
+            "full": {
+              "changed": 5,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 35,
+                "any": 41,
+                "first": 38,
+                "pair": 38,
+                "peer": 38
+              },
+              "peer": {
+                "after": 38,
+                "before": 41,
+                "both": 38,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 3,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "returned": {
+              "changed": 8,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 36,
+                "any": 36,
+                "first": 37,
+                "pair": 36,
+                "peer": 40
+              },
+              "peer": {
+                "after": 40,
+                "before": 36,
+                "both": 36,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 0,
+                "n": 48,
+                "neither": 8,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "valid_first": {
+              "changed": 11,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 32,
+                "any": 32,
+                "first": 38,
+                "pair": 32,
+                "peer": 40
+              },
+              "peer": {
+                "after": 40,
+                "before": 32,
+                "both": 32,
+                "from_open": 0,
+                "gain": 8,
+                "loss": 0,
+                "n": 48,
+                "neither": 8,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "valid_only": {
+              "changed": 9,
+              "limit": {
+                "all": 28,
+                "any": 48,
+                "first": 28,
+                "pair": 28,
+                "peer": 48
+              },
+              "passed": {
+                "all": 18,
+                "any": 35,
+                "first": 18,
+                "pair": 18,
+                "peer": 38
+              },
+              "peer": {
+                "after": 38,
+                "before": 35,
+                "both": 35,
+                "from_open": 0,
+                "gain": 3,
+                "loss": 0,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              }
+            }
+          }
+        },
+        "qwen": {
+          "changes": {
+            "full": {
+              "all": {
+                "after": 41,
+                "before": 39,
+                "blocked": 0,
+                "both": 39,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 0,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 42,
+                "before": 41,
+                "blocked": 0,
+                "both": 41,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 41,
+                "before": 41,
+                "blocked": 0,
+                "both": 40,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 41,
+                "before": 40,
+                "blocked": 0,
+                "both": 39,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 42,
+                "before": 41,
+                "blocked": 0,
+                "both": 41,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 0,
+                "both_regress": 0,
+                "first_only": 0,
+                "newer_only": 0,
+                "unknown": 0
+              }
+            },
+            "valid_first": {
+              "all": {
+                "after": 36,
+                "before": 39,
+                "blocked": 0,
+                "both": 35,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 4,
+                "n": 48,
+                "neither": 8,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 37,
+                "before": 41,
+                "blocked": 0,
+                "both": 37,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 41,
+                "before": 41,
+                "blocked": 0,
+                "both": 41,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 36,
+                "before": 40,
+                "blocked": 0,
+                "both": 36,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 8,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 42,
+                "before": 41,
+                "blocked": 0,
+                "both": 41,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 0,
+                "both_regress": 0,
+                "first_only": 0,
+                "newer_only": 0,
+                "unknown": 0
+              }
+            },
+            "valid_only": {
+              "all": {
+                "after": 20,
+                "before": 39,
+                "blocked": 15,
+                "both": 20,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 19,
+                "n": 48,
+                "neither": 9,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 41,
+                "before": 41,
+                "blocked": 0,
+                "both": 40,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 20,
+                "before": 41,
+                "blocked": 17,
+                "both": 20,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 21,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 20,
+                "before": 40,
+                "blocked": 16,
+                "both": 20,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 20,
+                "n": 48,
+                "neither": 8,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 41,
+                "before": 41,
+                "blocked": 0,
+                "both": 41,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 0,
+                "both_regress": 1,
+                "first_only": 0,
+                "newer_only": 1,
+                "unknown": 0
+              }
+            }
+          },
+          "ranking": {
+            "changed": 23,
+            "groups": {
+              "any": {
+                "absent": {
+                  "after": 20,
+                  "before": 21,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 23,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 2,
+                  "before": 2,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 4,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 15,
+                  "before": 18,
+                  "gain": 0,
+                  "loss": 3,
+                  "n": 21,
+                  "open": 0
+                }
+              },
+              "first": {
+                "absent": {
+                  "after": 4,
+                  "before": 4,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 7,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 19,
+                  "before": 19,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 22,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 18,
+                  "before": 18,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 19,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                }
+              },
+              "peer": {
+                "absent": {
+                  "after": 21,
+                  "before": 21,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 23,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 3,
+                  "before": 3,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 4,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 18,
+                  "before": 17,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 21,
+                  "open": 0
+                }
+              }
+            },
+            "loss_stories": [
+              "cargo",
+              "plinth",
+              "roof",
+              "stamp"
+            ],
+            "other_report": [
+              "cargo",
+              "plinth",
+              "roof",
+              "stamp"
+            ],
+            "peer_both": [
+              "cargo",
+              "plinth",
+              "roof",
+              "stamp"
+            ]
+          },
+          "usage": {
+            "calls": 429,
+            "completion_tokens": 24760,
+            "distinct_inputs": 429,
+            "format": {
+              "scored": 429
+            },
+            "model": "Qwen3.5-9B-Q4_K_M",
+            "occurrences": 576,
+            "prompt_tokens": 220225,
+            "runtime_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6",
+            "seconds": 638.2749,
+            "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+          },
+          "views": {
+            "full": {
+              "changed": 1,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 41,
+                "any": 42,
+                "first": 41,
+                "pair": 41,
+                "peer": 42
+              },
+              "peer": {
+                "after": 42,
+                "before": 42,
+                "both": 42,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "returned": {
+              "changed": 4,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 39,
+                "any": 41,
+                "first": 41,
+                "pair": 40,
+                "peer": 41
+              },
+              "peer": {
+                "after": 41,
+                "before": 41,
+                "both": 40,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "valid_first": {
+              "changed": 6,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 36,
+                "any": 37,
+                "first": 41,
+                "pair": 36,
+                "peer": 42
+              },
+              "peer": {
+                "after": 42,
+                "before": 37,
+                "both": 37,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 0,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "valid_only": {
+              "changed": 8,
+              "limit": {
+                "all": 28,
+                "any": 48,
+                "first": 28,
+                "pair": 28,
+                "peer": 48
+              },
+              "passed": {
+                "all": 20,
+                "any": 41,
+                "first": 20,
+                "pair": 20,
+                "peer": 41
+              },
+              "peer": {
+                "after": 41,
+                "before": 41,
+                "both": 41,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              }
+            }
+          }
+        }
+      },
+      "revision": "724fccc1ec4caec10b937d7e63159b4f8da7e6e5",
+      "shared_losses": [
+        "roof"
+      ]
+    },
+    "wording": {
+      "calls": 471,
+      "missing": [],
+      "n": 48,
+      "presentations": 576,
+      "questions": 144,
+      "readers": {
+        "ministral": {
+          "changes": {
+            "full": {
+              "all": {
+                "after": 36,
+                "before": 32,
+                "blocked": 0,
+                "both": 31,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 1,
+                "n": 48,
+                "neither": 11,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 42,
+                "before": 34,
+                "blocked": 0,
+                "both": 34,
+                "from_open": 0,
+                "gain": 8,
+                "loss": 0,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 37,
+                "before": 37,
+                "blocked": 0,
+                "both": 34,
+                "from_open": 0,
+                "gain": 3,
+                "loss": 3,
+                "n": 48,
+                "neither": 7,
+                "open": 1,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 37,
+                "before": 32,
+                "blocked": 0,
+                "both": 31,
+                "from_open": 0,
+                "gain": 6,
+                "loss": 1,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 41,
+                "before": 38,
+                "blocked": 0,
+                "both": 37,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 2,
+                "both_regress": 0,
+                "first_only": 0,
+                "newer_only": 2,
+                "unknown": 1
+              }
+            },
+            "valid_first": {
+              "all": {
+                "after": 29,
+                "before": 32,
+                "blocked": 0,
+                "both": 26,
+                "from_open": 0,
+                "gain": 3,
+                "loss": 6,
+                "n": 48,
+                "neither": 13,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 29,
+                "before": 34,
+                "blocked": 0,
+                "both": 27,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 7,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 38,
+                "before": 37,
+                "blocked": 0,
+                "both": 37,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 9,
+                "open": 1,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 29,
+                "before": 32,
+                "blocked": 0,
+                "both": 26,
+                "from_open": 0,
+                "gain": 3,
+                "loss": 6,
+                "n": 48,
+                "neither": 13,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 34,
+                "before": 38,
+                "blocked": 0,
+                "both": 34,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 4,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 0,
+                "both_regress": 0,
+                "first_only": 0,
+                "newer_only": 0,
+                "unknown": 1
+              }
+            },
+            "valid_only": {
+              "all": {
+                "after": 11,
+                "before": 32,
+                "blocked": 19,
+                "both": 11,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 20,
+                "n": 48,
+                "neither": 15,
+                "open": 2,
+                "to_open": 1
+              },
+              "any": {
+                "after": 36,
+                "before": 34,
+                "blocked": 0,
+                "both": 32,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 2,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 12,
+                "before": 37,
+                "blocked": 22,
+                "both": 12,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 23,
+                "n": 48,
+                "neither": 10,
+                "open": 3,
+                "to_open": 2
+              },
+              "pair": {
+                "after": 11,
+                "before": 32,
+                "blocked": 19,
+                "both": 11,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 20,
+                "n": 48,
+                "neither": 15,
+                "open": 2,
+                "to_open": 1
+              },
+              "peer": {
+                "after": 36,
+                "before": 38,
+                "blocked": 0,
+                "both": 36,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 2,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 0,
+                "both_regress": 1,
+                "first_only": 0,
+                "newer_only": 3,
+                "unknown": 3
+              }
+            }
+          },
+          "ranking": {
+            "changed": 30,
+            "groups": {
+              "any": {
+                "absent": {
+                  "after": 10,
+                  "before": 10,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 17,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 2,
+                  "before": 2,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 3,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 17,
+                  "before": 22,
+                  "gain": 2,
+                  "loss": 7,
+                  "n": 28,
+                  "open": 0
+                }
+              },
+              "first": {
+                "absent": {
+                  "after": 4,
+                  "before": 4,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 6,
+                  "open": 1
+                },
+                "displaced": {
+                  "after": 23,
+                  "before": 22,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 28,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 11,
+                  "before": 11,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 14,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                }
+              },
+              "peer": {
+                "absent": {
+                  "after": 10,
+                  "before": 10,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 17,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 3,
+                  "before": 3,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 3,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 21,
+                  "before": 25,
+                  "gain": 0,
+                  "loss": 4,
+                  "n": 28,
+                  "open": 0
+                }
+              }
+            },
+            "loss_stories": [
+              "clock",
+              "jam",
+              "loom",
+              "mascot",
+              "prop",
+              "ribbon",
+              "tune"
+            ],
+            "other_report": [
+              "jam",
+              "mascot",
+              "prop",
+              "ribbon",
+              "tune"
+            ],
+            "peer_both": [
+              "jam",
+              "mascot",
+              "prop",
+              "ribbon"
+            ]
+          },
+          "usage": {
+            "calls": 471,
+            "completion_tokens": 22587,
+            "distinct_inputs": 471,
+            "format": {
+              "blank_value": 3,
+              "scored": 468
+            },
+            "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+            "occurrences": 576,
+            "prompt_tokens": 239970,
+            "runtime_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6",
+            "seconds": 522.1124,
+            "sha256": "5dbc3647eb563b9f8d3c70ec3d906cce84b86bb35c5e0b8a36e7df3937ab7174"
+          },
+          "views": {
+            "full": {
+              "changed": 10,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 36,
+                "any": 42,
+                "first": 37,
+                "pair": 37,
+                "peer": 41
+              },
+              "peer": {
+                "after": 41,
+                "before": 42,
+                "both": 41,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "returned": {
+              "changed": 7,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 32,
+                "any": 34,
+                "first": 37,
+                "pair": 32,
+                "peer": 38
+              },
+              "peer": {
+                "after": 38,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 0,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "valid_first": {
+              "changed": 9,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 29,
+                "any": 29,
+                "first": 38,
+                "pair": 29,
+                "peer": 34
+              },
+              "peer": {
+                "after": 34,
+                "before": 29,
+                "both": 29,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 0,
+                "n": 48,
+                "neither": 14,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "valid_only": {
+              "changed": 9,
+              "limit": {
+                "all": 20,
+                "any": 48,
+                "first": 20,
+                "pair": 20,
+                "peer": 48
+              },
+              "passed": {
+                "all": 11,
+                "any": 36,
+                "first": 12,
+                "pair": 11,
+                "peer": 36
+              },
+              "peer": {
+                "after": 36,
+                "before": 36,
+                "both": 36,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 12,
+                "open": 0,
+                "to_open": 0
+              }
+            }
+          }
+        },
+        "qwen": {
+          "changes": {
+            "full": {
+              "all": {
+                "after": 42,
+                "before": 38,
+                "blocked": 0,
+                "both": 37,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 1,
+                "n": 48,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 45,
+                "before": 41,
+                "blocked": 0,
+                "both": 41,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 0,
+                "n": 48,
+                "neither": 3,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 42,
+                "before": 41,
+                "blocked": 0,
+                "both": 40,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 1,
+                "n": 48,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 42,
+                "before": 38,
+                "blocked": 0,
+                "both": 37,
+                "from_open": 0,
+                "gain": 5,
+                "loss": 1,
+                "n": 48,
+                "neither": 5,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 45,
+                "before": 41,
+                "blocked": 0,
+                "both": 41,
+                "from_open": 0,
+                "gain": 4,
+                "loss": 0,
+                "n": 48,
+                "neither": 3,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 1,
+                "both_regress": 0,
+                "first_only": 0,
+                "newer_only": 0,
+                "unknown": 0
+              }
+            },
+            "valid_first": {
+              "all": {
+                "after": 32,
+                "before": 38,
+                "blocked": 0,
+                "both": 30,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 8,
+                "n": 48,
+                "neither": 8,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 34,
+                "before": 41,
+                "blocked": 0,
+                "both": 33,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 8,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 42,
+                "before": 41,
+                "blocked": 0,
+                "both": 41,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 0,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 32,
+                "before": 38,
+                "blocked": 0,
+                "both": 30,
+                "from_open": 0,
+                "gain": 2,
+                "loss": 8,
+                "n": 48,
+                "neither": 8,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 41,
+                "before": 41,
+                "blocked": 0,
+                "both": 40,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 0,
+                "both_regress": 0,
+                "first_only": 0,
+                "newer_only": 0,
+                "unknown": 0
+              }
+            },
+            "valid_only": {
+              "all": {
+                "after": 15,
+                "before": 38,
+                "blocked": 21,
+                "both": 15,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 23,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "any": {
+                "after": 41,
+                "before": 41,
+                "blocked": 0,
+                "both": 40,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "first": {
+                "after": 16,
+                "before": 41,
+                "blocked": 23,
+                "both": 16,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 25,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              },
+              "pair": {
+                "after": 15,
+                "before": 38,
+                "blocked": 21,
+                "both": 15,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 23,
+                "n": 48,
+                "neither": 10,
+                "open": 0,
+                "to_open": 0
+              },
+              "peer": {
+                "after": 41,
+                "before": 41,
+                "blocked": 0,
+                "both": 40,
+                "from_open": 0,
+                "gain": 1,
+                "loss": 1,
+                "n": 48,
+                "neither": 6,
+                "open": 0,
+                "to_open": 0
+              },
+              "swaps": {
+                "both_improve": 0,
+                "both_regress": 1,
+                "first_only": 0,
+                "newer_only": 1,
+                "unknown": 0
+              }
+            }
+          },
+          "ranking": {
+            "changed": 30,
+            "groups": {
+              "any": {
+                "absent": {
+                  "after": 15,
+                  "before": 14,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 17,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 3,
+                  "before": 3,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 3,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 16,
+                  "before": 24,
+                  "gain": 0,
+                  "loss": 8,
+                  "n": 28,
+                  "open": 0
+                }
+              },
+              "first": {
+                "absent": {
+                  "after": 4,
+                  "before": 4,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 6,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 24,
+                  "before": 23,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 28,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 14,
+                  "before": 14,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 14,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                }
+              },
+              "peer": {
+                "absent": {
+                  "after": 15,
+                  "before": 14,
+                  "gain": 1,
+                  "loss": 0,
+                  "n": 17,
+                  "open": 0
+                },
+                "displaced": {
+                  "after": 0,
+                  "before": 0,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 0,
+                  "open": 0
+                },
+                "kept": {
+                  "after": 3,
+                  "before": 3,
+                  "gain": 0,
+                  "loss": 0,
+                  "n": 3,
+                  "open": 0
+                },
+                "promoted": {
+                  "after": 23,
+                  "before": 24,
+                  "gain": 0,
+                  "loss": 1,
+                  "n": 28,
+                  "open": 0
+                }
+              }
+            },
+            "loss_stories": [
+              "blade",
+              "bloom",
+              "case",
+              "handle",
+              "loaf",
+              "plinth",
+              "roof",
+              "soup"
+            ],
+            "other_report": [
+              "blade",
+              "bloom",
+              "case",
+              "handle",
+              "loaf",
+              "plinth",
+              "roof",
+              "soup"
+            ],
+            "peer_both": [
+              "bloom",
+              "case",
+              "handle",
+              "loaf",
+              "plinth",
+              "roof",
+              "soup"
+            ]
+          },
+          "usage": {
+            "calls": 471,
+            "completion_tokens": 26941,
+            "distinct_inputs": 471,
+            "format": {
+              "scored": 471
+            },
+            "model": "Qwen3.5-9B-Q4_K_M",
+            "occurrences": 576,
+            "prompt_tokens": 241795,
+            "runtime_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6",
+            "seconds": 694.0442,
+            "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+          },
+          "views": {
+            "full": {
+              "changed": 2,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 42,
+                "any": 45,
+                "first": 42,
+                "pair": 42,
+                "peer": 45
+              },
+              "peer": {
+                "after": 45,
+                "before": 45,
+                "both": 45,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 3,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "returned": {
+              "changed": 2,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 38,
+                "any": 41,
+                "first": 41,
+                "pair": 38,
+                "peer": 41
+              },
+              "peer": {
+                "after": 41,
+                "before": 41,
+                "both": 41,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "valid_first": {
+              "changed": 11,
+              "limit": {
+                "all": 48,
+                "any": 48,
+                "first": 48,
+                "pair": 48,
+                "peer": 48
+              },
+              "passed": {
+                "all": 32,
+                "any": 34,
+                "first": 42,
+                "pair": 32,
+                "peer": 41
+              },
+              "peer": {
+                "after": 41,
+                "before": 34,
+                "both": 34,
+                "from_open": 0,
+                "gain": 7,
+                "loss": 0,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              }
+            },
+            "valid_only": {
+              "changed": 9,
+              "limit": {
+                "all": 20,
+                "any": 48,
+                "first": 20,
+                "pair": 20,
+                "peer": 48
+              },
+              "passed": {
+                "all": 15,
+                "any": 41,
+                "first": 16,
+                "pair": 15,
+                "peer": 41
+              },
+              "peer": {
+                "after": 41,
+                "before": 41,
+                "both": 41,
+                "from_open": 0,
+                "gain": 0,
+                "loss": 0,
+                "n": 48,
+                "neither": 7,
+                "open": 0,
+                "to_open": 0
+              }
+            }
+          }
+        }
+      },
+      "revision": "724fccc1ec4caec10b937d7e63159b4f8da7e6e5",
+      "shared_losses": []
+    }
+  },
   "main": {
     "before": 46,
     "both_labels_still_available": 27,
@@ -9201,6 +11176,10 @@
     "paired-controls/summary.json": "20eec7cd3e98eaab526968e1a9a22a92f474a8e00c13cb757ce7546fd0499eac",
     "paired-templates/summary.json": "6b6cea7d0e5ee3e85db592561b28a616b47b0bc903888c140e452aba2892ce90",
     "precision.json": "d8ca51b0563846c0458c3b44534b6f722d08b11aa5ba52a1bb3acb1b4edb3081",
+    "readers-goal-study/comparison.json": "3aa7ad5b2618d1d4478b61d5e76f86f8f8053c129da2d574123611d10e97bba7",
+    "readers-goal-study/ranks.json": "b3b3e9842cda8ade42b74d40472c5095d3c1645cc794728d4f8e16e27e2d6b79",
+    "readers-goal-wording/comparison.json": "4bf48cbfb015cc3e561dd69793c81c1e52f902071e82773b1abfe4c3db790f77",
+    "readers-goal-wording/ranks.json": "6253d2184c1f2a69bea8ecf046e1bbf5228cb579851b99437586b57ac366ec9a",
     "readers-pilot/audit.json": "881b87aef7327f23bc77f2747e3662991cd5704e50a441023a1718ac2836cc6f",
     "readers-pilot/limits.json": "fbe33b0f62e2b2a24fa6973b654fa08a11d5b03cf3f8ff69a5026b66c6921b8a",
     "readers-pilot/ministral/analysis.json": "9911d7487dc1b31d0764d3ac4648635ff2888dd99c6bfa36fbc9845db091333c",

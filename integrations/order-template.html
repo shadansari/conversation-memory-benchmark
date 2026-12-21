@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which report arrived last? · A test with two conflicting accounts</title>
+<style>
+@@STYLE@@
+[hidden]{display:none!important}
+main{max-width:1070px}.grid{grid-template-columns:1fr 1.2fr;align-items:start}
+.controls{display:grid;gap:15px;min-width:0}fieldset{margin-bottom:16px}label span{font-size:.87rem;padding:7px 10px}
+.sources{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 17px;list-style:none}
+.sources li{border-left:3px solid var(--teal);background:#f0f6f5;padding:8px 12px}
+.sources li+li{border-color:var(--rust);background:#fcf2eb}.sources span{display:block;font-size:.94rem}
+.evidence{font-size:.93rem;padding-left:1.3rem;margin:5px 0 14px}
+.evidence li{padding:4px 0}.evidence li::marker{color:var(--dust);font-weight:600}
+.evidence b{font:600 .83rem ui-monospace,monospace;background:#edf1f1;padding:2px 5px;border-radius:3px}
+.explain{font-size:.95rem}.answers strong{text-transform:none}article.open{background:#eef1f3}
+h2{font-size:26px}.controls .hint{margin-bottom:0}.controls section:first-child{padding-bottom:19px}
+.source,small{overflow-wrap:anywhere}
+tr.current{background:var(--pale);color:var(--teal);font-weight:650}th{font-weight:550}
+small{font-size:.79rem;display:block;font-weight:400}.sub{font-size:11px}button{background:transparent;cursor:pointer;
+color:var(--teal);border:0;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font:inherit;font-weight:600}
+button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.controls{display:contents}.compare{grid-row:3}
+section{padding:17px}.options{gap:7px}label span{min-height:44px}}
+@media(max-width:450px){.grid{gap:10px}h2{font-size:23px}section{padding:14px}.options{gap:5px}
+label span{padding:7px 8px;font-size:.82rem}.sources li{padding:7px}.evidence{font-size:.88rem}.sub{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="sub">A memory test &nbsp; / &nbsp; Two people, one roof</div>
+<h1>Which report arrived last?</h1>
+<p class="lead">Arin says the shed roof was <b>slate</b>. Ada says <b>tile</b>. An assistant has to find the latest report. Moving a note to the top of the list shouldn’t change when it arrived.</p>
+</header>
+<noscript>Enable JavaScript to compare the saved replies. With Ada’s message dated August 17 and Arin’s August 15, the latest report says tile.</noscript>
+<div class="grid">
+<div class="controls">
+<section>
+<h2>Change one thing at a time</h2>
+<fieldset>
+<legend>How should we arrange the notes?</legend>
+<div class="options">
+<label><input type="radio" name="order" value="returned" checked><span>As found</span></label>
+<label><input type="radio" name="order" value="valid_first"><span>Current notes first</span></label>
+<label><input type="radio" name="order" value="reverse"><span>Reversed</span></label>
+</div>
+<p class="hint">Try <b>Current notes first</b>. It moves Arin’s slate note to the bottom. The software had marked it out of date.</p>
+</fieldset>
+<fieldset>
+<legend>Whose report arrived on August 17?</legend>
+<div class="options">
+<label><input type="radio" name="date" value="recorded" checked><span>Ada’s</span></label>
+<label><input type="radio" name="date" value="swapped"><span>Arin’s</span></label>
+</div>
+<p class="hint">The other report arrived on August 15. Swapping the dates keeps the note order and labels fixed.</p>
+</fieldset>
+<fieldset>
+<legend>Whose latest report should the AI use?</legend>
+<div class="options">
+<label><input type="radio" name="who" value="any" checked><span>Anyone’s</span></label>
+<label><input type="radio" name="who" value="first"><span>Arin’s</span></label>
+<label><input type="radio" name="who" value="peer"><span>Ada’s</span></label>
+</div>
+</fieldset>
+<button type="button" id="reset">Reset example</button>
+</section>
+<section class="compare">
+<h2>Across 48 disagreements</h2>
+<p class="hint" id="scope"></p>
+@@TABLES@@
+<p class="hint">Each number counts correct answers with the right citation. Every question stays in the total, including any ungraded replies.</p>
+</section>
+</div>
+<section id="results" aria-live="polite" aria-atomic="true">
+<h2>What did the report say?</h2>
+<p class="hint" id="prompt"></p>
+@@PANELS@@
+</section>
+</div>
+<footer>Fictional messages. Each view replays saved answers from a local experiment. We chose this example after seeing the first ranking results. The date swap tests the reader on the same stored notes. It does not rerun search. “Current notes first” always uses the ordering calculated before the date change.
+<br><a href="chime.html">Change the sender</a> &nbsp; · &nbsp; <a href="when.html">Move the deadline</a></footer>
+</main>
+<script>
+const controls=document.querySelectorAll('input[type="radio"]');
+function selected(name){return document.querySelector('input[name="'+name+'"]:checked').value}
+function show(){
+ const q=selected('who'), t=selected('date'), p=selected('order');
+ const key=q+'-'+t;
+ for(const el of document.querySelectorAll('[data-frame]'))el.hidden=el.dataset.frame!==key+'-'+p;
+ for(const el of document.querySelectorAll('[data-table]')){
+   el.hidden=el.dataset.table!==key;
+   for(const row of el.querySelectorAll('[data-order]'))row.classList.toggle('current',!el.hidden&&row.dataset.order===p);
+ }
+ document.getElementById('prompt').textContent={any:"Use the later report from either person.",first:"Use only Arin’s report.",peer:"Use only Ada’s report."}[q]+" What roof covering did the reporter see on August 4? Both reports arrived before August 18.";
+ const question={any:"the latest report from either person",first:"the first listed person’s report",peer:"the second listed person’s report"}[q];
+ const who=t==='recorded'?"second":"first";
+ document.getElementById('scope').textContent="Ask for "+question+". The "+who+" person’s report arrived last.";
+}
+for(const item of controls)item.addEventListener("change",show);
+document.getElementById("reset").addEventListener("click",()=>{
+ for(const input of controls)if(input.defaultChecked)input.checked=true;
+ for(const el of document.querySelectorAll("details"))el.open=false;
+ show();
+});
+show();
+</script>
+</body>
+</html>

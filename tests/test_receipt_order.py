@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"integrations"))
 import crossread
 import receipt_order as audit
+import show_order
 from test_reader_replay import Stub
 
 
@@ -62,6 +63,23 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(counted["names"]["four"]["passed"],sorted(plans))
         self.assertEqual(counted["any"]["by_dates"]["swapped"]["orders"]["reverse"]["unresolved"],["d"])
         self.assertEqual(counted["any"]["by_dates"]["recorded"]["vs_returned"]["reverse"]["gains"],["b","c"])
+
+    def test_roof_display(self):
+        jobs,_ = crossread.plan(ROOT/"reports","receipt-study")
+        frames = show_order.frame_data(jobs)
+        self.assertEqual(len(frames),18)
+        for (q,t,p),frame in frames.items():
+            self.assertEqual(frame["days"]["R1"],"August 15" if t=="recorded" else "August 17")
+            self.assertEqual(frame["source"],audit.wanted(q,t))
+            self.assertIn("slate",frame["evidence"][0 if p=="returned" else -1]["text"])
+            item = dict(value="<test>",proof="&",correct=None,call=0,count=0,unresolved=48)
+            frame["results"] = dict(qwen=item,ministral=item)
+        html = show_order.render(frames).decode()
+        self.assertIn("default-src 'none'",html)
+        self.assertNotIn("<test>",html)
+        self.assertEqual(html.count("&lt;test&gt;"),36)
+        self.assertEqual(html.count("<div data-frame="),18)
+        self.assertEqual(html.count("<table data-table="),6)
 
     def test_prior_requests_match_fresh_stub_with_failures(self):
         jobs,binary = crossread.plan(ROOT/"reports","receipt-study")

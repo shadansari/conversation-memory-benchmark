@@ -50,6 +50,19 @@ def read(root):
 
 
 class DepthTests(unittest.TestCase):
+    def test_filter_can_leave_a_different_match_below_the_budget(self):
+        for field in ("literal","label"):
+            ranks = {p:{"earlier":{field:r}} for p,r in (("returned",1),("valid_first",2),("valid_only",2))}
+            rows = [dict(story="two-links",named=dict(target="earlier",ranks=ranks))]
+            first = crowded.transitions(rows,"named","valid_only",1,field)
+            self.assertEqual(first["loss"],first["lower_copy"])
+            self.assertEqual((first["lower_copy"],first["removed"],first["displaced"]),(["two-links"],[],[]))
+            self.assertEqual(crowded.transitions(rows,"named","valid_first",1,field)["displaced"],["two-links"])
+            self.assertEqual(crowded.transitions(rows,"named","valid_only",5,field)["both"],["two-links"])
+            ranks["valid_only"]["earlier"][field]=3
+            with self.assertRaisesRegex(ValueError,"prefix"):
+                crowded.transitions(rows,"named","valid_only",1,field)
+
     def test_untruncated_and_displaced(self):
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
             root = Path(tmp)

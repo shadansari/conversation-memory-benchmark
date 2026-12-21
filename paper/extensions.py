@@ -280,9 +280,9 @@ def crowded_search(read):
             for k,screen in depths.items():
                 counts = {}
                 for key,tr in screen.items():
-                    x = {kind:len(tr[kind]) for kind in ("gain","loss","both","neither","displaced","removed")}
+                    x = {kind:len(tr[kind]) for kind in ("gain","loss","both","neither","displaced","removed","lower_copy")}
                     require(x["both"]+x["gain"]==tr["after"] and x["both"]+x["loss"]==tr["before"] and
-                            x["loss"]==x["removed"]+x["displaced"] and
+                            x["loss"]==x["removed"]+x["displaced"]+x["lower_copy"] and
                             x["neither"]+x["gain"]+tr["before"]==tr["n"]==disagreement["n"],
                             "Incomplete depth transition")
                     counts[key] = dict(before=tr["before"],after=tr["after"],**x)

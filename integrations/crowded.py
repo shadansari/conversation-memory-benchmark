@@ -113,21 +113,32 @@ def inspect(ep, records):
 
 def transitions(rows, goal, arm, k, criterion, fixed=None):
     bins = {key:[] for key in ("both","gain","loss","neither")}
-    displaced, removed = [], []
+    displaced, removed, lower_copy = [], [], []
     for r in rows:
         point = r[goal]
         target = fixed or point["target"]
         old = point["ranks"]["returned"][target][criterion]
         new = point["ranks"][arm][target][criterion]
+        if arm=="valid_only" and new is not None:
+            # Removing ended hits keeps the entire active prefix in exactly the valid-first order.
+            require(new==point["ranks"]["valid_first"][target][criterion] and old is not None,
+                    "Active-prefix rank or support changed")
         before, after = (old or 11) <= k, (new or 11) <= k
         group = "both" if before and after else "loss" if before else "gain" if after else "neither"
         bins[group].append(r["story"])
         if group == "loss":
-            (removed if new is None else displaced).append(r["story"])
+            if new is None:
+                removed.append(r["story"])
+            elif arm=="valid_only":
+                # The original match was filtered out. A different match survives below k.
+                lower_copy.append(r["story"])
+            else:
+                displaced.append(r["story"])
     require(not (arm=="valid_first" and removed), "Reordering removed a hit")
-    require(not (arm=="valid_only" and displaced), "Filtering displaced a hit")
+    require(not (k==10 and (displaced or lower_copy)), "A match cannot survive below maximum depth")
     return dict(n=len(rows),before=len(bins["both"])+len(bins["loss"]),
-                after=len(bins["both"])+len(bins["gain"]),**bins,displaced=displaced,removed=removed)
+                after=len(bins["both"])+len(bins["gain"]),**bins,displaced=displaced,removed=removed,
+                lower_copy=lower_copy)
 
 
 def depth(rows, goal, fixed=None):

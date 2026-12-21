@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import zipfile
 
 HERE = Path(__file__).resolve().parent
@@ -23,10 +24,13 @@ def sources(archive):
         raise ValueError("Unexpected style archive. Review the new venue files before updating the pin.")
     with zipfile.ZipFile(archive) as z:
         files = {name: z.read("iclr2027/" + name) for name in STYLE_FILES}
-    files["main.tex"] = (HERE / "main.tex").read_bytes()
+    manuscript = ("main.tex", "appendix.tex")
+    files.update({name: (HERE / name).read_bytes() for name in manuscript})
     files["results.tex"] = subprocess.check_output([sys.executable, "-ISB", str(HERE / "results.py")])
-    refs = (PAPER / "references.bib").read_text(encoding="utf-8").strip().split("\n\n")
-    keys = set(re.findall(rb"\\cite[tp](?:\[[^]]*\])?{([a-z]+)}", files["main.tex"]))
+    refs = [ref for path in (PAPER / "references.bib", HERE / "additional.bib")
+            for ref in path.read_text(encoding="utf-8").strip().split("\n\n")]
+    tex = b"\n".join(files[name] for name in manuscript)
+    keys = set(re.findall(rb"\\cite[tp](?:\[[^]]*\])?{([a-z]+)}", tex))
     selected = [ref for ref in refs if ref.split("{", 1)[1].split(",", 1)[0].encode() in keys]
     if not keys or len(selected) != len(keys):
         raise ValueError("Check the cited keys against the paper bibliography")
@@ -59,25 +63,47 @@ def inspect(data, files):
     from pypdf import PdfReader
     doc = PdfReader(io.BytesIO(data), strict=True)
     pages = [" ".join(p.extract_text().split()) for p in doc.pages]
-    if len(pages) != 5 or any((p.mediabox.width, p.mediabox.height) != (612, 792) for p in doc.pages):
-        raise ValueError("Expected four letter-sized pages plus one for disclosure and references")
-    headings = ("INTRODUCTION", "EXPERIMENTAL DESIGN", "RESULTS", "CONCLUSION", "AI USE STATEMENT")
+    headings = ("INTRODUCTION", "EXPERIMENTAL DESIGN", "RESULTS", "CONCLUSION", "AI USE STATEMENT",
+                "READER PROTOCOL AND WORKED EXAMPLE", "ADDITIONAL RESULTS AND SENSITIVITY CHECKS")
+    if len(pages) != len(headings) or any((p.mediabox.width, p.mediabox.height) != (612, 792)
+                                         for p in doc.pages):
+        raise ValueError("Expected four main pages, disclosure and references, and two appendix pages")
     for i, (page, heading) in enumerate(zip(pages, headings, strict=True), 1):
         if heading not in page or "Working draft" not in page or "??" in page:
             raise ValueError(f"Review page {i} for reflow, status or references")
     text = " ".join(pages) + str(doc.metadata)
-    if (doc.metadata.author or "REFERENCES" not in pages[-1] or "Anonymous authors" not in pages[0]
+    if (doc.metadata.author or "REFERENCES" not in pages[4] or "Anonymous authors" not in pages[0]
             or re.search(r"under review|published as|double-blind review|/Users/|/private/|@", text, re.I)):
         raise ValueError("Check status, anonymity and bibliography")
     urls = {a.get_object().get("/A", {}).get("/URI") for page in doc.pages
             for a in page.get("/Annots", [])} - {None}
     if urls != set(re.findall(r"url = \{(https://[^}]+)}", files["references.bib"].decode())):
         raise ValueError("Check the destinations of the PDF links")
-    rows = [s.split(r"\\")[0].replace(" & ", " ") for s in
-            files["results.tex"].decode().splitlines() if " & " in s]
-    if len(rows) != 13 or any(row.strip() not in pages[2] for row in rows):
-        raise ValueError("A table row in the PDF differs from the recorded data")
-    print(f"Verified 4 main pages, 1 disclosure and reference page, {len(rows)} rows, {len(urls)} sources.")
+    source = files["results.tex"].decode()
+    blocks = dict(re.findall(r"\\newcommand\{\\([A-Za-z]+Rows)\}\{\n(.+?)\n\}", source, re.S))
+    # Map the generated blocks to their PDF page index and expected number of rows.
+    tables = {"EdgeRows": (2, 2), "EvidenceRows": (2, 5), "ReaderRows": (3, 8),
+              "SourceRows": (6, 4), "ScoreRows": (6, 4)}
+    if blocks.keys() != tables.keys():
+        raise ValueError("Check the set of tables in results.tex")
+    total = 0
+    for name, (page, count) in tables.items():
+        rows = [s.split(r"\\")[0].replace(" & ", " ").strip()
+                for s in blocks[name].splitlines() if " & " in s]
+        if len(rows) != count:
+            raise ValueError(f"Check row count for {name}")
+        offset = 0
+        for row in rows:
+            at = pages[page].find(row, offset)
+            if at < 0:
+                raise ValueError(f"Missing or reordered row on page {page+1} in {name}: {row}")
+            offset = at + len(row)
+        total += count
+    prompt = re.search(r"\\newcommand\{\\ReaderPrompt\}\{([^}]+)\}", source)
+    if not prompt or prompt[1] not in unicodedata.normalize("NFKC", pages[5]).replace("’", "'"):
+        raise ValueError("Check the system instructions in the appendix against the reader")
+    print(f"Verified 4 main pages, disclosure and references, 2 appendix pages, "
+          f"{total} rows, the reader prompt and {len(urls)} sources.")
 
 
 def main():

@@ -1,6 +1,6 @@
 # Conversation Memory Benchmark
 
-**Can an AI tell a correction from a disagreement?**
+**Can an AI still cite what someone said after a newer message arrives?**
 
 Ilia says a chime was made of **bronze**. Two days later, a new message says **copper**.
 
@@ -8,16 +8,16 @@ Ilia says a chime was made of **bronze**. Two days later, a new message says **c
 
 | Who sent the second message? | Correct answer | Why? |
 |---|---|---|
-| Ilia | **Copper** | Ilia corrected the earlier report. |
+| Ilia | **Copper** | Ilia revised the earlier report. |
 | Ravi | **Bronze** | Ravi disagreed. Ilia’s account hasn’t changed. |
 
 Download [the chime demo](reports/chime.html) and open it in a browser. Switch the sender to replay the answers from two AI models, Qwen and Ministral. It works offline.
 
 ## What we found
 
-Graphiti, the memory system we tested, marked the bronze note as out of date in both versions. When we hid that note, the AI saw only “copper,” even when Ravi said it.
+With Qwen extracting facts, Graphiti marked the bronze note as out of date in both versions. When our application hid that note, the AI could cite only the copper report.
 
-We tested both versions of 48 stories. The filter hid the last note linking the answer to its source in **24 of 48 disagreements** and **1 of 48 corrections**. [Inspect the results](reports/matched.md#primary-evidence-and-controls).
+In **20 of 48 fictional disagreements**, filtering left no way to cite the first speaker. Qwen had already answered and cited **17 of those 20** correctly before filtering. With Ministral extracting facts, the same filter removed every link to the first speaker’s report in **3 of 48** disagreements. [Inspect the results](reports/matched.md#primary-evidence-and-controls) or [compare extractors](docs/sensitivity.md#alternative-writer-results).
 
 We also test what people had reported by a given date and who can still see it after permissions change. [All conversations are synthetic](docs/data.md).
 

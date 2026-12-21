@@ -1,6 +1,18 @@
 # Decisions for a human author
 
-This is an internal research aid. It records what evidence is available and what a researcher still needs to decide. The [working paper](memory-benchmark.pdf), [one-page explanation](explained.pdf) and [technical report](technical-report.pdf) include AI-generated text and figures. It has not been submitted. Keep this document separate from blinded review materials.
+The [ICLR draft](iclr-draft.pdf) is a working document for the author’s own assessment. The manuscript and figure were drafted using AI. Human verification and independent judgments remain open. Keep this guide separate from blind review materials.
+
+## Where to start this revision
+
+Write down what you think happened in *chime* and *roof* after examining the [messages and stored facts](../reports/paired.html). Then consider these three questions before rewriting the [main text](iclr/main.tex) and [appendix](iclr/appendix.tex).
+
+| Decision | Where to look | A check on the interpretation |
+|---|---|---|
+| What does the sender change? | Table 1 and the [study plan](../docs/attribution-study.md#estimands) | Hold the first fact fixed. In 20 eligible Qwen pairs its interval ended only after a revision. In one it ended only after a disagreement. Would always dropping the older fact predict that pattern? What would it take to establish intent? |
+| What is the clearest consequence? | Tables 2 and 4, the [recorded losses](../reports/matched.md#primary-evidence-and-controls) and [alternate extractor](../docs/sensitivity.md#alternative-writer-results) | Separate the 20 Qwen cases where every link disappeared from the four where a link survived without the word. Check what Qwen had already answered in the 17 cases. Compare the same speaker reporting on a different day. |
+| Which conclusion survives the baselines? | Table 3 and [the analysis plan and amendments](design-history.md) | Compare both original messages, selecting by date and adding facts back. Explain the planned 47 complete scenarios and the result with all 48 pairs. Decide whether the change in the pooled score deserves emphasis. |
+
+Check the [prior studies](../docs/position.md) against the original articles, especially Jiang et al. §4.3, Goyal Table 2 and StaleBench Table 20. Record your own judgments, any errors you find and the changes they motivate. The [build instructions](iclr/README.md) describe which parts of the draft regenerate from the saved synthetic results.
 
 ## The narrowest useful question
 

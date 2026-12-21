@@ -15,6 +15,14 @@ The published selector comparison and the pooled change in reader scores are **e
 
 The table and appendix numbers above refer to the [technical report](technical-report.pdf). The shorter [paper](memory-benchmark.pdf) tells the same story with its own figure and reference numbering.
 
+## How the ICLR draft uses these results
+
+The [revised draft](iclr-draft.pdf) uses the stored runs. The local plan specified the late disagreement outcome, a comparison of the original edge across senders and a reader comparison on complete scenarios. Table 1 now displays a simpler count before applying the planned exclusions. The first snapshot must link the value to the original report on an edge active at the second receipt. This leaves 46 eligible pairs for Qwen and 47 for Ministral. For each variant, count a case once if any such edge keeps its ID, value and link and acquires an end time at that receipt. The text then gives counts after excluding surviving alternatives and after additionally requiring the name on the initial edge.
+
+We chose to foreground this breakdown after informal feedback on the earlier draft. Comparing the same edge across writes holds the target fixed. In Table 2 the required source instead follows the question and can change. The original graph records remain available for [Qwen](../reports/study/path.json) and [Ministral](../reports/writers/alternate/path.json).
+
+The separate citation count in Table 5 and the count of revision gains with unchanged order in Appendix B are exploratory analyses of saved replies. [The generator](iclr/results.py) maps the source IDs back to messages, including on wrong answers. The planned reader comparison still uses 47 scenarios, with results for all 48 pairs in Appendix B. No new model responses or human ratings entered this revision.
+
 ## Local development sequence
 
 These are short identifiers for this checkout. The first author metadata was corrected locally after the early designs were saved. That changed the commit identifiers of earlier versions. The trees and timestamps were preserved. Use the versions below in a full local checkout. The anonymous export omits Git history. Do not use these identifiers as a timestamp certification or a substitute for an external registration.

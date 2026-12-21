@@ -1,8 +1,10 @@
-# When is a new message a correction?
+# When Temporal Filtering Hides What a Speaker Said
 
 [ICLR-format draft](iclr-draft.pdf) · [LaTeX and build instructions](iclr/README.md) · [One-page explanation for non-specialists](explained.pdf) · [Try the chime example](../reports/chime.html) · [Change the deadline](../reports/when.html) · [Illustrated paper](memory-benchmark.pdf) · [Technical report](technical-report.pdf) · [Numerical tables](evidence.json)
 
-The [academic draft](iclr-draft.pdf) is a four-page account of the sender experiment with the disclosure and references on page 5. It uses the ICLR 2027 template and line numbers for feedback. The [seven-page paper](memory-benchmark.pdf) follows one story from the first message to the AI’s reply. Page 2 shows where the useful note goes missing. Page 3 explains how the overall score can improve while answers about one person get worse. The [technical report](technical-report.pdf) gives the full protocol, earlier experiments, evidence checks and additional results. Appendices and tables in the research notes refer to that report. Open the PDF’s bookmark panel to jump to any experiment.
+The [academic draft](iclr-draft.pdf) follows a speaker’s report from the graph to the evidence a reader can cite. It uses the ICLR 2027 format with line numbers for feedback. Pages 1–4 contain the main argument, page 5 has the disclosure and references, and pages 6–7 give the messages, exact reader prompt and additional results. See the [author brief](author-brief.md) for claims to check before revising.
+
+The [illustrated paper](memory-benchmark.pdf) follows one story from the first message to the AI’s reply. Page 2 shows where the useful note goes missing. Page 3 explains how the overall score can improve while answers about one person get worse. The [technical report](technical-report.pdf) gives the full protocol, earlier experiments, evidence checks and additional results. Appendices and tables in the research notes refer to that report. Open the PDF’s bookmark panel to jump to any experiment.
 
 **For the organizer** · See the [plan for independent review, publication and the next experiment](next-steps.md). Give each volunteer only their assigned worksheet. This page reveals results.
 
@@ -12,7 +14,7 @@ Open [the local reading page](index.html) in a web browser for the paper, all th
 
 ## Research record
 
-This draft asks whose report a memory system can still cite after it receives a conflicting claim. It starts from [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26) and checks the author’s [published selection rules](../integrations/check_stalebench.py) on our own searches. The central evidence comes from [48 matched synthetic situations](../reports/matched.md). One agreement failed. All disagreement and correction pairs are observed. The [planned reader comparison](../reports/matched.md#which-situations-count) uses the 47 situations with all five histories. On these, one net gain conceals 39 changed answers for Ministral. [Interactive Figure 3](../reports/transitions.html) switches between this comparison and the 48 observed pairs. Its [weighting control](../docs/mix.md) shows how the direction of the aggregate result can change with the relative weight of the questions. [Inspect a pair locally](../reports/paired.html).
+This draft asks whose report a memory system can still cite after it receives a conflicting claim. It starts from [StaleBench’s current-fact experiment](https://arxiv.org/pdf/2611.19752v1#page=26) and checks the author’s [published selection rules](../integrations/check_stalebench.py) on our own searches. The central evidence comes from [48 matched synthetic situations](../reports/matched.md). The Qwen extractor failed on one agreement. The second extractor, Ministral, failed on one same-speaker report about another event. Both produced all 48 disagreement and revision pairs. The [planned reader comparison](../reports/matched.md#which-situations-count) uses the 47 situations with all five histories. On these, one net gain conceals 39 changed answers for Ministral. [Interactive Figure 3](../reports/transitions.html) switches between this comparison and the 48 observed pairs. Its [weighting control](../docs/mix.md) shows how the direction of the aggregate result can change with the relative weight of the questions. [Inspect a pair locally](../reports/paired.html).
 
 [The eight-message follow-up](../docs/crowded.md) uses fresh searches for both questions in 16 new disagreements. Selecting the first five after prioritizing active notes displaced ten named answers below fifth place. [Change the limit](../reports/length.html) to see where they went and compare the recorded answers at five and at full length. Page 4 uses the relay example. Page 6 shows why matching only a person and the day of the event picks the wrong message about that relay.
 
@@ -53,10 +55,10 @@ The [four-history trial](../reports/README.md) and the separate [pilot with expl
 * [Text-only shortcut and typed controls](../docs/paired-adapter.md), [reviewer forms](../docs/review.md) and [two readers](../docs/readers.md)
 * [When a direct citation is possible](../docs/reader-limits.md) and the [evidence path](../docs/secondary.md)
 * [Blank independent reviewer worksheets](../rating/README.md) and [organizer instructions](../docs/review.md#focused-audit-for-the-paper), including an [optional reply audit](../docs/review.md#optional-reply-review-after-the-primary-results)
-* [Main paper source](main.typ), [technical report source](report.typ) and [one-page guide source](explained.typ)
+* [ICLR manuscript](iclr/main.tex), [appendix](iclr/appendix.tex), [illustrated paper source](main.typ), [technical report source](report.typ) and [one-page guide source](explained.typ)
 * [Sources cited](references.json), [BibTeX](references.bib), [figures](figures.typ) and [local typesetting](render.py)
 
-This is an internal research draft. An AI assistant helped design the experiments, generate synthetic examples, write code, analyze results, select literature and prepare the text and diagrams. Human review and authorship are pending. No venue has been contacted. Follow the [publication notes](../docs/publishing.md) before using any of these materials for submission.
+This is a public working draft for feedback. An AI assistant helped design the experiments, generate synthetic examples, write code, analyze results, select literature and prepare the text and diagrams. Human review and authorship are pending. No venue has been contacted. Follow the [publication notes](../docs/publishing.md) before using any of these materials for submission.
 
 ## Check and rebuild
 

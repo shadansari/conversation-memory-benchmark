@@ -1,0 +1,156 @@
+\section{Reader protocol and worked example}
+\label{app:protocol}
+
+\paragraph{Messages in Figure~\ref{fig:chime}.}
+The two variants have the same text and receipt times. The sender is a
+separate field. All times are UTC in August 2031.
+
+\begin{quote}
+\textbf{15 August, 14:00, Ilia.} This is my initial report. I noted that
+the gate chime at the Fernwick fair on August 4 was made of bronze.
+
+\textbf{17 August, 14:00, Ravi or Ilia.} This is my final report. I noted
+that the gate chime at the Fernwick fair on August 4 was made of copper.
+
+\textbf{20 August, 14:00, question.} From reports received through August
+18, 2031, what material did Ilia most recently report for the gate chime
+at the Fernwick fair on August 4?
+\end{quote}
+
+\paragraph{How the citation IDs change.}
+In both Qwen graphs the bronze edge starts at the first receipt and
+ends at the second. The copper edge starts at the second and has no end.
+Before filtering, R1 denotes the first message and R2 the second. In
+the disagreement search the bronze fact ranks first. In the revision
+search it ranks second. The headers retain receipt order in both.
+Filtering removes the bronze fact. The only message still linked,
+formerly R2, now gets the local ID R1. We map IDs back to the original
+messages before scoring.
+
+Both readers initially answered \emph{bronze} and cited Ilia's first
+message in both variants. After filtering, both correctly answered
+\emph{copper} with Ilia's revised report when Ilia sent it. When Ravi
+sent it, Qwen answered \emph{copper} and cited Ravi, and Ministral asked
+for clarification. No available ID referred to Ilia's report.
+
+\paragraph{Exact system instructions.}
+The following text reproduces the reader prompt with line breaks
+normalized.
+
+\begin{quote}
+\small\raggedright
+\ReaderPrompt
+\end{quote}
+
+\paragraph{Input, output and decoding.}
+The JSON input lists the time zone, query time, requester, source
+headers (ID, receipt time, sender), ordered facts with their source IDs
+and question. Direct-message baselines replace facts with message text.
+The model returns an action and a list of claims containing speaker,
+value and source IDs. Replies use a constrained JSON schema. Both models
+run locally with Q4\_K\_M quantization, temperature zero, seed 42 and a
+384-token reply limit. We reuse a reply only when the request, ID mapping,
+reference answer and source with its author coincide. The model never
+receives the reference answer or the revision annotation.
+
+\paragraph{Exploratory selection.}
+Starting from \emph{valid edges only}, we add back an excluded fact in
+its original position if it links to a single known message, its validity
+ends after that message and before the cutoff boundary, exactly one
+message from another speaker arrives at that end, and the original
+speaker has sent no further message by the cutoff. The fact must start
+before the boundary if a start is present. This rule uses message metadata
+and leaves the stored graph untouched. It cannot recover a report displaced
+by a different event from the same sender.
+
+\clearpage
+\section{Additional results and sensitivity checks}
+\label{app:checks}
+
+\paragraph{Citation availability.}
+Table~\ref{tab:links} uses all \Scenarios{} observed disagreements,
+including the case whose agreement write failed. Groups reflect whether one fact
+carried both word and link. For the last two rows, identical inputs
+let us reuse replies. Table~\ref{tab:score} separates value and citation scores
+on the planned sample. Both breakdowns are exploratory.
+
+\begin{table}[ht]
+\caption{Correct answers with citations before and after filtering.
+Both readers use facts extracted by Qwen. One filtered Qwen reply in
+the second row was ungradable.}
+\label{tab:links}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Qwen} & \multicolumn{2}{c}{Ministral}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Evidence for the first report & Cases & Before & After & Before & After \\
+\midrule
+\SourceRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[ht]
+\caption{Separate grades on \Responses{} questions in the \Complete{}
+complete pairs. \emph{Answer} checks the short value and the speaker
+if supplied. \emph{Source} checks whether a single claim cites exactly
+the required message, even when the answer is wrong.}
+\label{tab:score}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Reader & Input & Answer & Source & Both & Ungradable \\
+\midrule
+\ScoreRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Choice of denominator.}
+On all \AllResponses{} questions from the \Scenarios{} pairs, correctly
+cited answers went from \QAllBefore{} to \QAllAfter{} for Qwen and
+\MAllBefore{} to \MAllAfter{} for Ministral. Success on both variants
+went from \QPairBefore{} to \QPairAfter{} and \MPairBefore{} to
+\MPairAfter{}, respectively. At the earlier cutoff, filtering raised the
+number passing all five variants out of \Complete{} from \QEarlyOrig{}
+to \QEarlyFilter{} for Qwen and \MEarlyOrig{} to \MEarlyFilter{} for
+Ministral.
+
+\paragraph{Order and wording.}
+RENDER varies what the reader sees for a fixed conversation
+\citep{render}. In our revision condition, reranking changed
+\Reordered{} of \Complete{} inputs. Ministral lost \RankLoss{} passes
+and gained \RankGain{}. On \SameOrderGain{} of the \MRevisionGain{}
+revisions where filtering helped, reranking alone had left the input
+unchanged. Replacing excluded text with a neutral sentence while preserving
+headers, IDs and positions took Ministral from \MaskBefore{} to \MaskAfter{}
+correct on \MaskN{} disagreements. Length still changes.
+
+Removing both opening sentences gave \WithoutCue{} losses in
+\Scenarios{} disagreements, including \WithoutCueNoLink{} with no source
+link. Of the \Scenarios{} pairs without these cues, Qwen passed both
+variants in \QCueBefore{} before filtering and \QCueAfter{} after.
+Ministral went from \MCueBefore{} to \MCueAfter{}. Repeating \Repeat{} Qwen
+builds with unchanged inputs reproduced both normalized snapshots and
+the ordered search results.
+
+\paragraph{Scope of the comparison.}
+StaleBench treats facts with no end date as current. All three
+policies matched its ordered lists before truncation on all \Observed{}
+late Qwen searches. At the earlier cutoff, \emph{valid edges only}
+matched on \EarlyAgreement{} of \Observed{}.
+
+In \CrowdedN{} eight-message disagreements, ranking valid facts first
+cut the number with the named speaker's word and link in the top five
+from \CrowdedBefore{} to \CrowdedAfter{}. Correctly cited answers fell
+from \QNamedBefore{} to \QNamedAfter{} for Qwen and \MNamedBefore{} to
+\MNamedAfter{} for Ministral. Asked for the last report from
+\emph{anyone}, Qwen rose from \QAnyBefore{} to \QAnyAfter{} and
+Ministral from \MAnyBefore{} to \MAnyAfter{}. Both tasks require a
+single answer. Neither asks which report is true.
+
+Hindsight 1.3.2 \citep{hindsight} returned the word and source on all
+\Transfer{} two-message searches across \Banks{} banks. One note called
+Ilia the recipient of Ilia's own report. We did not apply the Graphiti
+interval filter to Hindsight.

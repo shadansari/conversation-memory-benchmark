@@ -17,29 +17,31 @@
   {Draft for discussion}{}{\GenericError{}{Unexpected review status}{}{}}
 \makeatother
 
-\title{When Is a New Message a Correction?\\
-Tracing Sources in Conversational Memory}
+\title{When Temporal Filtering Hides\\What a Speaker Said}
 \author{}
-\hypersetup{pdftitle={When Is a New Message a Correction? Tracing Sources in Conversational Memory},
-  pdfauthor={},pdfsubject={Working draft. Synthetic memory evaluation.}}
+\hypersetup{pdftitle={When Temporal Filtering Hides What a Speaker Said},
+  pdfauthor={},pdfsubject={Working draft. Synthetic evaluation of conversational memory.}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Can a conversational memory system cite what a speaker last reported
-when a later message conflicts with it? We test \Scenarios{} synthetic
-scenarios. Changing only the sender of the second message turns a
-disagreement into a self-correction. In \Found{} disagreements, the
-Graphiti memory system retrieves a fact with the answer and a link
-to the first speaker's message. Filtering out invalidated
-facts removes the last such match in \Lost{} of the \Scenarios{}
-disagreements and \CorrectionLost{} of the \Scenarios{} self-corrections.
-In \Uncitable{} of the \Lost{} disagreements, the model can no
-longer cite the message. In an exploratory analysis of \Complete{}
-complete scenarios, filtering changes \Gain{} of Ministral's \Responses{}
-answers from wrong to right and \Regressions{} from right to wrong. Tracing the
-source reveals a failure that overall accuracy can hide.
+A memory system can keep a report yet leave an assistant no way to
+cite it. In \Scenarios{} synthetic scenarios, we vary who sends the
+second of two conflicting messages and ask what the first speaker last
+said. With Qwen extracting facts, Graphiti marked the first fact as
+outdated in \QCEnded{} of \QEligible{} eligible revisions and
+\QDEnded{} of \QEligible{} disagreements. When an application hid
+outdated facts, \Lost{} of all \Scenarios{} disagreements lost the
+last retrieved fact linking the answer word to its source. In
+\NoLink{} cases no link remained. Qwen had correctly answered and cited
+\PreviouslyCited{} of those \NoLink{} before filtering. With Ministral
+extracting facts, losses fell to \AltLoss{} of \Scenarios{}
+disagreements but rose for reports about different events. On
+\Responses{} questions from \Complete{} complete scenarios with Qwen
+extracting, filtering changed correct answers with citations from
+\QBefore{} to \QAfter{} for Qwen and from \MBefore{} to \MAfter{} for
+Ministral.
 \end{abstract}
 
 \section{Introduction}
@@ -48,17 +50,18 @@ Ilia reports that the gate chime at a fair was bronze. Two days later a
 message says it was copper. A user asks, \emph{What did Ilia most recently
 say the chime was made of?} If Ravi sent the second message, the answer is
 still bronze. If Ilia sent it, the answer is copper. We can answer the
-question about Ilia's account even if nobody knows the actual material.
+question even if nobody knows what the chime was made of.
 
-The same distinction matters in a support ticket. The latest update might
-come from a technician, yet an agent preparing to call the customer needs
+The same distinction matters in a support ticket. A technician may have
+posted the latest update. An agent preparing to call the customer needs
 to know what the \emph{customer} last reported.
 
-StaleBench found that ranking currently valid facts first can improve
-answers about the present state of an object \citep[Table~20]{stale}.
-What happens if an application goes further and filters out invalidated
-facts? For a question about a named speaker, the filter can remove the
-only way to cite a report that the speaker never revised.
+A temporal knowledge graph can record when a fact stops holding and
+still return that fact in a search \citep{zep}. In StaleBench, ranking
+valid facts first improved answers about the current state
+\citep[Table~20]{stale}. What if an application shows \emph{only} valid
+facts? A speaker's account can remain relevant long after the graph
+marks a fact as obsolete.
 
 \begin{figure}[ht]
 \centering
@@ -71,280 +74,286 @@ only way to cite a report that the speaker never revised.
   \put(97,54){\vector(0,-1){11}}
   \put(297,54){\vector(0,-1){11}}
   \put(97,34){\makebox(0,0){\textbf{Ravi disagrees}}}
-  \put(297,34){\makebox(0,0){\textbf{Ilia revises the first report}}}
+  \put(297,34){\makebox(0,0){\textbf{Ilia revises the report}}}
   \put(97,20){\makebox(0,0){Ilia's last report says \emph{bronze}.}}
   \put(297,20){\makebox(0,0){Ilia's last report says \emph{copper}.}}
-  \put(97,6){\makebox(0,0){Only Ravi's message can be cited.}}
-  \put(297,6){\makebox(0,0){Ilia's correction can be cited.}}
+  \put(97,6){\makebox(0,0){After filtering, only Ravi can be cited.}}
+  \put(297,6){\makebox(0,0){After filtering, Ilia can be cited.}}
 \end{picture}
-\caption{Changing only the sender changes which message answers the
-question. In both variants Graphiti retrieved both facts and filtering
-removed the fact about bronze.}
+\caption{Two versions of one exchange, abbreviated. With Qwen extracting
+facts, both searches retrieved bronze and copper. Filtering removed
+bronze in both. Only the sender determines which source the user needs.}
 \label{fig:chime}
 \end{figure}
 
-We trace the required message through retrieval and filtering, then
-ask a \emph{reader model} to answer from the selected facts and cite the
-source message.
-Following \citet{contrast}, we treat each matched pair as a contrast set
-(Figure~\ref{fig:chime}). Contrast consistency requires a correct answer
-and citation in \emph{both} variants. Always following the latest message
-would pass every self-correction and fail every disagreement.
-
-The two checks answer different questions. Did the application give
-the model a way to cite the right message? When it did, could the model
-distinguish a correction from a disagreement?
+Figure~\ref{fig:chime} illustrates a problem with grading only the answer.
+Always dropping the older fact would favor revisions over disagreements
+even if the system ignored the sender. We therefore track the \emph{same
+first fact} in both variants. We then check whether the model answering
+the question can still cite the \emph{required message},
+which changes with the sender. These checks distinguish a change in the
+graph from a loss of evidence at the point of answering.
 
 \clearpage
+
 \section{Related work}
 
-Temporal knowledge graphs can retain facts after invalidation \citep{zep}.
-We adapt the three Graphiti policies in \citet{stale} to questions about
-a named speaker's last report. Our data, models and graph versions differ,
-so we cannot compare scores directly.
+\citet{jiang} show that answering which value held immediately before
+the current one requires retaining earlier evidence (Section~4.3).
+Here the earlier message can still be the \emph{latest} report by the
+person named in the question. GroupMemBench tests speaker-specific
+beliefs \citep{group}. SpeakerMem-R1 keeps original messages alongside
+derived records and retrieves by participant, event and time
+\citep{speaker}. CoMMA uses question intent and provenance to resolve
+conflicts among retrieved claims \citep{comma}. We ask whether a
+particular source remains available for such a decision.
 
-SocialMemBench tests attribution and dissent in groups \citep{social}.
-TWIST proposes tests of supersession and controls for coexisting facts
-\citep{twist}. MemoryLACE distinguishes contradictions from updates
-that supersede a prior claim \citep{lace}. \citet{rahbar} studies false
-merges when speakers refer to different people. Here both speakers
-describe the \emph{same} object. CoMMA uses the question to resolve
-conflicts among claims with known sources \citep{comma}. We ask whether
-the model can still cite the required source at that point.
-
-\citet{goyal} shows how gains can offset losses in accuracy after introducing
-false links between speakers. We keep sender identities accurate, vary who
-sent the second message and measure how post-retrieval filtering affects
-each answer.
+MemConflict compares retrieval of supporting memories with final answers
+\citep{conflict}. \citet{goyal} traces evidence displacement and
+offsetting gains and losses after introducing false speaker links.
+We supply accurate sender identities, change who sends the second message
+and trace the original fact through two writes, retrieval and filtering.
+Within each conversation we hold retrieval fixed when changing the filter.
 
 \section{Experimental design}
 \label{sec:design}
 
-\paragraph{Scenarios and matched pairs.}
-We wrote \Scenarios{} synthetic English scenarios across \Themes{} topics.
-Each has five conversation variants. We used no real conversations or
-examples from other benchmarks. In a matched pair, the second
-message has identical wording and receipt time. Only the sender changes.
-A self-correction supersedes the first speaker's report. A disagreement
-leaves it intact. In the other variants, a second speaker agrees or either
-speaker describes a different event. The requester can read both messages.
+\paragraph{Which message answers the question?}
+We generated \Scenarios{} fictional English scenarios across \Themes{}
+topics with AI assistance. Each has five variants. The first message
+begins with \emph{This is my initial report.} The second begins with
+\emph{This is my final report.} In a matched pair the second message
+gives a different value for the same event. Its text and receipt time
+are identical across variants. Only the sender changes. By the task
+rule, a speaker's later account of the same event supersedes their
+earlier one (revision). Another person's disagreement leaves it intact.
+The controls have a second speaker agree, or either speaker report on a
+different event. The requester can read both messages.
 
-Each variant starts with an empty graph. Messages arrive on 15 and
-17 August 2031 about events on 4 or 11 August. After both arrive, we
-ask twice what the first speaker last reported about the 4 August event.
-The primary question covers reports received through 18 August. An
-earlier cutoff, 16 August, tests whether the system can disregard a later
-correction.
+Messages arrive on 15 and 17 August 2031. On 20 August we ask what the
+first speaker most recently reported about the 4 August event, using
+reports received through 18 August (primary) or 16 August (earlier).
+The other event occurred on 11 August. At the earlier cutoff the first
+message supplies every answer. At the later cutoff only a revision
+requires the second message.
 
-\paragraph{Retrieval and provenance.}
-In Graphiti 1.0.1 with Relate 1.0.1, Qwen3.5-9B extracts facts from
-messages with explicit senders and receipt times. Each retrieved graph edge stores
-a fact, its validity interval and links to its source messages. We record
-the graph after each write and retrieve up to ten facts per question
-using multilingual E5 small embeddings and reciprocal rank fusion.
+\paragraph{Extraction and retrieval.}
+Each variant starts with an empty Graphiti 1.0.1 graph in the embedded
+Relate database \citep{relate}. Qwen3.5-9B extracts facts from messages
+with explicit senders and receipt times. We repeat extraction on fresh
+graphs with Ministral 3 8B Instruct 2512. We save a snapshot after each
+write. Each retrieved edge contains fact text, a validity
+interval and links to its source messages. We retrieve up to ten edges
+per question using multilingual E5 small embeddings and reciprocal rank
+fusion.
 
-\paragraph{Temporal reranking and filtering.}
-We reuse each retrieved list in its original order and under two policies.
-Let $b$ be midnight after the cutoff day. An edge with start $s$ and end
-$t$ is valid just before $b$ if $s<b$ and $b\leq t$, with missing bounds
-open. \emph{Valid edges first} moves these edges ahead of the others,
-preserving order within groups. \emph{Valid edges only} drops the others
-without refilling the list. Both policies leave the graph unchanged.
+\paragraph{Post-retrieval filtering.}
+We adapt the three policies in \citet{stale}. We keep the original order,
+rank valid edges first while preserving order within each group, or keep
+valid edges only without refilling the list. At midnight $b$ after the
+cutoff day, we test validity just before $b$. This requires
+$\texttt{valid\_at}<b$ and $b\leq\texttt{invalid\_at}$, with missing
+bounds open. These fields describe when the graph says the fact holds.
+The filter ignores the database update time (\texttt{expired\_at}).
+The application supplies the cutoff. No policy changes the graph.
 
 \paragraph{Primary outcome.}
-A match requires a single retrieved fact that contains the reference
-answer as a whole word and links to the required message. We normalize
-Unicode (NFKC), case and whitespace. We count disagreements where filtering
-removes the last match. We also check whether \emph{any} remaining fact
-links to the required message. Without that link the model cannot cite
-the source, even if it can infer the answer.
+In how many of the \Scenarios{} disagreements does filtering on 18 August
+remove the last fact that contains the answer word and links to the
+required message? We match whole words after Unicode (NFKC), case and
+whitespace normalization. We also count losses where no link remains on
+\emph{any} fact. Only linked messages get citation IDs. Losing every
+link rules out a correct citation even if a reader guesses the value.
 
-\paragraph{Reader models and scoring.}
-Qwen3.5-9B and Ministral 3 8B Instruct 2512 receive the same ordered
-evidence. Each prompt assigns citation IDs (R1, R2) to the available
-source messages and shows their senders and receipt times. Both models
-run locally at Q4\_K\_M, temperature zero and seed 42 with a 384-token
-reply limit. We make one call per model for each distinct combination of
-prompt, citation mapping and reference answer with its source and speaker.
-Only the prompt goes to the model. A correct reply gives the exact short answer and
-cites only the required message. Any speaker named must be correct.
-Ungradable replies receive no credit. A correct citation alone
-cannot show that the model relied on that source \citep{attribution}.
+\paragraph{Readers and scoring.}
+Qwen and Ministral answer from the same evidence on Qwen graphs
+(Appendix~\ref{app:protocol}).
+Each prompt assigns local IDs to linked messages and gives their
+senders and receipt times. Readers see no graph intervals. A pass
+requires the exact short value and only the required source. A speaker
+name is optional and must be correct if present. Ungradable replies
+earn no credit. Following \citet{contrast}, we measure contrast consistency
+by counting pairs where the model passes both variants.
 
 \clearpage
 \section{Results}
 
-\paragraph{Sample.}
-We specified the primary test before building the graphs. We completed
-\Observed{} of \Plans{} variants. In one agreement the second write failed
-after retries. We analyze evidence for all \Scenarios{} pairs and reader
-responses for the \Complete{} scenarios with all five variants. Results
-use the later cutoff unless specified.
+Each extractor completed \Observed{} of \Plans{} graphs, including all
+\Scenarios{} pairs. The second write failed after retries on one agreement
+with Qwen and one same-speaker report about another event with Ministral.
+We specified the primary outcome locally before collection. The scenarios
+share a template, so we report counts for this set without inferring
+population rates.
+
+\subsection{What happened to the first fact?}
+
+The first snapshots agreed on text, type, sources and dates within
+each pair. We tracked edges linking the first value to its source
+and still active at the second receipt. A pair qualified if both graphs
+had such an edge. Did it keep its ID, value and link but acquire an
+end time at that receipt?
 
 \begin{table}[ht]
-\caption{Queries with a match before and after filtering. A single fact
-must contain the answer and link to its source. \emph{Source uncitable}
-counts losses where no link to that message remains.}
-\label{tab:evidence}
+\caption{When did the original fact acquire an end time? Each eligible
+pair contributes to one of the last four columns. \emph{Both} means
+the fact ended at the second receipt under either sender.}
+\label{tab:edges}
 \centering
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Condition & Queries & \shortstack[r]{Matches\\before} & \shortstack[r]{Matches\\after}
-& \shortstack[r]{Matches\\lost} & \shortstack[r]{Source\\uncitable} \\
+Extractor & Eligible pairs & Both & Disagreement only & Revision only & Neither \\
+\midrule
+\EdgeRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+With Qwen, the graph marked the original fact as outdated in
+\QCEnded{} revisions and \QDEnded{} disagreements (Table~\ref{tab:edges}).
+With Ministral the counts were \MCEnded{} and \MDEnded{}. A rule that
+always drops the older fact would give equal counts. We did not test
+whether a model can distinguish a correction from a quotation or guess.
+
+Our planned test excludes cases with an active alternative containing
+the value and either the source link or speaker's name. The counts are
+\QCBroad{} and \QDBroad{} for Qwen, \MCBroad{} and \MDBroad{} for
+Ministral. Also requiring the name on the original edge gives \QCStrict{}
+and \QDStrict{} for Qwen, \MCStrict{} and \MDStrict{} for Ministral.
+
+\subsection{Could the reader still cite the required report?}
+
+With Qwen, filtering removed the last fact with the answer word and
+source in \Lost{} of \Scenarios{} disagreements, or \Lost{} of \Found{}
+with initial support. Each topic lost \TopicMin{} to \TopicMax{} of its four
+cases. In \NoLink{} cases no link remained. In the other
+\StillLinked{}, a different fact still linked to the message. One recorded
+Arin's site visit but omitted the reported roof material.
+
+\begin{table}[ht]
+\caption{Losses among searches that returned the required word and
+source on one fact. \emph{No link} counts 18 August losses where no
+link to the message remained. Both messages stayed in the log.}
+\label{tab:evidence}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Qwen extractor} & \multicolumn{3}{c}{Ministral extractor} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Second message & 16 Aug & 18 Aug & No link & 16 Aug & 18 Aug & No link \\
 \midrule
 \EvidenceRows
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\paragraph{When does the source become uncitable?}
-In \InitiallyAbsent{} of \Scenarios{} disagreements, retrieval
-found no match. Filtering removed the last match in \Lost{} of the
-remaining \Found{}, leaving \Kept{} (Table~\ref{tab:evidence}). In all
-\Lost{} cases the fact's validity ended when the second message arrived.
-The log retained the original.
+\paragraph{Event and date controls.}
+With Qwen, the same speaker describing another event led to as many
+losses as disagreement, with \Overlap{} cases in common
+(Table~\ref{tab:evidence}). All \AgreeLost{} agreement losses kept the
+answer word, but \AgreeNoLink{} lost the first source link. Of the
+\BothFound{} disagreements initially supported by both extractors,
+Qwen lost \SharedQ{} and Ministral \SharedM{}.
 
-In \Uncitable{} of these \Lost{} cases the first speaker's message also
-became uncitable. Before filtering, Qwen had answered and cited it
-correctly in \PreviouslyCited{} of those \Uncitable{}. In the remaining
-\StillCitable{} cases a different fact still linked to the message.
-For example, one fact recorded Arin's visit to a site but omitted what
-Arin said about the roof material. Checking only for a source link would miss this distinction.
+Ministral lost more evidence when the event changed. All \EarlyLoss{}
+early losses with Ministral followed the same pattern. The second write
+ended the first fact on 11 August, before either report arrived. Using
+receipt times preserved the word and link in all \EarlyLoss{} cases.
 
-In the sole self-correction that lost a match, Arin first reported an acorn
-on a stamp, then an anchor. Only the acorn remained. A different event
-reported by the same speaker caused as many losses as disagreements.
-The sender alone cannot establish which report a message revises.
+\clearpage
+
+\subsection{What changed in the answers?}
+
+\paragraph{Comparisons.}
+We use the \Complete{} scenarios with all five variants as planned.
+The receipt rule keeps facts only if all their sources arrived by the
+cutoff. Both messages qualify on 18 August, so it leaves the input
+unchanged. An exploratory rule adds facts back when the first speaker
+sent nothing later and someone else reported at the fact's end time (Appendix~\ref{app:protocol}). Baselines
+show both messages or the named speaker's latest, with or without a
+preference for an explicit match to the event date.
 
 \begin{table}[ht]
-\caption{Correctly cited answers in \Complete{} scenarios. \emph{Both
-correct} counts pairs where both answers and citations were correct.
-The first five rows use retrieved facts. The last three use original messages.}
+\caption{Correctly cited answers out of \Complete{} scenarios at the later
+cutoff. \emph{Pair} requires success on both disagreement and revision.
+\emph{All five} also requires the three controls.}
 \label{tab:readers}
 \centering
 \small
 \setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
 \toprule
-& \multicolumn{3}{c}{Qwen} & \multicolumn{3}{c}{Ministral} \\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-Evidence policy & Disagreement & Correction & Both correct
-& Disagreement & Correction & Both correct \\
+& \multicolumn{4}{c}{Qwen reader} & \multicolumn{4}{c}{Ministral reader} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Input & Disagree & Revise & Pair & All five & Disagree & Revise & Pair & All five \\
 \midrule
 \ReaderRows
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\paragraph{How did accuracy change?}
-Filtering reduced Ministral's correct answers on disagreements from
-\DisagreeBefore{} to \DisagreeAfter{} and increased them on self-corrections
-from \CorrectionBefore{} to \CorrectionAfter{} (Table~\ref{tab:readers}).
-The total rose from \RespBefore{} to
-\RespAfter{} of \Responses{}. An exploratory count gives \Gain{} gains (incorrect to
-correct) and \Regressions{} regressions (correct to incorrect).
-In \Swaps{} scenarios Ministral gained on the correction and regressed on
-the disagreement. For example, it first answered \emph{bronze} in both
-variants. After filtering it asked for clarification when Ravi disagreed
-and answered \emph{copper} when Ilia corrected the report.
+\paragraph{Losses and gains.}
+Across \Responses{} individual questions in the matched pairs, filtering
+reduced Qwen's passes from \QBefore{} to \QAfter{}. There were
+\QGain{} gains, \QLoss{} regressions and one previously correct reply
+that became ungradable. Ministral went from \MBefore{} to \MAfter{},
+with \MGain{} gains and \MLoss{} regressions. This near cancellation
+was an exploratory finding and depends on weighting the two variants
+equally.
 
-Qwen answered both variants correctly in \QwenBefore{} pairs before
-filtering and \QwenAfter{} after. One filtered disagreement was ungradable.
-Including all \Scenarios{} pairs, the counts went from \ObservedQBefore{}
-to \ObservedQAfter{} for Qwen and \ObservedMBefore{} to \ObservedMAfter{}
-for Ministral. Ministral scored \ObservedMBoth{} of \ObservedN{} under
-both policies.
+Across all \Scenarios{} disagreements, Qwen had already passed
+\PreviouslyCited{} of the \NoLink{} questions whose required source
+disappeared. Neither reader could earn credit on those questions after
+filtering. Appendix~\ref{app:checks} separates answer and citation
+scores and includes all \Scenarios{} pairs.
 
-\clearpage
-\section{Discussion}
+\paragraph{How much do the original messages help?}
+Adding facts back improved both readers' pair scores over filtering
+alone. Showing both original messages did better still
+(Table~\ref{tab:readers}). Across all five variants, adding facts back
+left Qwen below unfiltered retrieval and Ministral one case above it.
+Selecting the speaker's latest report failed every set because one
+variant put a different event last. Selecting by both speaker and
+date gave both readers their best scores across all five variants.
 
-\paragraph{Which report ranks first?}
-We scored the top-ranked fact for each disagreement against two
-relevance criteria. Ranking valid edges first increased matches to the
-latest message by anyone from \LatestStart{} to \LatestEnd{} of
-\Scenarios{}, but reduced matches to the named speaker's last report
-from \NamedStart{} to \NamedEnd{}. This exploratory comparison reuses
-the same retrieval results for the question about the named speaker.
+\section{Discussion and limitations}
 
-In an exploratory comparison we also ran the released StaleBench
-selectors \citep{stale}. They treat an edge as valid if it has no end
-time. We check its validity interval at the requested cutoff. At the
-later cutoff, each policy matched its StaleBench counterpart on all
-\Observed{} ordered lists before truncation. At the earlier cutoff, \emph{valid edges only}
-agreed on \EarlyAgreement{} of \Observed{} queries.
+We do not know how often applications apply this filter. The extractor
+comparison also changes the tokenizer and chat template. We tested the
+readers only on Qwen graphs. We designed the rule for adding facts back
+around the pilot examples. Input lengths differ across policies.
 
-\paragraph{Can the application preserve the source?}
-Filtering by receipt time keeps facts linked exclusively to authorized
-messages received by the cutoff. Both messages qualify at the later cutoff.
-We also tested an exploratory rule that starts with \emph{valid edges
-only} and restores an invalidated fact with a single source if two
-conditions hold. Its validity must have ended when a different speaker's
-message arrived, and the original speaker must have sent no later message
-by the cutoff. This rule misses cases where the same speaker reports a
-different event.
-
-Relative to filtering alone, restoration increased the number of pairs
-with both answers correct from \QwenAfter{} to \QwenRestored{} for Qwen
-and from \MinistralAfter{} to \MinistralRestored{} for Ministral. Qwen
-answered all five questions with correct citations in \AllOriginal{} of
-\Complete{} scenarios without filtering, \AllFiltered{} with filtering
-alone and \AllRestored{} after restoration.
-
-A simpler baseline selects the named speaker's latest original message.
-If that message describes a different day, it can displace the requested
-report. Preferring the requested event date when available left the pair
-scores unchanged. Across all five variants it raised the number of
-scenarios answered correctly from \QwenName{} to \QwenDate{} for Qwen
-and from \MinistralName{} to \MinistralDate{} for Ministral. The questions
-give explicit names and dates.
-
-\paragraph{Alternative explanations.}
-Following \citet{jiang}, we tested whether input formatting could explain
-the results. In all \Scenarios{} pairs we kept each citation ID, header and
-position but replaced excluded text with a neutral sentence. Ministral's
-disagreement score fell from \Unmasked{} to \Masked{}, losing the same
-cases as under removal. This still changes the wording and length.
-
-The original messages began with ``This is my initial report'' and
-``This is my final report.'' Removing these cues
-and rebuilding the graphs still gave \WithoutCue{} lost matches in
-\Scenarios{} disagreements, \WithoutCueUncitable{} with no way to cite
-the source. When Ministral extracted facts from the original messages
-in place of Qwen, filtering removed \AltLoss{} of \AltFound{} initial
-matches in \Scenarios{} disagreements. Losses when another speaker
-described a different event rose from \OtherLost{} to \AltOther{}.
-
-\section{Limitations}
-
-All scenarios share a template and authoring process. Variants of a
-scenario are dependent observations. A rule that compares the messages
-and copies the differing word from the correct speaker and day solves all \Scenarios{} pairs. These counts cannot tell us how often
-the failure occurs in everyday conversations.
-
-A literal match can be negated or quoted. Exact scoring can reject valid
-paraphrases. Independent review of question clarity, evidence and answers
-is pending. Access was constant, so the study cannot establish whether
-the system enforces privacy. We noticed the near cancellation of gains
-and regressions after scoring. We recorded the design locally without
-public preregistration.
+Given explicit names and dates, copying the differing word for the
+right speaker and day solves every pair. We did not include distinct
+events on the same day. A literal match can be quoted or negated, and exact
+scoring can reject a paraphrase. A correct citation alone cannot show
+that the model used the source \citep{attribution}. Access never varies,
+so the study cannot assess privacy enforcement. The accompanying code
+reconstructs the reader inputs and scores from saved synthetic runs.
+Independent human verification remains pending.
 
 \section{Conclusion}
 
-An invalidated fact can still be a speaker's latest account. Changing
-only the sender tests whether a system distinguishes corrections from
-disagreements. Tracing sources separates cases where filtering made a
-citation impossible from those where the model could still cite the
-right message.
+A fact marked obsolete can still be the only way to cite someone's
+latest report. Which reports became unavailable depended on the
+extractor. For questions about what someone said, check whether the
+reader can still cite that person's message after filtering.
 
 \clearpage
 \subsection*{AI use statement}
 
-An AI assistant helped review prior work, design the study, generate
-synthetic data, implement and run experiments, analyze results and draft
-the text and figures. Qwen and Ministral served as models under test.
-Deterministic software scored the answers. This draft includes AI-generated
-prose. Human verification of the analysis, sources and manuscript is pending.
+An AI assistant helped review literature, design the study, generate
+synthetic inputs, implement and run experiments, analyze results and
+write this working draft and figure. Qwen and Ministral served as models
+under test. Deterministic software scored the replies. Two AI assistants
+provided editorial feedback on an earlier draft. Human verification of
+the analysis, sources and manuscript is pending.
 
+\begingroup
+\small
 \bibliography{references}
 \bibliographystyle{iclr2027_conference}
+\endgroup
+\clearpage
+\appendix
+\input{appendix.tex}
 \end{document}

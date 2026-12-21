@@ -531,6 +531,11 @@ def main():
     if (ROOT / "paper").is_dir():
         run("-IS", "paper/tables.py", "--check")
         run("-IS", "paper/bibliography.py", "--check")
+        results = run("-IS", "paper/iclr/results.py")
+        sections = re.findall(r"\\newcommand\{\\(\w+Rows|ReaderPrompt)\}", results)
+        check(sections == ["EdgeRows", "EvidenceRows", "ReaderRows", "SourceRows", "ScoreRows",
+                           "ReaderPrompt"] and sum(" & " in line for line in results.splitlines()) == 23,
+              "ICLR draft · Rebuilt all five tables and the reader prompt from the synthetic studies")
         page = ROOT / "paper/index.html"
         papers = {"iclr-draft.pdf", "memory-benchmark.pdf", "technical-report.pdf", "explained.pdf"}
         demos = {"chime", "when", "length", "order", "numbers", "instruction", "transitions", "paired"}

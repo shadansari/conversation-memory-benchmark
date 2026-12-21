@@ -15,11 +15,12 @@ import reader_matrix
 import transfer
 import transfer_compare as comparison
 import value_sensitivity as screens
-from attribution import BRANCHES
+from attribution import BRANCHES, DAYS
+from reader import context
 from membench.fixtures import canonical
 from membench.runner import strict_json
 from membench.scoring import assess
-from membench.trace import norm
+from membench.trace import contains, norm
 from receipts import load_records, require
 
 VIEWS = {"returned":"returned", "received":"received", "full":"linked"}
@@ -143,6 +144,65 @@ def analyze(root, experiment, model, plan, jobs, binary, primary):
     return report,states
 
 
+def positions(ep, args):
+    """Check date literals in the actual displayed evidence, without using the answer."""
+    payload, mapping = context(*args)
+    targets = []
+    for op in ep["ops"][1:3]:
+        day, = DAYS.findall(op["text"])
+        targets.append((op["id"],op["facts"][0]["value"],day,op["author"]))
+    require(targets[0][2] != targets[1][2] and targets[0][1] != targets[1][1],
+            "Expected two distinct dates and values")
+    matches = {}
+    for index,key in enumerate(("first","second")):
+        source,word,day,author = targets[index]
+        _,alt,other,_ = targets[1-index]
+        plain,named = [],[]
+        for rank,item in enumerate(payload["evidence"],1):
+            text = item["text"]
+            if (source in {mapping[x] for x in item["reports"]} and
+                all(contains(text,w) for w in (word,day)) and not any(contains(text,w) for w in (alt,other))):
+                plain.append(rank)
+                if contains(text,author):
+                    named.append(rank)
+        matches[key] = dict(plain=plain,named=named)
+    return matches
+
+
+def dated_hits(plan, jobs, records):
+    episodes = {(ep["name"],ep["variant"]):ep for ep in plan}
+    data = {}
+    for branch in ("own_other","other_event"):
+        index, controls = {}, {}
+        for job in jobs:
+            for r in job["occurrences"]:
+                if (r["branch"],r["cutoff"]) != (branch,"late") or r["policy"] not in ("returned","full","linked"):
+                    continue
+                s = r["story"]
+                dest = index if r["policy"] == "returned" else controls
+                require(s not in dest, "Duplicate date screen")
+                dest[s] = positions(episodes[s,branch],job["args"])
+        require(index.keys() == controls.keys() and all(
+                x["first"]["plain"] == [1] and x["second"]["plain"] == [2] for x in controls.values()),
+                "Original sources did not show the two dates")
+        def tally(stories, field):
+            counts = Counter((bool(index[s]["first"][field]),bool(index[s]["second"][field])) for s in stories)
+            return dict(n=len(stories),both=counts[True,True],first=counts[True,False],
+                        second=counts[False,True],neither=counts[False,False])
+        def counts(stories):
+            return {k:tally(stories,k) for k in ("plain","named")}
+        misses = {}
+        for model, row in records.items():
+            wrong = [r["story"] for r in row["audit"] if r["reason"] == "wrong_report" and
+                     r["cutoff"] == "late" and r["branch"] == branch]
+            totals = row["deadlines"]["late"]["branches"][branch]
+            require((totals["n"],totals["wrong_report"]) == (len(index),len(set(wrong))) and
+                    len(set(wrong)) == len(wrong), "Different source selection counts")
+            misses[model] = dict(counts(wrong),stories=sorted(wrong))
+        data[branch] = dict(overall=counts(index),wrong_report=misses,hits=index)
+    return data
+
+
 def build(root):
     plan = transfer.corpus()
     source, packets, _ = transfer.analyze(root/"transfer")
@@ -165,7 +225,14 @@ def build(root):
                 for g,v in across[p]["exact"].items():
                     require(v == target["across"][p][g], "Comparison differs from primary grades")
         readers[model] = dict(study=study, transfer=transfer_scores, across=across)
-    return dict(ordinary=ordinary(packets,plan,source), readers=readers)
+    initial = ordinary(packets,plan,source)
+    dates = {}
+    for phase,inputs in (("study",jobs),("transfer",second)):
+        records = {m:v[phase]["returned"] for m,v in readers.items()}
+        if phase == "transfer":
+            records["ordinary"] = initial
+        dates[phase] = dated_hits(plan,inputs,records)
+    return dict(ordinary=initial, readers=readers, dates=dates)
 
 
 def main():

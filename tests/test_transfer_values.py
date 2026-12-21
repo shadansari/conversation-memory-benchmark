@@ -54,6 +54,19 @@ class AnswerAuditTests(unittest.TestCase):
             self.assertEqual((item["reason"],item["other_value"]),("wrong_report",True))
             self.assertEqual(item["detail"]["other"],self.versions[kind]["ops"][index]["id"])
 
+    def test_date_screen_requires_link_word_day_without_the_other_choice(self):
+        ep,job = self.fixture("own_other")
+        a,b = job["docs"]
+        def hit(source,text):
+            return dict(sources=[source],text=text)
+        args = ("derived",public(ep["ops"][-1]),public(ep["ops"][0]),job["docs"],[
+            hit(b,"Ilia bronze August 4"), hit(a,"bronze August 4"),
+            hit(a,"Ilia August 4 bronze or copper"), hit(a,"Ilia August 4 bronze and August 11"),
+            hit(b,"Ilia August 11 copper"), hit(a,"Ilia August 14 bronze"),
+            hit(a,"ILIA August   4, BRONZE")])
+        result = audit.positions(ep,args)
+        self.assertEqual(result,dict(first=dict(plain=[2,7],named=[7]),second=dict(plain=[5],named=[5])))
+
     def test_ungraded_reply_is_distinct_from_uncollected_read(self):
         ep, job = self.fixture()
         item = audit.classify(ep,self.choices,dict(cited=None,call=11),{},job)

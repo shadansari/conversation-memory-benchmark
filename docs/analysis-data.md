@@ -114,12 +114,13 @@ This calculation shares the same exports, fictional cases and assumptions about 
 
 ## Check the reader tables
 
-The [Markdown table generator](../integrations/reader_tables.py) rebuilds counts and paired changes from the saved comparisons. It checks the rows, question names, column order and headings. For the eight-report analyses it covers the original six displays, the message search and the change in list length. For the receipt comparisons it covers the two wordings, the position of each note, which questions the reader could answer consistently and all four-choice patterns. It can print one set of tables for inspection.
+The [Markdown table generator](../integrations/reader_tables.py) rebuilds counts and paired changes from the saved comparisons. It checks the rows, question names, column order and headings. For the eight-report analyses it covers the original six displays, the message search, the change in list length and the [single-answer comparison](one-report.md#results). The [additional diagnostic](../integrations/answer_choice.py) tests every Latest reply against the earlier author’s separate answer key. It checks the complete claim using each report’s permanent identifier. For the receipt comparisons it covers the two wordings, the position of each note, which questions the reader could answer consistently and all four-choice patterns. It can print one set of tables for inspection.
 
 ~~~sh
 python3.11 -ISB integrations/reader_tables.py --check
 python3.11 -ISB integrations/reader_tables.py --print depth
 python3.11 -ISB integrations/reader_tables.py --print pairs
+python3.11 -ISB integrations/reader_tables.py --print single
 ~~~
 
 This is a check of transcription from the archived comparisons. Use the independent recounts above to check the analysis behind the counts. The Markdown comparison cannot establish that the surrounding prose interprets the effect correctly.

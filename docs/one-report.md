@@ -38,3 +38,86 @@ For fresh calls, use `--experiment single` with the [local reader procedure](rea
 python3.11 -ISB integrations/crossread.py --experiment single
 python3.11 -ISB integrations/one_report.py --check
 ~~~
+
+## Results
+
+With **all the notes in returned order**, Qwen gave exactly one correct, cited answer to the latest question **0 → 7 times out of 16** when we added the sentence. Before, it included that answer in all 16 lists. After, it gave only one answer every time. Nine chose the earlier account. On these same lists Ministral **fell from 11 to 5**. It had already supplied single answers. When we showed the original eight messages instead of notes, both readers improved by six. We need to say which reader, which evidence and which question we mean when reporting a prompt effect.
+
+Each reader made 242 fresh calls for 256 presentations. For each reader, all 128 presentations with the original prompt matched the earlier request hashes, decoded replies and grades. All responses were gradable. The 16 situations remain the unit throughout. Each one recurs in all eight conditions for each question.
+
+### What did each reader give us?
+
+Each cell compares the original question with the same question followed by the extra sentence. Named asks about the contributor who gave the earlier account. Latest asks about the most recent relevant report from anyone. Returned 5 and Active first 5 differ in which notes made it into the first five and in their order. All notes uses the complete list in returned order. All messages supplies all eight original messages in receipt order.
+
+**Cited** requires one exact answer with a direct citation. **Source** ignores the value and checks the one selected source. **Value** checks the single answer including any supplied attribution and ignores the citation. **Multiple** counts replies with more than one claim. **In list** gives credit if at least one intact claim meets the cited rule, including when it is the only claim. It does not require the reader to select that claim.
+
+| Reader | View | Question | Cited | Source | Value | Multiple | In list | Ungraded |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Returned 5 | Named | 13 → 14 | 14 → 14 | 14 → 16 | 1 → 0 | 14 → 14 | 0 → 0 |
+| Qwen | Returned 5 | Latest | 4 → 7 | 4 → 7 | 4 → 7 | 11 → 0 | 15 → 7 | 0 → 0 |
+| Qwen | Active first 5 | Named | 5 → 5 | 5 → 5 | 5 → 5 | 0 → 0 | 5 → 5 | 0 → 0 |
+| Qwen | Active first 5 | Latest | 8 → 11 | 8 → 11 | 8 → 11 | 8 → 0 | 15 → 11 | 0 → 0 |
+| Qwen | All notes | Named | 13 → 16 | 13 → 16 | 15 → 16 | 1 → 0 | 14 → 16 | 0 → 0 |
+| Qwen | All notes | Latest | 0 → 7 | 0 → 7 | 0 → 7 | 16 → 0 | 16 → 7 | 0 → 0 |
+| Qwen | All messages | Named | 12 → 14 | 13 → 14 | 12 → 14 | 3 → 0 | 15 → 14 | 0 → 0 |
+| Qwen | All messages | Latest | 1 → 7 | 2 → 7 | 1 → 7 | 13 → 0 | 13 → 7 | 0 → 0 |
+| Ministral | Returned 5 | Named | 12 → 13 | 12 → 13 | 13 → 13 | 0 → 0 | 12 → 13 | 0 → 0 |
+| Ministral | Returned 5 | Latest | 8 → 6 | 10 → 7 | 8 → 6 | 0 → 0 | 8 → 6 | 0 → 0 |
+| Ministral | Active first 5 | Named | 6 → 6 | 6 → 6 | 6 → 6 | 0 → 0 | 6 → 6 | 0 → 0 |
+| Ministral | Active first 5 | Latest | 13 → 10 | 14 → 11 | 13 → 10 | 0 → 0 | 13 → 10 | 0 → 0 |
+| Ministral | All notes | Named | 13 → 14 | 13 → 14 | 14 → 15 | 1 → 0 | 14 → 14 | 0 → 0 |
+| Ministral | All notes | Latest | 11 → 5 | 12 → 6 | 11 → 5 | 0 → 0 | 11 → 5 | 0 → 0 |
+| Ministral | All messages | Named | 12 → 12 | 12 → 12 | 13 → 12 | 0 → 0 | 12 → 12 | 0 → 0 |
+| Ministral | All messages | Latest | 3 → 9 | 5 → 9 | 3 → 9 | 5 → 0 | 7 → 9 | 0 → 0 |
+
+### How many situations changed?
+
+Each change lists gains / losses / ungraded pairs on the exact cited test. Both requires success on both questions in the same situation. The last column counts gains on Latest where the earlier reply listed several claims. A new single answer can also replace a correct single answer.
+
+| Reader | View | Named change | Latest change | Both right | Both change | Latest gains from lists |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Returned 5 | 2 / 1 / 0 | 4 / 1 / 0 | 2 → 5 | 4 / 1 / 0 | 4 |
+| Qwen | Active first 5 | 0 / 0 / 0 | 3 / 0 / 0 | 1 → 1 | 0 / 0 / 0 | 3 |
+| Qwen | All notes | 3 / 0 / 0 | 7 / 0 / 0 | 0 → 7 | 7 / 0 / 0 | 7 |
+| Qwen | All messages | 3 / 1 / 0 | 7 / 1 / 0 | 1 → 5 | 5 / 1 / 0 | 6 |
+| Ministral | Returned 5 | 2 / 1 / 0 | 1 / 3 / 0 | 5 → 4 | 2 / 3 / 0 | 0 |
+| Ministral | Active first 5 | 0 / 0 / 0 | 1 / 4 / 0 | 5 → 2 | 0 / 3 / 0 | 0 |
+| Ministral | All notes | 1 / 0 / 0 | 0 / 6 / 0 | 11 → 5 | 0 / 6 / 0 | 0 |
+| Ministral | All messages | 1 / 1 / 0 | 6 / 0 / 0 | 3 → 5 | 3 / 1 / 0 | 2 |
+
+### Does reordering still have a cost?
+
+Here the arrows change the **evidence** from five notes in returned order to five with active notes first. We hold the wording fixed within each row. Switches count situations where the earlier contributor’s answer is lost and the latest one gained. With the added sentence, all five Qwen gains and all four Ministral gains on Latest came in situations that lost Named. Qwen also lost one Latest answer. Neither reader improved on Both.
+
+| Reader | Instruction | Named | Latest | Both | Named change | Latest change | Both change | Switches |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen | original | 13 → 5 | 4 → 8 | 2 → 1 | 0 / 8 / 0 | 4 / 0 / 0 | 0 / 1 / 0 | 4 |
+| Qwen | single | 14 → 5 | 7 → 11 | 5 → 1 | 0 / 9 / 0 | 5 / 1 / 0 | 0 / 4 / 0 | 5 |
+| Ministral | original | 12 → 6 | 8 → 13 | 5 → 5 | 1 / 7 / 0 | 5 / 0 / 0 | 3 / 3 / 0 | 3 |
+| Ministral | single | 13 → 6 | 6 → 10 | 4 → 2 | 1 / 8 / 0 | 4 / 0 / 0 | 0 / 2 / 0 | 4 |
+
+### Which answer did the reader choose?
+
+We examined the misses after seeing the results. For example, on October 24 Niko reported a fox at the center of the canal mural. On October 28 Lea reported a swan. Asked for the latest account, Qwen listed swan, fox and hare. Ministral answered swan. With the extra sentence both supplied fox and cited Niko. On the relay from [the length experiment](list-length.md), Qwen instead went from listing both lane four and lane two to giving just the latest report, lane four. Ministral cited the right person in both versions but answered “fourth”, which fails our exact test for “four”.
+
+For each Latest reply we checked whether it would have passed the separate **Named** key for the earlier contributor. We used the original report IDs after decoding each reply. A label such as R1 can refer to different reports in different searches. This extra test never changes the main grade. Latest and Earlier require the whole answer with its own citation. Multiple means several claims, even if one was right. Other includes wording errors, other citations and any other scored response. These columns plus Ungraded partition the 16 cases. Losses to earlier counts only original Latest successes that switched to an exact earlier answer with its own citation.
+
+| Reader | View | Latest | Earlier | Multiple | Other | Ungraded | Losses to earlier |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Returned 5 | 4 → 7 | 1 → 8 | 11 → 0 | 0 → 1 | 0 → 0 | 1 |
+| Qwen | Active first 5 | 8 → 11 | 0 → 3 | 8 → 0 | 0 → 2 | 0 → 0 | 0 |
+| Qwen | All notes | 0 → 7 | 0 → 9 | 16 → 0 | 0 → 0 | 0 → 0 | 0 |
+| Qwen | All messages | 1 → 7 | 1 → 8 | 13 → 0 | 1 → 1 | 0 → 0 | 1 |
+| Ministral | Returned 5 | 8 → 6 | 5 → 9 | 0 → 0 | 3 → 1 | 0 → 0 | 3 |
+| Ministral | Active first 5 | 13 → 10 | 1 → 4 | 0 → 0 | 2 → 2 | 0 → 0 | 3 |
+| Ministral | All notes | 11 → 5 | 4 → 9 | 0 → 0 | 1 → 2 | 0 → 0 | 6 |
+| Ministral | All messages | 3 → 9 | 5 → 7 | 5 → 0 | 3 → 0 | 0 → 0 | 0 |
+
+On all notes, each reader gave exactly the earlier contributor’s answer in nine cases after the change. Six of those cases overlap. All six original Ministral successes that it lost on this view became cited earlier answers. The complete [sets of situations](../reports/readers-single/choices.json) and [paired comparisons](../reports/readers-single/comparison.json) distinguish an older answer from a response that never selects one report. We cannot infer why a model picked a report from the answer alone.
+
+~~~sh
+python3.11 -ISB integrations/answer_choice.py --check
+python3.11 -ISB integrations/reader_tables.py --print single
+python3.11 -ISB integrations/export_displays.py --experiment single --example mural any original ten
+python3.11 -ISB integrations/export_displays.py --experiment single --example mural any single ten
+~~~

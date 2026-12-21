@@ -10,7 +10,8 @@ MODELS = {"qwen":"Qwen","ministral":"Ministral"}
 DOCS = {"crowded":"crowded","log":"log-search","depth":"list-length",
         "receipt-study":"receipt-order",
         "receipt-wording":"receipt-order",
-        "pairs":"receipt-order"}
+        "pairs":"receipt-order",
+        "single":"one-report"}
 VIEWS = {
     "crowded":{"returned":"Returned 5","valid_first":"Active first 5","valid_only":"Active only 5",
                "ten":"All notes","linked":"Linked messages","full":"All messages"},
@@ -169,6 +170,45 @@ def positions(data):
     yield rows
 
 
+def instruction(data):
+    policies = {"returned":"Returned 5","valid_first":"Active first 5","ten":"All notes","full":"All messages"}
+    rows = [line("Reader","View","Question","Cited","Source","Value","Multiple","In list","Ungraded")]
+    for m,name in MODELS.items():
+        reader = data["readers"][m]
+        for p,policy in policies.items():
+            counts = reader["views"][p]["counts"]
+            for g,goal in GOALS.items():
+                tests = ("cited","citation_only","visible","multiple","in_list","ungraded")
+                rows.append(line(name,policy,goal,*(" → ".join(str(len(counts[t][g][k]))
+                                 for t in ("original","single")) for k in tests)))
+    yield rows
+    rows = [line("Reader","View","Named change","Latest change","Both right","Both change","Latest gains from lists")]
+    for m,name in MODELS.items():
+        for p,policy in policies.items():
+            c = data["readers"][m]["views"][p]["changes"]["cited"]
+            rows.append(line(name,policy,changes(c["named"]),changes(c["any"]),movement(c["both"]),
+                             changes(c["both"]),len(c["from_lists"])))
+    yield rows
+    rows = [line("Reader","Instruction","Named","Latest","Both","Named change","Latest change","Both change","Switches")]
+    for m,name in MODELS.items():
+        for mode in ("original","single"):
+            c = data["readers"][m]["reordered"][mode]["cited"]
+            groups = [c[k] for k in ("named","any","both")]
+            rows.append(line(name,mode,*map(movement,groups),*map(changes,groups),len(c["switches"])))
+    yield rows
+    choices = json.loads((ROOT/"reports/readers-single/choices.json").read_bytes())
+    rows = [line("Reader","View","Latest","Earlier","Multiple","Other","Ungraded","Losses to earlier")]
+    for m,name in MODELS.items():
+        for p,policy in policies.items():
+            cases = choices[m][p]
+            lost = data["readers"][m]["views"][p]["changes"]["cited"]["any"]["losses"]
+            def pair(k):
+                return " → ".join(str(len(cases[v][k])) for v in ("original","single"))
+            rows.append(line(name,policy,*(pair(k) for k in ("latest","earlier","multiple","other","ungraded")),
+                         len(set(lost) & set(cases["single"]["earlier"]))))
+    yield rows
+
+
 def tables(phase):
     if phase=="pairs":
         yield from positions(json.loads((ROOT/"reports/receipt-positions.json").read_bytes()))
@@ -177,6 +217,9 @@ def tables(phase):
     data = json.loads((folder/"comparison.json").read_bytes())
     if phase.startswith("receipt-"):
         yield from receipt(data)
+        return
+    if phase=="single":
+        yield from instruction(data)
         return
     yield from longer(phase,data,json.loads((folder/"claims.json").read_bytes()))
 

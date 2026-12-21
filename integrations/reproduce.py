@@ -440,6 +440,10 @@ def main():
     run("-IS","integrations/crossread.py","--experiment","receipt-wording")
     run("-IS","integrations/receipt_order.py","--experiment","wording","--check")
     verify_displays("receipt-wording",positions["wording"])
+    run("-IS","integrations/crossread.py","--experiment","single")
+    run("-IS","integrations/one_report.py","--check")
+    run("-IS","integrations/answer_choice.py","--check")
+    verify_displays("single")
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
     run("-IS", "integrations/stability.py", "--check")

@@ -760,5 +760,33 @@
     "arxiv": "2609.38866",
     "version": "v2",
     "url": "https://arxiv.org/abs/2609.38866v2"
+  },
+  "labels": {
+    "authors": [
+      "Chujie Zheng",
+      "Hao Zhou",
+      "Fandong Meng",
+      "Jie Zhou",
+      "Minlie Huang"
+    ],
+    "year": "2024",
+    "title": "Large Language Models Are Not Robust Multiple Choice Selectors",
+    "source": "ICLR 2024",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/54dd9e0cff6d9214e20d97eb2a3bae49-Abstract-Conference.html",
+    "booktitle": "International Conference on Learning Representations"
+  },
+  "surveys": {
+    "authors": [
+      "Ricardo Dominguez-Olmedo",
+      "Moritz Hardt",
+      "Celestine Mendler-Dünner"
+    ],
+    "year": "2024",
+    "title": "Questioning the Survey Responses of Large Language Models",
+    "source": "NeurIPS 2024",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/515c62809e0a29729d7eec26e2916fc0-Abstract-Conference.html",
+    "booktitle": "Advances in Neural Information Processing Systems",
+    "volume": "37",
+    "doi": "10.52202/079017-1458"
   }
 }

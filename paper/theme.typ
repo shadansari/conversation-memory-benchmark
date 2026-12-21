@@ -15,7 +15,7 @@
             "ops", "shift", "trace", "conflict", "tangle", "speaker", "eg", "persist",
             "hindsight", "gate", "revoke", "contrast", "checklist", "attribution", "timeline",
             "discern", "recon", "alce", "provenance", "collision", "restore", "flips", "ragflip", "fang",
-            "groupassist", "social", "atma", "lace", "subtopic", "typed", "jiang", "twist", "mix", "goyal", "comma", "bm", "receipt", "needles", "trust", "served", "obsolete", "cicm")
+            "groupassist", "social", "atma", "lace", "subtopic", "typed", "jiang", "twist", "mix", "goyal", "comma", "bm", "receipt", "needles", "trust", "served", "obsolete", "cicm", "labels", "surveys")
 #let refwork(..keys) = {
   let parts = keys.pos().map(k => {
     let n = ids.position(id => id == k)
@@ -122,7 +122,7 @@
     } else { w.authors.join(", ",last:" and ") }
     let authors = people + if "editors" in w { " (eds.)" } else { "" }
     let venue = if "source" in w { w.source } else { "arXiv:" + w.arxiv + w.version }
-    block(breakable: false, below: 5pt)[
+    block(breakable: false, below: 4pt)[
       #grid(columns: (17pt, 1fr),
         text(fill: ocean, weight: "bold")[#(i + 1).],
         [#authors#stop-after(authors) #w.year.

@@ -103,6 +103,12 @@ In our [receipt test](receipt-order.md), both contributors are legitimate and ne
 
 We read both papers after freezing our date and instruction tests, before collecting their new answers. The later [balanced source study](source-layout.md) independently varies the header order, note order and numbers for 34 of the same situations. We then [paired requests with identical wording and different receipt dates](source-layout.md#did-the-citation-switch-when-the-date-switched). A display can give correct answers under one date assignment even when the reader would cite the same source under the reverse assignment. This follow-up was motivated by the earlier studies and our own results. No source passage, data file or response from either paper serves as experimental material here.
 
+### Position and the symbols attached to answers
+
+[Zheng et al., Figure 3 and Table 2](https://proceedings.iclr.cc/paper_files/paper/2024/file/54dd9e0cff6d9214e20d97eb2a3bae49-Paper-Conference.pdf#page=4) separate an answer’s letter from its position in a multiple-choice question by shuffling or removing the letters. [Dominguez-Olmedo et al., Appendix C.1](https://proceedings.neurips.cc/paper_files/paper/2024/file/515c62809e0a29729d7eec26e2916fc0-Paper-Conference.pdf#page=17) separately randomize the positions and letters of survey options. A change under renumbering has a clear precedent. The presence of a changed answer under a label swap cannot establish a failure specific to temporal reasoning.
+
+We consulted both after observing the full layout results, including the [date-pair breakdown](source-layout.md#did-the-citation-switch-when-the-date-switched). Here each source number links an extracted note to a header containing the date and reporter. Changing the number changes both occurrences and the citation required in the reply. We ask for an answer in words as well as a citation. Both readers can switch the word itself. We cannot separate a preference for an output symbol from influence of the input symbols or the difficulty of connecting the two parts of the prompt. Choosing unrelated identifiers, omitting a required citation in a separate test or putting the sender and date beside each note would change the interface and need fresh evaluation.
+
 ## Counterevidence matters
 
 * A graph edge may express the world state. The log author can also be an incidental mention. A state flag requires independent interpretation before alleging a bad update.

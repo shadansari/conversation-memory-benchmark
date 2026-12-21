@@ -57,7 +57,7 @@ def verify(references):
 def escape(value):
     if re.search(r"[{}#%$_\\]",value):
         raise ValueError("Check BibTeX escaping in "+value)
-    return value.replace("Ö",r'{\"O}').replace("&",r"\&").replace("’","'").replace("ä",r'{\"a}').replace("ó",r"{\'o}")
+    return value.replace("Ö",r'{\"O}').replace("&",r"\&").replace("’","'").replace("ä",r'{\"a}').replace("ü",r'{\"u}').replace("ó",r"{\'o}")
 
 
 def entry(key,source):

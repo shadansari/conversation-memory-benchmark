@@ -71,5 +71,5 @@
 ]
 #v(6pt)
 #note(pad:8pt)[
-  *How to interpret the switches.* Earlier work varied position or dates while holding the preferred source fixed #refwork("trust","served"). Here either reporter can supply the answer. We observed the same grades and replies on all #x.controls repeated requests per reader from Appendix X. These are #x.n stories, each used many times. See #raw("docs/source-layout.md") for all four layouts and both questions.
+  *How to interpret the switches.* Zheng et al. shuffled multiple-choice labels #refwork("labels"). Dominguez-Olmedo et al. varied survey labels and positions separately #refwork("surveys"). Earlier memory tests varied dates with a fixed preferred source #refwork("trust","served"). Here either report can be required. The citation number appears in both the note and the source list. We cannot tell which occurrence mattered. We observed the same grades and replies on all #x.controls repeated requests per reader from Appendix X. These are #x.n stories, each used many times. See #raw("docs/source-layout.md") for all four layouts and both questions.
 ]

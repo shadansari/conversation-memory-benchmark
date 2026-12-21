@@ -37,7 +37,7 @@ We asked for the latest report from anyone. In #f.named5.before of #r.n stories,
 
 We adapted a test by Oh and colleagues #citework("receipt"). We swapped the arrival dates, reversed the notes and tried both changes together. Only the dates should matter. Qwen cited the latest report in all four displays in #dated.any.four of #r.n stories, Ministral in #second.any.four. Asked for each person by name, the AIs found the right sources in all four displays in #dated.names.four and #second.names.four stories.
 
-Even the citation numbers mattered. In one display Ilia had the later date and the label R1. Both AIs picked Ravi. We swapped R1 and R2. Both picked Ilia. In eight tries per story, renumbering changed whether the citation was right at least once in #layout.readers.qwen.citation.any.label.changed of #layout.n stories for Qwen and #layout.readers.ministral.citation.any.label.changed for Ministral (Appendix Z).
+Zheng and colleagues shuffled multiple-choice labels #citework("labels"). We renumbered citations. Ilia had the later date. In one display both AIs picked Ravi. We swapped R1 and R2. Both picked Ilia. Across eight swaps, renumbering changed citation accuracy at least once in #layout.readers.qwen.citation.any.label.changed of #layout.n stories for Qwen and #layout.readers.ministral.citation.any.label.changed for Ministral (Appendix Z).
 
 == What if more than five notes turn up?
 We searched separately for each question in #z.n new stories with eight messages each.

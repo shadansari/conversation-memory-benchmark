@@ -11,7 +11,7 @@
 #chapter([Research record   /   Methods and materials], [How to check the evidence])
 #columns(2)[
   == A short route from the raw records
-  Start in the project root with Python 3.11 and IANA time zone data. The two short scripts below have no third-party dependencies. The first uses the synthetic inputs and graph journal. The second also uses the replies and call assignments. Both count the late questions independently of the stored scores.
+  Start in the project root with Python 3.11 and IANA time zone data. The two short scripts below have no third-party dependencies. The first uses the synthetic inputs and graph journal. The second also uses the replies and call assignments. Both recount the late questions without trusting the stored grades. A small ZIP also recovers the answer words directly from the messages. See #raw("docs/quick-check.md").
   #colbreak()
   == Full offline replay
   The third command checks the journals, recalculates the evaluation, compares the numerical inputs to this document and rebuilds the evidence explorers. This is a consistency check on recorded work. Running a fresh graph, sampling a new reply or judging what a statement means requires separate work.

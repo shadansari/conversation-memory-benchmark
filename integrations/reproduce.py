@@ -322,6 +322,8 @@ def main():
     check(True, "Eight-message original log search by time, name and BM25")
     eight = recount_crowded("depth")
     verify_longer(eight,("crowded","log","depth"))
+    run("-IS","integrations/quick_archive.py","--check")
+    check(True,"Standalone archive · 192 inputs and 384 grades reconstructed without key or analysis files")
     run("-IS","integrations/inference_usage.py","--check")
     check(True,"Completed, failed and interrupted request totals match the raw journals")
     run("-IS","integrations/reader_tables.py","--check")

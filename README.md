@@ -22,6 +22,8 @@ The matched study builds on [StaleBench’s current-fact experiment](https://arx
 
 [Keyword search on the original messages](docs/log-search.md#reader-results) put the required report in the first five on all 128 questions. Qwen gave the right answer with its source 79 times and Ministral 90. On the 16 disagreements both gained answers about a named person and lost answers about the latest submission compared with the five most recent messages.
 
+To make a [small offline copy of the main comparison](docs/quick-check.md), run `python3.11 -ISB integrations/quick_archive.py --out memory-check.zip` with a new filename. The included script derives the answer words from the public messages and finds all 384 recorded reader outcomes without a grade table. It needs only Python 3.11 or newer.
+
 Run a quick [recount](integrations/verify_primary.py) from the raw journal and input file with no dependencies.
 
 ```sh

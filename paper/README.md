@@ -54,6 +54,8 @@ This is an internal research draft. An AI assistant helped design the experiment
 
 ## Check and rebuild
 
+A [small standalone check](../docs/quick-check.md) covers the main findings on pages 2 and 3. Run `python3.11 -ISB integrations/quick_archive.py --out memory-check.zip` in the project root. Extract to a separate folder and run `python3.11 -ISB check.py --story chime` there, then `python3.11 -ISB check.py` for the totals. The checker recovers the two candidates from the public text and looks up the replies using the request bytes and the ordered source IDs. It needs no stored grades. The broader comparison below also covers other baselines and experiments.
+
 From the repository root, use the standard library to verify the original journals and numerical inputs. The first command runs the second one as part of the final check when the manuscript is present.
 
 ```sh

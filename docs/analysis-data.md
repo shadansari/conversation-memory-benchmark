@@ -8,6 +8,12 @@ python3.11 -ISB integrations/export_results.py --experiment pilot --out .runs/ta
 
 Select `study` for the original 48 situations or `wording` for their phrasing variants. Use `repeat` or `alternate` for the store-only writer checks. Add `--graph-only` to generate just the first two tables without needing reader journals. Use `--reports` with an alternative root and choose an unused output directory. No inference, network or third-party packages are required. The export records exact file sizes in rows and SHA-256 hashes in `manifest.json`.
 
+## A small archive for the main comparison
+
+From the project root run `python3.11 -ISB integrations/quick_archive.py --out memory-check.zip` with a new filename. The [guide inside the ZIP](quick-check.md) explains the commands. The [standalone script](../integrations/quick_check.py) uses the 240 public histories, one raw graph journal, a run manifest, model request settings and both paired reader journals. It reconstructs 192 displays from the raw notes. It compares the source map as well as the serialized request. When more than one request matches, their parsed replies must agree. It handles only the two later critical histories, the two main evidence displays and the reply formats present here.
+
+On export, the [builder](../integrations/quick_archive.py) compares all 384 outcomes against the complete analysis. In the extracted archive the checker can run without the full checkout. It has no access to the original grade table or the call assignments for the presentations. It calculates the grades from the decoded replies. The ZIP contains answers and should stay separate from materials for blind judgments.
+
 ## Observational units
 
 | File | One row per | Key |

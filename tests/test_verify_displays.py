@@ -38,6 +38,18 @@ class DisplayRecountTests(unittest.TestCase):
         self.assertEqual(scores(wrong,dict(claim,sources=["a"])),{"multiple"})
         self.assertEqual(scores(wrong,claim),{"multiple","in_list"})
 
+    def test_position_audit_matches_the_word_to_its_own_report(self):
+        records = {"a":("raft","Ari",""),"b":("boat","Bo","")}
+        labels = {"R1":"a","R2":"b"}
+        def apply(a,b,links):
+            notes = [dict(text=a,reports=links),dict(text=b,reports=["R1"])]
+            return audit.screen(dict(evidence=notes),labels,records)
+        self.assertEqual(apply("A Boat","Raft.",["R2"]),["R2","R1"])
+        self.assertIsNone(apply("Raft.","A boat",["R2"]))
+        self.assertIsNone(apply("A boat","A draft",["R2"]))
+        self.assertIsNone(apply("A raft","A raft",["R1"]))
+        self.assertIsNone(apply("A boat","A raft",["R1","R2"]))
+
     def test_derive_sources_without_gold_or_scores(self):
         records,rows = exporter.capture(ROOT/"reports","goal-study")
         for row in records.values():

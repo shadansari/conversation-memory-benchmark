@@ -124,3 +124,15 @@ The next table changes the note order starting from the returned list. Each chan
 Prioritizing active notes changed 23 of the 48 lists. With original dates it cost both readers four correct answers with citations, as in the [earlier comparison](objectives.md#does-first-place-help-answer-the-latest-report-question). With the header dates exchanged it gained Qwen eleven and Ministral two. In the swapped test the graph still treats the same notes as active.
 
 Every reader made 624 calls covering 864 presentations. There were 288 control presentations per reader across 213 distinct inputs. Every control reproduced its earlier reply and grade. All Qwen replies could be graded. Three blank values in Ministral’s replies affected four presentations. Two occurred under the recorded dates and reversed order when asking for R1. One affected both the returned and active-first orders on Latest with exchanged dates. There were no missing presentations. The [full record](../reports/readers-receipt-study/comparison.json) includes the source patterns, each pass set, the members of every paired change and all unresolved cases. The [independent recount](analysis-data.md#recount-the-date-and-instruction-comparisons) reproduced the credited sets from the exported inputs and replies.
+
+### Put the later report first or last
+
+The chime shows why we checked the actual note order. We gave Ilia’s bronze report the later receipt date. The source list began with Ilia and ended with Ravi. We kept it that way. With bronze above copper, Qwen answered copper and cited Ravi. With copper above bronze, Qwen answered bronze and cited Ilia. Asked for Ilia by name instead, it cited Ilia’s report on both displays. The instructions specified receipt dates and gave no rule connecting the order of notes to those dates.
+
+Only 31 of the 34 returned lists in this subset started with the note linked to R1. For *clock*, *soundcheck* and *tracks*, it came second. Looking up the note by its link, we found the following.
+
+* When R1 was later, Qwen picked that source 14 times with its note first and 34 times with its note last. Ministral went from 32 to 34. All changes here were gains.
+* When R2 was later, the corresponding changes were 29 to 34 and 28 to 34. Again there were no losses.
+* With the *same target in the same display*, naming that later person gave 34 correct citations under each combination of receipt assignment and note order for each reader. Exact answers were less consistent. For example, on the R1 comparison Qwen went from 12 to 29 exact answers with a citation on Latest and gave 29 in either order when asked by name.
+
+The difference can appear even with only two short notes in view. A label that happens to be first in our source list has a fixed number. Here we can change the position of the note without changing that number. The two sources still differ in author, text and which report the memory store processed first.

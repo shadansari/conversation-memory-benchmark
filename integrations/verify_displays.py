@@ -122,7 +122,64 @@ def grade(item, key):
     return scores
 
 
-def recount(rows, originals, single):
+def screen(display, labels, facts_by_source):
+    """Identify the two-note subset from the source reports and the displayed words."""
+    notes = display["evidence"]
+    if len(notes) != 2 or any(len(n["reports"]) != 1 for n in notes):
+        return None
+    codes = [n["reports"][0] for n in notes]
+    if len(set(codes)) != 2:
+        return None
+    for c,n in zip(codes,notes,strict=True):
+        word = facts_by_source[labels[c]][0]
+        if not re.search(r"\b"+re.escape(word)+r"\b",n["text"],re.I):
+            return None
+    return codes
+
+
+def by_position(rows, originals, values):
+    """Find the last receipt and both relevant questions without consulting the key."""
+    orders = {}
+    counts = {m:{"citation":{},"exact":{}} for m in MODELS}
+    sets = {}
+    for story,words in values.items():
+        known = facts(originals[story,"any","late","full"],words)
+        for g,t,p in product(("first","peer","any"),("recorded","swapped"),("returned","reverse")):
+            item = rows[story,g,t,p]
+            display,labels = item["display"],item["labels"]
+            codes = screen(display,labels,known)
+            if codes is None:
+                continue
+            order = codes if p == "returned" else codes[::-1]
+            check(orders.setdefault(story,order) == order, "Inconsistent pair")
+            headers = {labels[h["label"]]:h for h in display["reports"]}
+            source = max(headers,key=lambda s:datetime.fromisoformat(headers[s]["received"]))
+            question = display["question"]
+            key = latest(known,question,headers)
+            if key[0] != source:
+                continue
+            goal = "latest" if "Among reports from any contributor," in question else "named"
+            code = headers[source]["label"]
+            index = codes.index(code)
+            for m in MODELS:
+                grades = grade(item["readers"][m]["result"],key)
+                for metric,rule in (("citation","citation_only"),("exact","cited")):
+                    cell = sets.setdefault((m,metric,code,goal,index),{})
+                    check(story not in cell,"Two answers in the same position")
+                    cell[story] = None if "ungraded" in grades else rule in grades
+
+    for m,metric,code,goal in product(MODELS,("citation","exact"),("R1","R2"),("latest","named")):
+        a,b = [sets[m,metric,code,goal,k] for k in (0,1)]
+        check(a.keys() == b.keys() == orders.keys(), "Incomplete comparison")
+        counts[m][metric].setdefault(code,{})[goal] = dict(
+            before=list(a.values()).count(True),after=list(b.values()).count(True),
+            gains=sorted(s for s in orders if a[s] is False and b[s] is True),
+            losses=sorted(s for s in orders if a[s] is True and b[s] is False),
+            ungraded=sorted(s for s in orders if a[s] is None or b[s] is None))
+    return dict(orders=orders,readers=counts)
+
+
+def recount(rows, originals, single, positions=False):
     file = "crowded" if single else "attribution"
     groups = json.loads((HERE/(file+"_cases.json")).read_bytes())
     values = {}
@@ -135,6 +192,9 @@ def recount(rows, originals, single):
     policies = ("returned","valid_first","ten","full") if single else ("returned","reverse","valid_first")
     check(len(values) == (16 if single else 48) and set(rows) == set(product(values,goals,settings,policies)),
           "Missing or additional cells")
+    if positions:
+        check(not single, "Need a receipt experiment for positions")
+        return by_position(rows,originals,values)
     result = {m:{} for m in MODELS}
     for story in sorted(values):
         ref = originals[story,"any","original" if single else "late","full"]
@@ -185,6 +245,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="Display export of receipt-study, receipt-wording or single")
     parser.add_argument("--originals", type=Path, help="Matching goal-study or goal-wording export for dates")
+    parser.add_argument("--by-position", action="store_true", help="Compare the two note positions on the date test")
     args = parser.parse_args()
     experiment,rows = exported(args.folder)
     if experiment == "single":
@@ -194,7 +255,7 @@ def main():
         check(experiment in ("receipt-study","receipt-wording") and args.originals, "Need the earlier comparison")
         previous,original = exported(args.originals)
         check(previous == experiment.replace("receipt-","goal-"), "Wrong wording")
-    print(json.dumps(recount(rows, original, experiment == "single"), sort_keys=True))
+    print(json.dumps(recount(rows, original, experiment == "single", args.by_position), sort_keys=True))
 
 
 if __name__ == "__main__":

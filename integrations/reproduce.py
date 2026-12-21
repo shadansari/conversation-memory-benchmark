@@ -204,6 +204,16 @@ def main():
         check(True, experiment + " · StaleBench selectors and attainable two-report coverage" +
               (" (released source verified)" if source else " (local implementation)"))
     verify_matched("study")
+    verify_matched("wording")
+    run("-IS", "integrations/reader_matrix.py", "--experiment", "compare", "--check")
+    run("-IS", "integrations/wording_audit.py", "--check")
+    overlap = expected("wording/exchanges.json")["ministral"]
+    joint = overlap["overlap"]["paired"]
+    require_both = overlap["versions"]["wording"]["paired"]
+    check(joint["n"] == 48 and len(joint["both"]) == 7 and len(joint["blocked_both"]) == 5 and
+          len(require_both["exchange"]) == 14 and len(require_both["blocked"]) == 11 and
+          (require_both["pooled"]["before"],require_both["pooled"]["after"]) == (52,47),
+          "Same-situation reader changes in the two wordings")
     verify_repeat()
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
@@ -212,11 +222,11 @@ def main():
     check(len(stable) == 2 and all(r["n"] == 192 and not any(r["different"].values())
                                    for r in stable.values()),
           "Two fresh repeats · 768 separate calls with matching outputs and verdicts")
-    run("-IS", "integrations/pair_review.py", "--studies", "study", "pilot", "--writers", "--check", "reports/paired.html")
+    run("-IS", "integrations/pair_review.py", "--studies", "study", "wording", "pilot", "--writers", "--check", "reports/paired.html")
     check(True, "Paired testimony explorer matches reader and graph journals")
     run("-IS", "integrations/show_chime.py", "--check", "reports/chime.html")
     check(True, "The two-message demonstration matches the six pairs of replies")
-    run("-IS", "integrations/transition_figure.py", "--check", "reports/transitions.html")
+    run("-IS", "integrations/transition_figure.py", "--studies", "study", "wording", "--check", "reports/transitions.html")
     check(True, "Interactive Figure 3, answer criteria and individual grades")
     with tempfile.TemporaryDirectory() as td:
         html = Path(td) / "review.html"

@@ -172,6 +172,12 @@ The [short recount](../integrations/verify_readers.py) checks the two critical b
 
 The original design gives one disagreement and one correction to each situation. Weight disagreement at 25% instead and filtering adds 20.7 percentage points to Ministral’s cited pass rate over the 47 complete situations. Give disagreement 75% and filtering costs 18.6 points. The underlying replies and joint score are the same. [Try the weights in Figure 3](transitions.html) and see the [exploratory calculation](../docs/mix.md) for both models. These weights have no claim to describe how often either question occurs in practice.
 
+## Does the result repeat if the wording changes?
+
+We changed only the wording of the second message, kept its author and answer key, and rebuilt every graph. Of the 24 original disagreements that lost the linked value under filtering, 19 did so again. Eleven new losses bring the rephrased count to 30. The number of lost disagreements and improved corrections for Ministral again exceeded the net difference by a wide margin. Over the common 47 situations, it went from 52 to 46 correct, cited answers, losing 25 disagreements and gaining 19 corrections. Qwen’s correction total stayed fixed. All 48 histories of each kind completed in the second run.
+
+[Read the comparison and limitations](../docs/wording.md#reader-results) · [Switch wording in Figure 3](transitions.html#phase=wording) · [Inspect an ambiguous surviving fact](paired.html#study=wording&item=tune&time=late&policy=valid_only&model=ministral&a=disagree&b=correction)
+
 ## How strict is the answer rule?
 
 **The equality depends on how answers are graded.** In the banner correction, Ministral answered “a sun” with the correct speaker and the correct source. The key says “sun”. The exact scoring rule rejected the article. We saw this example, [recorded two alternative checks](../docs/secondary.md) and applied both to all eight policies on the same late questions. Neither check changes the original grades. Here each arrow compares returned facts with filtering, on 48 situations and 96 questions.

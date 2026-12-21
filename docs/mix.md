@@ -34,3 +34,14 @@ Each entry reports **percentage points after filtering minus before**, using the
 ~~~sh
 python3.11 -ISB integrations/question_mix.py --experiment study --check
 ~~~
+
+## Rephrased messages
+
+| Reader | Same situations | 25% disagreement | 50% disagreement | 75% disagreement | Tie |
+|---|---|---:|---:|---:|---:|
+| Ministral | Common 47 | +17.0 | −6.4 | −29.8 | 19/44 |
+| Qwen | Common 47 | −12.8 | −25.5 | −38.3 | 0 |
+| Ministral | All 48 | +18.2 | −5.2 | −28.6 | 4/9 |
+| Qwen | All 48 | −13.0 | −26.0 | −39.1 | 0 |
+
+The same units apply. On the common 47, the equal-weight change for Ministral switches from +1.1 to −6.4 percentage points despite the same direction within each branch. Qwen ties only at zero disagreement weight under the exact rule because the correction count is unchanged. The 48 are all complete on the new run. In the [rephrased calculations](../reports/readers-wording/mix.json), `common_complete` restricts to the 47 complete in both. The [chart](../reports/transitions.html) uses each run’s own populations. See [the two-wording comparison](wording.md#which-individual-questions-changed) for the same 47 by question.

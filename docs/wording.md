@@ -76,3 +76,51 @@ python3.11 -ISB integrations/writer_dates.py --experiment wording --check
 python3.11 -ISB integrations/check_stalebench.py --experiment wording --check
 python3.11 -ISB integrations/evidence_budget.py --experiment wording --check
 ~~~
+
+## Reader results
+
+The same tension recurred with Ministral. Removing ended hits cost 25 directly cited answers on disagreement and gained 20 on correction. The total fell by five. Qwen’s correction total held steady with three gains and three losses. Each reader received 3,840 presentations through 1,488 fresh calls. Only records with exactly the same model request, scoring key and source map shared a call within a run. All 480 ordinary returned Qwen replies matched the new Qwen control. Qwen had one empty answer and one blank value across its calls. Ministral had four blank values and five duplicate citations. All remain in the results.
+
+| View | Possible pair | Qwen peer | Self | Pair | Five | Ten | Ministral peer | Self | Pair | Five | Ten |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Returned | 48 | 41 | 40 | 37 | 25 | 17 | 36 | 16 | 15 | 10 | 1 |
+| Valid first | 48 | 41 | 38 | 35 | 26 | 19 | 36 | 11 | 9 | 5 | 1 |
+| Valid only | 20 | 16 | 40 | 13 | 8 | 8 | 11 | 36 | 9 | 5 | 5 |
+| Received | 48 | 41 | 40 | 37 | 25 | 25 | 36 | 16 | 15 | 10 | 9 |
+| Guarded | 48 | 41 | 40 | 37 | 13 | 13 | 36 | 36 | 33 | 9 | 9 |
+| All reports | 48 | 42 | 45 | 42 | 28 | 23 | 33 | 37 | 31 | 16 | 0 |
+| Name | 48 | 42 | 43 | 40 | 0 | 0 | 38 | 44 | 38 | 0 | 0 |
+| Name and day | 48 | 42 | 43 | 40 | 40 | 40 | 38 | 44 | 38 | 38 | 38 |
+
+These are counts out of 48. Peer asks the late disagreement. Self asks the late correction. Pair requires both, Five all five late branches and Ten every question. A possible pair meets the [label and input criterion](reader-limits.md). It need not provide semantically adequate evidence. With the guard, Ministral passed 33 pairs but only nine sets of five. That difference matters when the author supplies a new observation about a different incident.
+
+### Which individual questions changed?
+
+| Reader and set | Disagreement | Correction | Both correct in a pair | Total | Gains | Losses | Open | Opposite changes in one situation |
+|---|---|---|---|---|---:|---:|---:|---:|
+| Ministral original, common 47 | 35 → 17 | 14 → 33 | 13 → 14 | 49 → 50 | 20 | 19 | 0 | 11 |
+| Ministral rephrased, common 47 | 36 → 11 | 16 → 35 | 15 → 9 | 52 → 46 | 19 | 25 | 0 | 14 |
+| Ministral original, all 48 | 36 → 17 | 14 → 33 | 13 → 14 | 50 → 50 | 20 | 20 | 0 | 11 |
+| Ministral rephrased, all 48 | 36 → 11 | 16 → 36 | 15 → 9 | 52 → 47 | 20 | 25 | 0 | 14 |
+| Qwen original, common 47 | 40 → 20 | 39 → 40 | 38 → 20 | 79 → 60 | 2 | 20 | 1 | 1 |
+| Qwen rephrased, common 47 | 40 → 16 | 39 → 39 | 36 → 13 | 79 → 55 | 3 | 26 | 1 | 1 |
+| Qwen original, all 48 | 41 → 20 | 40 → 41 | 39 → 20 | 81 → 61 | 2 | 21 | 1 | 1 |
+| Qwen rephrased, all 48 | 41 → 16 | 40 → 40 | 37 → 13 | 81 → 56 | 3 | 27 | 1 | 1 |
+
+Arrows show returned → valid only. Gains, losses and open outcomes count individual questions out of 94 or 96. A joint pass can change even if the total stays similar. On the 48 rephrased situations, Ministral gained four pairs and lost ten. Qwen gained two, lost 25 and had one unresolved comparison. All ten lost pairs for Ministral and 23 of 25 for Qwen lost the required disagreement label.
+
+Ministral lost the disagreement and gained the correction in seven of the same situations in **both** runs. Four did so only with the original text and seven only after rephrasing. Of the 11 original reversals, ten lost the disagreement label. For the 14 rephrased reversals it was eleven. Five lost this label in both runs and reversed in both. Excluding `soundcheck`, which had a different first write across runs, leaves the reversal counts unchanged. Qwen reversed on `chime` originally and on `roof` after rephrasing. Its ungraded filtered responses were `roof` originally and `bloom` after rephrasing. These two stay outside the four definitive overlap cells.
+
+Of 25 rephrased disagreement regressions for Ministral, 22 ended in clarification and three gave the peer’s value with its source. Qwen gave that value and citation in 21 of its 24 scored regressions. Eighteen of the 21 left the speaker field empty and three named the peer. For `tune`, the surviving ambiguous claim in the [wording audit](wording-quality.md) led to different grades. Ministral asked for clarification and Qwen gave the required word with the expected source. A passing grade cannot reveal how the reader interpreted the fact.
+
+In both runs the visible answer check agreed case by case with all three [citation and linked-text checks](secondary.md) for both readers and all eight presentations of these two late branches. This observation does not extend to the other branches. Allowing an article changes the rephrased Ministral total from 55 to 52 across the two policies. The word-only rule gives 62 to 58. The direction persists while the magnitude varies.
+
+[Explore the two wordings](../reports/paired.html) · [Switch reader and grading rule](../reports/transitions.html) · [Matched populations](../reports/wording/comparison.json) · [Individual gains and losses](../reports/wording/exchanges.json) · [Changes in response](../reports/readers-wording/actions.json) · [First-source subsets](../reports/readers-wording/first_source.json)
+
+~~~sh
+python3.11 -ISB integrations/verify_primary.py --experiment wording
+python3.11 -ISB integrations/verify_readers.py --experiment wording --brief
+python3.11 -ISB integrations/reader_matrix.py --experiment compare --check
+python3.11 -ISB integrations/wording_audit.py --check
+python3.11 -ISB integrations/question_mix.py --experiment wording --check
+~~~

@@ -27,7 +27,7 @@
 #caption([Table 7], [*Returned to valid only, out of 47.* Both and Miss mean two passes or two failures. Gain and Loss require two graded outcomes. Open counts comparisons containing an unknown. Blocked counts losses where the required citation label disappeared.])
 #columns(2)[
   == What changes with one more pair?
-  Ministral lost the disagreement and gained the correction on #u.swaps of the same 47 situations. Including the extra weather pair, its total is #swap.before of 96 under both policies with #swap.changed scored changes. This observed tie depends on value matching and the inclusion rule. Appendices H–J examine all 48 observed pairs.
+  Ministral lost the disagreement and gained the correction on #u.swaps of the same 47 situations. Including the extra weather pair, its total is #swap.before of 96 under both policies with #swap.changed scored changes. This observed tie depends on value matching and the inclusion rule. On the rephrased 48, Ministral lost 25 disagreements and gained 20 corrections (Appendix P).
   #colbreak()
   == Where the guard fails
   Guarding helps both readers on the critical pair relative to filtering. Yet Qwen passes only #q.guarded.late sets of five late questions, versus #q.returned.late on returned facts. When the same speaker reports on another day, the guard cannot restore that speaker’s earlier fact. It requires a different sender.

@@ -250,7 +250,7 @@ def build():
     payload["writer_dates"] = followup.timeline(read, "writers/alternate")
     payload["stability"] = followup.stability(read)
     payload["mix"] = followup.mix(read, "study", payload["populations"])
-    payload["wording"] = followup.wording_graph(read, REPORTS)
+    payload["wording"] = followup.wording(read, REPORTS)
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

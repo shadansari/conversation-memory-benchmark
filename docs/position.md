@@ -67,6 +67,12 @@ In RAGFlip's terminology the main late disagreement screen has 22 retained, 24 l
 
 We consulted this line of work after seeing the first reader results. It prompted a [fresh repeat of both presentations](stability.md). Interpret the exact score equality with the [word matching sensitivity check](../reports/matched.md#how-strict-is-the-answer-rule). Changes at a fixed seed and on the same hardware are a limited measure of run variability.
 
+## What changing the dates can show
+
+[Oh et al., §3](https://arxiv.org/pdf/2610.32191v1#page=3) swap the collection dates of two revisions while keeping the text and revision dates fixed and counterbalancing order. A later acquisition does not make an older version correct. Their work also includes fictional values. [Kurfali and Östling, pp. 34366–34367](https://aclanthology.org/2025.emnlp-main.1742.pdf#page=6) find that the influence of position varies across models and layouts when passages disagree. Neither position sensitivity nor swapping dates is new.
+
+The [receipt-order control](receipt-order.md) asks when switching the dates *should* switch the citation. The same two people submitted reports about one incident. The date determines who submitted last, but each reporter’s own account stays fixed. A reader should change which source it uses for the first question while keeping its answer to each question by name. We crossed both assignments with the same notes read forward and backward. We consulted both papers after observing the rank changes and the latest-submission errors. Their inputs do not enter our study.
+
 ## Counterevidence matters
 
 * A graph edge may express the world state. The log author can also be an incidental mention. A state flag requires independent interpretation before alleging a bad update.

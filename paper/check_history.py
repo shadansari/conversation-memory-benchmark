@@ -47,16 +47,24 @@ def main():
     for name in FIXED:
         same(historical[name]==active[name],name)
     files = {"906d094":("wording.py","wording_cases.json"),
-             "8044216":("crowded_cases.py","crowded_cases.json")}
+             "8044216":("crowded_cases.py","crowded_cases.json"),
+             "00776e7":("crowded.py",),
+             "ffd323e":("log_search.py",),
+             "4bbaaf4":("log_read.py","crowded_compare.py"),
+             "3af84dd":("receipt_order.py",)}
     for ref,names in files.items():
         for name in names:
             path = "integrations/"+name
             same(at(ref,path)==(ROOT/path).read_bytes(),path)
+    analysis = "integrations/crowded_compare.py"
+    earlier = functions(at("00776e7",analysis))
+    current = functions((ROOT/analysis).read_bytes())
+    same({n for n in earlier if earlier[n]!=current[n]}=={"read"},analysis)
     for name in ("membench","integrations/locks","integrations/diagnostics.py",
                  "integrations/contrasts.py","integrations/recheck.py","integrations/receipts.py"):
         same(not git("diff","--no-ext-diff","--no-textconv","--name-only",PLAN,"HEAD","--",name),name)
     print(len(ids),"ordered revisions and",len(run["worker_sha256"]),"historical worker digests")
-    print("Main schedule, scorer, evidence screens, reader, locks and two later input sets match.")
+    print("Main schedule, scorer, evidence screens, reader, locks, later inputs and additional analysis files match.")
     print("This local consistency check cannot certify preregistration or the timing of analysis.")
 
 

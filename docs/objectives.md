@@ -63,7 +63,7 @@ We chose this check after reading the first [goal comparison](../reports/readers
 
 For each policy compare the first result’s linked word and source with the final cited answer on the **same** search. Compare valid first and valid only to returned. Include first author, any contributor and peer, both readers, both wordings, and all observed disagreements. Give a table of rank transitions at depth one crossed with pass transitions. Count absent → present, present → absent and both kinds of ties. Preserve ungraded cases. Check the exact rank against the [selector comparison](position.md). Also record whether the five-hit presentation actually changed, whether it retains the same multiset of text and sources, and whether the word or citation is still available. Inspect the reply type and source used on any lost answer. Keep conflicting, malformed and longer replies as produced. Treat neither a correct answer on a lower rank nor a simple change of position as evidence of what a model attended to. Compare the two readers’ and wordings’ affected stories without pooling their counts.
 
-Use `--out` once to create a file in a fresh run and `--check` to inspect a saved file. The script verifies the question and ranking records and replays the reader jobs. It decodes actual note positions and source maps at the displayed depth. The published ranking code is checked separately in the [full replay](../README.md#verify-the-full-checkout-offline).
+Use `--out` once to create a file in a fresh run and `--check` to inspect a saved file. The script verifies the question and ranking records and replays the reader jobs. It decodes actual note positions and source maps at the displayed depth. The published ranking code is checked separately in the [full replay](running.md#verify-the-full-checkout-offline).
 
 ~~~sh
 python3.11 -ISB integrations/goal_rank.py --experiment study --out reports/readers-goal-study/ranks.json
@@ -154,4 +154,4 @@ python3.11 -ISB integrations/goal_values.py --experiment study --out reports/rea
 python3.11 -ISB integrations/goal_values.py --experiment study --check
 ~~~
 
-Use `wording` in place of `study` on the second set of notes. The [offline replay](../README.md#verify-the-full-checkout-offline) checks all six goal analyses, including the rank and source tables.
+Use `wording` in place of `study` on the second set of notes. The [offline replay](running.md#verify-the-full-checkout-offline) checks all six goal analyses, including the rank and source tables.

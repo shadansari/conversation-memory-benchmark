@@ -42,12 +42,9 @@ def review_content(name, payload, identifiers):
     decoded = gzip.decompress(payload) if name.endswith(".gz") else payload
     text = decoded.decode("utf-8")
     if name == "README.md":
-        text = text.partition("## Project boundary")[0].strip()
-        text = text.replace(" · [Publication options](docs/publishing.md)", "")
-        text = text.replace("[Read the one-page explanation](paper/explained.pdf) or [try the two-message example]",
-                            "[Try the two-message example]")
-        text = text.replace("[Working paper](paper/memory-benchmark.pdf) · "
-                            "[Paper sources and reproduction](paper/README.md) · ", "")
+        # The review archive omits the paper, citation metadata and contributor details.
+        text = "\n".join(line for line in text.splitlines()
+                         if not line.endswith("<!-- full checkout only -->")).strip()
         text += ("\n\n## Review copy\n\nThis local source snapshot omits maintainer contact details, "
                  "package metadata, publication planning and version control history. Run from the extracted "
                  "directory. Software uses [Apache 2.0](LICENSE). Original scenarios and documentation "

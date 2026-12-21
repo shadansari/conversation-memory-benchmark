@@ -462,6 +462,8 @@ def main():
     check(True, "The two-message demonstration matches the six pairs of replies")
     run("-IS", "integrations/show_instruction.py", "--check", "reports/instruction.html")
     check(True, "The single-answer explorer reflects all 512 responses and their cited sources")
+    run("-IS", "integrations/show_numbers.py", "--check", "reports/numbers.html")
+    check(True, "Paired numberings match all 1,088 displays and 2,176 replies")
     run("-IS", "integrations/show_order.py", "--check", "reports/order.html")
     check(True, "The roof example matches all 18 combinations of date, order and question")
     run("-IS", "integrations/show_deadline.py", "--check", "reports/when.html")
@@ -499,7 +501,7 @@ def main():
         run("-IS", "paper/bibliography.py", "--check")
         page = ROOT/"paper/index.html"
         links = re.findall('href="([^"]+)"',page.read_text("utf-8"))
-        check(len(links) == len(set(links)) == 10 and
+        check(len(links) == len(set(links)) == 11 and
               all((page.parent/p).is_file() and (page.parent/p).resolve().is_relative_to(ROOT) for p in links),
               "Offline reading page links")
         check(all((ROOT / "paper" / f).read_bytes().startswith(b"%PDF-")

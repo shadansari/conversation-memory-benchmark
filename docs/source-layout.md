@@ -166,6 +166,8 @@ Neither model cited the later report in all 16 displays for even one story when 
 
 ### The chime in all 16 arrangements
 
+[Compare the two numberings side by side](../reports/numbers.html) for the chime or any of the 34 stories. Select the latest report or ask for the later sender by name. Each change to the order or the dates applies to both panels. Open the full question to check each answer and citation. The numbers above the panels identify the original calls for both readers.
+
 Ilia said bronze. Ravi said copper. In the first eight rows Ilia’s message has the later date. In the remaining eight Ravi’s does. The first four columns describe the later report. The last four give the value and citation returned by Qwen (Q) and Ministral (M) for each question. We keep the local R numbers to make renumbering visible. Compare rows within one person’s block to hold the required word fixed.
 
 | Latest account | Note | Header | Label | Latest Q | Latest M | Named Q | Named M |
@@ -196,6 +198,7 @@ The [comparison file](../reports/readers-layout/comparison.json) includes each c
 ~~~sh
 python3.11 -ISB integrations/export_displays.py --experiment layout --example chime any swapped note1-header2-R1
 python3.11 -ISB integrations/export_displays.py --experiment layout --example chime any swapped note1-header2-R2
+python3.11 -ISB integrations/show_numbers.py --check reports/numbers.html
 python3.11 -ISB integrations/reader_tables.py --print layout
 python3.11 -ISB integrations/reader_tables.py --check
 ~~~

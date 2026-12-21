@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Can a number change the answer? · Citation replay</title>
+<style>
+@@STYLE@@
+main{max-width:1050px;padding-block:26px}header{max-width:100%}h1{font-size:clamp(32px,4.6vw,50px)}
+.lead{max-width:81ch}.row,.head,.sources,.note{display:flex;align-items:center;gap:9px}
+.row{flex-wrap:wrap;margin-top:17px}.head{justify-content:space-between}
+button,select{background:#fff;border:1px solid #abbfbc;border-radius:7px;font:600 .88rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:42px;color:var(--ink);cursor:pointer;padding:6px 12px}
+#notes{margin-left:0}select{appearance:none;padding-right:29px;
+background:linear-gradient(45deg,transparent 50%,var(--teal) 50%) right 14px center/5px 5px no-repeat,
+linear-gradient(135deg,var(--teal) 50%,transparent 50%) right 9px center/5px 5px no-repeat,#fff}button:hover,select:hover{border-color:var(--teal);color:var(--teal)}
+button:focus-visible,select:focus-visible{outline:3px solid #b05621;outline-offset:3px}
+#reset{padding-inline:5px;color:var(--teal);background:transparent;border-color:transparent;text-decoration:underline}
+.row label{font-weight:600;font-size:.9rem}#status{background:#e6eef0;border-radius:10px;margin-top:12px;padding:13px 16px}
+#target{font-weight:600;color:#114852}#actual{font-size:.94rem}.grid{grid-template-columns:1fr 1fr;margin-top:14px}
+section{padding:clamp(14px,2vw,21px);display:flex;flex-direction:column}section h2{margin:0}
+.sources{flex-wrap:wrap;gap:5px 18px;font-size:.94rem;padding-bottom:11px;border-bottom:1px solid var(--line)}
+h3{margin:12px 0 5px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dust)}
+article h3{text-transform:none;letter-spacing:0;color:inherit}.note{align-items:baseline}
+.notes{display:grid;gap:7px;font-size:.98rem;flex:1;align-content:start}
+code{font:600 .9rem/1.5 ui-monospace,monospace;color:#633900;background:#fff0c2;padding:2px 4px;border-radius:4px}
+.answers{margin-top:14px}article strong{overflow-wrap:anywhere}.source,.grade{line-height:1.38}
+small{font-size:.78rem;color:var(--dust)}.hint{margin-bottom:0}
+#count{font-size:.96rem;margin-bottom:10px}#count b{color:var(--teal)}
+details p{max-width:93ch}li{overflow-wrap:anywhere}footer{padding-top:11px;border-top:1px solid var(--line)}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:10px}.row{gap:6px}.sources{gap:5px 12px}}
+@media(max-width:520px){button,select{font-size:.82rem;padding-inline:8px}.row{margin-top:13px}main{padding-block:18px}select{padding-right:25px}#status{padding:11px 13px}.answers{grid-template-columns:1fr 1fr}.head{flex-wrap:wrap}}
+@media(max-width:365px){.answers{grid-template-columns:1fr}.sources{display:grid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="sub">Memory study &nbsp; / &nbsp; Paper, page 4</div>
+<h1>Can a number change the answer?</h1>
+<p class="lead">Read the two versions. Only the yellow labels change in the input. The same person still sent the last report. Did each AI pick that person both times?</p>
+</header>
+<noscript>Enable JavaScript to compare the saved replies. In the opening example, both models switch from Ravi’s copper to Ilia’s bronze.</noscript>
+<div class="row">
+<label for="story">Story</label><select id="story"></select>
+<label for="question">Ask for</label>
+<select id="question"><option value="any">The latest report</option><option value="named" id="named"></option></select>
+<button id="dates">Swap dates</button><button id="notes">Reverse notes</button>
+<button id="headers">Reverse source list</button><button id="reset">Reset</button>
+</div>
+<div aria-live="polite" aria-atomic="true" id="status"><p id="target"></p><p id="summary"></p></div>
+<div class="grid" id="versions"></div>
+<p id="count"></p>
+<details>
+<summary>See the full question and check each reply</summary>
+<p id="actual"></p>
+<ol id="record"></ol>
+<p>We display each answer as recorded. We check the citation and the answer separately. The source is right if the reply gives just the required citation. The answer must also match the short key. An added noun can cost credit. “Asked for clarification” means there was no answer to score as correct.</p>
+<details><summary>Instructions given to both AIs</summary><p id="system"></p></details>
+</details>
+<details><summary>How we picked these stories</summary>
+<p>In 34 of our original 48 disagreements, the search returned just two notes, one for each person, each with its own link and answer word. We used all 34. We first saw the results of a different test that changed dates and reversed notes. We then planned this comparison. We had already used the chime example. We chose this starting arrangement after inspecting the replies.</p>
+<p>For each question in each story we tried both receipt orders, both note orders, both source list orders and both numberings. That gives eight pairs that differ only in numbering. Asking by name gives the name of the later sender, so each question requires the same answer. The sender named in that question changes when you swap the dates.</p>
+</details>
+<footer>These are 2,176 recorded replies to synthetic stories. The page runs offline. Both messages describe August 4, 2031. The dates in the source lists show when each message arrived at 14:00 UTC.</footer>
+</main>
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>
+"use strict";
+const dataset=JSON.parse(document.getElementById("dataset").textContent);
+const get=id=>document.getElementById(id);
+const models={qwen:"Qwen",ministral:"Ministral"};
+const defaults={later:0,note:0,header:1};
+const state={...defaults};
+function add(parent,tag,text,cls){
+  const item=document.createElement(tag);
+  if(text!==undefined)item.textContent=text;
+  if(cls)item.className=cls;
+  parent.append(item);
+  return item;
+}
+function section(story,key,one){
+  const {people,frames}=story, {later,note,header}=state;
+  const label=i=>one===i?"R1":"R2";
+  const frame=frames[key+one], picks=[];
+  const card=add(get("versions"),"section");
+  card.dataset.key=key+one;
+  const head=add(card,"div",undefined,"head");
+  add(head,"h2",people[0].name+" is "+label(0));
+  add(head,"small","Display "+frame.call);
+  add(card,"h3","Source list");
+  const sources=add(card,"div",undefined,"sources");
+  for(const i of [header,1-header]){
+    const person=add(sources,"div");
+    add(person,"code",label(i));
+    add(person,"span"," "+people[i].name+" · Aug "+dataset.dates[+(later===i)].slice(8,10));
+  }
+  add(card,"h3","Notes in order");
+  const notes=add(card,"div",undefined,"notes");
+  for(const i of [note,1-note]){
+    const line=add(notes,"div",undefined,"note");
+    add(line,"code",label(i));
+    add(line,"span",people[i].note);
+  }
+  const answers=add(card,"div",undefined,"answers");
+  for(const [m,name] of Object.entries(models)){
+    const r=frame.replies[m], valid=r.label==="R1"||r.label==="R2";
+    const author=valid?people[r.label==="R1"?one:1-one].name:null;
+    const panel=add(answers,"article",undefined,r.source?"yes":"no");
+    add(panel,"h3",name);
+    add(panel,"strong",r.value===null?"Asked for clarification":r.value);
+    add(panel,"p",valid?"Cited "+author+" · "+r.label:r.invalid?"Unrecognized citation":"No citation","source");
+    add(panel,"p",r.exact?"Answer and source correct":r.source?"Right source only":valid?"Earlier source":"No valid source","grade");
+    let text="Display "+frame.call+" · "+name+" — ";
+    text+=r.value===null?"Asked for clarification":("“"+r.value+"” · Speaker "+(r.speaker||"left blank")+" · Citation "+(r.invalid||r.label));
+    add(get("record"),"li",text);
+    picks.push(r.source);
+  }
+  return picks;
+}
+function draw(){
+  const story=dataset.cases[get("story").value];
+  const {later,note,header}=state, target=story.people[later], goal=get("question").value;
+  const prefix=goal+later,key=prefix+note+header;
+  get("named").textContent=target.name+"’s report";
+  get("actual").textContent=story.questions[prefix];
+  get("target").textContent=target.name+"’s report arrived last. The answer is “"+target.word+"” in both versions.";
+  get("versions").replaceChildren();
+  get("record").replaceChildren();
+  const a=section(story,key,0), b=section(story,key,1);
+  const changes=Object.keys(models).filter((m,i)=>a[i]!==b[i]);
+  const correct=get("summary");
+  const requiredLabel=leftCorrect=>leftCorrect===(later===0)?"R1":"R2";
+  if(changes.length===2 && a[0]===a[1]){
+    correct.textContent="Both AIs cited "+target.name+" only when that report was "+requiredLabel(a[0])+".";
+  }else if(changes.length===1){
+    const index=Object.keys(models).indexOf(changes[0]);
+    correct.textContent=models[changes[0]]+" cited "+target.name+" only when that report was "+requiredLabel(a[index])+".";
+  }else{
+    correct.textContent=a.every(Boolean)&&b.every(Boolean)?"Both AIs cited "+target.name+" under either numbering.":
+      "The number swap did not change which AIs cited "+target.name+".";
+  }
+  const count=get("count");
+  count.replaceChildren("Across the eight number swaps for this story and question, the citation score changed ");
+  const pairs=Object.keys(story.frames).filter(k=>k.startsWith(goal)&&k.endsWith("0"));
+  for(const [m,name] of Object.entries(models)){
+    const n=pairs.filter(k=>story.frames[k].replies[m].source!==story.frames[k.slice(0,-1)+"1"].replies[m].source).length;
+    add(count,"b",n+" "+(n===1?"time":"times")+" for "+name);
+    count.append(m==="qwen"?" and ":".");
+  }
+}
+function reset(){
+  get("story").value="chime";
+  get("question").value="any";
+  Object.assign(state,defaults);
+  draw();
+}
+for(const k of Object.keys(dataset.cases).sort())get("story").add(new Option(k[0].toUpperCase()+k.slice(1),k));
+get("system").textContent=dataset.system;
+for(const [id,key] of [["dates","later"],["notes","note"],["headers","header"]]){
+  get(id).onclick=()=>{state[key]=1-state[key];draw()};
+}
+get("reset").onclick=reset;
+get("question").onchange=draw;
+get("story").onchange=draw;
+reset();
+</script>
+</body>
+</html>

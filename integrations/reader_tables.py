@@ -11,7 +11,8 @@ DOCS = {"crowded":"crowded","log":"log-search","depth":"list-length",
         "receipt-study":"receipt-order",
         "receipt-wording":"receipt-order",
         "pairs":"receipt-order",
-        "single":"one-report"}
+        "single":"one-report",
+        "layout":"source-layout"}
 VIEWS = {
     "crowded":{"returned":"Returned 5","valid_first":"Active first 5","valid_only":"Active only 5",
                "ten":"All notes","linked":"Linked messages","full":"All messages"},
@@ -209,12 +210,92 @@ def instruction(data):
     yield rows
 
 
+def layout(data):
+    metrics = {"citation":"Source","exact":"Cited"}
+    factors = {"note":"Note","header":"Header","label":"Number"}
+    def combine(comparison):
+        return movement(comparison)+" ("+changes(comparison)+")"
+    for metric,measure in metrics.items():
+        rows = [line("Reader",measure+" · later sender","Header","Label","Latest, first to last","Named, first to last")]
+        for m,name in MODELS.items():
+            r = data["readers"][m][metric]["tests"]
+            for t,who in (("swapped","First"),("recorded","Second")):
+                for h in (1,2):
+                    for label in ("R1","R2"):
+                        k = f"{t}-note1-header{h}-{label}"
+                        rows.append(line(name,who,h,label,*(combine(r[g]["note"]["pairs"][k]) for g in ("any","named"))))
+        yield rows
+    for metric,measure in metrics.items():
+        rows = [line("Reader",measure+" · question","Change","Before → after","Pairs + / − / ?",
+                     "Stories + / − / = / ?","Changed","Ever + / ever −")]
+        for m,name in MODELS.items():
+            r = data["readers"][m][metric]["tests"]
+            for g,goal in (("any","Latest"),("named","Named")):
+                for f,title in factors.items():
+                    item = r[g][f]
+                    summary = item["summary"]
+                    d,affected = item["directions"],item["affected"]
+                    rows.append(line(name,goal,title,movement(summary),
+                                     tally(*(summary[k] for k in ("gains","losses","ungraded"))),
+                                     tally(*(len(d[k]) for k in ("gain","loss","tie","open"))),
+                                     len(affected["changed"]),tally(len(affected["gains"]),len(affected["losses"]))))
+        yield rows
+    rows = [line("Reader","Check","Latest, 16","Named, 16","Both, 32")]
+    for m,name in MODELS.items():
+        for metric,measure in metrics.items():
+            r = data["readers"][m][metric]["all"]
+            rows.append(line(name,measure,*(tally(len(r[g]["passed"]),len(r[g]["unresolved"])) for g in
+                             ("any","named","both"))))
+    yield rows
+    yield chime_choices(data)
+
+
+def chime_choices(data):
+    """Reproduce the example with the R numbers shown in each individual display."""
+    import gzip
+    keys = {}
+    for m in MODELS:
+        path = ROOT/"reports/readers-layout"/m/"answers.jsonl.gz"
+        with gzip.open(path) as f:
+            calls = [json.loads(s)["result"] for s in f]
+        for r in data["readers"][m]["rows"]:
+            if r["story"]!="chime":
+                continue
+            result = calls[r["call"]-1]
+            if result["call"]!=r["call"]:
+                raise ValueError("Different call order")
+            def claim(c):
+                labels = ["R"+str(result["shown"].index(s)+1) if s in result["shown"] else "?"
+                          for s in c["sources"]]
+                return c["value"]+" "+(", ".join(labels) or "—")
+            if r["status"]!="scored":
+                cell = "Ungraded"
+            elif result["reply"]["action"]!="answer":
+                cell = result["reply"]["action"]
+            else:
+                cell = " + ".join(claim(c) for c in result["reply"]["claims"])
+            keys[m,r["branch"],r["cutoff"],r["policy"]] = cell
+    if len(keys)!=64:
+        raise ValueError("Missing chime reply")
+    rows = [line("Latest account","Note","Header","Label","Latest Q","Latest M","Named Q","Named M")]
+    for t,who in (("swapped","Ilia"),("recorded","Ravi")):
+        for h in (1,2):
+            for label in ("R1","R2"):
+                for n in (1,2):
+                    policy = f"note{n}-header{h}-{label}"
+                    rows.append(line(who,n,h,label,*(keys[m,g,t,policy] for g in ("any","named") for m in MODELS)))
+    return rows
+
+
 def tables(phase):
     if phase=="pairs":
         yield from positions(json.loads((ROOT/"reports/receipt-positions.json").read_bytes()))
         return
     folder = ROOT/"reports"/("readers-"+phase)
     data = json.loads((folder/"comparison.json").read_bytes())
+    if phase=="layout":
+        yield from layout(data)
+        return
     if phase.startswith("receipt-"):
         yield from receipt(data)
         return

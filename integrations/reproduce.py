@@ -448,6 +448,7 @@ def main():
     run("-IS","integrations/one_report.py","--check")
     run("-IS","integrations/answer_choice.py","--check")
     verify_displays("single")
+    verify_layout()
     for session in ("stability-a", "stability-b"):
         run("-IS", "integrations/crossread.py", "--experiment", session)
     run("-IS", "integrations/stability.py", "--check")

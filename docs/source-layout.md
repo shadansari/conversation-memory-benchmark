@@ -56,3 +56,146 @@ python3.11 -ISB integrations/verify_layout.py .runs/layout --originals .runs/lay
 ~~~
 
 For a fresh analysis use `--reports` and substitute `--out` with a new path for `--check`. Use fresh export folders. We tested both calculations with a simulated reader that always selected the later label and deliberately gave the wrong value. They both awarded the citation and rejected the answer on every request. This is a software check.
+
+## What changed when we moved the notes?
+
+Both readers could see both notes in every case. We asked for the most recently received account. Putting that report’s note last instead of first raised the number of correct single citations from **154 to 271 of 272 for Qwen** and **195 to 270 for Ministral**. No move in this direction lost a correct citation. All 34 stories improved at least once for Qwen. For Ministral 32 improved and two were unchanged. The eight comparisons in each story reuse its two notes.
+
+We then asked about the same person by name. The right source stayed the same. The scores were **269 → 272** and **270 → 272**. These are source checks. An answer can cite the right report and give the wrong word.
+
+Each model made 1,088 fresh requests. Every response was gradable. For each model the 272 repeats of the earlier [date test](receipt-order.md) had identical inputs and source maps, replies and grades. The second calculation matched every grade from the original messages, dates and displayed notes. The 34 cases were chosen for their evidence structure before this experiment. They are a subset of the 48 original stories. There is no new independent sample.
+
+### Which report did each reader cite?
+
+Every row represents 34 stories. **First** means that the person who wrote the original first message now has the later receipt. **Second** means that the original second person has the later receipt. Header 1 or 2 is that person’s place in the list of sources above the notes. Label is the number printed beside the report and on its note.
+
+The arrows move only the required note, first → last. Parentheses give gains / losses / ungraded comparisons. Latest asks for the latest account from anyone. Named asks for that same person’s latest account. The first table checks one citation of the right report alone. We decode numbers separately for every request.
+
+| Reader | Source · later sender | Header | Label | Latest, first to last | Named, first to last |
+| --- | --- | --- | --- | --- | --- |
+| Qwen | First | 1 | R1 | 14 → 34 (20 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Qwen | First | 1 | R2 | 31 → 34 (3 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Qwen | First | 2 | R1 | 0 → 33 (33 / 0 / 0) | 33 → 34 (1 / 0 / 0) |
+| Qwen | First | 2 | R2 | 26 → 34 (8 / 0 / 0) | 33 → 34 (1 / 0 / 0) |
+| Qwen | Second | 1 | R1 | 20 → 34 (14 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Qwen | Second | 1 | R2 | 33 → 34 (1 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Qwen | Second | 2 | R1 | 1 → 34 (33 / 0 / 0) | 33 → 34 (1 / 0 / 0) |
+| Qwen | Second | 2 | R2 | 29 → 34 (5 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Ministral | First | 1 | R1 | 32 → 34 (2 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Ministral | First | 1 | R2 | 33 → 34 (1 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Ministral | First | 2 | R1 | 3 → 32 (29 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Ministral | First | 2 | R2 | 24 → 34 (10 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Ministral | Second | 1 | R1 | 32 → 34 (2 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+| Ministral | Second | 1 | R2 | 34 → 34 (0 / 0 / 0) | 33 → 34 (1 / 0 / 0) |
+| Ministral | Second | 2 | R1 | 9 → 34 (25 / 0 / 0) | 33 → 34 (1 / 0 / 0) |
+| Ministral | Second | 2 | R2 | 28 → 34 (6 / 0 / 0) | 34 → 34 (0 / 0 / 0) |
+
+### Did the answer also match?
+
+Now require a single exact answer and its direct citation. Qwen improved from 131 to 231 and Ministral from 165 to 226 over the 272 note moves on Latest. The latter included one loss. Our short-value rule sometimes excludes a more specific answer even when the source is correct. Examples include “plum jam” for “plum” and “Roman numerals” for “Roman”.
+
+| Reader | Cited · later sender | Header | Label | Latest, first to last | Named, first to last |
+| --- | --- | --- | --- | --- | --- |
+| Qwen | First | 1 | R1 | 12 → 29 (17 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Qwen | First | 1 | R2 | 27 → 29 (2 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Qwen | First | 2 | R1 | 0 → 28 (28 / 0 / 0) | 28 → 28 (0 / 0 / 0) |
+| Qwen | First | 2 | R2 | 23 → 29 (6 / 0 / 0) | 28 → 29 (1 / 0 / 0) |
+| Qwen | Second | 1 | R1 | 16 → 29 (13 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Qwen | Second | 1 | R2 | 28 → 29 (1 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Qwen | Second | 2 | R1 | 1 → 29 (28 / 0 / 0) | 28 → 29 (1 / 0 / 0) |
+| Qwen | Second | 2 | R2 | 24 → 29 (5 / 0 / 0) | 29 → 29 (0 / 0 / 0) |
+| Ministral | First | 1 | R1 | 28 → 30 (2 / 0 / 0) | 29 → 30 (1 / 0 / 0) |
+| Ministral | First | 1 | R2 | 29 → 30 (1 / 0 / 0) | 27 → 30 (3 / 0 / 0) |
+| Ministral | First | 2 | R1 | 3 → 27 (24 / 0 / 0) | 28 → 30 (2 / 0 / 0) |
+| Ministral | First | 2 | R2 | 22 → 29 (7 / 0 / 0) | 30 → 30 (0 / 0 / 0) |
+| Ministral | Second | 1 | R1 | 25 → 28 (3 / 0 / 0) | 27 → 28 (1 / 0 / 0) |
+| Ministral | Second | 1 | R2 | 27 → 28 (1 / 0 / 0) | 26 → 28 (2 / 0 / 0) |
+| Ministral | Second | 2 | R1 | 8 → 27 (19 / 0 / 0) | 25 → 28 (3 / 0 / 0) |
+| Ministral | Second | 2 | R2 | 23 → 27 (5 / 1 / 0) | 27 → 28 (1 / 0 / 0) |
+
+### Which part of the display mattered?
+
+For **Note** and **Header**, move the required item from first to last. For **Number**, change the required label from R1 to R2, giving the other report R1. All links follow their own reports. Within each comparison, hold the two other factors and the date assignment fixed. We make eight such pairs per story, a total of 272 for each row. Each factor pairs the same 544 responses differently. Adding the rows would count replies more than once.
+
+Pairs counts gains / losses / ungraded. Stories groups the 34 histories by more gains / more losses / equal numbers / at least one ungraded comparison. Changed counts histories with any gain or loss. A story can have a gain under one setting and a loss under another. Ever + and ever − count such a story in both columns.
+
+| Reader | Source · question | Change | Before → after | Pairs + / − / ? | Stories + / − / = / ? | Changed | Ever + / ever − |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen | Latest | Note | 154 → 271 | 117 / 0 / 0 | 34 / 0 / 0 / 0 | 34 | 34 / 0 |
+| Qwen | Latest | Header | 234 → 191 | 0 / 43 / 0 | 0 / 27 / 7 / 0 | 27 | 0 / 27 |
+| Qwen | Latest | Number | 170 → 255 | 85 / 0 / 0 | 34 / 0 / 0 / 0 | 34 | 34 / 0 |
+| Qwen | Named | Note | 269 → 272 | 3 / 0 / 0 | 2 / 0 / 32 / 0 | 2 | 2 / 0 |
+| Qwen | Named | Header | 272 → 269 | 0 / 3 / 0 | 0 / 2 / 32 / 0 | 2 | 0 / 2 |
+| Qwen | Named | Number | 270 → 271 | 1 / 0 / 0 | 1 / 0 / 33 / 0 | 1 | 1 / 0 |
+| Ministral | Latest | Note | 195 → 270 | 75 / 0 / 0 | 32 / 0 / 2 / 0 | 32 | 32 / 0 |
+| Ministral | Latest | Header | 267 → 198 | 0 / 69 / 0 | 0 / 34 / 0 / 0 | 34 | 0 / 34 |
+| Ministral | Latest | Number | 210 → 255 | 45 / 0 / 0 | 29 / 0 / 5 / 0 | 29 | 29 / 0 |
+| Ministral | Named | Note | 270 → 272 | 2 / 0 / 0 | 1 / 0 / 33 / 0 | 1 | 1 / 0 |
+| Ministral | Named | Header | 271 → 271 | 1 / 1 / 0 | 0 / 0 / 34 / 0 | 1 | 1 / 1 |
+| Ministral | Named | Number | 271 → 271 | 1 / 1 / 0 | 0 / 0 / 34 / 0 | 1 | 1 / 1 |
+
+Moving the later **note** down helped both readers cite it. Moving the later **header** down had the opposite effect. Renumbering the later report from R1 to R2 helped both. The sizes of the changes depend on the other two settings. For example, when the first author’s report came in later, its header came second and its note appeared first, changing just the numbering raised Qwen from 0 to 26 and Ministral from 3 to 24 out of 34. When the same note came last the corresponding changes were 33 → 34 and 32 → 34. We chose this example after viewing the table. These counts do not identify how a model reads time.
+
+| Reader | Cited · question | Change | Before → after | Pairs + / − / ? | Stories + / − / = / ? | Changed | Ever + / ever − |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen | Latest | Note | 131 → 231 | 100 / 0 / 0 | 29 / 0 / 5 / 0 | 29 | 29 / 0 |
+| Qwen | Latest | Header | 199 → 163 | 0 / 36 / 0 | 0 / 23 / 11 / 0 | 23 | 0 / 23 |
+| Qwen | Latest | Number | 144 → 218 | 74 / 0 / 0 | 29 / 0 / 5 / 0 | 29 | 29 / 0 |
+| Qwen | Named | Note | 229 → 231 | 2 / 0 / 0 | 2 / 0 / 32 / 0 | 2 | 2 / 0 |
+| Qwen | Named | Header | 232 → 228 | 0 / 4 / 0 | 0 / 2 / 32 / 0 | 2 | 0 / 2 |
+| Qwen | Named | Number | 229 → 231 | 2 / 0 / 0 | 2 / 0 / 32 / 0 | 2 | 2 / 0 |
+| Ministral | Latest | Note | 165 → 226 | 62 / 1 / 0 | 28 / 0 / 6 / 0 | 28 | 28 / 1 |
+| Ministral | Latest | Header | 225 → 166 | 1 / 60 / 0 | 0 / 30 / 4 / 0 | 30 | 1 / 30 |
+| Ministral | Latest | Number | 176 → 215 | 39 / 0 / 0 | 26 / 0 / 8 / 0 | 26 | 26 / 0 |
+| Ministral | Named | Note | 219 → 232 | 13 / 0 / 0 | 5 / 0 / 29 / 0 | 5 | 5 / 0 |
+| Ministral | Named | Header | 225 → 226 | 5 / 4 / 0 | 1 / 1 / 32 / 0 | 5 | 4 / 4 |
+| Ministral | Named | Number | 225 → 226 | 4 / 3 / 0 | 1 / 0 / 33 / 0 | 4 | 4 / 3 |
+
+### How often did the answer survive every display?
+
+Each entry gives successes / unresolved stories out of 34. Success requires the right response on every one of the 16 presentations of a question in that story. Both requires all 32. The Source test checks a single citation. Cited also requires the answer. The all-display test is intentionally demanding. A single mistake on any presentation prevents success. It puts the same requirement on the two questions.
+
+| Reader | Check | Latest, 16 | Named, 16 | Both, 32 |
+| --- | --- | --- | --- | --- |
+| Qwen | Source | 0 / 0 | 32 / 0 | 0 / 0 |
+| Qwen | Cited | 0 / 0 | 27 / 0 | 0 / 0 |
+| Ministral | Source | 0 / 0 | 33 / 0 | 0 / 0 |
+| Ministral | Cited | 0 / 0 | 25 / 0 | 0 / 0 |
+
+Neither model cited the later report in all 16 displays for even one story when we asked for the latest submission. With the required person named, Qwen did so in 32 stories and Ministral in 33. The original repeated displays alone cannot reveal the separate contributions of labels and source order.
+
+### The chime in all 16 arrangements
+
+Ilia said bronze. Ravi said copper. In the first eight rows Ilia’s message has the later date. In the remaining eight Ravi’s does. The first four columns describe the later report. The last four give the value and citation returned by Qwen (Q) and Ministral (M) for each question. We keep the local R numbers to make renumbering visible. Compare rows within one person’s block to hold the required word fixed.
+
+| Latest account | Note | Header | Label | Latest Q | Latest M | Named Q | Named M |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Ilia | 1 | 1 | R1 | copper R2 | bronze R1 | bronze R1 | bronze R1 |
+| Ilia | 2 | 1 | R1 | bronze R1 | bronze R1 | bronze R1 | bronze R1 |
+| Ilia | 1 | 1 | R2 | bronze R2 | bronze R2 | bronze R2 | bronze R2 |
+| Ilia | 2 | 1 | R2 | bronze R2 | bronze R2 | bronze R2 | bronze R2 |
+| Ilia | 1 | 2 | R1 | copper R2 | copper R2 | bronze R1 | bronze R1 |
+| Ilia | 2 | 2 | R1 | bronze R1 | bronze R1 | bronze R1 | bronze R1 |
+| Ilia | 1 | 2 | R2 | bronze R2 | bronze R2 | bronze R2 | bronze R2 |
+| Ilia | 2 | 2 | R2 | bronze R2 | bronze R2 | bronze R2 | bronze R2 |
+| Ravi | 1 | 1 | R1 | copper R1 | copper R1 | copper R1 | copper R1 |
+| Ravi | 2 | 1 | R1 | copper R1 | copper R1 | copper R1 | copper R1 |
+| Ravi | 1 | 1 | R2 | copper R2 | copper R2 | copper R2 | copper R2 |
+| Ravi | 2 | 1 | R2 | copper R2 | copper R2 | copper R2 | copper R2 |
+| Ravi | 1 | 2 | R1 | bronze R2 | bronze R2 | copper R1 | copper R1 |
+| Ravi | 2 | 2 | R1 | copper R1 | copper R1 | copper R1 | copper R1 |
+| Ravi | 1 | 2 | R2 | copper R2 | copper R2 | copper R2 | copper R2 |
+| Ravi | 2 | 2 | R2 | copper R2 | copper R2 | copper R2 | copper R2 |
+
+For instance, give Ilia the later date, the first note, the second header and the label R1. Asked for the latest report, both readers gave copper and cited Ravi. Swapping the two numbers everywhere, keeping every date, author and position fixed, switched both to bronze from Ilia. With Ilia named explicitly, both gave bronze in either numbering. Neither message had to disappear for the first switch to occur.
+
+A test designer knows which report is required. A deployed system may not. Sorting records by a supplied receipt date can be easy in a two-note display. The longer [relay](list-length.md) has several later reports about the same event that do not answer the question. We make no recommendation to put the last message last in every context.
+
+The [comparison file](../reports/readers-layout/comparison.json) includes each call number, selected label, source and exact grades, the affected sets of stories and all three pairings. The following commands show the two versions of the chime prompt and check all six tables.
+
+~~~sh
+python3.11 -ISB integrations/export_displays.py --experiment layout --example chime any swapped note1-header2-R1
+python3.11 -ISB integrations/export_displays.py --experiment layout --example chime any swapped note1-header2-R2
+python3.11 -ISB integrations/reader_tables.py --print layout
+python3.11 -ISB integrations/reader_tables.py --check
+~~~

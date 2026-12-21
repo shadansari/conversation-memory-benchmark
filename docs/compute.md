@@ -14,17 +14,17 @@
 <!-- archive -->
 | Journal | Attempts | Input tokens | Output tokens | Request seconds | Missing usage |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Completed journals | 31,513 | 25,101,916 | 2,395,577 | 65,491.4 | 0 |
+| Completed journals | 33,689 | 26,210,132 | 2,514,906 | 68,411.2 | 0 |
 | Failed graphs | 15 | 20,023 | 49,916 | 1,093.7 | 0 |
 | Interrupted prefix | 23 | 13,646 | 1,055 | 46.7 | 11 |
-| Total | 31,551 | 25,135,585 | 2,446,548 | 66,631.8 | 11 |
+| Total | 33,727 | 26,243,801 | 2,565,877 | 69,551.6 | 11 |
 
 | Model | Attempts | Input tokens | Output tokens | Request seconds |
 | --- | ---: | ---: | ---: | ---: |
-| Qwen3.5-9B-Q4_K_M | 20,341 | 17,455,616 | 1,633,834 | 45,990.8 |
-| Ministral-3-8B-Instruct-2512-Q4_K_M | 11,210 | 7,679,969 | 812,714 | 20,641.0 |
+| Qwen3.5-9B-Q4_K_M | 21,429 | 18,012,112 | 1,698,399 | 47,645.4 |
+| Ministral-3-8B-Instruct-2512-Q4_K_M | 12,298 | 8,231,689 | 867,478 | 21,906.3 |
 
-The paired reader runs used 18,510 calls for 34,028 presentations. Within those runs, 15,518 presentations reused an answer. The two models have separate calls. The sum of request times across all journals is 18.51 hours.
+The paired reader runs used 20,686 calls for 36,204 presentations. Within those runs, 15,518 presentations reused an answer. The two models have separate calls. The sum of request times across all journals is 19.32 hours.
 
 The main comparison alone used 5,307 attempts, 3,661,107 reported input tokens and 339,078 output tokens. Its request times sum to 2.62 hours.
 
@@ -44,6 +44,8 @@ The main comparison alone used 5,307 attempts, 3,661,107 reported input tokens a
 | `readers-goal-study/qwen` | qwen | 429 | 220,225 | 24,760 | 638.3 | 576 |
 | `readers-goal-wording/ministral` | ministral | 471 | 239,970 | 22,587 | 522.1 | 576 |
 | `readers-goal-wording/qwen` | qwen | 471 | 241,795 | 26,941 | 694.0 | 576 |
+| `readers-layout/ministral` | ministral | 1,088 | 551,720 | 54,764 | 1,265.2 | 1,088 |
+| `readers-layout/qwen` | qwen | 1,088 | 556,496 | 64,565 | 1,654.6 | 1,088 |
 | `readers-log/ministral` | ministral | 382 | 324,858 | 18,006 | 528.2 | 384 |
 | `readers-log/qwen` | qwen | 382 | 322,880 | 27,512 | 756.5 | 384 |
 | `readers-pilot/ministral` | ministral | 471 | 348,327 | 30,744 | 797.6 | 2,056 |

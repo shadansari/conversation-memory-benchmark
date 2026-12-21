@@ -12,13 +12,19 @@ function exerciseWorksheet(page) {
   const document={getElementById(id){return nodes[id]}};
   const state=Function("document","window",code+
     "\nreturn {go,csv,parseCSV,get rows(){return ratings}}")(document,{addEventListener(){}});
-  const labels={key:["required_source","wording"],evidence:["meaning","first_source"],reply:["meaning_grade","source_grade"]};
+  const labels={key:["required_source","wording"],evidence:["meaning","first_source"],reply:["meaning_grade","source_grade"],
+    messages:["required_source","wording"],support:["meaning","first_source"]};
   const [a,b]=labels[doc.task];
-  const delayed=doc.task!=="key";
+  const delayed=doc.task!=="key"&&doc.task!=="messages";
   const choose=(id,key,n)=>nodes[id].onchange({target:{name:key,value:doc.labels[key][n]}});
   for(let i=0;i<doc.rows.length;i++){
     state.go(i);
     check(nodes.first.innerHTML.includes('name="'+a+'"'),"Wrong first question");
+    if(doc.task==="messages")check(nodes.context.innerHTML.includes("M8")&&
+      nodes.context.innerHTML.split('class="source"').length===9,"Missing report");
+    if(doc.task==="support")check(nodes.context.innerHTML.includes("Reference message")&&
+      nodes.context.innerHTML.includes("Question")&&nodes.context.innerHTML.split('class="line"').length===6,
+      "Wrong question or evidence list");
     if(delayed){
       check(!nodes.second.innerHTML&&nodes.reveal.disabled,"Links should be withheld");
       check(!nodes.context.innerHTML.includes('class="link"'),"Premature links");
@@ -58,7 +64,7 @@ function exerciseWorksheet(page) {
 if(typeof require==="function"&&typeof module!=="undefined"&&require.main===module){
   const fs=require("node:fs");
   const folder=process.argv[2]||"rating";
-  for(const stem of ["questions","evidence","replies"]) for(const reviewer of ["a","b"]){
+  for(const stem of ["questions","evidence","replies","messages","support"]) for(const reviewer of ["a","b"]){
     const name=stem+"-"+reviewer+".html";
     console.log(exerciseWorksheet(fs.readFileSync(folder+"/"+name,"utf8")));
   }

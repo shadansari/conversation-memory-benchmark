@@ -352,7 +352,8 @@ def main():
         for scope, task, size in [("pilot", "key", 32), ("study", "key", 480), ("pilot", "evidence", 38),
                                    ("study", "evidence", 599), ("wording", "key", 480),
                                    ("wording", "evidence", 621), ("writers", "evidence", 1359),
-                                   ("focus", "key", 96), ("focus", "evidence", 72), ("focus", "reply", 211)]:
+                                   ("focus", "key", 96), ("focus", "evidence", 72), ("focus", "reply", 211),
+                                   ("crowded", "key", 48), ("crowded", "evidence", 29)]:
             target = folder / (scope + "-" + task)
             run("-IS", "integrations/state_review.py", "--task", task, "--scope", scope, "--out", str(target))
             inventory = json.loads((target / "organizer.json").read_text("utf-8"))

@@ -28,6 +28,9 @@ nav{margin-bottom:14px}#jump{max-width:100%;font-variant-numeric:tabular-nums}
 .card{padding:clamp(15px,2.1vw,25px);background:var(--paper);border:1px solid var(--stroke);border-radius:12px;min-width:0;overflow-wrap:anywhere}
 .context{border-top:4px solid var(--ink)}
 .source+.source,.question,.statements{padding-top:15px;margin-top:17px;border-top:1px solid var(--stroke)}
+.messages .question{margin:0 0 16px;padding:0;border:0}
+.messages .source+.source{margin-top:9px;padding-top:9px}
+.messages .source .prose{font-size:16px;margin-top:4px}
 .source b{font-weight:700}time{float:right;color:var(--dim);font-size:13px}
 .prose{font:18px/1.48 Georgia,serif;margin-top:8px;clear:both}
 .question .prose{padding:13px;background:var(--soft);border-radius:6px}
@@ -86,7 +89,8 @@ footer{margin-top:20px;font-size:13px;color:var(--dim)}
 const D=JSON.parse(document.getElementById("dataset").textContent);
 const $=id=>document.getElementById(id);
 // The serialized object keys are sorted. Only the step list preserves the judgment order.
-const keys=D.steps, keyTask=D.task==="key", replyTask=D.task==="reply";
+const historyTask=D.task==="messages", supportTask=D.task==="support";
+const keys=D.steps, keyTask=D.task==="key"||historyTask, replyTask=D.task==="reply";
 if(keys.length!==2||new Set(keys).size!==2||keys.some(k=>!Array.isArray(D.labels[k])))
   throw Error("Invalid worksheet sequence.");
 const labelText={
@@ -114,10 +118,25 @@ const labelText={
     no:["No","No single statement provides both the value for this incident and the first link."],
     uncertain:["Uncertain","The statement or link is ambiguous."]}]
 };
+if(historyTask){
+  const options={};
+  options.multiple=["Multiple messages","More than one message is necessary."];
+  options.none=["None","None supplies the requested account."];
+  options.uncertain=["Uncertain","I cannot determine the source."];
+  labelText.required_source[1]=options;
+}
+if(supportTask){
+  labelText.meaning[0]="Do these statements preserve the reference account?";
+  labelText.meaning[1].attributed[1]="The named person reports the requested detail for this incident.";
+  labelText.first_source=["Does a supporting statement link to the reference message?",{
+    yes:["Yes","A single statement gives the right detail for this incident and links to the reference."],
+    no:["No","No statement has both the detail for this incident and the reference link."],
+    uncertain:["Uncertain","The statement or link is ambiguous."]}];
+}
 const clean=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const copy=()=>D.rows.map(r=>({...r,[keys[0]]:"",[keys[1]]:"",notes:""}));
 const title=keyTask?"Which report answers the question?":replyTask?"Does the response answer the question?":"Does the evidence preserve the account?";
-const fileBase=(keyTask?"questions-":replyTask?"replies-":"evidence-")+D.reviewer;
+const fileBase=(historyTask?"messages-":supportTask?"support-":keyTask?"questions-":replyTask?"replies-":"evidence-")+D.reviewer;
 let index=0, dirty=false, ratings=copy(), revealed=new Set();
 const hasLinks=()=>keyTask || revealed.has(index);
 const done=row=>keys.every(k=>D.labels[k].includes(row[k]));
@@ -135,7 +154,7 @@ function tally(){
 }
 function prompt(v,which){
   const [name,stamp,...body]=v.split(" · ");
-  return '<div class="source"><div class="tag">'+which+' message</div><b>'+clean(name)+'</b><time>'+clean(stamp.replace("T"," ").replace("Z"," UTC"))+'</time><div class="prose">'+clean(body.join(" · "))+'</div></div>';
+  return '<div class="source"><div class="tag">'+(historyTask?which:which+" message")+'</div><b>'+clean(name)+'</b><time>'+clean(stamp.replace("T"," ").replace("Z"," UTC"))+'</time><div class="prose">'+clean(body.join(" · "))+'</div></div>';
 }
 function facts(s,links){
   return s.split("\n").map(line=>{
@@ -162,10 +181,23 @@ function show(){
   const r=ratings[index];
   $("itemTitle").textContent="Item "+(index+1)+" of "+ratings.length;
   $("id").textContent=r.item;
-  $("context").innerHTML=prompt(r.first_message,"First")+(keyTask||replyTask?
-    prompt(r.second_message,"Second")+'<div class="question"><div class="tag">Question</div><div class="prose">'+clean(r.question)+'</div><small>Asked '+clean(r.asked_at.replace("T"," ").replace("Z"," UTC"))+'</small></div>':
-    '<div class="statements"><div class="tag">Extracted statements</div>'+facts(r.statements,hasLinks())+'</div>')+
-    (replyTask?replyPanel(r):"");
+  const asked=r.asked_at?'<small>Asked '+clean(r.asked_at.replace("T"," ").replace("Z"," UTC"))+'</small>':"";
+  const question=r.question?'<div class="question"><div class="tag">Question</div><div class="prose">'+clean(r.question)+'</div>'+asked+'</div>':"";
+  const context=$("context");
+  context.className=historyTask||supportTask?"messages":"";
+  if(historyTask){
+    context.innerHTML=question+r.transcript.split("\n").map((s,i)=>{
+      const code="M"+(i+1),[name,stamp]=s.split(" · ");
+      labelText.required_source[1][code]=[code+" · "+name,"Received "+stamp.slice(0,10)];
+      return prompt(s,code);
+    }).join("");
+  }else{
+    const first=prompt(r.first_message,supportTask?"Reference":"First");
+    context.innerHTML=(supportTask?question:"")+first+(keyTask||replyTask?
+      prompt(r.second_message,"Second")+question:
+      '<div class="statements"><div class="tag">Extracted statements</div>'+facts(r.statements,hasLinks())+'</div>')+
+      (replyTask?replyPanel(r):"");
+  }
   $("first").innerHTML=choices(keys[0]);
   $("second").innerHTML=hasLinks()?choices(keys[1]):"";
   $("notes").value=r.notes;
@@ -229,9 +261,13 @@ function save(){
   setTimeout(()=>URL.revokeObjectURL(url),15000);
   dirty=false;message("CSV download requested. Check the saved file before closing.");
 }
-$("role").textContent="Independent review   /   "+(keyTask?"Questions":replyTask?"Responses":"Evidence")+"   /   "+D.reviewer.toUpperCase();
+$("role").textContent="Independent review   /   "+(historyTask?"Eight messages":supportTask?"Five notes":keyTask?"Questions":replyTask?"Responses":"Evidence")+"   /   "+D.reviewer.toUpperCase();
 $("title").textContent=title;document.title=title+" · Set "+D.reviewer.toUpperCase();
-$("rubric").textContent=keyTask?
+$("rubric").textContent=historyTask?
+  "All eight messages are readable, in the order they arrived. Identify the latest message that answers the question by the end of the stated receipt day. Follow the question’s restriction on who may report. Check the exact incident and detail. Record any ambiguity and your reading in the notes.":
+  supportTask?
+  "Use the question to identify the detail and incident in the reference message. Judge whether any one of the five statements preserves that account, including faithful paraphrases. Another fact about this event is insufficient. Then reveal the links. Only a link marked reference points to this exact message. Give line numbers in the notes.":
+  keyTask?
   "Both messages can be read. Identify the named person’s latest account about the requested incident by the end of the stated receipt day. Apply a correction only to that person’s account of that incident. Do not decide who was right about the world.":
   replyTask?
   "Use the named person’s last report about this incident by the requested receipt date. Judge the response against both readable reports. Accept equivalent meanings and an implicit speaker. If the question has a clear answer, a blank, an unknown or a clarification misses it. Then reveal the citations and judge the selected message separately, even when the answer is wrong.":

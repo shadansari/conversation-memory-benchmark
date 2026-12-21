@@ -10,3 +10,4 @@ include paper/*.py paper/*.typ paper/*.json paper/*.bib paper/*.md paper/require
 include paper/index.html paper/memory-benchmark.pdf paper/technical-report.pdf paper/explained.pdf
 include rating/.gitignore rating/README.md rating/questions-a.html rating/questions-b.html rating/evidence-a.html rating/evidence-b.html
 include rating/replies-a.html rating/replies-b.html
+include rating/messages-a.html rating/messages-b.html rating/support-a.html rating/support-b.html

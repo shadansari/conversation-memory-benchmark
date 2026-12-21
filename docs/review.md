@@ -122,3 +122,21 @@ python3.11 -ISB integrations/state_review.py --scope focus --task reply \
 ~~~
 
 In the result, `agreement` counts the 211 distinct items. For each rater use `paired.readers` to see the 192 original occurrences for each model. Under each model, `complete` restricts the comparison to the 47 situations with all five histories. In `rated_by_machine` the rows are human ratings of answer and source together and the columns are automatic outcomes. In the branch and pair matrices rows are returned and columns are filtered. A disagreement with a machine score does not settle who is correct. Inspect each conflict before making a judgment about grading validity. The source reports in these forms are the complete fictional log. A rating cannot establish which evidence a model used.
+
+## Additional review of eight-message histories
+
+We designed this supplementary audit after seeing the [ranking results](crowded.md#which-reports-stay-in-view). The assignments cover **all 16 situations**, including unchanged cases. There are no human labels. Both raters receive only their own worksheet, independently, and complete stage one before seeing any stored statements. Do not supply the key, notes, model replies or findings beforehand.
+
+1. **Messages.** Read the eight reports in arrival order and the question. Choose M1 through M8 for the most recently received eligible report. Respect the requested source, precise incident, detail and inclusive deadline. Use `multiple` only if the question itself requires more than one message, `none` if no report qualifies or `uncertain` if undecidable. Mark the wording separately using the earlier rubric. If a different interpretation changes the answer, note it. The assignment includes both questions on disagreement and the named question on correction. All 48 questions appear once. The comparison checks all three together within each situation. This review does not cover the other incident controls.
+2. **Support.** After locking the first judgments, inspect the reference message and the five extracted statements for the named disagreement. Use the question to identify the required detail and incident. The text judgment follows the evidence rubric. A note on another detail in the same message is insufficient. Then reveal links. For this task the field `first_source` means the message marked `reference`. It can occur anywhere in the eight messages. Count a source only when the **same** statement preserves the detail and links to that exact message. The form includes the returned five and the five shown with active notes first, sorted to conceal rank. Three pairs have identical content and links, leaving 29 distinct judgments for 32 observations. A difference of order alone is outside this task.
+
+Use the same comparison and adjudication procedure as for the focused review. Compare each rater's loss judgment with the literal screen before interpreting a difference. The files give separate agreement statistics for the judgments and the list of cases to resolve. Software tests of the forms never constitute ratings.
+
+~~~sh
+python3.11 -ISB integrations/state_review.py --scope crowded --task key --out .runs/eight-key
+python3.11 -ISB integrations/state_review.py --scope crowded --task key \
+  --compare /path/to/messages-a.csv /path/to/messages-b.csv
+python3.11 -ISB integrations/state_review.py --scope crowded --task evidence --out .runs/eight-evidence
+python3.11 -ISB integrations/state_review.py --scope crowded --task evidence \
+  --compare /path/to/support-a.csv /path/to/support-b.csv
+~~~

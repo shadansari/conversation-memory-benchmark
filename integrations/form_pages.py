@@ -34,9 +34,11 @@ def render(data):
 
 def pages(root):
     output = {}
-    for task in state_review.LABELS:
-        items = state_review.material(root,task,"focus")
-        title = {"key":"questions","evidence":"evidence","reply":"replies"}[task]
+    assignments = (("focus","key","questions"),("focus","evidence","evidence"),("focus","reply","replies"),
+                   ("crowded","key","messages"),("crowded","evidence","support"))
+    for scope,question,title in assignments:
+        items = state_review.material(root,question,scope)
+        task = state_review.assignment_task(scope,question)
         for r in ("a","b"):
             data = assignment(items,task,r)
             output[title+"-"+r+".html"] = render(data)

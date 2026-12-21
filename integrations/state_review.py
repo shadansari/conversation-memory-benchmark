@@ -34,6 +34,11 @@ LABELS = {
 }
 FIELDS = {"reply":reply_review.FIELDS, "key": ["first_message", "second_message", "question", "asked_at", "zone"],
           "evidence": ["first_message", "statements"]}
+LABELS["messages"] = {"required_source": (*(f"M{i}" for i in range(1,9)), "multiple", "none", "uncertain"),
+                      "wording": LABELS["key"]["wording"]}
+LABELS["support"] = LABELS["evidence"]
+FIELDS["messages"] = ["transcript","question","asked_at","zone"]
+FIELDS["support"] = ["question","first_message","statements"]
 SOURCES = {"pilot": ("pilot",), "study": ("main",), "focus": ("main",), "wording": ("wording",),
            "writers": ("main", "repeat", "alternate")}
 
@@ -146,7 +151,75 @@ def focused(items, task):
     return out
 
 
+def history_questions():
+    """All named peer/self questions and the paired peer question about the latest submission."""
+    import crowded
+    items = {}
+    for ep in crowded.corpus():
+        if ep["variant"] not in ("correction","disagree"):
+            continue
+        ops = ep["ops"]
+        docs = ops[1:9]
+        sources = {d["id"]:"M"+str(i) for i,d in enumerate(docs,1)}
+        require(len(sources)==8 and [d["at"] for d in docs]==sorted(d["at"] for d in docs),
+                "Unexpected message count or order")
+        transcript = "\n".join(message(d) for d in docs)
+        gold = keys(ep)
+        for q in ops[9:]:
+            goal = ep["groups"][q["id"]]
+            if goal=="any" and ep["variant"]=="correction":
+                continue
+            content = dict(transcript=transcript,question=q["text"],asked_at=q["at"],zone=ops[0]["zone"])
+            reference, = gold[q["id"]]["claims"]
+            (source,), = reference["proofs"]
+            insert(items,content,dict(story=ep["name"],branch=ep["variant"],goal=goal,query=q["id"],
+                                      expected=sources[source],value=reference["value"]))
+    require(len(items)==48 and all(len(row["links"])==1 for row in items.values()),"Changed question set")
+    return items
+
+
+def history_evidence(root):
+    """Blind the two five-note sets. The reference report need not have arrived first."""
+    import crowded
+    stats,packets,_ = crowded.analyze(root/"crowded")
+    analyze.verify(root/"crowded",stats)
+    items = {}
+    for ep,journal in packets:
+        if ep["variant"]!="disagree":
+            continue
+        for q,_,docs,gold,views in crowded.evidence(ep,journal):
+            if ep["groups"][q["id"]]!="named":
+                continue
+            claim, = gold["claims"]
+            (source,), = claim["proofs"]
+            require(ep["ops"][ep["earlier"]]["id"]==source,"Changed reference")
+            labels = {k:("reference" if k==source else "M"+str(i))+" / "+doc["author"]
+                      for i,(k,doc) in enumerate(docs.items(),1)}
+            for p in ("returned","valid_first"):
+                hits = views[p][-1]
+                require(len(hits)==5,"Missing evidence")
+                facts = sorted((describe(h,labels),h["unit"]) for h in hits)
+                text = "\n".join(f"{i}. {line}" for i,(line,_) in enumerate(facts,1))
+                content = dict(question=q["text"],first_message=message(docs[source]),statements=text)
+                insert(items,content,dict(story=ep["name"],branch="disagree",view=p,
+                    units=[u for _,u in facts],
+                    original_literal=any(source in h["sources"] and contains(h["text"],claim["value"])
+                                         for h in hits)))
+    require(sum(len(v["links"]) for v in items.values())==32,"Missing evidence pair")
+    return items
+
+
+def assignment_task(scope,task):
+    if scope!="crowded":
+        return task
+    require(task in ("key","evidence"),"The eight-report audit covers questions and evidence")
+    return {"key":"messages","evidence":"support"}[task]
+
+
 def material(root, task, scope):
+    if scope=="crowded":
+        task = assignment_task(scope,task)
+        return history_questions() if task=="messages" else history_evidence(root)
     if task=="reply":
         require(scope=="focus","Reply review is limited to the original focused study")
         return reply_review.items(root,insert,message)
@@ -175,14 +248,14 @@ def by_reviewer(task, ratings, originals):
     for code, response in ratings.items():
         if any(response[k] == "uncertain" for k in LABELS[task]):
             pending.append(code)
-        if task == "key":
+        if task in ("key","messages"):
             targets = {v["expected"] for v in originals[code]["links"]}
             require(len(targets) == 1, "Different keys for identical public inputs")
             agrees = response["required_source"] in targets
             counts["matches" if agrees else "other"] += 1
             if not agrees or response["wording"] != "clear":
                 pending.append(code)
-        elif task=="evidence" and response["meaning"] == "absent" and response["first_source"] == "yes":
+        elif task in ("evidence","support") and response["meaning"] == "absent" and response["first_source"] == "yes":
             pending.append(code)
     return dict(key_comparison=dict(counts), inspect=sorted(set(pending)))
 
@@ -195,22 +268,31 @@ def focus_summary(task, ratings, originals):
     for code, item in originals.items():
         for link in item["links"]:
             group = sets.setdefault(link["story"],{})
-            tag = link["branch"] if task == "key" else link["view"]
+            if task=="messages":
+                tag = link["branch"]+"_"+link["goal"]
+            else:
+                tag = link["branch"] if task == "key" else link["view"]
             require(tag not in group,"Repeated condition for a situation")
             group[tag] = code,ratings[code],link
-    if task == "key":
-        require(all(set(v)=={"disagree","correction"} for v in sets.values()),"Missing second question")
+    if task in ("key","messages"):
+        expected = ({"disagree","correction"} if task=="key" else
+                    {"disagree_named","disagree_any","correction_named"})
+        require(all(set(v)==expected for v in sets.values()),"Missing question")
         matched = [s for s,v in sets.items() if all(r["required_source"] == m["expected"]
                                                    for _,r,m in v.values())]
         clear = [s for s in matched if all(r["wording"]=="clear" for _,r,_ in sets[s].values())]
+        if task=="messages":
+            return dict(observed=len(sets),three_match=sorted(matched),three_match_and_clear=sorted(clear),
+                        review=sorted(set(sets)-set(clear)))
         return dict(observed=len(sets),both_match=sorted(matched),both_match_and_clear=sorted(clear),
                     review=sorted(set(sets)-set(clear)))
     bins = {a:{b:[] for b in LABELS[task]["first_source"]} for a in LABELS[task]["first_source"]}
     agreement = {k:[] for k in ("both_loss","reviewer_only_loss","literal_only_loss","neither_loss","unresolved")}
     reuse = 0
     for s,v in sorted(sets.items()):
-        require(set(v) == {"returned","valid_only"},"Missing second evidence set")
-        (i,a,x),(j,b,y) = v["returned"],v["valid_only"]
+        after = "valid_first" if task=="support" else "valid_only"
+        require(set(v) == {"returned",after},"Missing second evidence set")
+        (i,a,x),(j,b,y) = v["returned"],v[after]
         reuse += int(i==j)
         left, right = a["first_source"], b["first_source"]
         bins[left][right].append(s)
@@ -240,18 +322,19 @@ def compare(task, forms, originals, *, focus=False):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--task", choices=tuple(LABELS), required=True)
-    cli.add_argument("--scope", choices=tuple(SOURCES), required=True)
+    cli.add_argument("--task", choices=("key","evidence","reply"), required=True)
+    cli.add_argument("--scope", choices=(*SOURCES,"crowded"), required=True)
     cli.add_argument("--reports", type=Path, default=HERE.parent / "reports")
     actions = cli.add_mutually_exclusive_group(required=True)
     actions.add_argument("--out", type=Path)
     actions.add_argument("--compare", nargs=2, type=Path, metavar=("FORM_A", "FORM_B"))
     args = cli.parse_args()
     originals = material(args.reports, args.task, args.scope)
+    task = assignment_task(args.scope,args.task)
     if args.out:
-        export(args.out, args.task, originals)
+        export(args.out, task, originals)
     else:
-        print(json.dumps(compare(args.task, args.compare, originals, focus=args.scope=="focus"), indent=2, sort_keys=True))
+        print(json.dumps(compare(task, args.compare, originals, focus=args.scope in ("focus","crowded")), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

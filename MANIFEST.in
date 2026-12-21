@@ -1,9 +1,12 @@
 include LICENSE DATA-LICENSE.md CITATION.cff CONTRIBUTING.md
 recursive-include schema *.json
 recursive-include tests *.py
+include tests/worksheet_ui.js
 recursive-include adapters *.py
 recursive-include docs *.md
 recursive-include integrations *.py *.txt *.html *.json
 recursive-include reports *.json *.md *.gz *.html finished
-include paper/*.py paper/*.typ paper/*.json paper/*.bib paper/*.md paper/requirements.txt paper/memory-benchmark.pdf
+include paper/*.py paper/*.typ paper/*.json paper/*.bib paper/*.md paper/requirements.txt
+include paper/index.html paper/memory-benchmark.pdf paper/technical-report.pdf paper/explained.pdf
 include rating/.gitignore rating/README.md rating/questions-a.html rating/questions-b.html rating/evidence-a.html rating/evidence-b.html
+include rating/replies-a.html rating/replies-b.html

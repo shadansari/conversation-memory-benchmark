@@ -14,3 +14,35 @@ In the 128 eight-message searches, the active count ranges from five to nine. Th
 * Collect fresh answers for the same 128 eight-message searches from each reader. Compare active first at five with active first on the entire returned list. Include all active hits and the entire list in its returned order. These four presentations include two repeat controls from the [six-presentation experiment](crowded.md). Use the same renderer, local models, instructions, exact grade with direct citation, and reuse rule. Do not read earlier grades to select cases.
 * The focal comparison is **named disagreement with active first, five to all**. Report changes for all 16 situations and show separately what happened on the ten displaced cases. Of those ten, nine also lost the ability to cite the original report. Separate changes in available labels from changes in answers. Compare with keeping active hits alone at full depth and with reordering the complete list. The latter keeps all the notes and the source headers. The former can retain other sources. Changing depth can also change the number of notes, source headers, citation numbers, and token count.
 * Report gains, losses, ties, unresolved outcomes and changes in the two repeat controls. Include all eight question types, both disagreement goals jointly and the named correction/disagreement pair. Account for each occurrence and distinct request. Do not use a result at one limit to choose a different evaluation threshold. The depth curve concerns source availability only. Reader calls test five and the full returned list, which contains eight to ten hits here. This does not test the effect of expanding a store search beyond its returned pool.
+
+## Reconstruct and rerun
+
+Revision `ab908c1` records the follow-up design. The two schedules use the original ranked lists. [The curve](../reports/list-length.json) compares the actual ordered hits, displayed evidence and citation maps with the prediction at each depth. The optional upstream check uses the [pinned selector functions](position.md#reproducing-the-selector-check).
+
+~~~sh
+python3.11 -ISB integrations/list_length.py --check
+python3.11 -ISB integrations/list_length.py --check --upstream /path/to/diag_graphiti.py
+python3.11 -ISB integrations/depth_read.py --plan
+~~~
+
+The original two-message study has 48 eligible disagreements at the later cutoff. The second experiment has 64 fresh eight-message histories, with a named and an unrestricted search on each. Each group below uses the same order of limits. “Same” checks the equality of the two active-note policies. The other two rows count where the requested linked word is present after reordering, out of the 16 new disagreements. The numbers are opportunities to read the report. They require no judgment of a model answer.
+
+| Limit on hits | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Same, 48 short disagreements | 48 | 31 | 26 | 24 | 24 | 24 | 24 | 24 | 24 | 24 |
+| Same, 128 longer searches | 128 | 128 | 128 | 128 | 128 | 126 | 106 | 65 | 20 | 12 |
+| Named person, longer | 2 | 4 | 5 | 6 | 6 | 6 | 9 | 14 | 16 | 16 |
+| Latest submission, longer | 12 | 15 | 15 | 15 | 16 | 16 | 16 | 16 | 16 | 16 |
+
+The first five active hits filled every display in the longer test. At full depth 12 of 128 longer searches had no ended notes. In a longer application the number of active hits, the amount of repetition and the number of ended claims per source could all change.
+
+Use `--experiment depth` with the [local reader procedure](readers.md), storing separate copies for the two models in `reports/readers-depth`. The plan contains 479 distinct requests for 512 presentations per reader. SHA-256 of requests and assignments is `049e55dd21a53bf84611df4f3b4d6562a5bf14daa7e9ec22c7ba8c239028ee14`. On every search, at least one displayed label changes its referent between the first five prioritized hits and the full prioritized list. We rescore against the original report ID. The full list in original and prioritized order has identical headers and label mapping.
+
+~~~sh
+python3.11 -ISB integrations/crossread.py --experiment depth --plan
+python3.11 -ISB integrations/crossread.py --experiment depth
+python3.11 -ISB integrations/depth_read.py --out reports/readers-depth/comparison.json
+python3.11 -ISB integrations/depth_read.py --check
+~~~
+
+Use the third command on fresh replies only. The final command verifies an existing record.

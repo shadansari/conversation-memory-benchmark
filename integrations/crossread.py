@@ -150,6 +150,9 @@ def plan(root, experiment):
         import stability
         source, executable = plan(root,"study")
         return stability.expand(source,experiment),executable
+    elif experiment == "depth":
+        import depth_read
+        executable = depth_read.populate(bank,root)
     elif experiment == "log":
         import log_read
         executable = log_read.populate(bank, root)
@@ -325,7 +328,7 @@ def main():
     parser.add_argument("--reports", type=Path, default=HERE.parent / "reports")
     parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot", "transfer", "goal-study", "goal-wording", "crowded", "log",
                         "stability-a", "stability-b", "positions-study", "positions-wording",
-                        "receipt-study", "receipt-wording"))
+                        "receipt-study", "receipt-wording","depth"))
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--bundle", type=Path)

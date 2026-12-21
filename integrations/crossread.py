@@ -159,6 +159,9 @@ def plan(root, experiment):
         import stability
         source, executable = plan(root,"study")
         return stability.expand(source,experiment),executable
+    elif experiment == "cues":
+        import cue_read
+        executable = cue_read.populate(bank,root)
     elif experiment == "layout":
         executable = bank.view.populate(bank, root)
     elif experiment == "single":
@@ -342,7 +345,7 @@ def main():
     parser.add_argument("--reports", type=Path, default=HERE.parent / "reports")
     parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot", "transfer", "goal-study", "goal-wording", "crowded", "log",
                         "stability-a", "stability-b", "positions-study", "positions-wording",
-                        "receipt-study", "receipt-wording","depth","single","layout"))
+                        "receipt-study", "receipt-wording","depth","single","layout","cues"))
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--bundle", type=Path)

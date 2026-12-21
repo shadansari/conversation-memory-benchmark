@@ -56,3 +56,17 @@ python3.11 -ISB integrations/verify_cues.py .runs/cue-messages.jsonl
 ~~~
 
 To analyze a new run, put the reference `study` and new `cues` together in a reports folder and pass that folder to `--reports`. Replace `--check` with `--out` and a new file path. The standalone calculation takes the `cues` subfolder as `--folder`.
+
+### Checking the two readers
+
+Use the original wording of the questions, models, context renderer, inference settings and exact citation rule. The [reader comparison](../integrations/cue_read.py) selects only late disagreements and corrections with either both openings or neither. The generic field `cutoff` in the display export stores `both` or `plain` for these new calls. Every question has the same August 18 deadline. For each reader there are at most 384 presentations before accounting for missing graphs and reuse. The original openings give at most 192 controls. The comparison checks input hashes and the original source mapping before comparing repeated replies.
+
+~~~sh
+python3.11 -ISB integrations/cue_read.py --plan
+python3.11 -ISB integrations/crossread.py --experiment cues
+python3.11 -ISB integrations/cue_read.py --check
+python3.11 -ISB integrations/export_displays.py --experiment cues --out .runs/cue-displays
+python3.11 -ISB integrations/verify_cue_read.py .runs/cue-displays .runs/cue-messages.jsonl
+~~~
+
+The [display recount](../integrations/verify_cue_read.py) recovers the expected word and label from the public operations, reconstructs every label and piece of evidence from the two searches, then grades the replies independently. To generate new replies on a separate run, follow the [reader procedure](readers.md) using `--experiment cues`. For a new comparison include the reference `readers-study` folder with the reference graphs and use `--out` with a fresh file path.

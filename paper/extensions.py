@@ -224,3 +224,179 @@ def goals(read,phase):
                     and [(r["claims"][0]["speaker"],r["claims"][0]["value"]) for r in case["responses"]] ==
                     [("Ada","tile"),("Arin","slate")], "Roof responses differ")
     return report
+
+
+def count_items(records, scheduled):
+    totals = {}
+    for key,x in records.items():
+        passed,missing,unresolved = (set(x[k]) for k in ("passed","missing","unresolved"))
+        require(x["n"]==scheduled==x["observed"]+len(missing) and
+                sum(len(x[k]) for k in ("passed","missing","unresolved"))==
+                len(passed|missing|unresolved)<=scheduled, "Incomplete or overlapping answer sets")
+        totals[key] = dict(n=x["observed"],passed=len(passed),missing=len(missing),open=len(unresolved))
+    return totals
+
+
+def eight_scores(data,from_log=False):
+    """Compare the same named, latest, pair and joint tests in the two experiments."""
+    out = {}
+    individual = [b+"_"+g for b in ("disagree","correction","own_other","other_event") for g in ("named","any")]
+    for p,limits in data["limits"].items():
+        out[p] = {}
+        for name in MODELS:
+            views = data["readers"][name]["views"]
+            source = {g:v[p] for g,v in views.items()} if from_log else views[p]
+            tests = count_items(source,16)
+            for g,limit in limits.items():
+                require(tests[g]["passed"]==limit["readers"][name]["passed"] and
+                        tests[g]["n"]==limit["observed"] and
+                        tests[g]["passed"]<=limit["ceiling"]<=tests[g]["n"] and
+                        not limit["readers"][name]["citation_exception"],"Different cited score or bound")
+            totals = {k:sum(tests[g][k] for g in individual) for k in ("n","passed","missing","open")}
+            require(totals["n"]+totals["missing"]==128, "Missing questions")
+            out[p][name] = dict(tests=tests,total=totals)
+        out[p]["ceiling"] = {g:v["ceiling"] for g,v in limits.items()}
+        out[p]["all_labels"] = sum(limits[g]["observed"]-len(limits[g]["no_label"]) for g in individual)
+    return out
+
+
+def crowded_search(read):
+    study = read("crowded/analysis.json")
+    budget = read("crowded/budget.json")
+    ranking = read("log-search.json")
+    require(study["planned"]==len(study["failed"])+study["completed"]==64 and
+            study["inputs"]["episode_sha256"]==budget["schedule"]==ranking["suite_sha256"] and
+            study["inputs"]["rules"]==budget["revision"],"Separate search schedules or different selector")
+    rows = study["rows"]
+    disagreement = study["branches"]["disagree"]
+    focal = disagreement["named"]["retrieval"]["valid_first"]["5"]["literal"]
+    require(all(study["primary"][k]==v for k,v in focal.items()), "Different primary transition")
+    out = {}
+    for g in ("named","any"):
+        original = disagreement[g]
+        ranks = {}
+        for p,depths in original["retrieval"].items():
+            ranks[p] = {}
+            for k,screen in depths.items():
+                counts = {}
+                for key,tr in screen.items():
+                    x = {kind:len(tr[kind]) for kind in ("gain","loss","both","neither","displaced","removed")}
+                    require(x["both"]+x["gain"]==tr["after"] and x["both"]+x["loss"]==tr["before"] and
+                            x["loss"]==x["removed"]+x["displaced"] and
+                            x["neither"]+x["gain"]+tr["before"]==tr["n"]==disagreement["n"],
+                            "Incomplete depth transition")
+                    counts[key] = dict(before=tr["before"],after=tr["after"],**x)
+                ranks[p][k] = counts
+            for screen in ("literal","label"):
+                require(ranks[p]["5"][screen]["after"]==original["views"][p][screen],
+                        "Rank and displayed evidence differ")
+        both = budget["groups"][g]["screens"]["literal"]["ranks"]
+        require(all(sum(b["5"].values())==disagreement["n"] for b in both.values()),"Incomplete coverage")
+        out[g] = dict(ranks=ranks,both={p:d["5"] for p,d in both.items()},
+                      above_five=len(original["above_five"]),ten=len(original["full_ten"]))
+    all_searches = [r[g] for r in rows for g in ("named","any")]
+    counts = {p:{k:sum(r["views"][p][k] for r in all_searches) for k in ("literal","label")}
+              for p in study["inputs"]["presentations"]}
+    return dict(scheduled=128,queries=len(all_searches),graphs=study["completed"],calls=study["calls"],
+                resources=study["resources"]["total"],n=disagreement["n"],same=len(disagreement["same_search"]),
+                name_day=sum(r["named"]["name_day"] for r in rows),
+                more=sum(r["hits"]>5 for r in all_searches),ten=sum(r["hits"]==10 for r in all_searches),
+                stages=disagreement["stages"],coverage=counts,**out)
+
+
+def crowded_readers(read,search):
+    data = read("readers-crowded/comparison.json")
+    scores = eight_scores(data)
+    for p,v in scores.items():
+        require(v["all_labels"]==search["coverage"][p]["label"] and
+                all(v[m]["total"]["n"]==search["queries"] for m in MODELS), "Different list or scope")
+    out = {}
+    for model in MODELS:
+        x = data["readers"][model]
+        checks = x["compared_to_first_qwen"]
+        comparisons = {}
+        for p,v in x["vs_returned"].items():
+            comparisons[p] = {}
+            for g,item in v.items():
+                tr = change(item)
+                require(tr["before"]==scores["returned"][model]["tests"][g]["passed"] and
+                        tr["after"]==scores[p][model]["tests"][g]["passed"], "Different pair summary")
+                comparisons[p][g] = dict(tr,blocked=len(item["blocked_losses"]),same=len(item["same_input"]))
+        require(x["usage"]["occurrences"]==6*search["queries"] and checks["n"]==search["queries"],
+                "Different matched reader schedule")
+        out[model] = dict(usage=x["usage"],controls=checks,changes=comparisons)
+    return dict(views=scores,readers=out)
+
+
+def log_readers(read,graph):
+    search = read("log-search.json")
+    data = read("readers-log/comparison.json")
+    scores = eight_scores(data,from_log=True)
+    rank,observed = {},{}
+    require(len(search["rows"])==64 and data["presentations"]==384,"Different original log schedule")
+    for p,v in search["results"].items():
+        rank[p] = {g:dict(first=len(x["passed"]["1"]),five=len(x["passed"]["5"])) for g,x in v.items()}
+        questions = [r[g] for r in search["rows"] for g in ("named","any")]
+        first,five = [sum(q["ranks"][p]<=k for q in questions) for k in (1,5)]
+        same = sum(r["named"]["order"][p][0]==r["any"]["order"][p][0]
+                   for r in search["rows"] if r["branch"]=="disagree")
+        rank[p]["total"] = dict(first=first,five=five,same=same)
+        if p in scores:
+            require(scores[p]["all_labels"]==five,"Different selection or message presence")
+    for m,x in data["readers"].items():
+        pairs = {g:{p:change(item) for p,item in v.items()} for g,v in x["changes"].items()}
+        for g,comparisons in pairs.items():
+            for key,item in comparisons.items():
+                a,b = key.split("_to_")
+                require((item["before"],item["after"])==(scores[a][m]["tests"][g]["passed"],
+                        scores[b][m]["tests"][g]["passed"]), "Different log-change count")
+        controls = x["graphs"]["repeat"]
+        require(controls["n"]==graph["views"]["full"][m]["total"]["n"] and
+                controls["n"]+controls["withheld"]==128 and
+                x["usage"]["calls"]==data["requests"] and x["usage"]["occurrences"]==384, "Control changed")
+        between = {p:{g:change(v) for g,v in tests.items()} for p,tests in x["graphs"]["to_bm25"].items()}
+        observed[m] = dict(changes=pairs,controls=controls,from_graph=between,usage=x["usage"])
+    return dict(ranking=rank,views=scores,readers=observed)
+
+
+def receipt_order(read,phase):
+    data = read("readers-receipt-"+phase+"/comparison.json")
+    plan = data["plan"]
+    cases = set(plan["scheduled"])
+    subset = set(plan["two_notes"])
+    require(len(cases)==48 and plan["presentations"]==48*3*2*3 and subset<=cases,
+            "Missing date-swap comparison")
+    rows = {}
+    for name in MODELS:
+        r = data["readers"][name]
+        require(r["usage"]["calls"]==plan["calls"] and r["usage"]["occurrences"]==plan["presentations"]
+                and r["repeats"]["n"]==48*3*2, "Different reader calls")
+        out = {}
+        for metric in ("exact","citation"):
+            block = {}
+            for group,tests in r[metric].items():
+                overall = tests["four"]
+                pair = tests["two_notes"]
+                by_dates = {}
+                for t,d in tests["by_dates"].items():
+                    options = count_items(d["orders"],48)
+                    shifts = {k:change(x) for k,x in d["vs_returned"].items()}
+                    require(all((v["before"],v["after"])==
+                                (options["returned"]["passed"],options[p]["passed"]) for p,v in shifts.items()),
+                            "Inconsistent order effect")
+                    by_dates[t] = dict(orders=options,shifts=shifts)
+                both = tests["both_dates"]
+                require(overall["n"]==overall["observed"]==48 and pair["n"]==len(subset) and
+                        set(overall["passed"])==set(both["returned"]["passed"])&set(both["reverse"]["passed"]) and
+                        set(pair["passed"])==subset&set(overall["passed"]), "Different four-way comparison")
+                block[group] = dict(dates=by_dates,four=len(overall["passed"]),open=len(overall["unresolved"]),
+                                    two=len(pair["passed"]),both=count_items(both,48))
+            out[metric] = block
+        choices = r["patterns"]["any"]
+        counts = {k:len(v) for k,v in choices["groups"].items()}
+        pairs = {k:len(v) for k,v in choices["two_notes"].items()}
+        require(sum(counts.values())==len(cases) and sum(pairs.values())==len(subset) and
+                counts["later"]==out["citation"]["any"]["four"] and
+                pairs["later"]==out["citation"]["any"]["two"], "Patterns and joint scores differ")
+        rows[name] = dict(**out,patterns=counts,pairs=pairs,usage=r["usage"],repeats=r["repeats"])
+    return dict(n=len(cases),two=len(subset),calls=plan["calls"],presentations=plan["presentations"],readers=rows)

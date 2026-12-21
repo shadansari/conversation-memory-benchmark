@@ -155,3 +155,29 @@ For an evidence set, require both people to give the same definite `first_source
 Give a sensitivity range in **numbers of situations out of the full schedule**. Hold agreed, internally consistent evidence decisions fixed. At the low end, count only agreed losses that pass the question test. At the high end, allow outstanding question issues to resolve in favor of the intended source and unresolved evidence to take either value where possible. Identical before and after sets share the same judgment. A set without a link to the report cannot furnish linked support. A loss requires possible support before and possible absence afterward in two distinct sets. These are limits on unresolved judgments under stated constraints, with no sampling interpretation. They say nothing about systematic mistakes on which both people agree.
 
 Keep a separate adjudication record with the reviewer codes, remaining conflicts, reasons and effect on the interpretation. A shared opinion does not certify source meaning. This procedure cannot verify reviewer independence, should never fill in a human label and leaves the original machine analysis unchanged.
+
+### Organizer commands after locking both tasks
+
+The [joint check](../integrations/review_join.py) exposes the assessment design. Only the organizer should run it. The inventory uses the assigned stimuli, labels and evidence. It does not use anyone’s judgments.
+
+~~~sh
+python3.11 -ISB integrations/review_join.py --scope focus --inventory
+python3.11 -ISB integrations/review_join.py --scope crowded --inventory
+~~~
+
+The short study has 24 identical pairs of statements and 24 different pairs. All 24 different pairs lost the literal match. Twenty lost their necessary citation label. On the longer study three pairs are identical. Ten lose the literal match and nine lose the label. The counts apply to the specified selection and display limit. They say nothing about human agreement. If a before and after pair is identical, one judgment supplies both positions. Count it only once when measuring agreement.
+
+After both pairs of CSVs are complete, run the individual comparisons above and the joint check. Replace the paths with private locations **outside** the working tree. Results print to standard output. The program includes story and item codes in the output and omits free-text notes. Retain the original notes separately for adjudication. It rejects gaps and altered stimuli. The program cannot establish who made any judgment.
+
+~~~sh
+python3.11 -ISB integrations/review_join.py --scope focus \
+  --questions /path/to/questions-a.csv /path/to/questions-b.csv \
+  --evidence /path/to/evidence-a.csv /path/to/evidence-b.csv
+python3.11 -ISB integrations/review_join.py --scope crowded \
+  --questions /path/to/messages-a.csv /path/to/messages-b.csv \
+  --evidence /path/to/support-a.csv /path/to/support-b.csv
+~~~
+
+* `conditions.named` and `conditions.whole` keep the two question tests separate. `clear` counts agreed, clear references. `resolved` additionally requires two definite support decisions. `counts` and `groups` retain each transition, unresolved cases still capable of a loss, and other unresolved cases. Each situation enters exactly one group per test.
+* `loss_range` gives the low and high counts described above. `overlap` partitions the resolved cases by agreement with the literal check and separately lists literal losses awaiting resolution. Report both the confirmed numerator and the full denominator.
+* `inspect` lists situations for adjudication. `details` links them to original items. Inspect every difference in meaning even where both agree on linked support, changes after removing statements that appear to create new support, and any discrepancy with the automatic loss. Keep individual judgments distinct from an adjudicated version.

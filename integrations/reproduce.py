@@ -421,6 +421,12 @@ def main():
             run("-IS", "integrations/state_review.py", "--task", task, "--scope", scope, "--out", str(target))
             inventory = json.loads((target / "organizer.json").read_text("utf-8"))
             check(len(inventory) == size, f"Blind {scope} forms for {task}")
+    for scope,n,questions,sets,dup,lost,blocked in [
+            ("focus",48,96,72,24,24,20), ("crowded",16,48,29,3,10,9)]:
+        summary = json.loads(run("-IS","integrations/review_join.py","--scope",scope,"--inventory"))
+        check(summary==dict(situations=n,questions=questions,sets=sets,identical=dup,
+                            lost_literal=lost,lost_label=blocked),
+              scope+" · Question and evidence assignment links across all situations")
     if (ROOT/"rating").is_dir():
         run("-IS", "integrations/form_pages.py", "--check", "rating")
         check(True, "Blank offline worksheets match the blinded assignment")

@@ -25,3 +25,5 @@ Open your assigned file locally. Read the rubric at the top. Record both judgmen
 * In the evidence and reply tasks, judge the text before revealing links or citations. The first answer locks when links are shown. If a recording mistake requires a reset, note that you saw the links. The worksheet helps with order and has no way to prove that judgments were independent.
 
 Return each complete CSV to the organizer by the agreed private channel. Completed forms and identifying information do not belong in the public benchmark repository.
+
+After both reviews are locked, the organizer can [compare the question and evidence judgments together](../docs/review.md#connecting-question-judgments-to-the-evidence-result). This shows which results still depend on unresolved cases.

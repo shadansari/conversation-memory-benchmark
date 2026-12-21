@@ -679,3 +679,96 @@ def layout_results(read):
         readers[model] = dict(out,controls=r["controls"],formats=r["formats"],usage=r["usage"])
     require(set(readers)==set(MODELS), "Missing layout reader")
     return dict(n=len(cases),calls=plan["calls"],controls=plan["controls"],readers=readers)
+
+
+def openings(read):
+    """Count each later question once within each version and sender."""
+    data = read("cues/evidence.json")
+    by_story = {(s,v,b):row for s,v,b,row in data["rows"]}
+    require(len(by_story)==len(data["rows"])==data["observed"] and
+            len(by_story)+len(data["failed"])==data["planned"]==384,
+            "Incomplete opening experiment")
+    versions = {}
+    require(set(data["versions"])=={"both","initial","final","plain"},"Different openings")
+    for v,items in data["versions"].items():
+        cases = {}
+        for b in (*CORE,"paired"):
+            row = items[b]
+            fields = ["before","after","label_before","label_after"]
+            if b!="paired":
+                fields.extend(["lost","lost_label","end_at_second","all_end_at_second","strict"])
+            groups = (b,) if b!="paired" else CORE
+            present = set.intersection(*[{s for s,t,h in by_story if t==v and h==g} for g in groups])
+            require(len(present)==row["observed"]==48-len(row["missing"]) and
+                    not present.intersection(row["missing"]) and all(
+                        row[k]==sorted(s for s in present if all(by_story[s,v,g][k] for g in groups))
+                        for k in fields),"Mismatched observation under a report opening")
+            counts = {k:len(row[k]) for k in fields}
+            if b!="paired":
+                require(counts["lost"]==counts["before"]-counts["after"] and
+                        counts["lost_label"]<=counts["lost"] and
+                        row["loss_bounds"]==[counts["lost"],counts["lost"]+len(row["missing"])],
+                        "Invalid loss bounds")
+            cases[b] = dict(counts,observed=row["observed"],missing=len(row["missing"]))
+        versions[v] = cases
+    groups = {"control":data["control"],**data["comparisons"]}
+    comparisons = {}
+    for label,items in groups.items():
+        summaries = {}
+        for b in CORE:
+            x = items[b]
+            flips = {k:len(s) for k,s in x["lost"].items()}
+            require(sum(flips.values())==x["n"]==48-len(set(x["missing_a"]+x["missing_b"])) and
+                    len(set().union(*x["lost"].values()))==x["n"],"Unpaired observations")
+            if label!="control":
+                a,z = label.split("_to_")
+                av,bv = (set(data["versions"][t][b]["lost"]) for t in (a,z))
+                shared = set(s for s,t,h in by_story if t==a and h==b) & set(
+                    s for s,t,h in by_story if t==z and h==b)
+                require(x["lost"]["both"]==sorted(av&bv) and
+                        x["lost"]["first_only"]==sorted((av-bv)&shared) and
+                        x["lost"]["second_only"]==sorted((bv-av)&shared),"Different loss sets")
+            summaries[b] = dict(flips,n=x["n"],changed={k:len(s) for k,s in x["changed"].items()})
+        comparisons[label] = summaries
+    return dict(versions=versions,comparisons=comparisons,planned=data["planned"],observed=data["observed"],
+                first={k:dict(n=v["comparisons"],different=v["different"]) for k,v in data["same_first"].items()})
+
+
+def opening_readers(read,graph):
+    data = read("readers-cues/comparison.json")
+    plan = data["plan"]
+    require(set(data["readers"])==set(MODELS) and len(plan["stories"])==48 and
+            plan["scheduled"]==384==plan["presentations"]+2*len(plan["missing"]) and
+            plan["common"]==sorted(set(plan["stories"])-{a[0] for a in plan["missing"]}),
+            "Different opening reader assignment")
+    outputs = {}
+    for name,record in data["readers"].items():
+        controls = record["controls"]
+        require(controls["n"]==2*sum(graph["versions"]["both"][b]["observed"] for b in CORE)
+                and record["usage"]["calls"]==plan["calls"] and
+                record["usage"]["occurrences"]==sum(record["formats"].values())==plan["presentations"],
+                "Missing control or unaccounted call")
+        r = {"controls":{k:len(v) if type(v)==list else v for k,v in controls.items()}}
+        for pop,size in (("scheduled",48),("common",len(plan["common"]))):
+            summary = r[pop] = {}
+            for version in ("both","plain"):
+                cell = summary[version] = {}
+                views = record[pop][version]
+                for key in (*CORE,"paired"):
+                    item = views[key]
+                    pair = change(item["change"])
+                    labels = graph["versions"][version][key]
+                    values = count_items({p:item[p] for p in ("returned","valid_only")},size)
+                    require(pair["n"]==(labels["observed"] if pop=="scheduled" else size) and
+                            all(pair[side]==values[p]["passed"]<=labels["label_"+side] and
+                                values[p]["n"]==pair["n"] for side,p in
+                                (("before","returned"),("after","valid_only"))),
+                            "Answer exceeds available labels or paired observations")
+                    cell[key] = pair
+                for p in ("returned","valid_only"):
+                    require(set(views["paired"][p]["passed"])==
+                            set.intersection(*(set(views[k][p]["passed"]) for k in CORE)),
+                            "Incorrect joint response count")
+        outputs[name] = r
+    return dict(readers=outputs,common=len(plan["common"]),
+                calls=plan["calls"],presentations=plan["presentations"])

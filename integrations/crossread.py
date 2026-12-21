@@ -18,6 +18,7 @@ import contrasts
 import host
 import policies
 import recheck
+import reader as default_view
 import study
 import wording
 from attribution import POLICIES
@@ -34,7 +35,14 @@ WEIGHTS = {BASE: host.FILES[BASE + ".gguf"],
            ALT: "5dbc3647eb563b9f8d3c70ec3d906cce84b86bb35c5e0b8a36e7df3937ab7174"}
 
 
-def request_hash(args, model):
+def view_for(experiment):
+    if experiment == "layout":
+        import source_layout
+        return source_layout
+    return default_view
+
+
+def request_hash(args, model, view=default_view):
     """Mirror the fixed host encoder. Only the model field differs between families."""
     class Capture:
         def complete(self, payload):
@@ -44,19 +52,20 @@ def request_hash(args, model):
             raise Captured()
     capture = Capture()
     try:
-        answer(capture, *args)
+        view.answer(capture, *args)
     except Captured:
         return capture.digest
     raise ValueError("No input captured")
 
 
 class Bank:
-    def __init__(self):
+    def __init__(self, view=default_view):
+        self.view = view
         self.jobs = {}
 
     def add(self, args, docs, gold, section, story, branch, cutoff, qid, policy, previous=None):
-        canonical_hash = request_hash(args, BASE)
-        headers = list(context(*args)[1].values())
+        canonical_hash = request_hash(args, BASE, self.view)
+        headers = list(self.view.context(*args)[1].values())
         # The reply is already mapped to original report IDs. Require the same decoding map and key.
         proof_ids = {rid for c in gold["claims"] for proof in c["proofs"] for rid in proof}
         owners = {rid: docs[rid]["author"] for rid in proof_ids}
@@ -140,7 +149,7 @@ def planned_episodes(experiment):
 
 
 def plan(root, experiment):
-    bank = Bank()
+    bank = Bank(view_for(experiment))
     if experiment in STUDIES:
         report, packets, calls = STUDIES[experiment].analyze(root / experiment)
         trial.verify(root / experiment, report)
@@ -150,6 +159,8 @@ def plan(root, experiment):
         import stability
         source, executable = plan(root,"study")
         return stability.expand(source,experiment),executable
+    elif experiment == "layout":
+        executable = bank.view.populate(bank, root)
     elif experiment == "single":
         import one_report
         executable = one_report.populate(bank,root)
@@ -206,11 +217,11 @@ def local(runtime, assets, folder, model, executable):
             host.MODEL = original
 
 
-def generate(reader, jobs, folder):
+def generate(reader, jobs, folder, view=default_view):
     with (folder / "answers.jsonl").open("x", encoding="utf-8") as f:
         for i, item in enumerate(jobs, 1):
             reader.phase = item["token"]
-            reply = answer(reader, *item["args"])
+            reply = view.answer(reader, *item["args"])
             print(canonical(dict(token=item["token"], result=reply)), file=f, flush=True)
             if i == 1 or not i % 32 or i == len(jobs):
                 print(i, "of", len(jobs), "reader calls", flush=True)
@@ -275,7 +286,7 @@ def matched(rows, planned=None):
     return output
 
 
-def analyze(jobs, model, folder, executable, planned=None):
+def analyze(jobs, model, folder, executable, planned=None, view=default_view):
     answers, calls = load_records(folder, "answers"), load_records(folder, "calls")
     require(len(jobs) == len(calls) == int((folder / "finished").read_text()), "Incomplete comparison")
     rows = []
@@ -283,7 +294,7 @@ def analyze(jobs, model, folder, executable, planned=None):
         result = r["result"]
         require(c["id"] == index == result["call"] and c["phase"] == r["token"] == job["token"],
                 "Misaligned comparison")
-        require(c["input_sha256"] == request_hash(job["args"], model), "Input changed")
+        require(c["input_sha256"] == request_hash(job["args"], model, view), "Input changed")
         require(job["headers"] == result["shown"], "Different displayed sources")
         require(("reply" in result) != ("error" in result), "Ambiguous reply")
         require("error" in result or c["finish"] == "stop", "Incomplete generation")
@@ -331,7 +342,7 @@ def main():
     parser.add_argument("--reports", type=Path, default=HERE.parent / "reports")
     parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot", "transfer", "goal-study", "goal-wording", "crowded", "log",
                         "stability-a", "stability-b", "positions-study", "positions-wording",
-                        "receipt-study", "receipt-wording","depth","single"))
+                        "receipt-study", "receipt-wording","depth","single","layout"))
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--bundle", type=Path)
@@ -349,6 +360,7 @@ def main():
     if args.plan:
         return
     planned = planned_episodes(args.experiment)
+    view = view_for(args.experiment)
     for name in args.models:
         model = MODELS[name]
         folder = (args.out or args.reports / ("readers-" + args.experiment)) / name
@@ -357,13 +369,13 @@ def main():
             folder.mkdir(mode=0o700, parents=True, exist_ok=False)
             with local(args.runtime.resolve(), args.alt_dir.resolve() if args.alt_dir else None,
                        folder, model, executable) as reader:
-                generate(reader, jobs, folder)
+                generate(reader, jobs, folder, view)
             print("Model stopped", flush=True)
-        stats = analyze(jobs, model, folder, executable, planned)
+        stats = analyze(jobs, model, folder, executable, planned, view)
         if args.bundle:
             args.bundle.mkdir(mode=0o700, exist_ok=True, parents=True)
             policies.portable(folder, args.bundle / name, stats)
-            replay = analyze(jobs, model, args.bundle / name, executable, planned)
+            replay = analyze(jobs, model, args.bundle / name, executable, planned, view)
             policies.verify(args.bundle / name, replay)
             require(replay == stats, "Export differs from local journal")
         if (folder / "checksums.json").exists():

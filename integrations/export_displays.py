@@ -19,7 +19,7 @@ from membench.trace import contains
 from receipts import load_records,require
 
 PHASES = ("study","wording","transfer","positions-study","positions-wording",
-          "goal-study","goal-wording","crowded","log","depth","receipt-study","receipt-wording","single")
+          "goal-study","goal-wording","crowded","log","depth","receipt-study","receipt-wording","single","layout")
 KEY = ("story","branch","cutoff","policy")
 COLUMNS = ["experiment",*KEY,"question_id","call","reader","label","first_link","first_linked_word",
            "answer_key","required_source","response","speaker","value","chosen","status",
@@ -45,9 +45,9 @@ def verify_request(pattern,record):
         require(sha256(raw).hexdigest()==item["input_sha256"],"Exported prompt differs from recorded request")
 
 
-def request(job):
+def request(job,view=reader):
     """Rebuild only what the reader saw, keeping the decoding table and answer key separate."""
-    display,labels = reader.context(*job["args"])
+    display,labels = view.context(*job["args"])
     claim, = job["gold"]["claims"]
     (source,), = claim["proofs"]
     require(job["gold"]["action"]=="answer" and list(labels.values())==job["headers"] and
@@ -84,14 +84,15 @@ def capture(root,phase):
     require(phase in PHASES,"Unsupported reader comparison")
     jobs,binary = crossread.plan(root,phase)
     schedule = crossread.planned_episodes(phase)
+    view = crossread.view_for(phase)
     records = {}
     for idx,job in enumerate(jobs,1):
         requests = [{key:r[key] for key in (*KEY,"id")} for r in job["occurrences"]]
-        records[idx] = dict(experiment=phase,call=idx,uses=requests,**request(job),readers={})
+        records[idx] = dict(experiment=phase,call=idx,uses=requests,**request(job,view),readers={})
     rows = []
     for name,model in crossread.MODELS.items():
         folder = root/("readers-"+phase)/name
-        stats = crossread.analyze(jobs,model,folder,binary,schedule)
+        stats = crossread.analyze(jobs,model,folder,binary,schedule,view)
         crossread.policies.verify(folder,stats)
         answers = load_records(folder,"answers")
         calls = load_records(folder,"calls")

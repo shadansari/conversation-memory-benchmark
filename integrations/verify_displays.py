@@ -38,8 +38,13 @@ def exported(folder):
               "Broken call order")
         labels = data["labels"]
         headers = data["display"]["reports"]
-        check([h["label"] for h in headers] == list(labels)
-              and len(set(labels.values())) == len(headers), "Header order or ID duplicated")
+        codes = [h["label"] for h in headers]
+        # In the separate layout intervention only, decoding is by label number even
+        # when the header objects appear in the opposite order.
+        if manifest["experiment"] == "layout":
+            check(list(labels) == ["R1","R2"], "Expected two numbered sources")
+            codes = sorted(codes)
+        check(codes == list(labels) and len(set(labels.values())) == len(headers), "Header order or ID duplicated")
         for m in MODELS:
             r = data["readers"][m]
             check(r["result"]["shown"] == list(labels.values()) and r["result"]["call"] == n,

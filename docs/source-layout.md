@@ -28,3 +28,16 @@ The main question is whether **putting the later note last still improves select
 Compare each of three changes in turn, holding everything else fixed. Move the required note from first to last, move its header from first to last, or switch its label from R1 to R2. Show both directions of individual changes, totals and situations affected at least once. Count how many situations pass every display for each question and both. Compare fresh controls with the original 272 input hashes, responses and grades for each reader. Show the *chime* case because we have already used it, regardless of its result.
 
 Averaging repeated displays is descriptive. Every situation has the same weight. The unit remains a situation. Label assignment, alignment between numbers and the order of sources and numerical order within the notes can interact. Differences between the people after balancing can still reflect their words, names, or the history of the graph. None of these controls can establish what a model internally used. There is no new held-out sample.
+
+## Frozen requests
+
+The [renderer](../integrations/source_layout.py) assigns the visible numbers by reordering the allowed source map. It uses the original reader to generate the packet and decode the reply. Reversing the two header objects in the outgoing packet leaves that mapping unchanged. The `shown` field of a reply records the mapping in label order, while `display.reports` records the actual header order. An independent comparison relabels the earlier display directly and verifies every new field against it. With a simulated reader selecting the latest receipt, all 1,088 wire requests decoded to the intended original ID.
+
+The schedule has 1,088 distinct requests for each model. Of those, 272 have the same prompt, decoding, and key as the earlier controls. The digest of the [request assignments](../integrations/source_layout.py) is `789945971645c1cfd7c2127d0aeb3edaa1abdbbacf51477c79dfdf35adc943c5`. To rebuild this without inference use either command. The first additionally audits every assignment.
+
+~~~sh
+python3.11 -ISB integrations/source_layout.py --plan
+python3.11 -ISB integrations/crossread.py --experiment layout --plan
+~~~
+
+Use the [local reader procedure](readers.md) with the experiment `layout` and new output folders for a fresh run. Keep the previous date study for the 272 response comparisons. The label in a policy such as `note1-header2-R1` refers to the *required* source. Here its note appears first, its header appears second and the intended citation is R1. These policy identifiers never enter the reader request.

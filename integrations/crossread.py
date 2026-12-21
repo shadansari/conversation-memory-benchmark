@@ -156,6 +156,9 @@ def plan(root, experiment):
     elif experiment in {"positions-study", "positions-wording"}:
         import fixed_positions
         executable = fixed_positions.populate(bank, root, experiment.removeprefix("positions-"))
+    elif experiment in {"receipt-study","receipt-wording"}:
+        import receipt_order
+        executable = receipt_order.populate(bank, root, experiment.removeprefix("receipt-"))
     elif experiment in {"goal-study","goal-wording"}:
         import objectives
         executable = objectives.populate(bank, root, experiment.removeprefix("goal-"))
@@ -321,7 +324,8 @@ def main():
     parser.add_argument("--alt-dir", type=Path, help="folder containing the verified Ministral GGUF")
     parser.add_argument("--reports", type=Path, default=HERE.parent / "reports")
     parser.add_argument("--experiment", required=True, choices=(*STUDIES, "pilot", "transfer", "goal-study", "goal-wording", "crowded", "log",
-                        "stability-a", "stability-b", "positions-study", "positions-wording"))
+                        "stability-a", "stability-b", "positions-study", "positions-wording",
+                        "receipt-study", "receipt-wording"))
     parser.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--out", type=Path)
     parser.add_argument("--bundle", type=Path)

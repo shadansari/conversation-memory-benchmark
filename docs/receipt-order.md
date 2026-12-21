@@ -26,3 +26,28 @@ For each model and wording separately, count all 48 situations in the denominato
 Keep the four citation choices for each case. Distinguish always citing R1, always citing R2, consistently using the later or earlier receipt, changing only with note order, other patterns, and no single mapped source in one or more replies. In a descriptive subset where there are exactly two notes, each with its own sole source and linked answer word, mark choosing the first or last *displayed* note on all four. Determine that subset using evidence only, before collecting new answers. Do not remove any other example from the full analysis. The exact-credit check may reject an otherwise reasonable wording. A correct citation alone is insufficient evidence of a correct answer.
 
 Use the same local Qwen and Ministral readers, instructions, decoding, input limits and question strings. Gather fresh replies for all combinations, including controls. Reuse only byte-identical prompts with identical label maps and keys within the same phase. Each wording gives 48 × 3 questions × 2 dates × 3 orders = 864 presentations per model. Preserve every response and the link to the call that generated it. Give counts only. A reader can fail by favoring a label, a list position, an association with a name or a common value. These factors can coincide here. Holding both headers and label numbers fixed cannot separate them.
+
+## Fixed requests
+
+The design is in revision `0a628d8`. We constructed all inputs and selected the two-note subset before running either reader. There are 34 such lists with original wording and 29 with reworded reports. These are the cases where each of two notes links to a different single source and contains the required word for that source. This automatic screen cannot detect every case of misattribution. The order of the links relative to the labels can differ by situation.
+
+| Second message | Presentations | Calls per reader | SHA-256 of requests and assignments |
+|---|---:|---:|---|
+| Original | 864 | 624 | `1a02ff6c9872476c75afab0b0937747ff185d042e914632dc2ceebd7d4b6f0dd` |
+| Rephrased | 864 | 636 | `f17ea38aec5caa37449ec4110521e8e848ba54df45667852d96d4fe8e29053e7` |
+
+Reconstruct the assignment and choose the phase with these commands. Use `wording` in place of `study` for the second run. The [reader procedure](readers.md) describes the assets and local loopback runtime. Use fresh output folders for live calls.
+
+~~~sh
+python3.11 -ISB integrations/receipt_order.py --experiment study --plan
+python3.11 -ISB integrations/crossread.py --experiment receipt-study --plan
+~~~
+
+The [audit](../integrations/receipt_order.py) rebuilds each request with the frozen renderer. It checks the report labels and question against a separate reconstruction of the original answer words and key. It then verifies the saved replies and compares the fresh controls with the earlier [three-question study](objectives.md). To replay the stored replies use the commands below. To create a comparison file from a new run, replace `--check` with `--out` and a fresh filename.
+
+~~~sh
+python3.11 -ISB integrations/crossread.py --experiment receipt-study
+python3.11 -ISB integrations/receipt_order.py --experiment study --check
+~~~
+
+The four choices in each record use the order (returned, original dates), (returned, swapped dates), (reverse, original dates), (reverse, swapped dates). A choice of `1` means R1, `2` means R2, `-` marks no single mapped source and `?` marks an ungraded reply. Thus `2121` always selects the later message. `1122` changes only with display order. The same four choices are stored for each named question.

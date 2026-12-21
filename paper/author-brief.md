@@ -8,6 +8,8 @@ Suppose a service can already retrieve both versions of a report. Which sources 
 
 Use an example that can be checked by hand. In the [paired explorer](../reports/paired.html), find **chime**. Read the actual question, the first two messages and their headers in the disagreement and correction histories. Write down the required source on each side before inspecting the graph. Look for the ended edge after the second write, its appearance in the search list and the labels shown after filtering. Check the replies against the messages. Then inspect **stamp**, where a correction loses the new answer, and **window**, where an unfiltered reader cannot distinguish two histories.
 
+To inspect the input outside the demo, [print the verified request and replies](../docs/analysis-data.md#see-exactly-what-the-ai-received). Check the display before looking at the answer key. The output separates literal evidence positions, citation labels, the recorded replies and grades.
+
 ## Questions a reviewer can reasonably ask
 
 | Question | Evidence to evaluate | Limit |

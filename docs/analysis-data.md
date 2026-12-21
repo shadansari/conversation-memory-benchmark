@@ -65,3 +65,31 @@ for group, units in sorted(rows.items()):
 ```
 
 The pilot gives 0 of 4 for the returned facts and 1 of 4 for validity filtering with each reader. Use the [secondary analysis](secondary.md) to distinguish malformed output from known misses and to recompute results on complete stores only.
+
+## See exactly what the AI received
+
+The [presentation exporter](../integrations/export_displays.py) shows a matched reader request, including the evidence in display order, the citation labels and the recorded replies. The command checks every request for both models against the original input digest before displaying any example. It uses local files only.
+
+~~~sh
+python3.11 -ISB integrations/export_displays.py --experiment study --example chime disagree late valid_only
+python3.11 -ISB integrations/export_displays.py --experiment goal-study --example roof any late returned
+python3.11 -ISB integrations/export_displays.py --experiment goal-study --example roof any late valid_first
+~~~
+
+Read `display` first. This is the content of the user message, including the source headers in the order seen by the model. `request_template` holds the system message and settings. `labels`, `uses`, `target`, `readers` and `scores` are for the researcher and stay outside the input. In the roof example, both orders give Ada the label R2. Her tile note moves from second to first. Both readers switch to slate and R1. The records contain the structured responses with citations mapped to report IDs. They cannot reconstruct the exact whitespace of model-generated text.
+
+Replace `--example` and its four arguments with `--out` and a fresh directory to export the full comparison. The arguments for `--example` are the four identifying columns below. They reflect the names used in the analysis journals, so **branch and cutoff have different meanings across experiments**.
+
+| Experiment | Story | Branch | Cutoff | Policy |
+|---|---|---|---|---|
+| `study`, `wording`, `transfer` | Situation | History | Early or late deadline | Evidence selection |
+| `positions-study`, `positions-wording` | Situation | History | Late deadline | Presentation of older text |
+| `goal-study`, `goal-wording` | Situation | Requested contributor | Late deadline | Evidence selection |
+| `crowded`, `log`, `depth` | Situation | History | Named speaker or any | Evidence selection and length |
+| `receipt-study`, `receipt-wording` | Situation | Requested contributor | Recorded or exchanged dates | Note order |
+
+* `presentations.csv` has one row per observed presentation per reader. `cited` checks the answer with its citation. `citation_only` checks for exactly one claim with exactly the required source, regardless of the answer word. Both are empty for an ungraded response. `label` is empty if the necessary source was unavailable. `first_link` gives the first displayed evidence entry with the source and `first_linked_word` the first with the word and that link. Both count from one. `chosen` identifies the labels of a single answer claim with `?` for unmapped citations. A blank can reflect an unknown, multiple claims or no source. See the structured record to distinguish these.
+* `calls.jsonl` has one record per scheduled call **index**, each with the same input content for two separately executed readers. A record can have multiple uses. Match using the experiment and call number, then select the reader. Do not treat multiple uses as independent observations. Model costs should be summed over calls per reader.
+* `manifest.json` gives the request template and table hashes. Reconstruct a request by setting the template’s `model` to the chosen reader’s model and `messages[1].content` to `json.dumps(record["display"], ensure_ascii=False)`. Preserve field order, then encode the whole request the same way in UTF-8. The test compares this to the model-specific input SHA-256. A digest match shows which request the client recorded. It says nothing about how the model made its decision.
+
+The export describes matched reader calls. It omits questions that never produced a reader input. Use the [scheduled tables](#observational-units) and failure records to count missing searches. For example, the original agreement in *weather* has no study presentation. The absence is checked separately from any wrong reply.

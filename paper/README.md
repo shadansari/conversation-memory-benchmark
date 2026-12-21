@@ -14,6 +14,8 @@ This draft asks whose report a memory system can still cite after it receives a 
 
 [Changing the writer](../docs/sensitivity.md#alternative-writer-results) gives a useful limit. The primary ranking result did not repeat with Ministral writing. Fewer disagreements lost support and more reports about different days lost it. The [date audit](../docs/writer-dates.md) traces how an interval about an event can hide the only report received by the question’s cutoff.
 
+[Hindsight on the same 48 situations](../docs/transfer.md#what-changed-with-hindsight) gives the paper a second memory system. Appendix Q shows what happens if we ask about information available before a correction. Hiding reports received after that date raised Ministral’s correct cited answers from 4 to 39 out of 48 on that question. Qwen went from 39 to 40. The application already knew the cutoff. This is a different test from hiding older graph notes.
+
 The [four-history trial](../reports/README.md) and the separate [pilot with explicit corrections](../docs/two-reports.md) motivated the design. The [matched study](../docs/attribution-study.md), [writer check](../docs/sensitivity.md) and [reader question change](../docs/objectives.md) have separate specifications and denominators.
 
 * [Decisions for a human author](author-brief.md) and [evidence budget](../docs/evidence-budget.md)

@@ -14,6 +14,7 @@ REPORTS = ROOT / "reports"
 sys.path[:0] = [str(ROOT), str(ROOT / "integrations"), str(HERE)]
 import paired_tables as paired
 import followup
+import extensions
 from receipts import require, load_records
 from membench.runner import strict_json
 
@@ -251,6 +252,7 @@ def build():
     payload["stability"] = followup.stability(read)
     payload["mix"] = followup.mix(read, "study", payload["populations"])
     payload["wording"] = followup.wording(read, REPORTS)
+    payload["transfer"] = extensions.second_store(read)
     payload["sources"] = dict(sorted(SOURCES.items()))
     return payload
 

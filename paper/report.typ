@@ -47,6 +47,8 @@
 #pagebreak()
 #include "rephrased.typ"
 #pagebreak()
+#include "transfer.typ"
+#pagebreak()
 #include "record.typ"
 #pagebreak()
 #include "sources.typ"
